@@ -1,0 +1,32 @@
+# Secrets
+.env
+*.env
+.env.*
+!.env.example
+credentials*.json
+*.pem
+# n8n local state
+.n8n/
+n8n_data/
+# Données personnelles / sources HEC : jamais sur GitHub
+data/*
+!data/README.md
+!data/raw/
+!data/clean/
+data/raw/*
+data/clean/*
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+*.xlsx
+*.xls
+*.pdf
+# OS / éditeur
+.DS_Store
+node_modules/
+
+# Build
+dist/
+.output/
+.vinxi/
+*.log
+.wrangler/
