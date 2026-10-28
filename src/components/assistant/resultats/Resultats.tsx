@@ -6,6 +6,7 @@ import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AucuneSolution } from "@/components/assistant/resultats/AucuneSolution";
 import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche";
 import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
+import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
 import { ListeCours } from "@/components/assistant/resultats/ListeCours";
 import { NoteFiabilite } from "@/components/assistant/resultats/NoteFiabilite";
 import { OngletsScenarios } from "@/components/assistant/resultats/OngletsScenarios";
@@ -75,6 +76,11 @@ export function Resultats({ requete, reponse, estOccupe, onAjuster, onModifier }
           <h2 className="sr-only">Scénario {LETTRES[selection]}</h2>
           <CalendrierSemaine cours={scenario.cours} />
           <ListeCours cours={scenario.cours} />
+          <ExportScenario
+            scenario={scenario}
+            lettre={LETTRES[selection] ?? String(selection + 1)}
+            session={reponse.session}
+          />
         </section>
         {encart}
       </div>

@@ -191,6 +191,16 @@ describe("recommander : règles du programme", () => {
     expect(idsProposes(executer({}, { profil }, [prealable]))).toContain("C_60701");
   });
 
+  it("prévient l'étudiant tant qu'aucun préalable actif n'est saisi", () => {
+    const avertissements = (reponse: Reponse) =>
+      reponse.statut === "scenarios_disponibles" ? reponse.avertissements.join(" ") : "";
+    const profil = profilTest({ cours_reussis: ["C_20712", "C_10001"] });
+    expect(avertissements(executer({}, { profil }))).toContain("Aucun préalable");
+    const inactive = { ...prealable, est_active: false };
+    expect(avertissements(executer({}, { profil }, [inactive]))).toContain("Aucun préalable");
+    expect(avertissements(executer({}, { profil }, [prealable]))).not.toContain("Aucun préalable");
+  });
+
   it("ignore une règle désactivée par la direction", () => {
     const profil = profilTest({ cours_reussis: ["C_10001"] });
     const reponse = executer({}, { profil }, [{ ...prealable, est_active: false }]);

@@ -29,7 +29,7 @@ export function EspaceDirection({
         </button>
       </div>
       {espace.estStockageTemporaire && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p className="rounded-lg bg-warning-soft px-4 py-3 text-sm text-warning-foreground">
           Version de démonstration : vos modifications s'appliquent tout de suite, mais sont
           effacées au prochain redémarrage du serveur. Les règles de départ reviennent alors.
         </p>

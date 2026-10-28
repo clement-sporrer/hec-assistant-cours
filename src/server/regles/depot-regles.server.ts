@@ -1,19 +1,28 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { reglesProgrammeSchema, type Regle } from "@/domain/regles";
+import type { StockageRegles } from "@/server/regles/stockage";
+import { stockageFichier } from "@/server/regles/stockage-fichier.server";
+import { stockageRedis } from "@/server/regles/stockage-redis.server";
 
-// Règles du programme stockées hors du catalogue, dans un fichier JSON modifié en direct par la direction.
-// Sur Vercel, seul /tmp est inscriptible et il disparaît au redémarrage d'une instance : les modifications
-// y sont temporaires et l'espace direction le dit. Un hébergement réel demandera une base (voir README).
-export const EST_STOCKAGE_TEMPORAIRE = Boolean(process.env["VERCEL"]);
-const DOSSIER_REGLES = EST_STOCKAGE_TEMPORAIRE
-  ? path.join(tmpdir(), "regles")
-  : path.join(process.cwd(), "data", "regles");
-const FICHIER_REGLES = path.join(DOSSIER_REGLES, "regles-programme.json");
-const CODE_FICHIER_ABSENT = "ENOENT";
+// Règles du programme, hors du catalogue, modifiées en direct par la direction. Trois emplacements :
+// - Redis géré si l'intégration Vercel est branchée (KV_REST_API_URL, KV_REST_API_TOKEN) : persistant ;
+// - sinon sur Vercel, /tmp : effacé au redémarrage d'une instance, l'espace direction le dit ;
+// - sinon en local, data/regles/ dans le repo.
+const URL_REDIS = process.env["KV_REST_API_URL"];
+const JETON_REDIS = process.env["KV_REST_API_TOKEN"];
+const EST_SUR_VERCEL = Boolean(process.env["VERCEL"]);
 
-// Règles versionnées dans le repo, intégrées au bundle : point de départ quand le fichier n'existe pas encore.
+function choisirStockage(): StockageRegles {
+  if (URL_REDIS && JETON_REDIS) return stockageRedis(URL_REDIS, JETON_REDIS);
+  if (EST_SUR_VERCEL) return stockageFichier(path.join(tmpdir(), "regles"));
+  return stockageFichier(path.join(process.cwd(), "data", "regles"));
+}
+
+const stockage = choisirStockage();
+export const EST_STOCKAGE_TEMPORAIRE = EST_SUR_VERCEL && !(URL_REDIS && JETON_REDIS);
+
+// Règles versionnées dans le repo, intégrées au bundle : point de départ quand rien n'est enregistré.
 const CHEMIN_REGLES_INITIALES = "/data/regles/regles-programme.json";
 const reglesVersionnees = import.meta.glob<unknown>("/data/regles/regles-programme.json", {
   eager: true,
@@ -22,55 +31,48 @@ const reglesVersionnees = import.meta.glob<unknown>("/data/regles/regles-program
 
 export class ErreurDepotRegles extends Error {}
 
-function reglesInitiales(): Regle[] {
-  const brut = reglesVersionnees[CHEMIN_REGLES_INITIALES];
-  if (brut === undefined) return [];
-  const valide = reglesProgrammeSchema.safeParse(brut);
+function valider(contenu: unknown, origine: string): Regle[] {
+  const valide = reglesProgrammeSchema.safeParse(contenu);
   if (!valide.success)
     throw new ErreurDepotRegles(
-      `Règles versionnées invalides (${CHEMIN_REGLES_INITIALES}) : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
+      `Règles invalides (${origine}) : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
     );
   return valide.data.regles;
 }
 
-// Les écritures passent l'une après l'autre : deux modifications simultanées ne s'écrasent pas.
+function reglesInitiales(): Regle[] {
+  const brut = reglesVersionnees[CHEMIN_REGLES_INITIALES];
+  return brut === undefined ? [] : valider(brut, CHEMIN_REGLES_INITIALES);
+}
+
+// Les écritures d'une même instance passent l'une après l'autre : deux modifications ne s'écrasent pas.
 let fileEcritures: Promise<unknown> = Promise.resolve();
 
 export async function lireRegles(): Promise<Regle[]> {
-  let brut: string;
+  let brut: string | null;
   try {
-    brut = await readFile(FICHIER_REGLES, "utf-8");
+    brut = await stockage.lire();
   } catch (erreur) {
-    if ((erreur as NodeJS.ErrnoException).code === CODE_FICHIER_ABSENT) return reglesInitiales();
     throw new ErreurDepotRegles(
-      `Lecture des règles impossible (${FICHIER_REGLES}) : ${String(erreur)}`,
+      `Lecture des règles impossible (${stockage.emplacement}) : ${String(erreur)}`,
     );
   }
+  if (brut === null) return reglesInitiales();
   let contenu: unknown;
   try {
     contenu = JSON.parse(brut);
   } catch (erreur) {
-    throw new ErreurDepotRegles(
-      `Fichier de règles illisible (${FICHIER_REGLES}) : ${String(erreur)}`,
-    );
+    throw new ErreurDepotRegles(`Règles illisibles (${stockage.emplacement}) : ${String(erreur)}`);
   }
-  const valide = reglesProgrammeSchema.safeParse(contenu);
-  if (!valide.success)
-    throw new ErreurDepotRegles(
-      `Fichier de règles invalide (${FICHIER_REGLES}) : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
-    );
-  return valide.data.regles;
+  return valider(contenu, stockage.emplacement);
 }
 
 async function ecrireRegles(regles: Regle[]): Promise<void> {
-  const temporaire = `${FICHIER_REGLES}.${process.pid}.tmp`;
   try {
-    await mkdir(DOSSIER_REGLES, { recursive: true });
-    await writeFile(temporaire, JSON.stringify({ regles }, null, 2), "utf-8");
-    await rename(temporaire, FICHIER_REGLES);
+    await stockage.ecrire(JSON.stringify({ regles }, null, 2));
   } catch (erreur) {
     throw new ErreurDepotRegles(
-      `Écriture des règles impossible (${FICHIER_REGLES}) : ${String(erreur)}`,
+      `Écriture des règles impossible (${stockage.emplacement}) : ${String(erreur)}`,
     );
   }
 }

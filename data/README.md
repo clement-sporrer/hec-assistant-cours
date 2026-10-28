@@ -4,6 +4,6 @@ Données du programme, versionnées pour le MVP présenté en cours (repo privé
 - `raw/horaire_*.csv` : horaires publiés par HEC, sources de l'export.
 - `clean/BD_cours_MSc_IA.xlsx` : classeur de travail (6 onglets), généré par `bun run nettoyer-bd`, puis édité à la main.
 - `clean/catalogue.json` : généré par `bun run catalogue` depuis le classeur de travail, lu par le moteur et intégré au build.
-- `regles/regles-programme.json` : règles de la direction. En local, `/direction` écrit dans ce fichier. Sur Vercel, il sert de point de départ et les modifications sont temporaires.
+- `regles/regles-programme.json` : règles de la direction. En local, `/direction` écrit dans ce fichier. En production, il sert de point de départ ; les modifications vivent ensuite dans Redis.
 
 Avant un déploiement réel, voir « Si l'application est déployée pour de vrai » dans le README.

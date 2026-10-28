@@ -31,6 +31,8 @@ export const NOMBRE_SCENARIOS = 3;
 const AVERTISSEMENT_GROUPES =
   "Numéros de groupe provisoires : vérifiez-les dans HEC en ligne avant de vous inscrire.";
 const AVERTISSEMENT_CREDITS = `Crédits par cours absents de la base : ${CREDITS_PAR_COURS_PRESUMES} crédits supposés pour calculer ce qui reste à faire dans chaque bloc.`;
+const AVERTISSEMENT_PREALABLES =
+  "Aucun préalable n'est encore saisi par la direction du programme : vérifiez les préalables de chaque cours dans HEC en ligne.";
 
 interface Calcul {
   construites: OptionsConstruites;
@@ -191,10 +193,12 @@ const proposerAjustements = (contexte: ContexteMoteur, preferences: Preferences)
     (a) => calculer(contexte, a.preferences).combinaisons.length > 0,
   );
 
-function listerAvertissements(contexte: ContexteMoteur): string[] {
+function listerAvertissements(contexte: ContexteMoteur, regles: Regle[]): string[] {
   const avertissements = [AVERTISSEMENT_GROUPES];
   if (contexte.admissibilite.estHypotheseCreditsUtilisee)
     avertissements.push(AVERTISSEMENT_CREDITS);
+  if (!regles.some((r) => r.est_active && r.type === "prealable"))
+    avertissements.push(AVERTISSEMENT_PREALABLES);
   return avertissements;
 }
 
@@ -240,7 +244,7 @@ export function recommander(catalogue: Catalogue, regles: Regle[], requete: Requ
     scenarios: choisirScenariosDistincts(calcul.combinaisons, NOMBRE_SCENARIOS).map((c, i) =>
       versScenario(c, i + 1),
     ),
-    avertissements: listerAvertissements(contexte),
+    avertissements: listerAvertissements(contexte, regles),
     contexte: contexteEtudiant(contexte),
   };
 }

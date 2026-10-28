@@ -1,3 +1,34 @@
 {
-  "regles": []
+  "regles": [
+    {
+      "id": "f2471f6b-107b-4781-909b-bfb17db72755",
+      "type": "prealable",
+      "cours": "60629",
+      "requis": "60600",
+      "condition": "toujours",
+      "note": "Fiche officielle MATH 60629 (hec.ca, lue le 28 oct. 2026) : préalables MATH 60600 et MATH 60602. À valider par la direction.",
+      "est_active": true,
+      "mis_a_jour_le": "2026-10-28T19:30:00.000Z"
+    },
+    {
+      "id": "8d5e6645-7f52-4d07-b0d7-628ca3cf1594",
+      "type": "prealable",
+      "cours": "60629",
+      "requis": "60602",
+      "condition": "toujours",
+      "note": "Fiche officielle MATH 60629 (hec.ca, lue le 28 oct. 2026) : préalables MATH 60600 et MATH 60602. À valider par la direction.",
+      "est_active": true,
+      "mis_a_jour_le": "2026-10-28T19:30:00.000Z"
+    },
+    {
+      "id": "ce77ebf1-cb2b-48ec-9e30-4d46133eebce",
+      "type": "prealable",
+      "cours": "60656",
+      "requis": "60105",
+      "condition": "toujours",
+      "note": "Fiche officielle MATH 60656 (hec.ca, lue le 28 oct. 2026) : préalable MARK 60105. À valider par la direction.",
+      "est_active": true,
+      "mis_a_jour_le": "2026-10-28T19:30:00.000Z"
+    }
+  ]
 }
