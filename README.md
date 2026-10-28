@@ -95,6 +95,18 @@ Les poids sont dans `src/server/moteur/evaluation.ts`, un test par règle dans `
 
 ## Le modèle de décision choisi, et pourquoi
 
+### Où est l'IA
+
+Le moteur de décision est le système d'IA du projet. La définition vue en séance 1 du cours : un système qui perçoit son environnement par des données, produit une prédiction, une catégorisation ou une recommandation, et influence ainsi son environnement. Ici, le moteur perçoit le profil de l'étudiant, le catalogue et les règles du programme, puis recommande un horaire qui oriente l'inscription.
+
+Il relève de l'IA symbolique, pas de l'apprentissage automatique. Les trois techniques sont des chapitres classiques de Russell et Norvig, *Artificial Intelligence: A Modern Approach* :
+
+- **Système à base de connaissances** : les règles du catalogue et de la direction encodent l'expertise du programme. Chaque décision est tracée jusqu'à la règle qui l'a produite.
+- **Satisfaction de contraintes** : conflits d'horaire, indisponibilités, langues, plafonds de blocs, préalables.
+- **Agent fondé sur l'utilité** : la somme pondérée est une fonction d'utilité, et la recherche trouve la combinaison qui la maximise.
+
+Le choix du type d'IA suit le produit : les données décrivent des règles et des horaires, pas un historique de choix d'étudiants. Un modèle appris n'aurait rien sur quoi s'entraîner, alors que des règles explicites existent et doivent être respectées à coup sûr. L'IA générative (le chat prévu) est une deuxième couche, côté interface.
+
 ### Ce qu'est le modèle
 
 Un modèle d'aide à la décision multicritère, en trois temps :
