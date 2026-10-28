@@ -4,23 +4,27 @@ import type { StockageRegles } from "@/server/regles/stockage";
 
 const CODE_FICHIER_ABSENT = "ENOENT";
 
-// Fichier JSON sur disque, écrit de façon atomique (fichier temporaire puis renommage).
+// Fichier JSON { regles: [...] } sur disque, écrit de façon atomique (fichier temporaire puis renommage).
 export function stockageFichier(dossier: string): StockageRegles {
   const fichier = path.join(dossier, "regles-programme.json");
   return {
     emplacement: fichier,
     async lire() {
+      let brut: string;
       try {
-        return await readFile(fichier, "utf-8");
+        brut = await readFile(fichier, "utf-8");
       } catch (erreur) {
         if ((erreur as NodeJS.ErrnoException).code === CODE_FICHIER_ABSENT) return null;
         throw erreur;
       }
+      const contenu = JSON.parse(brut) as { regles?: unknown };
+      if (!Array.isArray(contenu.regles)) throw new Error("clé « regles » absente ou invalide");
+      return contenu.regles;
     },
-    async ecrire(contenu) {
+    async ecrire(regles) {
       const temporaire = `${fichier}.${process.pid}.tmp`;
       await mkdir(dossier, { recursive: true });
-      await writeFile(temporaire, contenu, "utf-8");
+      await writeFile(temporaire, JSON.stringify({ regles }, null, 2), "utf-8");
       await rename(temporaire, fichier);
     },
   };

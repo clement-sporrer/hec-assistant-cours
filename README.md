@@ -23,18 +23,18 @@ Espace direction : définir deux variables d'environnement avant `bun run dev`, 
 | --- | --- |
 | `DIRECTION_CODE` | Code d'accès partagé de la direction |
 | `DIRECTION_SECRET` | Clé de signature des sessions, 32 caractères minimum (ex. `openssl rand -hex 32`) |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Production seulement : Redis géré (Upstash) où vivent les règles. Créés par l'intégration Upstash de la Marketplace Vercel, branchée au projet |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Production : base Supabase où vivent les règles. URL du projet et clé secrète (`sb_secret_...`), serveur seulement |
 
 Vérifications : `bun run lint` · `bun run test` · `bun run build`
 
-Sans les variables Redis, les règles sont écrites dans `data/regles/` en local, et dans `/tmp` sur Vercel, où elles s'effacent au redémarrage (l'espace direction le signale). Le fichier `.env.example` hérité de l'époque N8N peut être supprimé.
+Sans les variables Supabase, les règles sont écrites dans `data/regles/` en local, et dans `/tmp` sur Vercel, où elles s'effacent au redémarrage (l'espace direction le signale). Le fichier `.env.example` hérité de l'époque N8N peut être supprimé.
 
 ## Trois couches de données, trois responsables
 
 | Couche | Qui la modifie | Où | Contenu |
 | --- | --- | --- | --- |
 | Catalogue académique | Registraire, via le classeur | `data/clean/BD_cours_MSc_IA.xlsx` | Cours, horaires, blocs de crédits, parcours types |
-| Règles du programme | Direction, via `/direction` | Redis en production, `data/regles/regles-programme.json` en local | Préalables, concomitants, actifs ou non |
+| Règles du programme | Direction, via `/direction` | Supabase en production, `data/regles/regles-programme.json` en local | Préalables, concomitants, actifs ou non |
 | Profil et préférences | Étudiant, via `/` | Rien n'est stocké | Cheminement, cours faits, contraintes, intérêts |
 
 Le catalogue décrit ce qui existe. Les règles disent ce que le programme impose en plus, et changent sans toucher au catalogue. L'étudiant ne voit les règles qu'à travers leur effet : un cours « pas encore accessible », avec la raison.
@@ -152,7 +152,7 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 | Relevé de notes | `unpdf` 1.8.1 (extraction du texte PDF), codes reconnus contre le catalogue | Le PDF du dossier étudiant contient du texte : lecture exacte, locale, en millisecondes | OCR (inutile sur un PDF texte, plus lent) ; LLM ou service tiers (envoi de notes hors de l'école) |
 | Moteur | TypeScript pur côté serveur (`src/server/moteur/`), filtres stricts + score additif + recherche exhaustive | Voir « Pourquoi ce modèle » | N8N, LLM décideur, solveur LP/CP |
 | Catalogue | Classeur XLSX (6 onglets) → JSON par `scripts/`, Python bibliothèque standard, validé par zod | Éditable dans Excel, aucune dépendance, contrat typé | Export brut de 33 onglets ; paquet `xlsx` de npm (non maintenu) |
-| Règles du programme | Un document JSON validé par zod. Production : Redis géré (Upstash via Vercel), appelé par son API REST sans paquet ajouté. Local : fichier `data/regles/`, écriture atomique. Le fichier versionné sert de point de départ | Persiste entre les instances Vercel ; servira aussi aux statistiques anonymes de la direction (compteurs) | Fichier dans `/tmp` (effacé) ; Vercel Blob (pas de compteur atomique) ; base SQL (surdimensionnée pour un document) ; paquet `@upstash/redis` (2 commandes suffisent) |
+| Règles du programme | Production : table Postgres `regles_programme` sur Supabase (`supabase/migrations/`), lue et remplacée en une transaction par l'API REST avec la clé secrète, sans paquet ajouté. Local : fichier `data/regles/`, écriture atomique. Validation zod dans les deux cas | Base relationnelle visible dans le tableau de bord Supabase, prête pour l'historique des modifications et les statistiques anonymes de la direction | Fichier dans `/tmp` (effacé au redémarrage) ; Redis (une base de plus à apprendre pour un document) ; `@supabase/supabase-js` (deux appels REST suffisent) |
 | Accès direction | Code partagé + session signée HMAC dans un cookie httpOnly de 8 h, 5 essais par 15 min | Minimum sûr pour un prototype | Comptes individuels (à brancher sur l'authentification HEC plus tard) |
 | Données du programme | `data/` versionné dans le repo privé (export brut, classeur, catalogue, règles) ; le catalogue est intégré au bundle serveur | Phase MVP : n'importe quel membre de l'équipe ou Vercel construit l'app sans fichier à se passer. Aucune donnée d'étudiant : les tables étudiantes de l'export sont vides et les PDF sont ignorés par git | Données hors git (bloquait le déploiement) |
 | Tests | Vitest, environnement node | Les tests portent sur la logique ; aucun DOM à simuler | jsdom et Testing Library (retirés) |
@@ -167,7 +167,7 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 - Domaines d'intérêt limités aux 3 domaines du catalogue, faute de syllabus.
 - Modalité (présentiel, en ligne) et lieu absents : non proposés comme critères.
 - Lecture du relevé validée sur un PDF fictif seulement : à confirmer sur un vrai relevé HEC (les cours échoués ne sont pas encore distingués).
-- Sur Vercel sans Redis branché, les modifications de la direction sont temporaires.
+- Sur Vercel sans Supabase branché, les modifications de la direction sont temporaires.
 - Deux instances qui modifient les règles au même instant peuvent s'écraser (pas de verrou entre instances) : acceptable avec une direction, à revoir avec plusieurs.
 
 ## Si l'application est déployée pour de vrai
@@ -177,7 +177,7 @@ Le MVP sert à la démonstration en cours. Avant de l'ouvrir à de vrais étudia
 | Sujet | MVP aujourd'hui | Déploiement réel |
 | --- | --- | --- |
 | Données du programme | Versionnées dans un repo GitHub privé | Retirées du repo et de son historique, chargées depuis un stockage privé de l'école au démarrage, accord de HEC sur leur hébergement |
-| Règles de la direction | Un document dans Redis (production), fichier JSON (local) | Base de données gérée, avec historique de chaque modification : qui, quand, avant, après |
+| Règles de la direction | Table Supabase (production), fichier JSON (local) | Base de données gérée, avec historique de chaque modification : qui, quand, avant, après |
 | Accès direction | Code partagé, session signée de 8 h | Comptes individuels via l'authentification HEC, rôle par programme, révocation possible |
 | Relevés de notes | Lus en mémoire, jamais stockés ni journalisés | Inchangé, plus une taille maximale et un contrôle du type réel du fichier, déjà en place, à garder sous test |
 | Secrets | Variables d'environnement Vercel | Inchangé, avec rotation de `DIRECTION_SECRET` et un code distinct par environnement |

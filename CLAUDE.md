@@ -14,7 +14,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - `src/server/` : code serveur uniquement (import interdit côté client par TanStack Start).
   - `catalogue/` : chargement et validation du catalogue, référentiel exposé à l'interface.
   - `moteur/` : sessions et horaires, admissibilité, règles de la direction, progression (rareté, parcours affiché), évaluation, options, recherche, orchestration.
-  - `regles/` : dépôt des règles de la direction ; Redis REST en production, `data/regles/regles-programme.json` en local.
+  - `regles/` : dépôt des règles de la direction ; table Supabase en production (`supabase/migrations/`), `data/regles/regles-programme.json` en local.
   - `direction/` : session de la direction (code + cookie signé).
 - `src/lib/direction.functions.ts` : fonctions serveur de la direction ; chacune vérifie la session.
 - `src/components/direction/` et `src/routes/direction.tsx` : interface direction.

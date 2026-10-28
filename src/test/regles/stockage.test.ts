@@ -3,10 +3,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stockageFichier } from "@/server/regles/stockage-fichier.server";
-import { stockageRedis } from "@/server/regles/stockage-redis.server";
+import { stockageSupabase } from "@/server/regles/stockage-supabase.server";
+import { regleTest } from "@/test/moteur/fixture";
 
-const URL_TEST = "https://exemple.upstash.io";
-const CONTENU = JSON.stringify({ regles: [] });
+const URL_TEST = "https://projet.supabase.co";
+const CLE_TEST = "sb_secret_test";
 
 describe("stockage des règles : fichier", () => {
   let dossier: string;
@@ -25,36 +26,36 @@ describe("stockage des règles : fichier", () => {
 
   it("relit ce qui vient d'être écrit", async () => {
     const stockage = stockageFichier(path.join(dossier, "sous-dossier"));
-    await stockage.ecrire(CONTENU);
-    expect(await stockage.lire()).toBe(CONTENU);
+    await stockage.ecrire([regleTest()]);
+    expect(await stockage.lire()).toEqual([regleTest()]);
   });
 });
 
-describe("stockage des règles : Redis REST", () => {
-  const repondre = (corps: unknown, statut = 200) =>
-    vi.fn().mockResolvedValue(new Response(JSON.stringify(corps), { status: statut }));
+describe("stockage des règles : Supabase", () => {
+  const repondre = (corps: string, statut = 200) =>
+    vi.fn().mockResolvedValue(new Response(corps, { status: statut }));
 
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it("renvoie null quand la clé n'existe pas", async () => {
-    vi.stubGlobal("fetch", repondre({ result: null }));
-    expect(await stockageRedis(URL_TEST, "jeton").lire()).toBeNull();
+  it("renvoie une liste vide, jamais null, quand la table est vide", async () => {
+    vi.stubGlobal("fetch", repondre("[]"));
+    expect(await stockageSupabase(URL_TEST, CLE_TEST).lire()).toEqual([]);
   });
 
-  it("envoie la commande SET avec le jeton", async () => {
-    const appel = repondre({ result: "OK" });
+  it("remplace toutes les règles par la fonction remplacer_regles, avec la clé secrète", async () => {
+    const appel = repondre("");
     vi.stubGlobal("fetch", appel);
-    await stockageRedis(URL_TEST, "jeton").ecrire(CONTENU);
+    await stockageSupabase(URL_TEST, CLE_TEST).ecrire([regleTest()]);
     const [url, options] = appel.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe(URL_TEST);
-    expect(options.headers).toEqual({ Authorization: "Bearer jeton" });
-    expect(JSON.parse(options.body as string)).toEqual(["SET", "regles-programme", CONTENU]);
+    expect(url).toBe(`${URL_TEST}/rest/v1/rpc/remplacer_regles`);
+    expect(options.headers).toMatchObject({ apikey: CLE_TEST });
+    expect(JSON.parse(options.body as string)).toEqual({ regles: [regleTest()] });
   });
 
-  it("signale un refus de Redis au lieu de renvoyer des règles vides", async () => {
-    vi.stubGlobal("fetch", repondre({ error: "WRONGPASS" }, 401));
-    await expect(stockageRedis(URL_TEST, "jeton").lire()).rejects.toThrow("WRONGPASS");
+  it("signale un refus de Supabase au lieu de renvoyer des règles vides", async () => {
+    vi.stubGlobal("fetch", repondre('{"message":"permission denied"}', 401));
+    await expect(stockageSupabase(URL_TEST, CLE_TEST).lire()).rejects.toThrow("HTTP 401");
   });
 });

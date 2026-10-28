@@ -38,7 +38,7 @@ L'extraction des préalables est le meilleur argument pour le rapport : chaque t
 
 | # | Chantier | Interface | Taille |
 | --- | --- | --- | --- |
-| 1 | Persistance des règles en production (stockage clé-valeur géré) et variables de la direction | Direction | M |
+| 1 | Persistance des règles en production (base Supabase) et variables de la direction | Direction | M |
 | 2 | Saisir et faire valider 3 ou 4 vrais préalables et les blocs de crédits | Direction (données) | S, dépend de la direction |
 | 3 | Avertissements visibles par défaut : horaire simulé, crédits supposés | Étudiant | S |
 | 4 | Export du scénario : liste des cours et groupes à copier, fichier agenda `.ics` | Étudiant | S |

@@ -3,26 +3,26 @@ import path from "node:path";
 import { reglesProgrammeSchema, type Regle } from "@/domain/regles";
 import type { StockageRegles } from "@/server/regles/stockage";
 import { stockageFichier } from "@/server/regles/stockage-fichier.server";
-import { stockageRedis } from "@/server/regles/stockage-redis.server";
+import { stockageSupabase } from "@/server/regles/stockage-supabase.server";
 
 // Règles du programme, hors du catalogue, modifiées en direct par la direction. Trois emplacements :
-// - Redis géré si l'intégration Vercel est branchée (KV_REST_API_URL, KV_REST_API_TOKEN) : persistant ;
+// - Supabase si SUPABASE_URL et SUPABASE_SECRET_KEY sont définis : persistant (production) ;
 // - sinon sur Vercel, /tmp : effacé au redémarrage d'une instance, l'espace direction le dit ;
 // - sinon en local, data/regles/ dans le repo.
-const URL_REDIS = process.env["KV_REST_API_URL"];
-const JETON_REDIS = process.env["KV_REST_API_TOKEN"];
+const URL_SUPABASE = process.env["SUPABASE_URL"];
+const CLE_SUPABASE = process.env["SUPABASE_SECRET_KEY"];
 const EST_SUR_VERCEL = Boolean(process.env["VERCEL"]);
 
 function choisirStockage(): StockageRegles {
-  if (URL_REDIS && JETON_REDIS) return stockageRedis(URL_REDIS, JETON_REDIS);
+  if (URL_SUPABASE && CLE_SUPABASE) return stockageSupabase(URL_SUPABASE, CLE_SUPABASE);
   if (EST_SUR_VERCEL) return stockageFichier(path.join(tmpdir(), "regles"));
   return stockageFichier(path.join(process.cwd(), "data", "regles"));
 }
 
 const stockage = choisirStockage();
-export const EST_STOCKAGE_TEMPORAIRE = EST_SUR_VERCEL && !(URL_REDIS && JETON_REDIS);
+export const EST_STOCKAGE_TEMPORAIRE = EST_SUR_VERCEL && !(URL_SUPABASE && CLE_SUPABASE);
 
-// Règles versionnées dans le repo, intégrées au bundle : point de départ quand rien n'est enregistré.
+// Règles versionnées dans le repo, intégrées au bundle : point de départ quand aucun fichier n'existe.
 const CHEMIN_REGLES_INITIALES = "/data/regles/regles-programme.json";
 const reglesVersionnees = import.meta.glob<unknown>("/data/regles/regles-programme.json", {
   eager: true,
@@ -31,8 +31,8 @@ const reglesVersionnees = import.meta.glob<unknown>("/data/regles/regles-program
 
 export class ErreurDepotRegles extends Error {}
 
-function valider(contenu: unknown, origine: string): Regle[] {
-  const valide = reglesProgrammeSchema.safeParse(contenu);
+function valider(regles: unknown, origine: string): Regle[] {
+  const valide = reglesProgrammeSchema.safeParse({ regles });
   if (!valide.success)
     throw new ErreurDepotRegles(
       `Règles invalides (${origine}) : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
@@ -41,15 +41,15 @@ function valider(contenu: unknown, origine: string): Regle[] {
 }
 
 function reglesInitiales(): Regle[] {
-  const brut = reglesVersionnees[CHEMIN_REGLES_INITIALES];
-  return brut === undefined ? [] : valider(brut, CHEMIN_REGLES_INITIALES);
+  const brut = reglesVersionnees[CHEMIN_REGLES_INITIALES] as { regles?: unknown } | undefined;
+  return brut === undefined ? [] : valider(brut.regles, CHEMIN_REGLES_INITIALES);
 }
 
 // Les écritures d'une même instance passent l'une après l'autre : deux modifications ne s'écrasent pas.
 let fileEcritures: Promise<unknown> = Promise.resolve();
 
 export async function lireRegles(): Promise<Regle[]> {
-  let brut: string | null;
+  let brut: unknown[] | null;
   try {
     brut = await stockage.lire();
   } catch (erreur) {
@@ -57,19 +57,12 @@ export async function lireRegles(): Promise<Regle[]> {
       `Lecture des règles impossible (${stockage.emplacement}) : ${String(erreur)}`,
     );
   }
-  if (brut === null) return reglesInitiales();
-  let contenu: unknown;
-  try {
-    contenu = JSON.parse(brut);
-  } catch (erreur) {
-    throw new ErreurDepotRegles(`Règles illisibles (${stockage.emplacement}) : ${String(erreur)}`);
-  }
-  return valider(contenu, stockage.emplacement);
+  return brut === null ? reglesInitiales() : valider(brut, stockage.emplacement);
 }
 
 async function ecrireRegles(regles: Regle[]): Promise<void> {
   try {
-    await stockage.ecrire(JSON.stringify({ regles }, null, 2));
+    await stockage.ecrire(regles);
   } catch (erreur) {
     throw new ErreurDepotRegles(
       `Écriture des règles impossible (${stockage.emplacement}) : ${String(erreur)}`,
