@@ -1,0 +1,97 @@
+import type { Catalogue, Cours } from "@/domain/catalogue";
+import type { Profil } from "@/domain/profil";
+
+// Seules ces catégories se planifient comme des cours ; les activités de recherche en sont exclues,
+// la préparation seulement si l'admission l'exige.
+const CATEGORIE_PREPARATION = "preparation";
+export const CATEGORIES_PLANIFIABLES = [
+  "obligatoire_specialisation",
+  "obligatoire_programme",
+  "option_specialisation",
+  "avance",
+  "au_choix",
+] as const;
+
+// Ce que l'étudiant appelle « cours obligatoires » quand il en fixe le nombre.
+export const CATEGORIES_OBLIGATOIRES: readonly string[] = [
+  "obligatoire_specialisation",
+  "obligatoire_programme",
+];
+
+// Crédits individuels absents de la BD (point qualité Q008) : hypothèse explicite, utilisée seulement pour les plafonds de blocs.
+export const CREDITS_PAR_COURS_PRESUMES = 3;
+
+export interface Admissibilite {
+  admissibles: Cours[];
+  // Nombre maximal de cours encore permis par catégorie (absent = pas de plafond connu).
+  plafonds: Map<string, number>;
+  cleEquivalence: (coursId: string) => string;
+  clesReussies: Set<string>;
+  estHypotheseCreditsUtilisee: boolean;
+}
+
+// Les variantes linguistiques d'un même cours partagent une clé : on ne peut pas suivre les deux.
+export function construireClesEquivalence(catalogue: Catalogue): (coursId: string) => string {
+  const parent = new Map<string, string>();
+  const racine = (id: string): string => {
+    const p = parent.get(id);
+    if (!p || p === id) return id;
+    const r = racine(p);
+    parent.set(id, r);
+    return r;
+  };
+  for (const [a, b] of catalogue.equivalences) {
+    const [ra, rb] = [racine(a), racine(b)];
+    if (ra !== rb) parent.set(rb, ra);
+  }
+  return racine;
+}
+
+function creditsDe(cours: Cours): { credits: number; estPresume: boolean } {
+  return cours.credits === null
+    ? { credits: CREDITS_PAR_COURS_PRESUMES, estPresume: true }
+    : { credits: cours.credits, estPresume: false };
+}
+
+function calculerPlafonds(catalogue: Catalogue, profil: Profil, reussis: Cours[]) {
+  const plafonds = new Map<string, number>();
+  let estHypotheseCreditsUtilisee = false;
+  for (const bloc of catalogue.blocs) {
+    if (bloc.credits_max === null) continue;
+    if (bloc.cheminement !== null && bloc.cheminement !== profil.cheminement) continue;
+    let acquis = 0;
+    for (const c of reussis.filter((r) => r.categorie === bloc.categorie)) {
+      const { credits, estPresume } = creditsDe(c);
+      acquis += credits;
+      estHypotheseCreditsUtilisee ||= estPresume;
+    }
+    const restant = Math.max(0, bloc.credits_max - acquis);
+    plafonds.set(bloc.categorie, Math.floor(restant / CREDITS_PAR_COURS_PRESUMES));
+  }
+  return { plafonds, estHypotheseCreditsUtilisee };
+}
+
+function estPlanifiablePour(cours: Cours, profil: Profil): boolean {
+  if (cours.type !== "cours") return false;
+  if (cours.categorie === CATEGORIE_PREPARATION) return profil.est_preparation_exigee;
+  if (!(CATEGORIES_PLANIFIABLES as readonly string[]).includes(cours.categorie)) return false;
+  if (cours.cheminement !== null && cours.cheminement !== profil.cheminement) return false;
+  // Retraits de cohorte (A2025 et suivantes) : appliqués, car toute session ciblée concerne ces cohortes.
+  return cours.exclu_des_cohortes_des === null;
+}
+
+export function analyserAdmissibilite(catalogue: Catalogue, profil: Profil): Admissibilite {
+  const cleEquivalence = construireClesEquivalence(catalogue);
+  const idsReussis = new Set(profil.cours_reussis);
+  const reussis = catalogue.cours.filter((c) => idsReussis.has(c.id));
+  const clesReussies = new Set(reussis.map((c) => cleEquivalence(c.id)));
+  const { plafonds, estHypotheseCreditsUtilisee } = calculerPlafonds(catalogue, profil, reussis);
+
+  const admissibles = catalogue.cours.filter(
+    (c) =>
+      estPlanifiablePour(c, profil) &&
+      !clesReussies.has(cleEquivalence(c.id)) &&
+      (plafonds.get(c.categorie) ?? Infinity) > 0,
+  );
+  return { admissibles, plafonds, cleEquivalence, clesReussies, estHypotheseCreditsUtilisee };
+}

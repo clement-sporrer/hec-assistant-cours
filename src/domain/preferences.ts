@@ -1,0 +1,56 @@
+import { z } from "zod";
+import { LANGUES, langueSchema } from "@/domain/catalogue";
+
+const HEURE = z.string().regex(/^\d{2}:\d{2}$/);
+
+export const NOMBRE_COURS_MIN = 1;
+export const NOMBRE_COURS_MAX = 6;
+export const PRIORITES = ["obligatoires", "interets"] as const;
+
+// indisponible : aucun cours ne peut toucher la plage ; a_eviter : permis, mais moins bien classé et signalé.
+export const NIVEAUX_PLAGE = ["indisponible", "a_eviter"] as const;
+
+export const plageSchema = z
+  .object({
+    jour_iso: z.number().int().min(1).max(7),
+    debut: HEURE,
+    fin: HEURE,
+    niveau: z.enum(NIVEAUX_PLAGE),
+  })
+  .refine((p) => p.debut < p.fin, "L'heure de début doit précéder l'heure de fin");
+
+export const preferencesSchema = z
+  .object({
+    nombre_cours: z.object({
+      valeur: z.number().int().min(NOMBRE_COURS_MIN).max(NOMBRE_COURS_MAX),
+      imperatif: z.boolean(),
+    }),
+    // Nombre exact de cours obligatoires par scénario ; null = le moteur choisit.
+    nombre_obligatoires: z.number().int().min(0).max(NOMBRE_COURS_MAX).nullable(),
+    plages_interdites: z.array(plageSchema).max(20),
+    // Domaines du catalogue (subject_area), pas de thèmes libres : le moteur ne peut évaluer que ce qui existe.
+    // Obligatoire = chaque scénario contient au moins un cours d'un de ces domaines.
+    interets: z.object({ domaines: z.array(z.string().max(100)).max(10), imperatif: z.boolean() }),
+    // Avancer les obligatoires du parcours, ou laisser les intérêts passer devant.
+    priorite: z.enum(PRIORITES),
+    // Langues acceptées : un cours dans une langue non cochée n'est jamais proposé.
+    langues: z.array(langueSchema).min(1, "Cochez au moins une langue").max(LANGUES.length),
+  })
+  .refine(
+    (p) => p.nombre_obligatoires === null || p.nombre_obligatoires <= p.nombre_cours.valeur,
+    "Le nombre d'obligatoires dépasse le nombre de cours",
+  );
+
+export type Plage = z.infer<typeof plageSchema>;
+export type NiveauPlage = (typeof NIVEAUX_PLAGE)[number];
+export type Preferences = z.infer<typeof preferencesSchema>;
+export type Priorite = (typeof PRIORITES)[number];
+
+export const preferencesInitiales = (): Preferences => ({
+  nombre_cours: { valeur: 3, imperatif: false },
+  nombre_obligatoires: null,
+  plages_interdites: [],
+  interets: { domaines: [], imperatif: false },
+  priorite: "obligatoires",
+  langues: [...LANGUES],
+});

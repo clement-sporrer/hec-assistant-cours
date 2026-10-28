@@ -1,0 +1,100 @@
+import { z } from "zod";
+import type { Cheminement, Langue, Saison } from "@/domain/catalogue";
+import { preferencesSchema, type Preferences } from "@/domain/preferences";
+import { profilSchema } from "@/domain/profil";
+
+export const requeteSchema = z.object({
+  session_cible: z.string().regex(/^[AHE]\d{4}$/),
+  profil: profilSchema,
+  preferences: preferencesSchema,
+});
+
+export type Requete = z.infer<typeof requeteSchema>;
+
+export interface SessionResolue {
+  id: string;
+  libelle: string;
+  saison: Saison;
+  // Vrai quand l'horaire est repris de la dernière session de même saison publiée.
+  est_horaire_simule: boolean;
+  session_source: { id: string; libelle: string };
+}
+
+export interface SeanceProposee {
+  jour_iso: number;
+  debut: string;
+  fin: string;
+}
+
+export interface CoursPropose {
+  id: string;
+  code: string;
+  titre: string;
+  credits: number | null;
+  categorie: string;
+  domaine: string | null;
+  langue: Langue | null;
+  groupe: string | null;
+  seances: SeanceProposee[];
+  raisons: string[];
+  // Préférences souples que ce cours ne respecte pas (ex. créneau à éviter).
+  remarques: string[];
+}
+
+export interface Scenario {
+  rang: number;
+  score: number;
+  cours: CoursPropose[];
+  // null si au moins un cours a des crédits inconnus dans la BD.
+  credits_total: number | null;
+}
+
+export interface Ajustement {
+  libelle: string;
+  preferences: Preferences;
+}
+
+// Parcours recommandé par le programme : affiché comme repère, sans effet sur le choix.
+export interface EtapeParcours {
+  ordre: number;
+  trimestre: string;
+  cours: { code: string; titre: string; est_fait: boolean }[];
+}
+
+// Ce que l'étudiant doit savoir en plus des scénarios.
+export interface ContexteEtudiant {
+  parcours_conseille: EtapeParcours[] | null;
+}
+
+export type Reponse =
+  | {
+      statut: "scenarios_disponibles";
+      session: SessionResolue;
+      cheminement: Cheminement;
+      scenarios: Scenario[];
+      avertissements: string[];
+      contexte: ContexteEtudiant;
+    }
+  | {
+      statut: "aucune_solution";
+      session: SessionResolue;
+      cheminement: Cheminement;
+      blocages: string[];
+      ajustements: Ajustement[];
+      contexte: ContexteEtudiant;
+    }
+  | { statut: "erreur"; message: string };
+
+export interface CoursReferentiel {
+  id: string;
+  code: string;
+  titre: string;
+  categorie: string;
+  cheminement: Cheminement | null;
+}
+
+export interface Referentiel {
+  version_programme: string;
+  domaines: string[];
+  cours: CoursReferentiel[];
+}

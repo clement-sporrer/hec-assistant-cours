@@ -1,26 +1,51 @@
 # hec-assistant-cours
 
-Assistant de recommandation de cours pour les étudiants HEC Montréal (projet de cours TECH60711). L'étudiant dépose son relevé de notes et ses préférences ; un workflow N8N renvoie des scénarios de cours.
+Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelligence d'affaires de HEC Montréal (projet de cours TECH60711). Deux interfaces : l'étudiant (`/`) reçoit jusqu'à 3 scénarios sans conflit d'horaire, chacun avec ses raisons ; la direction de programme (`/direction`) gère en direct les préalables et concomitants. Un moteur déterministe côté serveur applique catalogue, règles de la direction et contraintes de l'étudiant.
 
 @AGENTS.md
 
 ## Structure
-- `src/` : interface (Lovable, TanStack Start, TypeScript, Tailwind/shadcn). Base de Gaël.
-- `src/lib/assistant-n8n.functions.ts` : seul point d'appel vers N8N (côté serveur).
-- `n8n/workflows/` : exports JSON du workflow N8N. Vérifier l'absence de credentials et d'URL de webhook avant tout commit.
-- `reference/boussole/` : prototype de Lamia (maquette, données fictives). Lecture seule, source d'idées UX. Voir `docs/boussole-a-recuperer.md`.
-- `docs/` : notes de séance et décisions.
-- `data/` : données locales (relevés de notes, Excel HEC), ignorées par git. Ne jamais commiter de données d'étudiants.
+- `scripts/` : Python, bibliothèque standard seulement.
+  - `nettoyer_bd.py` : export brut (`data/raw/`, 33 onglets) vers le classeur de travail `data/clean/BD_cours_MSc_IA.xlsx` (6 onglets).
+  - `importer_catalogue.py` : classeur de travail vers `data/clean/catalogue.json`, lu par le moteur.
+  - `classeur/` : lecture et écriture XLSX.
+- `src/domain/` : types et schémas zod partagés (catalogue, profil, préférences, contrat requête/réponse).
+- `src/data/` : constantes et libellés d'affichage.
+- `src/server/` : code serveur uniquement (import interdit côté client par TanStack Start).
+  - `catalogue/` : chargement et validation du catalogue, référentiel exposé à l'interface.
+  - `moteur/` : sessions et horaires, admissibilité, règles de la direction, progression (rareté, parcours affiché), évaluation, options, recherche, orchestration.
+  - `regles/` : dépôt des règles de la direction (`data/regles/regles-programme.json`).
+  - `direction/` : session de la direction (code + cookie signé).
+- `src/lib/direction.functions.ts` : fonctions serveur de la direction ; chacune vérifie la session.
+- `src/components/direction/` et `src/routes/direction.tsx` : interface direction.
+- Catalogue (classeur) et règles du programme (direction) sont séparés : ne jamais remettre de préalable dans le classeur.
+- `src/lib/*.functions.ts` : seuls points d'entrée serveur appelés par l'interface (recommandation, relevé, direction).
+- `src/server/releve/` : lecture du relevé PDF (`unpdf`) et reconnaissance des codes de cours. Rien n'est stocké.
+- `src/components/assistant/` : présentation seulement.
+  - `etapes/` : saisie en 3 étapes (dossier, semaine, envies) et brouillon du formulaire.
+  - `champs/` : contrôles réutilisables (choix segmenté, compteur, interrupteur, grille de la semaine, cours faits).
+  - `resultats/` : onglets de scénarios, calendrier hebdomadaire, liste des cours, recommandation du programme.
+  - `etat/` : attente et erreurs.
+- `src/data/creneaux.ts` : les 4 créneaux HEC et les jours ouvrés de la grille.
+- `src/lib/scenario-affichage.ts` : comptes d'affichage d'un scénario (jours, soirs), aucune décision.
+- `src/hooks/` : état et appels serveur des écrans (recherche, import du relevé, espace direction).
+- `src/test/` : tests du moteur (fixture fictive + catalogue réel s'il est présent), du relevé et du routage. Environnement node, pas de DOM simulé.
+- `docs/` : notes de séance, diagnostic, décisions.
+- `data/` : BD Excel et catalogue généré, ignorés par git.
 
 ## Commandes
-`bun install` (bun requis, npm échoue) · `bun run dev` · `bun run build` · `bun run lint` · `bun run test`
-Variables d'environnement : copier `.env.example` vers `.env`.
+`bun install` · `bun run nettoyer-bd` · `bun run catalogue` · `bun run dev` · `bun run build` puis `node .output/server/index.mjs` · `bun run lint` · `bun run test`
 
 ## Règles
-- Aucune logique de recommandation dans le frontend : tout vient de N8N, jamais de scénarios simulés ou inventés côté interface.
-- Le projet est lié à Lovable : ne pas réécrire l'historique git publié (pas de force push, rebase, amend, squash).
-- Ne pas modifier `reference/` ; porter une idée = la recoder dans `src/`.
-- Repo privé.
+- Aucune logique de recommandation dans le navigateur : tout vient du moteur serveur (`src/server/moteur/`).
+- Le moteur n'invente rien : une donnée absente de la BD reste null et l'interface le dit. Toute hypothèse (crédits présumés, horaire repris d'une session antérieure) est nommée dans une constante et affichée en avertissement.
+- Chaque choix du moteur porte sa raison ; pas de LLM dans la décision.
+- Toute nouvelle règle du moteur arrive avec son test.
+- Indisponibilités, langues non cochées et règles de la direction sont des filtres stricts, jamais assouplis ni transformés en pénalité.
+- Toute fonction serveur de la direction vérifie la session dans son handler.
+- Ne pas réécrire l'historique git publié (pas de force push, rebase, amend, squash).
+- Un relevé de notes est lu en mémoire puis oublié : jamais stocké, jamais journalisé.
+- Ne jamais commiter de données d'étudiants. Repo privé.
 
 ## Prochaines étapes
-Voir `docs/seance-08-2026-10-26.md`. Priorités : alternative stable au tunnel Cloudflare pour le webhook N8N, grille horaire hebdomadaire (idée Boussole), tests avec de vrais relevés de notes.
+Voir `docs/HANDOVER.md` (à faire, chat LLM, pistes) et le README (décisions verrouillées).

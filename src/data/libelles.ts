@@ -1,0 +1,60 @@
+import type { Cheminement, Langue } from "@/domain/catalogue";
+import type { Priorite } from "@/domain/preferences";
+import type { SaisonEntree } from "@/domain/profil";
+import type { ConditionRegle, TypeRegle } from "@/domain/regles";
+
+export const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+
+export const jourLabel = (jourIso: number) => JOURS[jourIso - 1] ?? String(jourIso);
+
+export const LIBELLE_CHEMINEMENT: Record<Cheminement, string> = {
+  THESIS: "Mémoire",
+  PROJECT: "Projet supervisé",
+};
+
+export const LIBELLE_LANGUE: Record<Langue, string> = { fr: "Français", en: "Anglais" };
+
+export const LIBELLE_SAISON_ENTREE: Record<SaisonEntree, string> = {
+  automne: "Entrée à l'automne",
+  hiver: "Entrée à l'hiver",
+};
+
+export const LIBELLE_PRIORITE: Record<Priorite, string> = {
+  obligatoires: "Avancer mes cours obligatoires",
+  interets: "Explorer mes domaines d'intérêt",
+};
+
+export const LIBELLE_CATEGORIE: Record<string, string> = {
+  obligatoire_specialisation: "Cours obligatoire de la spécialisation",
+  obligatoire_programme: "Cours obligatoire du programme",
+  option_specialisation: "Cours à option de la spécialisation",
+  avance: "Cours avancé maîtrise / doctorat",
+  au_choix: "Cours au choix",
+  activite_recherche: "Activité de recherche",
+  preparation: "Cours de préparation",
+};
+
+export const libelleCategorie = (categorie: string) => LIBELLE_CATEGORIE[categorie] ?? categorie;
+
+// Version courte pour les badges de l'écran de résultats.
+export const LIBELLE_CATEGORIE_COURT: Record<string, string> = {
+  obligatoire_specialisation: "Obligatoire",
+  obligatoire_programme: "Obligatoire du programme",
+  option_specialisation: "Option",
+  avance: "Avancé",
+  au_choix: "Au choix",
+  preparation: "Préparation exigée",
+};
+
+export const estCategorieObligatoire = (categorie: string) =>
+  categorie.startsWith("obligatoire") || categorie === "preparation";
+
+export const LIBELLE_TYPE_REGLE: Record<TypeRegle, string> = {
+  prealable: "Préalable (réussi avant)",
+  concomitant: "Concomitant (avant ou même session)",
+};
+
+export const LIBELLE_CONDITION_REGLE: Record<ConditionRegle, string> = {
+  toujours: "Tous les étudiants",
+  preparation_exigee: "Seulement si 20712 est exigé à l'admission",
+};
