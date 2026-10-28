@@ -8,18 +8,12 @@ credentials*.json
 # n8n local state
 .n8n/
 n8n_data/
-# Données personnelles / sources HEC : jamais sur GitHub
-data/*
-!data/README.md
-!data/raw/
-!data/clean/
-data/raw/*
-data/clean/*
-!data/raw/.gitkeep
-!data/clean/.gitkeep
-*.xlsx
-*.xls
+# Données du programme versionnées pour le MVP (catalogue, horaires, règles).
+# Relevés de notes : jamais dans le repo.
 *.pdf
+data/releves/
+# Fichiers de verrou d'Excel
+~$*
 # OS / éditeur
 .DS_Store
 node_modules/

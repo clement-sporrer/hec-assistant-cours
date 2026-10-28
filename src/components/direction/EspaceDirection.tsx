@@ -28,6 +28,12 @@ export function EspaceDirection({
           <LogOut className="h-4 w-4" /> Se déconnecter
         </button>
       </div>
+      {espace.estStockageTemporaire && (
+        <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          Version de démonstration : vos modifications s'appliquent tout de suite, mais sont
+          effacées au prochain redémarrage du serveur. Les règles de départ reviennent alors.
+        </p>
+      )}
       {gestion.erreur && (
         <BanniereEchec echec={{ titre: "Action refusée", detail: gestion.erreur }} />
       )}

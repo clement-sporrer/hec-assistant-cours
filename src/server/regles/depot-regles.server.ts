@@ -1,14 +1,37 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { reglesProgrammeSchema, type Regle } from "@/domain/regles";
 
 // Règles du programme stockées hors du catalogue, dans un fichier JSON modifié en direct par la direction.
-// Limite connue : sur un hébergement sans disque persistant, ce dépôt doit être remplacé (base ou stockage clé-valeur).
-const DOSSIER_REGLES = path.join(process.cwd(), "data", "regles");
+// Sur Vercel, seul /tmp est inscriptible et il disparaît au redémarrage d'une instance : les modifications
+// y sont temporaires et l'espace direction le dit. Un hébergement réel demandera une base (voir README).
+export const EST_STOCKAGE_TEMPORAIRE = Boolean(process.env["VERCEL"]);
+const DOSSIER_REGLES = EST_STOCKAGE_TEMPORAIRE
+  ? path.join(tmpdir(), "regles")
+  : path.join(process.cwd(), "data", "regles");
 const FICHIER_REGLES = path.join(DOSSIER_REGLES, "regles-programme.json");
 const CODE_FICHIER_ABSENT = "ENOENT";
 
+// Règles versionnées dans le repo, intégrées au bundle : point de départ quand le fichier n'existe pas encore.
+const CHEMIN_REGLES_INITIALES = "/data/regles/regles-programme.json";
+const reglesVersionnees = import.meta.glob<unknown>("/data/regles/regles-programme.json", {
+  eager: true,
+  import: "default",
+});
+
 export class ErreurDepotRegles extends Error {}
+
+function reglesInitiales(): Regle[] {
+  const brut = reglesVersionnees[CHEMIN_REGLES_INITIALES];
+  if (brut === undefined) return [];
+  const valide = reglesProgrammeSchema.safeParse(brut);
+  if (!valide.success)
+    throw new ErreurDepotRegles(
+      `Règles versionnées invalides (${CHEMIN_REGLES_INITIALES}) : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
+    );
+  return valide.data.regles;
+}
 
 // Les écritures passent l'une après l'autre : deux modifications simultanées ne s'écrasent pas.
 let fileEcritures: Promise<unknown> = Promise.resolve();
@@ -18,7 +41,7 @@ export async function lireRegles(): Promise<Regle[]> {
   try {
     brut = await readFile(FICHIER_REGLES, "utf-8");
   } catch (erreur) {
-    if ((erreur as NodeJS.ErrnoException).code === CODE_FICHIER_ABSENT) return [];
+    if ((erreur as NodeJS.ErrnoException).code === CODE_FICHIER_ABSENT) return reglesInitiales();
     throw new ErreurDepotRegles(
       `Lecture des règles impossible (${FICHIER_REGLES}) : ${String(erreur)}`,
     );

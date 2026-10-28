@@ -15,7 +15,7 @@ bun run dev           # http://localhost:8080
 
 Production : `bun run build` puis `node .output/server/index.mjs` (serveur Node autonome, port via `PORT`).
 
-L'export brut n'est pas dans le repo : le récupérer via le canal d'équipe et le placer dans `data/raw/`. Une fois le classeur propre généré, c'est lui qu'on édite ; `bun run nettoyer-bd` l'écraserait.
+Les données du programme sont dans le repo (`data/`, voir `data/README.md`) : `bun install` puis `bun run dev` suffisent. Le classeur de travail est la source qu'on édite ; `bun run nettoyer-bd` l'écraserait.
 
 Espace direction : définir deux variables d'environnement avant `bun run dev`, sinon `/direction` affiche « non configuré ».
 
@@ -93,15 +93,40 @@ Résultats : 3 onglets A, B, C résumés par leurs jours de présence, un calend
 
 Les poids sont dans `src/server/moteur/evaluation.ts`, un test par règle dans `src/test/moteur/`.
 
-### Pourquoi ce modèle
+## Le modèle de décision choisi, et pourquoi
 
-- **Explicable.** Chaque cours proposé porte les raisons de son choix ; chaque cours écarté par une règle porte la règle. Un étudiant ou la direction peut contester une règle précise, pas une boîte noire.
-- **Optimal sur ce qu'il sait.** La recherche est exhaustive : aucune combinaison valide n'est oubliée. Sur le vrai catalogue, 6 cours se calculent en moins de 2 s (testé).
-- **Reproductible et testable.** Même entrée, même sortie. Chaque règle a son test.
-- **Sans coût ni dépendance externe.** Pas d'appel à un LLM, pas de serveur N8N, pas de tunnel.
-- **Honnête sur ses limites.** Aucune donnée inventée ; les hypothèses sont affichées à l'étudiant.
+### Ce qu'est le modèle
 
-Écartés : un LLM qui décide (non reproductible, peut inventer un cours ou un horaire, coût par requête), un modèle appris (aucun historique étudiant pour l'entraîner), un solveur d'optimisation (surdimensionné pour cette taille et moins lisible qu'un score additif).
+Un modèle d'aide à la décision multicritère, en trois temps :
+
+1. **Contraintes éliminatoires.** Tout ce qui est une exigence retire des options : cheminement, cours déjà faits, règles de la direction, indisponibilités, langues, nombre d'obligatoires, domaine obligatoire. Une option qui viole une exigence n'est jamais proposée, quel que soit son score.
+2. **Somme pondérée.** Chaque cours restant reçoit des points selon 4 facteurs (catégorie, rareté de l'offre, intérêt, créneau à éviter). Les poids traduisent une priorité explicite : d'abord ce qui fait avancer le diplôme, ensuite ce que l'étudiant préfère.
+3. **Recherche exhaustive des combinaisons.** Le moteur évalue toutes les combinaisons du nombre de cours demandé, sans conflit d'horaire, et garde les 3 meilleures qui diffèrent par leurs cours. Le meilleur horaire n'est pas une suite de bons cours pris un par un : c'est le meilleur ensemble compatible.
+
+Le résultat donne, pour chaque cours, les facteurs qui l'ont fait choisir, et pour chaque cours écarté, la règle qui l'écarte.
+
+### Pourquoi ce modèle répond au problème
+
+Le problème est une sélection sous contraintes, pas une tâche de langage. Un étudiant a quelques dizaines de cours admissibles et en choisit 3 à 5. Les horaires peuvent se chevaucher, et les blocs de crédits et les préalables imposent des règles. Le diagnostic du 28 oct. 2026 (`docs/diagnostic-2026-10-28.md`) l'établit à partir du code et des séances 6 et 8.
+
+- **Il suit la décision d'équipe de la séance 6.** Le LLM sert d'interface (comprendre, reformuler) et l'horaire est calculé de façon déterministe pour éviter les hallucinations. Le prototype N8N faisait l'inverse : le LLM construisait les scénarios.
+- **Explicable.** Chaque choix porte sa raison. Un étudiant ou la direction peut contester une règle précise ou un poids précis, pas une boîte noire.
+- **Optimal sur ce qu'il sait.** Aucune combinaison valide n'est oubliée. Sur le vrai catalogue, 6 cours se calculent en moins de 2 s (testé).
+- **Reproductible et testable.** Même entrée, même sortie. Chaque règle a son test dans `src/test/moteur/`.
+- **Réglable par le programme.** Les poids sont des constantes nommées (`src/server/moteur/evaluation.ts`) et les règles se modifient dans `/direction`, sans réentraîner quoi que ce soit.
+- **Honnête sur ses limites.** Aucune donnée inventée. Les hypothèses (crédits présumés, horaires repris d'une session antérieure) sont affichées à l'étudiant.
+- **Sans coût par requête.** Pas d'appel à un LLM, pas de serveur N8N, pas de tunnel.
+
+### Modèles écartés
+
+| Modèle | Raison du rejet |
+| --- | --- |
+| LLM qui choisit les cours (prototype N8N) | Résultat différent à chaque appel, peut inventer un cours ou un horaire, coût et latence à chaque requête (jusqu'à 180 s) |
+| Modèle appris (classification, filtrage collaboratif) | Aucun historique d'étudiants pour l'entraîner : les tables étudiantes de la BD sont vides |
+| Solveur d'optimisation (programmation linéaire ou par contraintes) | Surdimensionné pour quelques milliers de combinaisons, et un score additif se lit plus facilement qu'une fonction objectif |
+| Classement cours par cours, sans recherche de combinaisons | Peut proposer 3 bons cours qui se chevauchent, ou rater un meilleur ensemble |
+
+L'IA générative garde une place, comme interface : le chat prévu dans `docs/HANDOVER.md` explique les scénarios et traduit une demande (« rien le vendredi ») en préférences. Le moteur recalcule, le LLM ne décide pas.
 
 ## Décisions verrouillées (28 oct. 2026)
 
@@ -110,13 +135,13 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 | Couche | Choix | Raison | Écarté |
 | --- | --- | --- | --- |
 | Application | TanStack Start 1.168, React 19, Tailwind 4, config Vite explicite (`vite.config.ts`, 4 plugins) | Base existante, SSR et fonctions serveur typées dans un seul projet | Réécriture dans un autre framework ; surcouche Lovable (retirée le 28 oct. 2026) ; kit shadcn (45 composants inutilisés, retiré) |
-| Hébergement | Nitro, preset `node-server` : `node .output/server/index.mjs` | Tourne sur toute machine ou PaaS Node, garde un disque pour les règles | Cloudflare Workers (pas de disque persistant pour le dépôt de règles) |
+| Hébergement | Vercel pour la démo du MVP (preset Nitro détecté automatiquement) ; en local, serveur Node autonome `node .output/server/index.mjs` | Déploiement sans configuration, lien partageable pour le cours | Railway ou Render avec volume (inutile pour une démo) ; Cloudflare Workers |
 | Relevé de notes | `unpdf` 1.8.1 (extraction du texte PDF), codes reconnus contre le catalogue | Le PDF du dossier étudiant contient du texte : lecture exacte, locale, en millisecondes | OCR (inutile sur un PDF texte, plus lent) ; LLM ou service tiers (envoi de notes hors de l'école) |
 | Moteur | TypeScript pur côté serveur (`src/server/moteur/`), filtres stricts + score additif + recherche exhaustive | Voir « Pourquoi ce modèle » | N8N, LLM décideur, solveur LP/CP |
 | Catalogue | Classeur XLSX (6 onglets) → JSON par `scripts/`, Python bibliothèque standard, validé par zod | Éditable dans Excel, aucune dépendance, contrat typé | Export brut de 33 onglets ; paquet `xlsx` de npm (non maintenu) |
-| Règles du programme | Fichier JSON serveur (`data/regles/`), écriture atomique, validé par zod | Suffit en local et pour la démo, sans service externe | Règles dans le catalogue (elles changent à un autre rythme) ; base de données (à décider pour l'hébergement) |
+| Règles du programme | Fichier JSON serveur (`data/regles/`), écriture atomique, validé par zod. Sur Vercel, copie de travail dans `/tmp`, effacée au redémarrage, signalée dans `/direction` | Suffit en local et pour la démo, sans service externe | Règles dans le catalogue (elles changent à un autre rythme) ; base de données (pour un déploiement réel) |
 | Accès direction | Code partagé + session signée HMAC dans un cookie httpOnly de 8 h, 5 essais par 15 min | Minimum sûr pour un prototype | Comptes individuels (à brancher sur l'authentification HEC plus tard) |
-| Données hors git | `data/` ignoré ; le catalogue est intégré au bundle serveur s'il existe au build | Pas de données HEC sur GitHub tant que l'équipe ne l'a pas décidé | Commit du catalogue (à trancher) |
+| Données du programme | `data/` versionné dans le repo privé (export brut, classeur, catalogue, règles) ; le catalogue est intégré au bundle serveur | Phase MVP : n'importe quel membre de l'équipe ou Vercel construit l'app sans fichier à se passer. Aucune donnée d'étudiant : les tables étudiantes de l'export sont vides et les PDF sont ignorés par git | Données hors git (bloquait le déploiement) |
 | Tests | Vitest, environnement node | Les tests portent sur la logique ; aucun DOM à simuler | jsdom et Testing Library (retirés) |
 | Paquets | bun, versions de `bun.lock` | Seul gestionnaire qui installe correctement ce projet | npm |
 
@@ -129,4 +154,19 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 - Domaines d'intérêt limités aux 3 domaines du catalogue, faute de syllabus.
 - Modalité (présentiel, en ligne) et lieu absents : non proposés comme critères.
 - Lecture du relevé validée sur un PDF fictif seulement : à confirmer sur un vrai relevé HEC (les cours échoués ne sont pas encore distingués).
-- Les règles sont dans un fichier local : un hébergement sans disque persistant demandera une base ou un stockage clé-valeur.
+- Sur Vercel, les modifications de la direction sont temporaires (voir ci-dessous).
+
+## Si l'application est déployée pour de vrai
+
+Le MVP sert à la démonstration en cours. Avant de l'ouvrir à de vrais étudiants ou à la direction, voici ce qui changera pour protéger les données :
+
+| Sujet | MVP aujourd'hui | Déploiement réel |
+| --- | --- | --- |
+| Données du programme | Versionnées dans un repo GitHub privé | Retirées du repo et de son historique, chargées depuis un stockage privé de l'école au démarrage, accord de HEC sur leur hébergement |
+| Règles de la direction | Fichier JSON (local) ou `/tmp` (Vercel) | Base de données gérée, avec historique de chaque modification : qui, quand, avant, après |
+| Accès direction | Code partagé, session signée de 8 h | Comptes individuels via l'authentification HEC, rôle par programme, révocation possible |
+| Relevés de notes | Lus en mémoire, jamais stockés ni journalisés | Inchangé, plus une taille maximale et un contrôle du type réel du fichier, déjà en place, à garder sous test |
+| Secrets | Variables d'environnement Vercel | Inchangé, avec rotation de `DIRECTION_SECRET` et un code distinct par environnement |
+| Hébergement | Vercel, région par défaut | Région au Canada, conforme à la Loi 25 du Québec pour toute donnée personnelle |
+| Abus | 5 essais de connexion par 15 min | Limite de requêtes sur la recherche et l'import de relevé, journal d'accès sans donnée personnelle |
+| Chat LLM (à venir) | Non déployé | Aucune donnée de relevé envoyée au modèle, seulement les codes de cours et les résultats du moteur |

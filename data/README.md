@@ -1,5 +1,9 @@
-Contenu ignoré par git (relevés de notes réels, BD du programme, catalogue généré). À partager via le canal d'équipe, pas via le repo.
+Données du programme, versionnées pour le MVP présenté en cours (repo privé). Aucun relevé de notes ni aucune donnée d'étudiant ici : les PDF sont ignorés par git.
 
 - `raw/BD_projet_intelligence_affaires.xlsx` : export relationnel brut du 6 oct. 2026 (33 onglets). Archive, ne pas modifier.
-- `clean/BD_cours_MSc_IA.xlsx` : classeur de travail (7 onglets), généré par `bun run nettoyer-bd`, puis édité à la main.
-- `clean/catalogue.json` : généré par `bun run catalogue` depuis le classeur de travail, lu par le moteur. Sans lui, l'app affiche « Service non configuré ».
+- `raw/horaire_*.csv` : horaires publiés par HEC, sources de l'export.
+- `clean/BD_cours_MSc_IA.xlsx` : classeur de travail (6 onglets), généré par `bun run nettoyer-bd`, puis édité à la main.
+- `clean/catalogue.json` : généré par `bun run catalogue` depuis le classeur de travail, lu par le moteur et intégré au build.
+- `regles/regles-programme.json` : règles de la direction. En local, `/direction` écrit dans ce fichier. Sur Vercel, il sert de point de départ et les modifications sont temporaires.
+
+Avant un déploiement réel, voir « Si l'application est déployée pour de vrai » dans le README.

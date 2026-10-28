@@ -31,7 +31,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - `src/hooks/` : état et appels serveur des écrans (recherche, import du relevé, espace direction).
 - `src/test/` : tests du moteur (fixture fictive + catalogue réel s'il est présent), du relevé et du routage. Environnement node, pas de DOM simulé.
 - `docs/` : notes de séance, diagnostic, décisions.
-- `data/` : BD Excel et catalogue généré, ignorés par git.
+- `data/` : BD Excel, catalogue généré et règles de départ, versionnés pour le MVP (aucune donnée d'étudiant, PDF ignorés).
 
 ## Commandes
 `bun install` · `bun run nettoyer-bd` · `bun run catalogue` · `bun run dev` · `bun run build` puis `node .output/server/index.mjs` · `bun run lint` · `bun run test`

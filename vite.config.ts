@@ -16,8 +16,8 @@ export default defineConfig({
       // Tout ce qui est sous src/server/ reste côté serveur : un import depuis le client casse le build.
       importProtection: { behavior: "error", client: { files: ["**/server/**"] } },
     }),
-    // Serveur Node autonome : `node .output/server/index.mjs`. Le dépôt des règles a besoin d'un disque persistant.
-    nitro({ preset: "node-server" }),
+    // Preset détecté par Nitro : `vercel` sur Vercel, serveur Node autonome ailleurs (`node .output/server/index.mjs`).
+    nitro(),
     // Le plugin React vient après tanstackStart, sinon la génération des routes échoue.
     viteReact(),
   ],

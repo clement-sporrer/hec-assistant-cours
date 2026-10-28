@@ -11,7 +11,12 @@ import {
   verifierConfiguration,
   type ResultatConnexion,
 } from "@/server/direction/session.server";
-import { ErreurDepotRegles, lireRegles, modifierRegles } from "@/server/regles/depot-regles.server";
+import {
+  ErreurDepotRegles,
+  EST_STOCKAGE_TEMPORAIRE,
+  lireRegles,
+  modifierRegles,
+} from "@/server/regles/depot-regles.server";
 
 // Chaque fonction réservée vérifie la session elle-même : protéger la page ne protège pas ces points d'accès.
 
@@ -20,6 +25,7 @@ export type Resultat<T> = { estReussi: true; donnees: T } | { estReussi: false; 
 export interface EspaceDirection {
   regles: Regle[];
   cours: CoursReferentiel[];
+  estStockageTemporaire: boolean;
 }
 
 class ErreurRegle extends Error {}
@@ -65,7 +71,11 @@ export const deconnecterDirection = createServerFn({ method: "POST" }).handler(a
 
 export const obtenirEspaceDirection = createServerFn({ method: "GET" }).handler(
   async (): Promise<Resultat<EspaceDirection>> =>
-    executerPourDirection(async () => ({ regles: await lireRegles(), cours: coursDuCatalogue() })),
+    executerPourDirection(async () => ({
+      regles: await lireRegles(),
+      cours: coursDuCatalogue(),
+      estStockageTemporaire: EST_STOCKAGE_TEMPORAIRE,
+    })),
 );
 
 export const ajouterRegle = createServerFn({ method: "POST" })
