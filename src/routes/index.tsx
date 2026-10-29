@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import type { Preferences } from "@/domain/preferences";
 import type { Referentiel } from "@/domain/recommandation";
 import { obtenirReferentiel } from "@/lib/recommandation.functions";
 import { useRecherche } from "@/hooks/use-recherche";
@@ -7,6 +8,7 @@ import { EnTete } from "@/components/assistant/EnTete";
 import { Attente } from "@/components/assistant/etat/Attente";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AssistantEtapes } from "@/components/assistant/etapes/AssistantEtapes";
+import { DERNIERE_ETAPE } from "@/data/etapes";
 import { brouillonDepuis, versRequete } from "@/components/assistant/etapes/brouillon";
 import { useBrouillonOnglet } from "@/hooks/use-brouillon-onglet";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
@@ -56,11 +58,21 @@ function Assistant({ referentiel }: { referentiel: Referentiel }) {
     const requete = versRequete(brouillon);
     if (!requete) return setEtape(0);
     setEstEnSaisie(false);
+    // Une nouvelle demande du formulaire ne réaffiche pas l'ancienne réponse pendant le calcul.
+    recherche.reinitialiser();
+    void recherche.lancer(requete);
+  };
+  // Change la demande depuis les résultats : le formulaire garde la même version, rien n'est perdu.
+  const changer = (preferences: Preferences) => {
+    if (!recherche.requete) return;
+    const requete = { ...recherche.requete, preferences };
+    setBrouillon(brouillonDepuis(requete));
     void recherche.lancer(requete);
   };
   const modifier = () => {
     if (recherche.requete) setBrouillon(brouillonDepuis(recherche.requete));
-    setEtape(0);
+    // Le dossier change rarement : on rouvre la dernière étape, les autres restent à un clic.
+    setEtape(DERNIERE_ETAPE);
     setEstEnSaisie(true);
   };
   const recommencer = () => {
@@ -69,6 +81,11 @@ function Assistant({ referentiel }: { referentiel: Referentiel }) {
     effacer();
     setEstEnSaisie(true);
   };
+  // Changer d'écran ou d'étape ramène en haut : on lit une nouvelle page depuis son début.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [etape, estEnSaisie]);
+
   const aCommence = recherche.requete !== null || brouillon.session_cible !== null;
 
   return (
@@ -105,15 +122,14 @@ function Assistant({ referentiel }: { referentiel: Referentiel }) {
                 onReessayer={() => void recherche.lancer(recherche.requete!)}
               />
             )}
-            {recherche.estOccupe && <Attente />}
-            {!recherche.estOccupe && recherche.reponse && recherche.requete && (
+            {recherche.estOccupe && !recherche.reponse && <Attente />}
+            {recherche.reponse && recherche.requete && (
               <Resultats
                 requete={recherche.requete}
                 reponse={recherche.reponse}
+                cours={referentiel.cours}
                 estOccupe={recherche.estOccupe}
-                onAjuster={(a) =>
-                  void recherche.lancer({ ...recherche.requete!, preferences: a.preferences })
-                }
+                onChanger={changer}
                 onModifier={modifier}
               />
             )}

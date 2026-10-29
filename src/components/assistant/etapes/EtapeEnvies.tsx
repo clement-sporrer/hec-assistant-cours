@@ -1,11 +1,11 @@
 import { LANGUES, type Langue } from "@/domain/catalogue";
-import { PRIORITES, type Preferences } from "@/domain/preferences";
+import { COURS_EXCLUS_MAX, PRIORITES, type Preferences } from "@/domain/preferences";
 import type { EtiquetteReferentiel } from "@/domain/recommandation";
 import { NOTE_ETIQUETTES } from "@/data/etiquettes";
 import { LIBELLE_LANGUE, LIBELLE_PRIORITE } from "@/data/libelles";
 import type { CoursAffiche } from "@/lib/cours-du-programme";
 import { Champ } from "@/components/assistant/etapes/Champ";
-import { ChoixCoursImposes } from "@/components/assistant/champs/ChoixCoursImposes";
+import { ChoixCours } from "@/components/assistant/champs/ChoixCours";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 
@@ -27,26 +27,41 @@ export function EtapeEnvies({
   preferences: Preferences;
   setPreferences: (p: Partial<Preferences>) => void;
 }) {
-  const { interets, langues } = preferences;
+  const { interets, langues, cours_imposes, cours_exclus } = preferences;
   const nombreInterets = interets.domaines.length + interets.etiquettes.length;
 
   return (
     <div className="space-y-9">
       <Champ
-        titre="Cours à suivre absolument"
-        aide="Facultatif. Chaque scénario contiendra ces cours, ou expliquera pourquoi c'est impossible."
+        titre="Cours que vous voulez absolument"
+        aide="Facultatif. Ils seront dans chaque scénario, sinon l'assistant explique pourquoi c'est impossible."
       >
-        <ChoixCoursImposes
-          coursProposables={coursProposables}
-          imposes={preferences.cours_imposes}
+        <ChoixCours
+          libelle="Ajouter un cours voulu"
+          coursProposables={coursProposables.filter((c) => !cours_exclus.includes(c.id))}
+          choisis={cours_imposes}
           maximum={preferences.nombre_cours.valeur}
-          onChange={(cours_imposes) => setPreferences({ cours_imposes })}
+          onChange={(ids) => setPreferences({ cours_imposes: ids })}
         />
       </Champ>
 
       <Champ
-        titre="Ce qui vous intéresse"
-        aide="Facultatif. Un grand domaine, ou des thèmes plus précis : ces cours passent en premier."
+        titre="Cours qui ne vous intéressent pas"
+        aide="Facultatif. Ils ne vous seront jamais proposés, ni dans une langue ni dans l'autre."
+      >
+        <ChoixCours
+          libelle="Écarter un cours"
+          coursProposables={coursProposables.filter((c) => !cours_imposes.includes(c.id))}
+          choisis={cours_exclus}
+          maximum={COURS_EXCLUS_MAX}
+          estExclusion
+          onChange={(ids) => setPreferences({ cours_exclus: ids })}
+        />
+      </Champ>
+
+      <Champ
+        titre="Domaines qui vous intéressent"
+        aide="Facultatif. Un grand domaine ou des thèmes précis : les cours qui y correspondent passent en premier."
       >
         <div className="grid gap-3 sm:grid-cols-3">
           {domainesDisponibles.map((d) => (
@@ -91,8 +106,8 @@ export function EtapeEnvies({
         {nombreInterets > 0 && (
           <div className="max-w-md pt-1">
             <Interrupteur
-              libelle="Au moins un cours de ces intérêts"
-              aide="Chaque scénario en contiendra obligatoirement un."
+              libelle="Exiger au moins un cours de ces domaines"
+              aide="Sinon, ils passent seulement en premier quand l'horaire le permet."
               valeur={interets.imperatif}
               onChange={(imperatif) => setPreferences({ interets: { ...interets, imperatif } })}
             />
@@ -100,7 +115,10 @@ export function EtapeEnvies({
         )}
       </Champ>
 
-      <Champ titre="Votre priorité cette session">
+      <Champ
+        titre="Si tout ne rentre pas, privilégier"
+        aide="Départage les cours quand l'horaire ne permet pas de tout prendre."
+      >
         <Segmente
           label="Priorité"
           options={OPTIONS_PRIORITE}
@@ -111,7 +129,7 @@ export function EtapeEnvies({
 
       <Champ
         titre="Langues d'enseignement"
-        aide="Un cours dans une langue non cochée ne sera jamais proposé."
+        aide="Un cours dans une langue non cochée ne vous sera jamais proposé."
       >
         <div className="flex flex-wrap gap-3">
           {LANGUES.map((langue: Langue) => {

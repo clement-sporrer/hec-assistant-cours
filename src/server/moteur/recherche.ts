@@ -18,6 +18,9 @@ export interface Combinaison {
 
 // Garde-fou : au-delà, la recherche s'arrête ; les options sont triées par score, les premières trouvées sont les meilleures candidates.
 export const LIMITE_COMBINAISONS = 200_000;
+// Garde-fou de coût : au-delà de ce nombre de branches explorées, la recherche s'arrête avec ce qu'elle a trouvé.
+// Le vrai catalogue reste loin en dessous ; seule une demande construite pour être coûteuse l'atteint.
+export const LIMITE_BRANCHES = 300_000;
 
 function estCompatible(option: Option, choisies: Option[], plafonds: Map<string, number>): boolean {
   if (choisies.some((c) => c.cle === option.cle)) return false;
@@ -44,8 +47,10 @@ export function enumererCombinaisons(
   const manqueRequis = () =>
     [...clesRequises].filter((cle) => !choisies.some((o) => o.cle === cle)).length;
 
+  let branches = 0;
   const explorer = (depart: number) => {
-    if (resultats.length >= LIMITE_COMBINAISONS) return;
+    branches++;
+    if (resultats.length >= LIMITE_COMBINAISONS || branches > LIMITE_BRANCHES) return;
     if (manqueRequis() > taille - choisies.length) return;
     if (choisies.length === taille) {
       if (!estAcceptable(choisies)) return;

@@ -5,7 +5,8 @@ import { champsManquants, type Brouillon } from "@/components/assistant/etapes/b
 import { EtapeDossier } from "@/components/assistant/etapes/EtapeDossier";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
-import { ETAPES, Progression } from "@/components/assistant/etapes/Progression";
+import { Progression } from "@/components/assistant/etapes/Progression";
+import { DERNIERE_ETAPE as DERNIERE, ETAPES } from "@/data/etapes";
 import { etiquettesDuCode } from "@/data/etiquettes";
 import { coursDuProgramme, uneLigneParCours, varianteAnglaise } from "@/lib/cours-du-programme";
 
@@ -26,8 +27,6 @@ function coursProposables(referentiel: Referentiel, brouillon: Brouillon) {
       !estFait(varianteAnglaise(c, duProgramme)),
   );
 }
-
-const DERNIERE = ETAPES.length - 1;
 
 interface Props {
   referentiel: Referentiel;
@@ -70,15 +69,19 @@ export function AssistantEtapes({
         proposables.some((c) => c.id === id),
       ),
     });
-  const avancer = () => {
+  const aller = (cible: number) => {
     if (etape === 0) retirerImposesCaducs();
-    if (etape === DERNIERE) return onSoumettre();
-    onEtape(etape + 1);
+    onEtape(cible);
   };
+  const avancer = () => (etape === DERNIERE ? onSoumettre() : aller(etape + 1));
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <Progression courante={etape} onAller={onEtape} />
+      <Progression
+        courante={etape}
+        estDossierComplet={champsManquants(brouillon).length === 0}
+        onAller={aller}
+      />
 
       <form
         className="surface space-y-9 p-6 sm:p-9"
@@ -87,6 +90,10 @@ export function AssistantEtapes({
           if (manque.length === 0) avancer();
         }}
       >
+        <header className="space-y-1">
+          <h2 className="text-xl font-semibold text-primary">{ETAPES[etape]?.nom}</h2>
+          <p className="text-sm text-muted-foreground">{ETAPES[etape]?.but}</p>
+        </header>
         {etape === 0 && (
           <EtapeDossier
             referentiel={referentiel}

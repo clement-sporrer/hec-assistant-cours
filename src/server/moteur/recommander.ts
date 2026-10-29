@@ -16,6 +16,7 @@ import { aUneSolution, calculer } from "@/server/moteur/calcul";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { resoudreSession } from "@/server/moteur/horaires";
 import { diagnostiquer } from "@/server/moteur/diagnostic/diagnostiquer";
+import { interetInconnu } from "@/server/moteur/interets";
 import { construireProgression } from "@/server/moteur/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
 import { appliquerRegles, retirerBloques } from "@/server/moteur/regles";
@@ -76,6 +77,11 @@ function assouplissements(preferences: Preferences): Ajustement[] {
       libelle: "Rendre vos intérêts souhaités plutôt qu'obligatoires",
       preferences: { ...preferences, interets: { ...preferences.interets, imperatif: false } },
     });
+  if (preferences.cours_exclus.length > 0)
+    candidats.push({
+      libelle: "Remettre les cours écartés",
+      preferences: { ...preferences, cours_exclus: [] },
+    });
   if (preferences.cours_imposes.length > 0)
     candidats.push({
       libelle: "Ne plus imposer de cours",
@@ -125,6 +131,8 @@ export function recommander(
   regles: Regle[],
   requete: Requete,
 ): Reponse {
+  const inconnu = interetInconnu(catalogueComplet, requete.preferences.interets);
+  if (inconnu) return { statut: "erreur", message: `Intérêt inconnu du catalogue : ${inconnu}.` };
   const catalogue = catalogueDuProgramme(catalogueComplet, requete.profil.programme);
   const session = resoudreSession(catalogue, requete.session_cible);
   if (!session)

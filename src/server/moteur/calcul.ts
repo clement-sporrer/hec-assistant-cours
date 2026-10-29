@@ -47,9 +47,27 @@ function critereScenario(contexte: ContexteMoteur, preferences: Preferences) {
   return (choisies: Option[]) => criteres.every((critere) => critere(choisies));
 }
 
+// Contraintes sur le scénario entier qu'aucune option ne peut satisfaire : inutile de chercher.
+function estImpossibleDOffice(options: Option[], preferences: Preferences): boolean {
+  const { interets, nombre_obligatoires } = preferences;
+  if (
+    interets.imperatif &&
+    aDesInterets(interets) &&
+    !options.some((o) => interetsSatisfaits(o.cours, interets).length > 0)
+  )
+    return true;
+  if (nombre_obligatoires === null) return false;
+  const obligatoires = new Set(
+    options.filter((o) => CATEGORIES_OBLIGATOIRES.includes(o.cours.categorie)).map((o) => o.cle),
+  );
+  return obligatoires.size < nombre_obligatoires;
+}
+
 // Cherche la taille demandée ; si elle n'est pas obligatoire, descend jusqu'à trouver au moins un scénario.
 export function calculer(contexte: ContexteMoteur, preferences: Preferences): Calcul {
   const construites = construireOptions(contexte, preferences);
+  if (estImpossibleDOffice(construites.options, preferences))
+    return { construites, combinaisons: [], taille: 0 };
   const demandee = preferences.nombre_cours.valeur;
   const requises = clesImposees(contexte, preferences);
   const tailleMin = preferences.nombre_cours.imperatif ? demandee : Math.max(1, requises.size);

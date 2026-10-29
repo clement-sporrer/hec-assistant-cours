@@ -61,7 +61,7 @@ export const obtenirEtatDirection = createServerFn({ method: "GET" }).handler(as
 });
 
 export const connecterDirection = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => z.object({ code: z.string().min(1).max(200) }).parse(d))
+  .validator((d: unknown) => z.object({ code: z.string().min(1).max(200) }).parse(d))
   .handler(async ({ data }): Promise<ResultatConnexion> => ouvrirSession(data.code));
 
 export const deconnecterDirection = createServerFn({ method: "POST" }).handler(async () => {
@@ -79,7 +79,7 @@ export const obtenirEspaceDirection = createServerFn({ method: "GET" }).handler(
 );
 
 export const ajouterRegle = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => regleSaisieSchema.parse(d))
+  .validator((d: unknown) => regleSaisieSchema.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
     executerPourDirection(async () => {
       const codes = new Set(coursDuCatalogue().map((c) => c.code));
@@ -105,7 +105,7 @@ export const ajouterRegle = createServerFn({ method: "POST" })
 const idRegle = z.object({ id: z.string().uuid() });
 
 export const basculerRegle = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => idRegle.parse(d))
+  .validator((d: unknown) => idRegle.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
     executerPourDirection(() =>
       modifierRegles((regles) =>
@@ -119,7 +119,7 @@ export const basculerRegle = createServerFn({ method: "POST" })
   );
 
 export const supprimerRegle = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => idRegle.parse(d))
+  .validator((d: unknown) => idRegle.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
     executerPourDirection(() => modifierRegles((regles) => regles.filter((r) => r.id !== data.id))),
   );

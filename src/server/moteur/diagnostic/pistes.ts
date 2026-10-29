@@ -79,6 +79,8 @@ function raisonCoursImpose(etat: Etat, id: string): string | null {
   const bloque = regles.bloques.find((b) => cleDuBloque(etat.contexte, b) === cle);
   if (bloque) return `${nom} : ${bloque.raisons.join(" ; ")}`;
   if (construites.options.some((o) => o.cle === cle)) return null;
+  if (estEcarte(construites.exclusEtudiant))
+    return `${nom} : vous avez aussi écarté ce cours (ou sa version dans l'autre langue)`;
   if (estEcarte(construites.exclusPlages))
     return `${nom} tombe sur vos indisponibilités (${horairesDuCours(etat.contexte, cours)})`;
   if (estEcarte(construites.exclusLangue))
@@ -100,6 +102,16 @@ export function pisteCoursImposes(etat: Etat): Piste | null {
     cause: "Les cours que vous voulez absolument ne peuvent pas tous entrer dans votre horaire.",
     details: resumer([...raisons, ...conflits]),
     estDecisif: () => aUneSolution(contexte, { ...preferences, cours_imposes: [] }),
+  };
+}
+
+export function pisteCoursExclus(etat: Etat): Piste | null {
+  const { exclusEtudiant } = etat.calcul.construites;
+  if (exclusEtudiant.length === 0) return null;
+  return {
+    cause: "Vous avez écarté ces cours.",
+    details: resumer(exclusEtudiant.map(nomCours)),
+    estDecisif: () => aUneSolution(etat.contexte, { ...etat.preferences, cours_exclus: [] }),
   };
 }
 

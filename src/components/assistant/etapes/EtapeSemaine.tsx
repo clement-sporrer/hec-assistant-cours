@@ -26,7 +26,10 @@ export function EtapeSemaine({
 
   return (
     <div className="space-y-9">
-      <Champ titre="Combien de cours ?">
+      <Champ
+        titre="Combien de cours cette session ?"
+        aide="Un cours de 3 crédits, c'est une séance de 3 heures par semaine."
+      >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <Compteur
             label="Nombre de cours"
@@ -36,7 +39,7 @@ export function EtapeSemaine({
             onChange={changerNombre}
           />
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
-            dont obligatoires
+            dont cours obligatoires
             <select
               className="field w-auto py-2!"
               value={nombre_obligatoires ?? AU_CHOIX}
@@ -46,7 +49,7 @@ export function EtapeSemaine({
                 })
               }
             >
-              <option value={AU_CHOIX}>au mieux</option>
+              <option value={AU_CHOIX}>autant que possible</option>
               {Array.from({ length: nombre_cours.valeur + 1 }, (_, n) => (
                 <option key={n} value={n}>
                   exactement {n}
@@ -57,8 +60,8 @@ export function EtapeSemaine({
         </div>
         <div className="max-w-md pt-1">
           <Interrupteur
-            libelle="Ce nombre est un minimum ferme"
-            aide="Sinon, l'assistant peut proposer moins de cours si l'horaire ne permet pas plus."
+            libelle="Exactement ce nombre, pas moins"
+            aide="Sinon, l'assistant peut en proposer moins si votre semaine ne permet pas plus, et dit pourquoi."
             valeur={nombre_cours.imperatif}
             onChange={(imperatif) =>
               setPreferences({ nombre_cours: { ...nombre_cours, imperatif } })
@@ -68,8 +71,8 @@ export function EtapeSemaine({
       </Champ>
 
       <Champ
-        titre="Quand pouvez-vous suivre des cours ?"
-        aide="Cliquez sur une case : une fois pour « à éviter », deux fois pour « indisponible ». Aucun cours ne sera placé sur une case indisponible."
+        titre="Quand êtes-vous libre ?"
+        aide="Chaque case est un créneau de cours HEC. Un clic : à éviter (possible si nécessaire). Deux clics : indisponible (jamais de cours). Trois clics : de nouveau libre."
       >
         <GrilleSemaine
           plages={preferences.plages_interdites}

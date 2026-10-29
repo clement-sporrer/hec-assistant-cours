@@ -7,6 +7,8 @@ export const NOMBRE_COURS_MIN = 1;
 export const NOMBRE_COURS_MAX = 6;
 // Cours que l'étudiant veut absolument cette session : jamais plus que le nombre de cours demandé.
 export const COURS_IMPOSES_MAX = NOMBRE_COURS_MAX;
+// Cours que l'étudiant ne veut pas : de quoi écarter tout le catalogue d'un programme.
+export const COURS_EXCLUS_MAX = 60;
 export const PRIORITES = ["obligatoires", "interets"] as const;
 
 // indisponible : aucun cours ne peut toucher la plage ; a_eviter : permis, mais moins bien classé et signalé.
@@ -40,6 +42,8 @@ export const preferencesSchema = z
     }),
     // Identifiants de cours à placer dans chaque scénario (une variante linguistique suffit).
     cours_imposes: z.array(z.string().max(20)).max(COURS_IMPOSES_MAX),
+    // Cours que l'étudiant ne veut pas suivre : jamais proposés (ni leur variante linguistique).
+    cours_exclus: z.array(z.string().max(20)).max(COURS_EXCLUS_MAX),
     // Avancer les obligatoires du parcours, ou laisser les intérêts passer devant.
     priorite: z.enum(PRIORITES),
     // Langues acceptées : un cours dans une langue non cochée n'est jamais proposé.
@@ -52,6 +56,10 @@ export const preferencesSchema = z
   .refine(
     (p) => p.cours_imposes.length <= p.nombre_cours.valeur,
     "Plus de cours imposés que de cours demandés",
+  )
+  .refine(
+    (p) => !p.cours_imposes.some((id) => p.cours_exclus.includes(id)),
+    "Un même cours ne peut pas être à la fois voulu et écarté",
   );
 
 export type Plage = z.infer<typeof plageSchema>;
@@ -65,6 +73,7 @@ export const preferencesInitiales = (): Preferences => ({
   plages_interdites: [],
   interets: { domaines: [], etiquettes: [], imperatif: false },
   cours_imposes: [],
+  cours_exclus: [],
   priorite: "obligatoires",
   langues: [...LANGUES],
 });

@@ -68,13 +68,13 @@ Chaque règle peut viser tous les étudiants ou seulement ceux dont l'admission 
 1. **Session.** Si l'horaire de la session visée n'est pas publié, il est repris de la dernière session de même saison (Hiver 2027 reprend Hiver 2026), et c'est affiché.
 2. **Admissibilité selon le catalogue.** Restent les cours du cheminement non encore faits ; une variante française ou anglaise compte comme faite. Sont exclus les activités de recherche, les cours retirés pour les cohortes A2025 et suivantes et les blocs déjà remplis. Le cours de préparation 20712 n'entre que si l'admission l'exige.
 3. **Règles de la direction.** Les préalables manquants retirent des cours ; les concomitants deviennent une contrainte de scénario.
-4. **Contraintes strictes de l'étudiant.** Aucun cours sur une case « indisponible ». Aucun cours dans une langue non cochée. Si des domaines sont marqués obligatoires, chaque scénario en contient au moins un. Si un nombre de cours obligatoires est fixé, chaque scénario en contient exactement ce nombre.
+4. **Contraintes strictes de l'étudiant.** Aucun cours sur une case « indisponible ». Aucun cours dans une langue non cochée. Aucun cours écarté par l'étudiant (ni sa variante linguistique), depuis le formulaire ou d'un clic sur « Écarter » dans les résultats. Si des domaines sont marqués obligatoires, chaque scénario en contient au moins un. Si un nombre de cours obligatoires est fixé, chaque scénario en contient exactement ce nombre.
 5. **Score.** Il ne départage que ce qui reste permis :
 
    | Critère | Effet | Pourquoi |
    | --- | --- | --- |
    | Catégorie | préparation exigée 110, obligatoire de spécialisation 100, obligatoire du programme 80, option 40, avancé 30, au choix 20 | La condition d'admission d'abord, puis ce qui fait avancer le diplôme |
-   | Offert une seule saison | +40 si le cours n'a été vu qu'à la saison visée dans les horaires 2024-2026 | Le reporter, c'est attendre un an (ex. 60105, obligatoire, seulement l'hiver) |
+   | Offert une seule saison | +40 si le cours n'a été vu qu'à la saison visée dans les horaires 2024-2026 (groupes à horaire complet seulement) | Le reporter, c'est attendre un an (ex. 60105, obligatoire, seulement l'hiver) |
    | Domaine d'intérêt | +25, ou +100 si la priorité est « explorer mes intérêts » | L'étudiant choisit entre avancer ses obligatoires et explorer |
    | Créneau à éviter | −30 si un groupe tombe sur une case « à éviter » (signalé sous le cours) | Préférence : évitée si une autre option existe, jamais bloquante |
 
@@ -162,7 +162,7 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 
 - Horaires connus jusqu'à l'été 2026 ; les sessions 2027 sont simulées.
 - Crédits par cours absents (3 supposés pour les plafonds de blocs).
-- Préalables officiels absents de la BD : la direction doit les saisir dans `/direction`.
+- Préalables absents de la BD : 3 préalables officiels relevés sur hec.ca sont saisis (60629 exige 60600 et 60602, 60656 exige 60105), à valider par la direction ; les autres restent à saisir dans `/direction` (voir `docs/prealables-officiels-2026-10-28.md`).
 - Numéros de groupe provisoires, aucune capacité ni place disponible.
 - Domaines d'intérêt limités aux 3 domaines du catalogue, faute de syllabus.
 - Modalité (présentiel, en ligne) et lieu absents : non proposés comme critères.

@@ -1,5 +1,7 @@
 # Priorisation du produit (28 oct. 2026)
 
+> Document daté. Depuis : préalables officiels saisis, règles dans Supabase, audit complet du 29 oct. dans `docs/audit-2026-10-29.md`.
+
 Suite du roast (`docs/roast-2026-10-28.md`). Question posée : à quel besoin clair l'outil répond-il, pour l'étudiant et pour la direction de programme, et qu'est-ce qui l'en empêche ? Faits vérifiés dans le code et le catalogue au 28 oct. 2026.
 
 ## Le besoin réel, acteur par acteur

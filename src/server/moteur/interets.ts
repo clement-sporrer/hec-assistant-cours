@@ -1,6 +1,6 @@
-import type { Cours } from "@/domain/catalogue";
+import type { Catalogue, Cours } from "@/domain/catalogue";
 import type { Preferences } from "@/domain/preferences";
-import { etiquettesDuCode } from "@/data/etiquettes";
+import { ETIQUETTES, etiquettesDuCode } from "@/data/etiquettes";
 
 type Interets = Preferences["interets"];
 
@@ -14,4 +14,16 @@ export function interetsSatisfaits(cours: Cours, interets: Interets): string[] {
   for (const etiquette of etiquettesDuCode(cours.code))
     if (interets.etiquettes.includes(etiquette.id)) noms.push(etiquette.libelle);
   return noms;
+}
+
+// Un intérêt que le catalogue ne connaît pas ne peut correspondre à aucun cours : refusé avant tout calcul,
+// sinon la recherche explorerait toutes les combinaisons pour rien.
+export function interetInconnu(catalogue: Catalogue, interets: Interets): string | null {
+  const domaines = new Set(catalogue.cours.map((c) => c.domaine));
+  const etiquettes = new Set(ETIQUETTES.map((e) => e.id));
+  return (
+    interets.domaines.find((d) => !domaines.has(d)) ??
+    interets.etiquettes.find((e) => !etiquettes.has(e)) ??
+    null
+  );
 }

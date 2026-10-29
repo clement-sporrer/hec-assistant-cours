@@ -6,6 +6,7 @@ import {
   resumer,
 } from "@/server/moteur/diagnostic/descriptions";
 import {
+  pisteCoursExclus,
   pisteCoursImposes,
   pisteIndisponibilites,
   pisteInterets,
@@ -44,6 +45,7 @@ const PISTES = [
   pisteNombreCours,
   pisteNombreObligatoires,
   pisteInterets,
+  pisteCoursExclus,
   pisteLangues,
   pisteIndisponibilites,
   pisteRegles,

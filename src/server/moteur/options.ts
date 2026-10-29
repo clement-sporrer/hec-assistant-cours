@@ -8,6 +8,8 @@ import type { Option } from "@/server/moteur/recherche";
 export interface OptionsConstruites {
   options: Option[];
   // Cours écartés avant la recherche, gardés pour expliquer un blocage.
+  // Écartés par l'étudiant lui-même.
+  exclusEtudiant: Cours[];
   sansHoraire: Cours[];
   exclusLangue: Cours[];
   exclusPlages: Cours[];
@@ -17,7 +19,7 @@ export interface OptionsConstruites {
 export const clesImposees = (contexte: ContexteMoteur, preferences: Preferences) =>
   new Set(preferences.cours_imposes.map(contexte.admissibilite.cleEquivalence));
 
-// Une option = un cours admissible dans un groupe précis de la session source,
+// Une option = un cours admissible et non écarté par l'étudiant, dans un groupe précis de la session source,
 // dans une langue acceptée et hors de toute indisponibilité.
 export function construireOptions(
   contexte: ContexteMoteur,
@@ -26,13 +28,19 @@ export function construireOptions(
   const { catalogue, admissibilite, session, progression } = contexte;
   const resultat: OptionsConstruites = {
     options: [],
+    exclusEtudiant: [],
     sansHoraire: [],
     exclusLangue: [],
     exclusPlages: [],
   };
   const imposees = clesImposees(contexte, preferences);
+  const exclues = new Set(preferences.cours_exclus.map(admissibilite.cleEquivalence));
 
   for (const cours of admissibilite.admissibles) {
+    if (exclues.has(admissibilite.cleEquivalence(cours.id))) {
+      resultat.exclusEtudiant.push(cours);
+      continue;
+    }
     const groupes = catalogue.groupes
       .filter((g) => g.cours_id === cours.id && g.session_id === session.session_source.id)
       .map((g) => ({ groupe: g, seances: seancesCompletes(g) }))

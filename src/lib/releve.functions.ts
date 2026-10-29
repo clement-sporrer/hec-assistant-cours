@@ -17,7 +17,7 @@ const entreeReleve = z.object({
 
 // Pré-remplit les cours faits : l'étudiant vérifie ensuite la liste. Rien n'est conservé.
 export const lireReleve = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => entreeReleve.parse(d))
+  .validator((d: unknown) => entreeReleve.parse(d))
   .handler(async ({ data }): Promise<ResultatReleve> => {
     const chargement = chargerCatalogue();
     if (!chargement.estDisponible) return { statut: "erreur", message: chargement.raison };

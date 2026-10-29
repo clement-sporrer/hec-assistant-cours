@@ -46,6 +46,16 @@ describe("recommander : horaire et choix", () => {
     expect(scenarios(reponse)[0]!.cours).toHaveLength(5);
   });
 
+  it("refuse un intérêt que le catalogue ne connaît pas, sans lancer la recherche", () => {
+    const reponse = executer({
+      interets: { domaines: ["Astronomie"], etiquettes: [], imperatif: true },
+    });
+    expect(reponse).toEqual({
+      statut: "erreur",
+      message: "Intérêt inconnu du catalogue : Astronomie.",
+    });
+  });
+
   it("renvoie une erreur sans horaire de même saison", () => {
     expect(executer({}, { session_cible: "E2027" }).statut).toBe("erreur");
   });
@@ -86,6 +96,27 @@ describe("recommander : contraintes strictes de l'étudiant", () => {
 });
 
 describe("recommander : préférences de l'étudiant", () => {
+  it("ne propose jamais un cours écarté, ni sa version dans l'autre langue", () => {
+    const reponse = executer({
+      nombre_cours: { valeur: 6, imperatif: false },
+      cours_exclus: ["C_10002A", "C_20001"],
+    });
+    const ids = idsProposes(reponse);
+    for (const id of ["C_10002", "C_10002A", "C_20001"]) expect(ids).not.toContain(id);
+  });
+
+  it("propose de remettre les cours écartés quand ce sont eux qui bloquent", () => {
+    const reponse = executer({
+      nombre_cours: { valeur: 5, imperatif: true },
+      cours_exclus: ["C_20001"],
+    });
+    expect(reponse.statut).toBe("aucune_solution");
+    if (reponse.statut !== "aucune_solution") return;
+    const decisives = reponse.blocages.filter((b) => b.est_decisif).map((b) => b.cause);
+    expect(decisives).toContain("Vous avez écarté ces cours.");
+    expect(reponse.ajustements.map((a) => a.libelle)).toContain("Remettre les cours écartés");
+  });
+
   it("évite un créneau à éviter quand une autre option existe", () => {
     const reponse = executer({
       plages_interdites: [{ jour_iso: 2, debut: "08:00", fin: "12:00", niveau: "a_eviter" }],
@@ -154,6 +185,24 @@ describe("recommander : préférences de l'étudiant", () => {
     );
     const [rare] = scenarios(reponse)[0]!.cours;
     expect(rare?.id).toBe("C_20004");
+    expect(rare?.raisons.join(" ")).toContain("Offert seulement à l'hiver");
+  });
+
+  it("ne compte pas une saison où le cours n'a qu'un horaire incomplet", () => {
+    const catalogue = catalogueTest();
+    catalogue.groupes.push({
+      id: "A2025_C_20004_9",
+      cours_id: "C_20004",
+      session_id: "A2025",
+      numero: "9",
+      est_provisoire: true,
+      seances: [{ jour_iso: 2, debut: "12:00", fin: null }],
+    });
+    const requete = requeteTest(
+      { nombre_cours: { valeur: 1, imperatif: true } },
+      { profil: profilTest({ cours_reussis: ["C_10001", "C_10002", "C_60701"] }) },
+    );
+    const [rare] = scenarios(recommander(catalogue, [], requete))[0]!.cours;
     expect(rare?.raisons.join(" ")).toContain("Offert seulement à l'hiver");
   });
 
