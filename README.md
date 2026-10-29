@@ -180,6 +180,7 @@ Le MVP sert à la démonstration en cours. Avant de l'ouvrir à de vrais étudia
 | Règles de la direction | Table Supabase (production), fichier JSON (local) | Base de données gérée, avec historique de chaque modification : qui, quand, avant, après |
 | Accès direction | Code partagé, session signée de 8 h | Comptes individuels via l'authentification HEC, rôle par programme, révocation possible |
 | Relevés de notes | Lus en mémoire, jamais stockés ni journalisés | Inchangé, plus une taille maximale et un contrôle du type réel du fichier, déjà en place, à garder sous test |
+| Réponses du formulaire | Gardées dans le `sessionStorage` de l'onglet pour survivre à un rechargement : codes de cours et préférences, jamais le relevé ni des notes ; effacées à la fermeture de l'onglet ou par « Recommencer » | Inchangé |
 | Secrets | Variables d'environnement Vercel | Inchangé, avec rotation de `DIRECTION_SECRET` et un code distinct par environnement |
 | Hébergement | Vercel, région par défaut | Région au Canada, conforme à la Loi 25 du Québec pour toute donnée personnelle |
 | Abus | 5 essais de connexion par 15 min | Limite de requêtes sur la recherche et l'import de relevé, journal d'accès sans donnée personnelle |

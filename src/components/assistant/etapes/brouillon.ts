@@ -1,6 +1,12 @@
-import type { Cheminement } from "@/domain/catalogue";
-import { preferencesInitiales, type Preferences } from "@/domain/preferences";
-import type { Programme, SaisonEntree } from "@/domain/profil";
+import { z } from "zod";
+import { cheminementSchema, type Cheminement } from "@/domain/catalogue";
+import { preferencesInitiales, preferencesSchema, type Preferences } from "@/domain/preferences";
+import {
+  programmeSchema,
+  SAISONS_ENTREE,
+  type Programme,
+  type SaisonEntree,
+} from "@/domain/profil";
 import type { Requete } from "@/domain/recommandation";
 
 // État du formulaire : la session et le cheminement restent vides tant que l'étudiant ne les a pas choisis.
@@ -15,6 +21,21 @@ export interface Brouillon {
   est_sans_releve: boolean;
   preferences: Preferences;
 }
+
+// Relit un brouillon gardé dans l'onglet : une forme inattendue (ancienne version) est ignorée.
+export const brouillonSchema: z.ZodType<Brouillon> = z.object({
+  session_cible: z
+    .string()
+    .regex(/^[AHE]\d{4}$/)
+    .nullable(),
+  programme: programmeSchema,
+  cheminement: cheminementSchema.nullable(),
+  saison_entree: z.enum(SAISONS_ENTREE).nullable(),
+  est_preparation_exigee: z.boolean(),
+  cours_reussis: z.array(z.string().max(20)).max(60),
+  est_sans_releve: z.boolean(),
+  preferences: preferencesSchema,
+});
 
 export const brouillonInitial = (): Brouillon => ({
   session_cible: null,

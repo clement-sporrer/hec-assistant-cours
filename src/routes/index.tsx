@@ -7,18 +7,15 @@ import { EnTete } from "@/components/assistant/EnTete";
 import { Attente } from "@/components/assistant/etat/Attente";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AssistantEtapes } from "@/components/assistant/etapes/AssistantEtapes";
-import {
-  brouillonDepuis,
-  brouillonInitial,
-  versRequete,
-  type Brouillon,
-} from "@/components/assistant/etapes/brouillon";
+import { brouillonDepuis, versRequete } from "@/components/assistant/etapes/brouillon";
+import { useBrouillonOnglet } from "@/hooks/use-brouillon-onglet";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
 
 const TITRE = "Choix de cours : M. Sc. en intelligence d'affaires";
 const DESCRIPTION =
   "Trois questions, puis jusqu'à trois horaires sans conflit, avec la raison de chaque cours.";
 const SOUS_TITRE = "M. Sc. en intelligence d'affaires";
+const CONFIRMATION_RECOMMENCER = "Effacer toutes vos réponses et recommencer ?";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,8 +49,7 @@ function Index() {
 
 function Assistant({ referentiel }: { referentiel: Referentiel }) {
   const recherche = useRecherche();
-  const [brouillon, setBrouillon] = useState<Brouillon>(brouillonInitial);
-  const [etape, setEtape] = useState(0);
+  const { brouillon, setBrouillon, etape, setEtape, effacer } = useBrouillonOnglet();
   const [estEnSaisie, setEstEnSaisie] = useState(true);
 
   const soumettre = () => {
@@ -68,9 +64,9 @@ function Assistant({ referentiel }: { referentiel: Referentiel }) {
     setEstEnSaisie(true);
   };
   const recommencer = () => {
+    if (!window.confirm(CONFIRMATION_RECOMMENCER)) return;
     recherche.reinitialiser();
-    setBrouillon(brouillonInitial());
-    setEtape(0);
+    effacer();
     setEstEnSaisie(true);
   };
   const aCommence = recherche.requete !== null || brouillon.session_cible !== null;

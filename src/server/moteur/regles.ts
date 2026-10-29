@@ -7,7 +7,8 @@ import type { Admissibilite } from "@/server/moteur/admissibilite";
 export interface CoursBloque {
   code: string;
   titre: string;
-  raison: string;
+  // Une raison par préalable manquant : un cours peut en exiger plusieurs.
+  raisons: string[];
 }
 
 export interface ApplicationRegles {
@@ -51,12 +52,10 @@ export function appliquerRegles(
       concomitants.set(cle, [...(concomitants.get(cle) ?? []), cleRequis]);
       continue;
     }
-    if (!bloques.has(cle))
-      bloques.set(cle, {
-        code: cours.code,
-        titre: cours.titre,
-        raison: raisonBlocage(regle, coursParCode.get(regle.requis)),
-      });
+    const raison = raisonBlocage(regle, coursParCode.get(regle.requis));
+    const bloque = bloques.get(cle);
+    if (bloque) bloque.raisons.push(raison);
+    else bloques.set(cle, { code: cours.code, titre: cours.titre, raisons: [raison] });
   }
   return { bloques: [...bloques.values()], concomitants };
 }

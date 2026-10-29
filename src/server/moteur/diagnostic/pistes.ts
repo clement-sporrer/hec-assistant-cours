@@ -77,7 +77,7 @@ function raisonCoursImpose(etat: Etat, id: string): string | null {
     liste.some((c) => admissibilite.cleEquivalence(c.id) === cle);
   if (admissibilite.clesReussies.has(cle)) return `${nom} est déjà fait`;
   const bloque = regles.bloques.find((b) => cleDuBloque(etat.contexte, b) === cle);
-  if (bloque) return `${nom} : ${bloque.raison}`;
+  if (bloque) return `${nom} : ${bloque.raisons.join(" ; ")}`;
   if (construites.options.some((o) => o.cle === cle)) return null;
   if (estEcarte(construites.exclusPlages))
     return `${nom} tombe sur vos indisponibilités (${horairesDuCours(etat.contexte, cours)})`;
@@ -217,7 +217,7 @@ export function pisteRegles(etat: Etat): Piste | null {
     const cours = catalogue.cours.find((c) => admissibilite.cleEquivalence(c.id) === cle);
     return cours ? nomCours(cours) : cle;
   };
-  const prealables = bloques.map((b) => `${nomCours(b)} : ${b.raison}`);
+  const prealables = bloques.map((b) => `${nomCours(b)} : ${b.raisons.join(" ; ")}`);
   const concomitants = [...regles.concomitants].flatMap(([cle, requis]) =>
     requis.map((r) => `${nomDeCle(cle)} doit être suivi avec ${nomDeCle(r)} la même session`),
   );

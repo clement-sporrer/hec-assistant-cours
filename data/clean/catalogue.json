@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-10-28T05:41:29+00:00",
+  "genere_le": "2026-10-29T05:28:25+00:00",
   "source": "BD_cours_MSc_IA.xlsx",
   "version_programme": {
     "id": "2025-2026",
@@ -618,6 +618,10 @@
     }
   ],
   "equivalences": [
+    [
+      "C_70630",
+      "C_70630A"
+    ],
     [
       "C_60401",
       "C_60401A"

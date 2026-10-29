@@ -31,6 +31,9 @@ SAISONS_ENTREE = {"fall": "automne", "winter": "hiver"}
 GRAVITES = {"blocking": "bloquant", "review": "à vérifier", "information": "information"}
 PORTEE_MEMOIRE_SEULEMENT = "thesis_a2025_plus_or_legacy"
 ORDRE_SESSIONS = {"H": 0, "E": 1, "A": 2}
+# Variantes linguistiques absentes de l'export brut, confirmées par l'équipe (code anglais -> code français).
+# 70630A Responsible AI est la version anglaise de 70630 IA responsable (confirmé le 29 oct. 2026).
+VARIANTES_CONFIRMEES = {"70630A": "70630"}
 
 
 
@@ -60,6 +63,10 @@ def onglet_cours(bd, vid, codes):
         for r in bd["course_relations"]
         if r["relation_type"] == "language_variant" and r["course_id"] in codes and r["related_course_id"] in codes
     }
+    id_du_code = {code: course_id for course_id, code in codes.items()}
+    for variante, original in VARIANTES_CONFIRMEES.items():
+        if variante in id_du_code and original in id_du_code:
+            variante_de.setdefault(id_du_code[variante], original)
     cours = {c["course_id"]: c for c in bd["courses"]}
     lignes = []
     for pc in bd["program_courses"]:

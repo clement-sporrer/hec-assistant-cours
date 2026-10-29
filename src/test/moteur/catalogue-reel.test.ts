@@ -37,6 +37,42 @@ describe.skipIf(!chargement.estDisponible)("moteur sur le catalogue réel", () =
     },
   );
 
+  it("relie chaque cours anglais (code en A) à sa version française", () => {
+    const codes = new Set(catalogue.cours.map((c) => c.code));
+    const liees = new Set(catalogue.equivalences.map((paire) => [...paire].sort().join("|")));
+    const variantes = [...codes].filter(
+      (code) => code.endsWith("A") && codes.has(code.slice(0, -1)),
+    );
+    for (const code of variantes)
+      expect(liees, `${code} sans lien vers ${code.slice(0, -1)}`).toContain(
+        [`C_${code.slice(0, -1)}`, `C_${code}`].sort().join("|"),
+      );
+  });
+
+  it("ne met jamais un cours et sa version anglaise dans le même scénario", () => {
+    const soirs = [1, 2, 3, 4, 5].map((jour_iso) => ({
+      jour_iso,
+      debut: "18:45",
+      fin: "21:45",
+      niveau: "indisponible" as const,
+    }));
+    const faits = ["60105", "60401", "60600", "60602", "60619", "60701", "20712", "60110"];
+    const profil = profilTest({ cheminement: "THESIS", cours_reussis: faits.map((c) => `C_${c}`) });
+    const reponse = recommander(
+      catalogue,
+      [],
+      requeteTest(
+        { nombre_cours: { valeur: 2, imperatif: false }, plages_interdites: soirs },
+        { profil },
+      ),
+    );
+    if (reponse.statut !== "scenarios_disponibles") throw new Error(`Statut : ${reponse.statut}`);
+    for (const scenario of reponse.scenarios) {
+      const bases = scenario.cours.map((c) => c.code.replace(/A$/, ""));
+      expect(new Set(bases).size).toBe(bases.length);
+    }
+  });
+
   it("répond en moins de 2 s pour 6 cours", () => {
     const debut = performance.now();
     recommander(catalogue, [], requeteTest({ nombre_cours: { valeur: 6, imperatif: false } }));

@@ -71,6 +71,19 @@ describe("diagnostic : expliquer une absence d'horaire", () => {
     expect(regles?.est_decisif).toBe(false);
   });
 
+  it("liste tous les préalables manquants d'un même cours", () => {
+    const premier = regleTest({ cours: "10002", requis: "20712" });
+    const second = regleTest({
+      id: "00000000-0000-4000-8000-000000000003",
+      cours: "10002",
+      requis: "20004",
+    });
+    const reponse = executer({ cours_imposes: ["C_10002"] }, {}, [premier, second]);
+    const details = texte(decisifs(reponse));
+    expect(details).toContain("réussir 20712 Cours C_20712 avant");
+    expect(details).toContain("réussir 20004 Cours C_20004 avant");
+  });
+
   it("désigne une règle du programme comme cause décisive", () => {
     const prealable = regleTest({ cours: "10002", requis: "20712" });
     const reponse = executer(EXACTEMENT(5), {}, [prealable]);
