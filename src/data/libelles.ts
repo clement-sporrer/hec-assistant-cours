@@ -32,6 +32,8 @@ export const LIBELLE_CATEGORIE: Record<string, string> = {
   au_choix: "Cours au choix",
   activite_recherche: "Activité de recherche",
   preparation: "Cours de préparation",
+  option_bloc_1: "Cours à option, bloc 1",
+  option_bloc_2: "Cours à option, bloc 2",
 };
 
 export const libelleCategorie = (categorie: string) => LIBELLE_CATEGORIE[categorie] ?? categorie;
@@ -44,6 +46,8 @@ export const LIBELLE_CATEGORIE_COURT: Record<string, string> = {
   avance: "Avancé",
   au_choix: "Au choix",
   preparation: "Préparation exigée",
+  option_bloc_1: "Option bloc 1",
+  option_bloc_2: "Option bloc 2",
 };
 
 export const estCategorieObligatoire = (categorie: string) =>

@@ -12,6 +12,10 @@ export interface OptionsConstruites {
   nombreExclusPlages: number;
 }
 
+// Clés d'équivalence des cours que l'étudiant veut absolument : une variante linguistique suffit.
+export const clesImposees = (contexte: ContexteMoteur, preferences: Preferences) =>
+  new Set(preferences.cours_imposes.map(contexte.admissibilite.cleEquivalence));
+
 // Une option = un cours admissible dans un groupe précis de la session source,
 // dans une langue acceptée et hors de toute indisponibilité.
 export function construireOptions(
@@ -25,6 +29,7 @@ export function construireOptions(
     nombreExclusLangue: 0,
     nombreExclusPlages: 0,
   };
+  const imposees = clesImposees(contexte, preferences);
 
   for (const cours of admissibilite.admissibles) {
     const groupes = catalogue.groupes
@@ -47,13 +52,21 @@ export function construireOptions(
       resultat.nombreExclusPlages++;
       continue;
     }
+    const cle = admissibilite.cleEquivalence(cours.id);
     for (const { groupe, seances } of compatibles) {
       resultat.options.push({
         cours,
-        cle: admissibilite.cleEquivalence(cours.id),
+        cle,
         groupe: groupe.numero,
         seances: seances!,
-        evaluation: evaluerOption(cours, seances!, preferences, progression, session.saison),
+        evaluation: evaluerOption(
+          cours,
+          seances!,
+          preferences,
+          progression,
+          session.saison,
+          imposees.has(cle),
+        ),
       });
     }
   }

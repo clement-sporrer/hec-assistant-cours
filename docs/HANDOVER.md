@@ -17,6 +17,13 @@ Où en est le projet, ce qui reste à faire, et dans quel ordre. Le fonctionneme
 - **Stack nettoyée :** sans Lovable, sans kit shadcn, 9 dépendances de production, serveur Node autonome.
 - **Vérifié :** 47 tests, lint et typecheck propres, build OK, parcours testé en dev et sur le build de production.
 
+## Ajouts du 29 oct. 2026
+
+- **Programmes :** l'étudiant choisit M. Sc., D.E.S.S. ou microprogramme en intelligence d'affaires. Leurs blocs (relevés sur hec.ca le 29 oct.) sont dans `src/data/programmes.ts` ; `src/server/catalogue/vue-programme.ts` réduit le catalogue aux cours du programme. Le cours au choix du D.E.S.S. n'est pas planifié (avertissement affiché).
+- **Thèmes d'intérêt :** en plus des 3 domaines, 14 thèmes par cours dans `src/data/etiquettes.ts`, attribués par l'équipe à partir des titres. À faire valider par la direction.
+- **Cours à suivre absolument :** menu déroulant à l'étape « Vos envies » ; le moteur les place dans chaque scénario ou explique pourquoi c'est impossible.
+- **Sans relevé :** un interrupteur remplace l'import par la liste de cours à cocher.
+
 ## À faire
 
 ### 1. Vérifications en attente (rapides, sans code)

@@ -6,6 +6,26 @@ import { EtapeDossier } from "@/components/assistant/etapes/EtapeDossier";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
 import { ETAPES, Progression } from "@/components/assistant/etapes/Progression";
+import { etiquettesDuCode } from "@/data/etiquettes";
+import { coursDuProgramme, uneLigneParCours, varianteAnglaise } from "@/lib/cours-du-programme";
+
+const CATEGORIE_PREPARATION = "preparation";
+
+// Cours qu'on peut encore demander : du programme, pas déjà faits (ni leur variante), hors préparation.
+function coursProposables(referentiel: Referentiel, brouillon: Brouillon) {
+  const duProgramme = coursDuProgramme(
+    referentiel.cours,
+    brouillon.programme,
+    brouillon.cheminement,
+  );
+  const estFait = (id: string | undefined) => !!id && brouillon.cours_reussis.includes(id);
+  return uneLigneParCours(duProgramme).filter(
+    (c) =>
+      c.categorie !== CATEGORIE_PREPARATION &&
+      !estFait(c.id) &&
+      !estFait(varianteAnglaise(c, duProgramme)),
+  );
+}
 
 const DERNIERE = ETAPES.length - 1;
 
@@ -38,7 +58,23 @@ export function AssistantEtapes({
       cours_reussis: [...new Set([...precedent.cours_reussis, ...ids])],
     }));
   const manque = etape === 0 ? champsManquants(brouillon) : [];
-  const avancer = () => (etape === DERNIERE ? onSoumettre() : onEtape(etape + 1));
+  const proposables = coursProposables(referentiel, brouillon);
+  // Un thème sans cours dans le programme choisi n'est pas proposé.
+  const etiquettesDisponibles = referentiel.etiquettes.filter((e) =>
+    proposables.some((c) => etiquettesDuCode(c.code).some((x) => x.id === e.id)),
+  );
+  // Un cours imposé devenu fait ou hors programme (dossier modifié) est retiré avant la suite.
+  const retirerImposesCaducs = () =>
+    setPreferences({
+      cours_imposes: brouillon.preferences.cours_imposes.filter((id) =>
+        proposables.some((c) => c.id === id),
+      ),
+    });
+  const avancer = () => {
+    if (etape === 0) retirerImposesCaducs();
+    if (etape === DERNIERE) return onSoumettre();
+    onEtape(etape + 1);
+  };
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
@@ -65,6 +101,8 @@ export function AssistantEtapes({
         {etape === 2 && (
           <EtapeEnvies
             domainesDisponibles={referentiel.domaines}
+            etiquettesDisponibles={etiquettesDisponibles}
+            coursProposables={proposables}
             preferences={brouillon.preferences}
             setPreferences={setPreferences}
           />

@@ -1,6 +1,7 @@
 import { Pencil } from "lucide-react";
 import type { Requete } from "@/domain/recommandation";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
+import { LIBELLE_PROGRAMME } from "@/data/programmes";
 import { libelleSession } from "@/data/sessions";
 import { pluriel } from "@/lib/scenario-affichage";
 
@@ -15,7 +16,9 @@ export function BarreRecherche({
   const { preferences, profil } = requete;
   const morceaux = [
     libelleSession(requete.session_cible),
-    LIBELLE_CHEMINEMENT[profil.cheminement],
+    profil.cheminement
+      ? LIBELLE_CHEMINEMENT[profil.cheminement]
+      : LIBELLE_PROGRAMME[profil.programme],
     pluriel(preferences.nombre_cours.valeur, "cours", "cours"),
     pluriel(profil.cours_reussis.length, "cours fait", "cours faits"),
   ];

@@ -14,7 +14,7 @@ function Message({ etat }: { etat: EtatImport }) {
       <p role="status" className="flex items-center gap-2 text-sm text-accent-strong">
         <CheckCircle2 className="h-4 w-4" aria-hidden />
         {etat.nombreCours === 0
-          ? "Aucun cours du programme reconnu dans ce relevé. Cochez-les ci-dessous."
+          ? "Aucun cours du programme reconnu dans ce relevé. Cochez-les avec l’option ci-dessous."
           : `${etat.nombreCours} cours reconnus et cochés. Vérifiez la liste ci-dessous.`}
       </p>
     );

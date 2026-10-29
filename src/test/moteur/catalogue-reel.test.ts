@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";
 import { groupesSeChevauchent } from "@/server/moteur/horaires";
 import { recommander } from "@/server/moteur/recommander";
-import { requeteTest } from "@/test/moteur/fixture";
+import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
+import { profilTest, requeteTest } from "@/test/moteur/fixture";
 
 // S'exécute seulement si data/clean/catalogue.json a été généré localement (bun run catalogue).
 const chargement = chargerCatalogue();
@@ -22,6 +23,19 @@ describe.skipIf(!chargement.estDisponible)("moteur sur le catalogue réel", () =
       );
     }
   });
+
+  it.each(["dess", "microprogramme"] as const)(
+    "propose des scénarios du %s avec ses seuls cours",
+    (programme) => {
+      const profil = profilTest({ programme, cheminement: null });
+      const reponse = recommander(catalogue, [], requeteTest({}, { profil }));
+      expect(reponse.statut).toBe("scenarios_disponibles");
+      if (reponse.statut !== "scenarios_disponibles") return;
+      const vue = catalogueDuProgramme(catalogue, programme);
+      for (const c of reponse.scenarios.flatMap((s) => s.cours))
+        expect(vue.cours.map((v) => v.id)).toContain(c.id);
+    },
+  );
 
   it("répond en moins de 2 s pour 6 cours", () => {
     const debut = performance.now();

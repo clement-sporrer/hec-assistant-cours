@@ -134,6 +134,7 @@ export function catalogueTest(): Catalogue {
 }
 
 export const profilTest = (extra: Partial<Profil> = {}): Profil => ({
+  programme: "msc",
   cheminement: "PROJECT",
   saison_entree: null,
   est_preparation_exigee: false,

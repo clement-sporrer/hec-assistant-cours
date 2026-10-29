@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Cheminement, Langue, Saison } from "@/domain/catalogue";
 import { preferencesSchema, type Preferences } from "@/domain/preferences";
-import { profilSchema } from "@/domain/profil";
+import { profilSchema, type Programme } from "@/domain/profil";
 
 export const requeteSchema = z.object({
   session_cible: z.string().regex(/^[AHE]\d{4}$/),
@@ -70,7 +70,8 @@ export type Reponse =
   | {
       statut: "scenarios_disponibles";
       session: SessionResolue;
-      cheminement: Cheminement;
+      programme: Programme;
+      cheminement: Cheminement | null;
       scenarios: Scenario[];
       avertissements: string[];
       contexte: ContexteEtudiant;
@@ -78,7 +79,8 @@ export type Reponse =
   | {
       statut: "aucune_solution";
       session: SessionResolue;
-      cheminement: Cheminement;
+      programme: Programme;
+      cheminement: Cheminement | null;
       blocages: string[];
       ajustements: Ajustement[];
       contexte: ContexteEtudiant;
@@ -89,12 +91,20 @@ export interface CoursReferentiel {
   id: string;
   code: string;
   titre: string;
-  categorie: string;
+  // Catégorie du cours dans chaque programme où il figure ; absent = hors du programme.
+  categories: Partial<Record<Programme, string>>;
   cheminement: Cheminement | null;
+}
+
+export interface EtiquetteReferentiel {
+  id: string;
+  libelle: string;
 }
 
 export interface Referentiel {
   version_programme: string;
   domaines: string[];
+  // Thèmes portés par au moins un cours du catalogue.
+  etiquettes: EtiquetteReferentiel[];
   cours: CoursReferentiel[];
 }

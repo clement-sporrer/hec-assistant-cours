@@ -28,19 +28,25 @@ function estCompatible(option: Option, choisies: Option[], plafonds: Map<string,
 }
 
 // Énumère toutes les combinaisons de `taille` options sans conflit d'horaire, sans doublon d'équivalence, dans les plafonds de blocs,
-// puis ne garde que celles qui passent `estAcceptable` (contraintes portant sur le scénario entier).
+// qui contiennent toutes les `clesRequises`, puis ne garde que celles qui passent `estAcceptable` (contraintes sur le scénario entier).
 export function enumererCombinaisons(
   options: Option[],
   taille: number,
   plafonds: Map<string, number>,
   estAcceptable: (choisies: Option[]) => boolean = () => true,
+  clesRequises: ReadonlySet<string> = new Set(),
 ): Combinaison[] {
   const triees = [...options].sort((a, b) => b.evaluation.score - a.evaluation.score);
   const resultats: Combinaison[] = [];
   const choisies: Option[] = [];
 
+  // Élague tôt : sans place pour les cours requis manquants, inutile de continuer cette branche.
+  const manqueRequis = () =>
+    [...clesRequises].filter((cle) => !choisies.some((o) => o.cle === cle)).length;
+
   const explorer = (depart: number) => {
     if (resultats.length >= LIMITE_COMBINAISONS) return;
+    if (manqueRequis() > taille - choisies.length) return;
     if (choisies.length === taille) {
       if (!estAcceptable(choisies)) return;
       resultats.push({

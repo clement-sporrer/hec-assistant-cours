@@ -10,6 +10,9 @@ export const CATEGORIES_PLANIFIABLES = [
   "option_specialisation",
   "avance",
   "au_choix",
+  // Blocs à option du microprogramme (un cours chacun).
+  "option_bloc_1",
+  "option_bloc_2",
 ] as const;
 
 // Ce que l'étudiant appelle « cours obligatoires » quand il en fixe le nombre.

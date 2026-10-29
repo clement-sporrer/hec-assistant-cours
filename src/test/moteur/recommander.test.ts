@@ -105,7 +105,7 @@ describe("recommander : préférences de l'étudiant", () => {
 
   it("favorise un domaine d'intérêt et l'explique", () => {
     const marketing = scenarios(
-      executer({ interets: { domaines: ["Marketing"], imperatif: false } }),
+      executer({ interets: { domaines: ["Marketing"], etiquettes: [], imperatif: false } }),
     )
       .flatMap((s) => s.cours)
       .find((c) => c.id === "C_20001");
@@ -114,7 +114,7 @@ describe("recommander : préférences de l'étudiant", () => {
 
   it("impose un cours d'un domaine obligatoire dans chaque scénario", () => {
     const reponse = executer({
-      interets: { domaines: ["Sciences de la décision"], imperatif: true },
+      interets: { domaines: ["Sciences de la décision"], etiquettes: [], imperatif: true },
     });
     for (const scenario of scenarios(reponse))
       expect(scenario.cours.some((c) => c.domaine === "Sciences de la décision")).toBe(true);
@@ -123,7 +123,7 @@ describe("recommander : préférences de l'étudiant", () => {
   it("fait passer un intérêt devant les obligatoires quand la priorité est aux intérêts", () => {
     const preferences = {
       nombre_cours: { valeur: 2, imperatif: true },
-      interets: { domaines: ["Marketing"], imperatif: false },
+      interets: { domaines: ["Marketing"], etiquettes: [], imperatif: false },
     };
     expect(idsProposes(executer(preferences))).not.toContain("C_20001");
     const interets = scenarios(executer({ ...preferences, priorite: "interets" }))[0]!;

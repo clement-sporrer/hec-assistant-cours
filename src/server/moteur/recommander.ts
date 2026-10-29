@@ -9,6 +9,8 @@ import type {
 } from "@/domain/recommandation";
 import type { Regle } from "@/domain/regles";
 import { LIBELLE_LANGUE } from "@/data/libelles";
+import { AVERTISSEMENT_COURS_AU_CHOIX_DESS } from "@/data/programmes";
+import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 import {
   analyserAdmissibilite,
   CATEGORIES_OBLIGATOIRES,
@@ -16,7 +18,8 @@ import {
 } from "@/server/moteur/admissibilite";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { resoudreSession } from "@/server/moteur/horaires";
-import { construireOptions, type OptionsConstruites } from "@/server/moteur/options";
+import { aDesInterets, interetsSatisfaits } from "@/server/moteur/interets";
+import { clesImposees, construireOptions, type OptionsConstruites } from "@/server/moteur/options";
 import { construireProgression } from "@/server/moteur/progression";
 import {
   choisirScenariosDistincts,
@@ -54,15 +57,15 @@ function critereConcomitants(contexte: ContexteMoteur): Critere | null {
   };
 }
 
-// Contraintes sur le scénario entier : règles concomitantes, domaine obligatoire, nombre d'obligatoires choisi.
+// Contraintes sur le scénario entier : règles concomitantes, intérêt obligatoire, nombre d'obligatoires choisi.
 function critereScenario(contexte: ContexteMoteur, preferences: Preferences) {
   const criteres: Critere[] = [];
   const concomitants = critereConcomitants(contexte);
   if (concomitants) criteres.push(concomitants);
-  const { domaines, imperatif } = preferences.interets;
-  if (imperatif && domaines.length > 0)
+  const { interets } = preferences;
+  if (interets.imperatif && aDesInterets(interets))
     criteres.push((choisies) =>
-      choisies.some((o) => o.cours.domaine !== null && domaines.includes(o.cours.domaine)),
+      choisies.some((o) => interetsSatisfaits(o.cours, interets).length > 0),
     );
   const nombreObligatoires = preferences.nombre_obligatoires;
   if (nombreObligatoires !== null)
@@ -79,7 +82,8 @@ function critereScenario(contexte: ContexteMoteur, preferences: Preferences) {
 function calculer(contexte: ContexteMoteur, preferences: Preferences): Calcul {
   const construites = construireOptions(contexte, preferences);
   const demandee = preferences.nombre_cours.valeur;
-  const tailleMin = preferences.nombre_cours.imperatif ? demandee : 1;
+  const requises = clesImposees(contexte, preferences);
+  const tailleMin = preferences.nombre_cours.imperatif ? demandee : Math.max(1, requises.size);
   const estAcceptable = critereScenario(contexte, preferences);
   for (let taille = demandee; taille >= tailleMin; taille--) {
     const combinaisons = enumererCombinaisons(
@@ -87,6 +91,7 @@ function calculer(contexte: ContexteMoteur, preferences: Preferences): Calcul {
       taille,
       contexte.admissibilite.plafonds,
       estAcceptable,
+      requises,
     );
     if (combinaisons.length > 0) return { construites, combinaisons, taille };
   }
@@ -145,8 +150,9 @@ function decrireBlocages(
     blocages.push(
       "Certains cours doivent être suivis avec leur cours concomitant la même session.",
     );
-  if (preferences.interets.imperatif && preferences.interets.domaines.length > 0)
-    blocages.push("Chaque scénario doit contenir un cours de vos domaines obligatoires.");
+  if (preferences.interets.imperatif && aDesInterets(preferences.interets))
+    blocages.push("Chaque scénario doit contenir un cours de vos intérêts obligatoires.");
+  blocages.push(...blocagesImposes(calcul, contexte, preferences));
   if (preferences.nombre_obligatoires !== null)
     blocages.push(
       `Chaque scénario doit contenir exactement ${preferences.nombre_obligatoires} cours obligatoires.`,
@@ -155,6 +161,38 @@ function decrireBlocages(
     blocages.push(
       "Les cours compatibles se chevauchent ou dépassent les crédits restants de leur bloc.",
     );
+  return blocages;
+}
+
+// Pour chaque cours imposé qui ne peut entrer dans aucun scénario, la raison la plus précise connue.
+function blocagesImposes(
+  calcul: Calcul,
+  contexte: ContexteMoteur,
+  preferences: Preferences,
+): string[] {
+  const { catalogue, admissibilite, regles } = contexte;
+  const clesOffertes = new Set(calcul.construites.options.map((o) => o.cle));
+  const clesAdmissibles = new Set(
+    admissibilite.admissibles.map((c) => admissibilite.cleEquivalence(c.id)),
+  );
+  const blocages: string[] = [];
+  for (const id of new Set(preferences.cours_imposes)) {
+    const cours = catalogue.cours.find((c) => c.id === id);
+    const cle = admissibilite.cleEquivalence(id);
+    const nom = cours ? `${cours.code} ${cours.titre}` : id;
+    if (!cours) blocages.push(`${nom} ne fait pas partie de votre programme.`);
+    else if (admissibilite.clesReussies.has(cle)) blocages.push(`${nom} est déjà fait.`);
+    else if (regles.bloques.some((b) => b.code === cours.code))
+      blocages.push(`${nom} attend un préalable fixé par le programme.`);
+    else if (!clesAdmissibles.has(cle))
+      blocages.push(
+        `${nom} n'est pas ouvert à votre dossier (cheminement ou bloc de crédits déjà complet).`,
+      );
+    else if (!clesOffertes.has(cle))
+      blocages.push(
+        `${nom} n'a aucun groupe compatible à la session ${contexte.session.session_source.libelle} (horaire, langue ou indisponibilités).`,
+      );
+  }
   return blocages;
 }
 
@@ -180,8 +218,13 @@ function assouplissements(preferences: Preferences): Ajustement[] {
     });
   if (preferences.interets.imperatif)
     candidats.push({
-      libelle: "Rendre vos domaines souhaités plutôt qu'obligatoires",
+      libelle: "Rendre vos intérêts souhaités plutôt qu'obligatoires",
       preferences: { ...preferences, interets: { ...preferences.interets, imperatif: false } },
+    });
+  if (preferences.cours_imposes.length > 0)
+    candidats.push({
+      libelle: "Ne plus imposer de cours",
+      preferences: { ...preferences, cours_imposes: [] },
     });
   return candidats;
 }
@@ -193,8 +236,13 @@ const proposerAjustements = (contexte: ContexteMoteur, preferences: Preferences)
     (a) => calculer(contexte, a.preferences).combinaisons.length > 0,
   );
 
-function listerAvertissements(contexte: ContexteMoteur, regles: Regle[]): string[] {
+function listerAvertissements(
+  contexte: ContexteMoteur,
+  regles: Regle[],
+  requete: Requete,
+): string[] {
   const avertissements = [AVERTISSEMENT_GROUPES];
+  if (requete.profil.programme === "dess") avertissements.push(AVERTISSEMENT_COURS_AU_CHOIX_DESS);
   if (contexte.admissibilite.estHypotheseCreditsUtilisee)
     avertissements.push(AVERTISSEMENT_CREDITS);
   if (!regles.some((r) => r.est_active && r.type === "prealable"))
@@ -206,7 +254,12 @@ const contexteEtudiant = (contexte: ContexteMoteur): ContexteEtudiant => ({
   parcours_conseille: contexte.progression.parcoursConseille,
 });
 
-export function recommander(catalogue: Catalogue, regles: Regle[], requete: Requete): Reponse {
+export function recommander(
+  catalogueComplet: Catalogue,
+  regles: Regle[],
+  requete: Requete,
+): Reponse {
+  const catalogue = catalogueDuProgramme(catalogueComplet, requete.profil.programme);
   const session = resoudreSession(catalogue, requete.session_cible);
   if (!session)
     return {
@@ -231,6 +284,7 @@ export function recommander(catalogue: Catalogue, regles: Regle[], requete: Requ
     return {
       statut: "aucune_solution",
       session,
+      programme: profil.programme,
       cheminement: profil.cheminement,
       blocages: decrireBlocages(calcul, contexte, preferences),
       ajustements: proposerAjustements(contexte, preferences),
@@ -240,11 +294,12 @@ export function recommander(catalogue: Catalogue, regles: Regle[], requete: Requ
   return {
     statut: "scenarios_disponibles",
     session,
+    programme: profil.programme,
     cheminement: profil.cheminement,
     scenarios: choisirScenariosDistincts(calcul.combinaisons, NOMBRE_SCENARIOS).map((c, i) =>
       versScenario(c, i + 1),
     ),
-    avertissements: listerAvertissements(contexte, regles),
+    avertissements: listerAvertissements(contexte, regles, requete),
     contexte: contexteEtudiant(contexte),
   };
 }
