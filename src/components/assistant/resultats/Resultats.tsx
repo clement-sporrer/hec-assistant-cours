@@ -7,6 +7,7 @@ import { AucuneSolution } from "@/components/assistant/resultats/AucuneSolution"
 import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche";
 import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
 import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
+import { ListeBlocages } from "@/components/assistant/resultats/ListeBlocages";
 import { ListeCours } from "@/components/assistant/resultats/ListeCours";
 import { NoteFiabilite } from "@/components/assistant/resultats/NoteFiabilite";
 import { OngletsScenarios } from "@/components/assistant/resultats/OngletsScenarios";
@@ -55,11 +56,16 @@ export function Resultats({ requete, reponse, estOccupe, onAjuster, onModifier }
     <div className="space-y-6">
       <BarreRecherche requete={requete} onModifier={onModifier} />
       {scenario.cours.length < demandes && (
-        <p className="flex items-center gap-2 text-sm text-warning-foreground">
-          <AlertTriangle className="h-4 w-4" aria-hidden />
-          Votre horaire permet {pluriel(scenario.cours.length, "cours", "cours")} sur les {demandes}{" "}
-          demandés.
-        </p>
+        <details className="surface p-4 text-sm">
+          <summary className="flex cursor-pointer items-center gap-2 text-warning-foreground">
+            <AlertTriangle className="h-4 w-4" aria-hidden />
+            Votre horaire permet {pluriel(scenario.cours.length, "cours", "cours")} sur les{" "}
+            {demandes} demandés. Voir pourquoi
+          </summary>
+          <div className="mt-4">
+            <ListeBlocages blocages={reponse.limites} />
+          </div>
+        </details>
       )}
       <OngletsScenarios
         scenarios={reponse.scenarios}

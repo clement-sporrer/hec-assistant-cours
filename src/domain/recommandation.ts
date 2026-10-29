@@ -49,6 +49,15 @@ export interface Scenario {
   credits_total: number | null;
 }
 
+// Une contrainte qui empêche l'horaire demandé, avec les cours qu'elle retient.
+export interface Blocage {
+  cause: string;
+  // Une ligne par cours ou paire de cours en cause, avec ce qui les retient.
+  details: string[];
+  // Vrai quand lever cette seule contrainte suffit à obtenir l'horaire demandé.
+  est_decisif: boolean;
+}
+
 export interface Ajustement {
   libelle: string;
   preferences: Preferences;
@@ -73,6 +82,8 @@ export type Reponse =
       programme: Programme;
       cheminement: Cheminement | null;
       scenarios: Scenario[];
+      // Pourquoi les scénarios ont moins de cours que demandé ; vide quand le nombre est atteint.
+      limites: Blocage[];
       avertissements: string[];
       contexte: ContexteEtudiant;
     }
@@ -81,7 +92,8 @@ export type Reponse =
       session: SessionResolue;
       programme: Programme;
       cheminement: Cheminement | null;
-      blocages: string[];
+      // Contraintes décisives d'abord.
+      blocages: Blocage[];
       ajustements: Ajustement[];
       contexte: ContexteEtudiant;
     }

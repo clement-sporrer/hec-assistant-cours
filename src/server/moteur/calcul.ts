@@ -1,0 +1,71 @@
+import type { Preferences } from "@/domain/preferences";
+import { CATEGORIES_OBLIGATOIRES } from "@/server/moteur/admissibilite";
+import type { ContexteMoteur } from "@/server/moteur/contexte";
+import { aDesInterets, interetsSatisfaits } from "@/server/moteur/interets";
+import { clesImposees, construireOptions, type OptionsConstruites } from "@/server/moteur/options";
+import { enumererCombinaisons, type Combinaison, type Option } from "@/server/moteur/recherche";
+
+export interface Calcul {
+  construites: OptionsConstruites;
+  combinaisons: Combinaison[];
+  // Nombre de cours des combinaisons trouvées ; 0 quand aucune.
+  taille: number;
+}
+
+type Critere = (choisies: Option[]) => boolean;
+
+// Concomitant : un cours n'entre dans un scénario qu'avec ses cours requis la même session.
+function critereConcomitants(contexte: ContexteMoteur): Critere | null {
+  const { concomitants } = contexte.regles;
+  if (concomitants.size === 0) return null;
+  return (choisies) => {
+    const cles = new Set(choisies.map((o) => o.cle));
+    return choisies.every((o) =>
+      (concomitants.get(o.cle) ?? []).every((requis) => cles.has(requis)),
+    );
+  };
+}
+
+// Contraintes sur le scénario entier : règles concomitantes, intérêt obligatoire, nombre d'obligatoires choisi.
+function critereScenario(contexte: ContexteMoteur, preferences: Preferences) {
+  const criteres: Critere[] = [];
+  const concomitants = critereConcomitants(contexte);
+  if (concomitants) criteres.push(concomitants);
+  const { interets } = preferences;
+  if (interets.imperatif && aDesInterets(interets))
+    criteres.push((choisies) =>
+      choisies.some((o) => interetsSatisfaits(o.cours, interets).length > 0),
+    );
+  const nombreObligatoires = preferences.nombre_obligatoires;
+  if (nombreObligatoires !== null)
+    criteres.push(
+      (choisies) =>
+        choisies.filter((o) => CATEGORIES_OBLIGATOIRES.includes(o.cours.categorie)).length ===
+        nombreObligatoires,
+    );
+  if (criteres.length === 0) return undefined;
+  return (choisies: Option[]) => criteres.every((critere) => critere(choisies));
+}
+
+// Cherche la taille demandée ; si elle n'est pas obligatoire, descend jusqu'à trouver au moins un scénario.
+export function calculer(contexte: ContexteMoteur, preferences: Preferences): Calcul {
+  const construites = construireOptions(contexte, preferences);
+  const demandee = preferences.nombre_cours.valeur;
+  const requises = clesImposees(contexte, preferences);
+  const tailleMin = preferences.nombre_cours.imperatif ? demandee : Math.max(1, requises.size);
+  const estAcceptable = critereScenario(contexte, preferences);
+  for (let taille = demandee; taille >= tailleMin; taille--) {
+    const combinaisons = enumererCombinaisons(
+      construites.options,
+      taille,
+      contexte.admissibilite.plafonds,
+      estAcceptable,
+      requises,
+    );
+    if (combinaisons.length > 0) return { construites, combinaisons, taille };
+  }
+  return { construites, combinaisons: [], taille: 0 };
+}
+
+export const aUneSolution = (contexte: ContexteMoteur, preferences: Preferences) =>
+  calculer(contexte, preferences).combinaisons.length > 0;

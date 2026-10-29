@@ -78,7 +78,7 @@ Chaque règle peut viser tous les étudiants ou seulement ceux dont l'admission 
    | Domaine d'intérêt | +25, ou +100 si la priorité est « explorer mes intérêts » | L'étudiant choisit entre avancer ses obligatoires et explorer |
    | Créneau à éviter | −30 si un groupe tombe sur une case « à éviter » (signalé sous le cours) | Préférence : évitée si une autre option existe, jamais bloquante |
 
-6. **Recherche.** Toutes les combinaisons du nombre de cours demandé, sans chevauchement, sans les deux variantes d'un même cours, dans les plafonds de blocs. Les 3 meilleures dont les ensembles de cours diffèrent deviennent les scénarios. S'il n'y en a aucune, le moteur dit ce qui bloque et ne propose que les assouplissements qui donnent un résultat. Il n'assouplit jamais une indisponibilité ni une règle de la direction.
+6. **Recherche.** Toutes les combinaisons du nombre de cours demandé, sans chevauchement, sans les deux variantes d'un même cours, dans les plafonds de blocs. Les 3 meilleures dont les ensembles de cours diffèrent deviennent les scénarios. S'il n'y en a aucune, le moteur lève chaque contrainte de l'étudiant une à une et recalcule : celles dont le retrait suffit sont présentées comme « ce qui bloque », avec les cours en cause (conflit d'horaire, indisponibilité, langue, préalable manquant), les autres comme « ce qui réduit aussi le choix ». Il ne propose ensuite que les assouplissements qui donnent un résultat. Même explication quand un horaire a moins de cours que demandé. Il n'assouplit jamais une indisponibilité ni une règle de la direction.
 
 La recommandation des professeurs (parcours type) s'affiche à côté des scénarios, avec les cours déjà faits cochés. Elle guide l'étudiant sans modifier le choix.
 

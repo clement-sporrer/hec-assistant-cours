@@ -66,7 +66,9 @@ describe("recommander : cours à suivre absolument", () => {
     );
     expect(reponse.statut).toBe("aucune_solution");
     if (reponse.statut !== "aucune_solution") return;
-    expect(reponse.blocages.join(" ")).toContain("20004 Cours C_20004 est déjà fait");
+    expect(reponse.blocages.flatMap((b) => b.details).join(" ")).toContain(
+      "20004 Cours C_20004 est déjà fait",
+    );
     expect(reponse.ajustements.map((a) => a.libelle)).toContain("Ne plus imposer de cours");
   });
 

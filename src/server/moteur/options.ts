@@ -1,3 +1,4 @@
+import type { Cours } from "@/domain/catalogue";
 import type { Preferences } from "@/domain/preferences";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { evaluerOption, touchePlage } from "@/server/moteur/evaluation";
@@ -6,10 +7,10 @@ import type { Option } from "@/server/moteur/recherche";
 
 export interface OptionsConstruites {
   options: Option[];
-  // Comptes servant à expliquer une absence de solution.
-  nombreSansHoraire: number;
-  nombreExclusLangue: number;
-  nombreExclusPlages: number;
+  // Cours écartés avant la recherche, gardés pour expliquer un blocage.
+  sansHoraire: Cours[];
+  exclusLangue: Cours[];
+  exclusPlages: Cours[];
 }
 
 // Clés d'équivalence des cours que l'étudiant veut absolument : une variante linguistique suffit.
@@ -25,9 +26,9 @@ export function construireOptions(
   const { catalogue, admissibilite, session, progression } = contexte;
   const resultat: OptionsConstruites = {
     options: [],
-    nombreSansHoraire: 0,
-    nombreExclusLangue: 0,
-    nombreExclusPlages: 0,
+    sansHoraire: [],
+    exclusLangue: [],
+    exclusPlages: [],
   };
   const imposees = clesImposees(contexte, preferences);
 
@@ -37,11 +38,11 @@ export function construireOptions(
       .map((g) => ({ groupe: g, seances: seancesCompletes(g) }))
       .filter((g) => g.seances !== null);
     if (groupes.length === 0) {
-      resultat.nombreSansHoraire++;
+      resultat.sansHoraire.push(cours);
       continue;
     }
     if (cours.langue && !preferences.langues.includes(cours.langue)) {
-      resultat.nombreExclusLangue++;
+      resultat.exclusLangue.push(cours);
       continue;
     }
     const indisponibles = preferences.plages_interdites.filter((p) => p.niveau === "indisponible");
@@ -49,7 +50,7 @@ export function construireOptions(
       ({ seances }) => !indisponibles.some((p) => touchePlage(seances!, p)),
     );
     if (compatibles.length === 0) {
-      resultat.nombreExclusPlages++;
+      resultat.exclusPlages.push(cours);
       continue;
     }
     const cle = admissibilite.cleEquivalence(cours.id);
