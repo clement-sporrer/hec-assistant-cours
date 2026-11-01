@@ -1,0 +1,41 @@
+import type { Compte, StatistiquesRecherches, TraceRecherche } from "@/domain/statistiques";
+import { LIBELLE_PROGRAMME } from "@/data/programmes";
+import { libelleSession } from "@/data/sessions";
+
+// Lignes gardées par classement : la direction lit les premiers, pas une liste de 40 cours.
+export const LIGNES_PAR_CLASSEMENT = 10;
+
+function classer(valeurs: string[], limite = LIGNES_PAR_CLASSEMENT): Compte[] {
+  const comptes = new Map<string, number>();
+  for (const v of valeurs) comptes.set(v, (comptes.get(v) ?? 0) + 1);
+  return [...comptes]
+    .map(([libelle, nombre]) => ({ libelle, nombre }))
+    .sort((a, b) => b.nombre - a.nombre || a.libelle.localeCompare(b.libelle))
+    .slice(0, limite);
+}
+
+// Statistiques du tableau de bord à partir des traces de la période.
+// titres : code -> titre du cours, pour que la direction lise « 60105 Analyse… » plutôt qu'un code seul.
+export function agregerTraces(
+  traces: TraceRecherche[],
+  jours: number,
+  titres: Map<string, string> = new Map(),
+): StatistiquesRecherches {
+  const nommer = (code: string) => (titres.has(code) ? `${code} ${titres.get(code)}` : code);
+  return {
+    jours,
+    total: traces.length,
+    sans_solution: traces.filter((t) => t.statut === "aucune_solution").length,
+    incompletes: traces.filter(
+      (t) =>
+        t.statut === "scenarios_disponibles" && t.nombre_cours_obtenus < t.nombre_cours_demandes,
+    ).length,
+    par_programme: classer(traces.map((t) => LIBELLE_PROGRAMME[t.programme])),
+    par_session: classer(traces.map((t) => libelleSession(t.session_cible))),
+    cours_proposes: classer(traces.flatMap((t) => t.cours_proposes.map(nommer))),
+    cours_retenus_par_regles: classer(
+      traces.flatMap((t) => t.cours_retenus_par_regles.map(nommer)),
+    ),
+    causes_decisives: classer(traces.flatMap((t) => t.causes_decisives)),
+  };
+}

@@ -266,6 +266,42 @@ describe("recommander : règles du programme", () => {
     expect(idsProposes(exigee)).not.toContain("C_60701");
   });
 
+  it("ouvre le cours quand l'une des alternatives du préalable est réussie", () => {
+    const ouAutre = { ...prealable, alternatives: ["20004"] };
+    const sansAucun = profilTest({ cours_reussis: ["C_10001"] });
+    expect(idsProposes(executer({}, { profil: sansAucun }, [ouAutre]))).not.toContain("C_60701");
+    const avecAlternative = profilTest({ cours_reussis: ["C_20004", "C_10001"] });
+    expect(idsProposes(executer({}, { profil: avecAlternative }, [ouAutre]))).toContain("C_60701");
+  });
+
+  it("nomme toutes les alternatives quand le préalable manque", () => {
+    const ouAutre = { ...prealable, alternatives: ["20004"] };
+    const reponse = executer(
+      { cours_imposes: ["C_60701"], nombre_cours: { valeur: 2, imperatif: false } },
+      { profil: profilTest({ cours_reussis: ["C_10001"] }) },
+      [ouAutre],
+    );
+    if (reponse.statut !== "aucune_solution") throw new Error(`Statut : ${reponse.statut}`);
+    const details = reponse.blocages.flatMap((b) => b.details).join(" ");
+    expect(details).toMatch(/20712 .* ou 20004/);
+  });
+
+  it("accepte un cours concomitant avec l'une de ses alternatives la même session", () => {
+    const concomitant = regleTest({
+      type: "concomitant",
+      cours: "20001",
+      requis: "20002",
+      alternatives: ["20004"],
+    });
+    const reponse = executer({ nombre_cours: { valeur: 4, imperatif: false } }, {}, [concomitant]);
+    for (const scenario of scenarios(reponse)) {
+      const ids = scenario.cours.map((c) => c.id);
+      if (ids.includes("C_20001"))
+        expect(ids.some((id) => id === "C_20002" || id === "C_20004")).toBe(true);
+    }
+    expect(idsProposes(reponse)).toContain("C_20001");
+  });
+
   it("n'accepte un cours concomitant qu'avec son cours requis la même session", () => {
     const concomitant = regleTest({ type: "concomitant", cours: "20001", requis: "20002" });
     const reponse = executer({ nombre_cours: { valeur: 4, imperatif: false } }, {}, [concomitant]);

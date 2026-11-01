@@ -62,3 +62,6 @@ export const LIBELLE_CONDITION_REGLE: Record<ConditionRegle, string> = {
   toujours: "Tous les étudiants",
   preparation_exigee: "Seulement si 20712 est exigé à l'admission",
 };
+
+export const CREDITS_PRESUMES_AFFICHES =
+  "Crédits par cours absents de la base : 3 crédits supposés. Mémoire et projet supervisé ne sont pas comptés.";

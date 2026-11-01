@@ -8,6 +8,7 @@ Source : la fiche de chaque cours sur hec.ca (format `https://www.hec.ca/cours/<
 | --- | --- | --- |
 | 60629 Apprentissage automatique I | 60600 et 60602 (deux règles) | https://www.hec.ca/cours/math-60629-apprentissage-automatique-i-analyse-des-megadonnees-et-prise-de-decision |
 | 60656 Réalisation de projets en analyse de données | 60105 | https://www.hec.ca/cours/math-60656-realisation-de-projets-en-analyse-de-donnees |
+| 60105 Analyse des bases de données en marketing | 60600, 60602 ou 60619 (une règle avec alternatives, ajoutée le 29 oct. 2026) | Fiche MARK 60105 sur hec.ca |
 
 La fiche de 60629 précise que ces préalables valent pour les spécialisations autres que Science des données et analytique d'affaires : ils s'appliquent donc en intelligence d'affaires.
 
@@ -15,7 +16,6 @@ La fiche de 60629 précise que ces préalables valent pour les spécialisations 
 
 | Cours | Préalable officiel | Pourquoi il n'est pas saisi |
 | --- | --- | --- |
-| 60105 Analyse des bases de données en marketing | 60600 ou 60602 ou 60619 | Les règles ne savent pas exprimer « l'un de ces cours ». Saisir un seul requis serait plus strict que la fiche. Demande d'étendre le modèle de règles (groupes de requis) |
 | 70630 IA responsable | 60600, 60603, 60629 | 60603 est hors du catalogue, et la liste ne dit pas s'il faut tous les cours ou l'un d'eux. La fiche classe le cours au doctorat |
 | 20712 Créer et exploiter des bases de données | 10701 (baccalauréat) | Cours hors du catalogue de la M. Sc. ; 20712 est un cours de préparation exigé à l'admission |
 

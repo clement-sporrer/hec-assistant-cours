@@ -230,8 +230,11 @@ export function pisteRegles(etat: Etat): Piste | null {
     return cours ? nomCours(cours) : cle;
   };
   const prealables = bloques.map((b) => `${nomCours(b)} : ${b.raisons.join(" ; ")}`);
-  const concomitants = [...regles.concomitants].flatMap(([cle, requis]) =>
-    requis.map((r) => `${nomDeCle(cle)} doit être suivi avec ${nomDeCle(r)} la même session`),
+  const concomitants = [...regles.concomitants].flatMap(([cle, exigences]) =>
+    exigences.map(
+      (exigence) =>
+        `${nomDeCle(cle)} doit être suivi avec ${exigence.map(nomDeCle).join(" ou ")} la même session`,
+    ),
   );
   return {
     cause: "Des règles fixées par la direction du programme retiennent ces cours.",

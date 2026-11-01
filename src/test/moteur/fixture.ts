@@ -159,6 +159,7 @@ export const regleTest = (extra: Partial<Regle> = {}): Regle => ({
   type: "prealable",
   cours: "60701",
   requis: "20712",
+  alternatives: [],
   condition: "toujours",
   note: null,
   est_active: true,

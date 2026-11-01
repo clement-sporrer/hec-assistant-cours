@@ -14,14 +14,14 @@ export interface Calcul {
 
 type Critere = (choisies: Option[]) => boolean;
 
-// Concomitant : un cours n'entre dans un scénario qu'avec ses cours requis la même session.
+// Concomitant : un cours n'entre dans un scénario qu'avec, pour chaque exigence, l'un de ses cours requis la même session.
 function critereConcomitants(contexte: ContexteMoteur): Critere | null {
   const { concomitants } = contexte.regles;
   if (concomitants.size === 0) return null;
   return (choisies) => {
     const cles = new Set(choisies.map((o) => o.cle));
     return choisies.every((o) =>
-      (concomitants.get(o.cle) ?? []).every((requis) => cles.has(requis)),
+      (concomitants.get(o.cle) ?? []).every((exigence) => exigence.some((c) => cles.has(c))),
     );
   };
 }

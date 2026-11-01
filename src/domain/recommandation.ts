@@ -47,6 +47,18 @@ export interface Scenario {
   cours: CoursPropose[];
   // null si au moins un cours a des crédits inconnus dans la BD.
   credits_total: number | null;
+  // Crédits que ce scénario ajoute à chaque bloc (clé : id du bloc de ContexteEtudiant.blocs).
+  credits_par_bloc: Record<string, number>;
+}
+
+// Un bloc de crédits du programme et ce que l'étudiant y a déjà fait.
+export interface BlocProgression {
+  id: string;
+  nom: string;
+  credits_min: number;
+  // null quand le programme ne publie pas de maximum.
+  credits_max: number | null;
+  credits_faits: number;
 }
 
 // Une contrainte qui empêche l'horaire demandé, avec les cours qu'elle retient.
@@ -73,6 +85,9 @@ export interface EtapeParcours {
 // Ce que l'étudiant doit savoir en plus des scénarios.
 export interface ContexteEtudiant {
   parcours_conseille: EtapeParcours[] | null;
+  blocs: BlocProgression[];
+  // Vrai quand des crédits inconnus de la BD sont supposés dans le bilan des blocs.
+  est_credits_presumes: boolean;
 }
 
 export type Reponse =

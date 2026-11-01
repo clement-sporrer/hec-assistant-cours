@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import type { CoursReferentiel } from "@/domain/recommandation";
 import {
+  ALTERNATIVES_MAX,
   CONDITIONS_REGLE,
   TYPES_REGLE,
   regleSaisieSchema,
@@ -13,6 +14,7 @@ const SAISIE_VIDE: RegleSaisie = {
   type: "prealable",
   cours: "",
   requis: "",
+  alternatives: [],
   condition: "toujours",
   note: null,
 };
@@ -40,6 +42,60 @@ function ChoixCours({
         ))}
       </select>
     </label>
+  );
+}
+
+// « ou l'un de ces cours » : chaque cours ajouté satisfait la règle à la place du requis.
+function ChoixAlternatives({
+  cours,
+  exclus,
+  valeur,
+  onChange,
+}: {
+  cours: CoursReferentiel[];
+  exclus: string[];
+  valeur: string[];
+  onChange: (codes: string[]) => void;
+}) {
+  const proposables = cours.filter((c) => !exclus.includes(c.code) && !valeur.includes(c.code));
+  return (
+    <div className="text-sm md:col-span-2">
+      <label>
+        ou l'un de ces cours (facultatif)
+        <select
+          className="field mt-1"
+          value=""
+          disabled={valeur.length >= ALTERNATIVES_MAX}
+          onChange={(e) => e.target.value && onChange([...valeur, e.target.value])}
+        >
+          <option value="">
+            {valeur.length >= ALTERNATIVES_MAX
+              ? `${ALTERNATIVES_MAX} cours au plus`
+              : "Ajouter un cours qui remplace le requis"}
+          </option>
+          {proposables.map((c) => (
+            <option key={c.code} value={c.code}>
+              {c.code} {c.titre}
+            </option>
+          ))}
+        </select>
+      </label>
+      {valeur.length > 0 && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {valeur.map((code) => (
+            <button
+              key={code}
+              type="button"
+              aria-label={`Retirer ${code}`}
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono hover:bg-muted"
+              onClick={() => onChange(valeur.filter((c) => c !== code))}
+            >
+              {code} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -82,7 +138,15 @@ export function FormulaireRegle({
         label="exige le cours"
         cours={cours}
         valeur={saisie.requis}
-        onChange={(c) => set({ requis: c })}
+        onChange={(c) =>
+          set({ requis: c, alternatives: saisie.alternatives.filter((a) => a !== c) })
+        }
+      />
+      <ChoixAlternatives
+        cours={cours}
+        exclus={[saisie.cours, saisie.requis]}
+        valeur={saisie.alternatives}
+        onChange={(alternatives) => set({ alternatives })}
       />
       <label className="text-sm">
         Type

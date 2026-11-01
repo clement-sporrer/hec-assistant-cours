@@ -12,6 +12,7 @@ import { LIBELLE_LANGUE } from "@/data/libelles";
 import { AVERTISSEMENT_COURS_AU_CHOIX_DESS } from "@/data/programmes";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 import { analyserAdmissibilite, CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
+import { construireBilanBlocs, type BilanBlocs } from "@/server/moteur/bilan-blocs";
 import { aUneSolution, calculer } from "@/server/moteur/calcul";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { resoudreSession } from "@/server/moteur/horaires";
@@ -29,7 +30,7 @@ const AVERTISSEMENT_CREDITS = `Crédits par cours absents de la base : ${CREDITS
 const AVERTISSEMENT_PREALABLES =
   "Aucun préalable n'est encore saisi par la direction du programme : vérifiez les préalables de chaque cours dans HEC en ligne.";
 
-function versScenario(combinaison: Combinaison, rang: number): Scenario {
+function versScenario(combinaison: Combinaison, rang: number, bilan: BilanBlocs): Scenario {
   const cours = combinaison.options.map((o) => ({
     id: o.cours.id,
     code: o.cours.code,
@@ -49,6 +50,7 @@ function versScenario(combinaison: Combinaison, rang: number): Scenario {
     score: combinaison.score,
     cours,
     credits_total: credits.every((c) => c !== null) ? credits.reduce((s, c) => s + c!, 0) : null,
+    credits_par_bloc: bilan.creditsPrevus(combinaison.options.map((o) => o.cours)),
   };
 }
 
@@ -122,24 +124,43 @@ function expliquerLimites(
   return diagnostiquer({ contexte, contexteSansRegles, preferences: exacte, calcul });
 }
 
-const contexteEtudiant = (contexte: ContexteMoteur): ContexteEtudiant => ({
+const contexteEtudiant = (
+  contexte: ContexteMoteur,
+  bilan: BilanBlocs,
+  combinaisons: Combinaison[],
+): ContexteEtudiant => ({
   parcours_conseille: contexte.progression.parcoursConseille,
+  blocs: bilan.blocs,
+  est_credits_presumes: bilan.estPresume(
+    combinaisons.flatMap((c) => c.options.map((o) => o.cours)),
+  ),
 });
 
-export function recommander(
+export interface RecommandationTracee {
+  reponse: Reponse;
+  // Codes des cours que les règles de la direction retirent pour ce dossier : alimente les statistiques anonymes.
+  coursRetenusParRegles: string[];
+}
+
+export const recommander = (catalogue: Catalogue, regles: Regle[], requete: Requete): Reponse =>
+  recommanderAvecTrace(catalogue, regles, requete).reponse;
+
+export function recommanderAvecTrace(
   catalogueComplet: Catalogue,
   regles: Regle[],
   requete: Requete,
-): Reponse {
+): RecommandationTracee {
+  const sansTrace = (reponse: Reponse) => ({ reponse, coursRetenusParRegles: [] });
   const inconnu = interetInconnu(catalogueComplet, requete.preferences.interets);
-  if (inconnu) return { statut: "erreur", message: `Intérêt inconnu du catalogue : ${inconnu}.` };
+  if (inconnu)
+    return sansTrace({ statut: "erreur", message: `Intérêt inconnu du catalogue : ${inconnu}.` });
   const catalogue = catalogueDuProgramme(catalogueComplet, requete.profil.programme);
   const session = resoudreSession(catalogue, requete.session_cible);
   if (!session)
-    return {
+    return sansTrace({
       statut: "erreur",
       message: "Aucun horaire publié pour cette saison dans la base de cours.",
-    };
+    });
 
   const { profil, preferences } = requete;
   const admissibiliteCatalogue = analyserAdmissibilite(catalogue, profil);
@@ -159,28 +180,32 @@ export function recommander(
     regles: { bloques: [], concomitants: new Map() },
   };
   const calcul = calculer(contexte, preferences);
+  const bilan = construireBilanBlocs(catalogue, profil);
+  const tracer = (reponse: Reponse) => ({
+    reponse,
+    coursRetenusParRegles: application.bloques.map((b) => b.code),
+  });
 
   if (calcul.combinaisons.length === 0) {
-    return {
+    return tracer({
       statut: "aucune_solution",
       session,
       programme: profil.programme,
       cheminement: profil.cheminement,
       blocages: diagnostiquer({ contexte, contexteSansRegles, preferences, calcul }),
       ajustements: proposerAjustements(contexte, preferences),
-      contexte: contexteEtudiant(contexte),
-    };
+      contexte: contexteEtudiant(contexte, bilan, []),
+    });
   }
-  return {
+  const retenues = choisirScenariosDistincts(calcul.combinaisons, NOMBRE_SCENARIOS);
+  return tracer({
     statut: "scenarios_disponibles",
     session,
     programme: profil.programme,
     cheminement: profil.cheminement,
-    scenarios: choisirScenariosDistincts(calcul.combinaisons, NOMBRE_SCENARIOS).map((c, i) =>
-      versScenario(c, i + 1),
-    ),
+    scenarios: retenues.map((c, i) => versScenario(c, i + 1, bilan)),
     limites: expliquerLimites(contexte, contexteSansRegles, preferences, calcul.taille),
     avertissements: listerAvertissements(contexte, regles, requete),
-    contexte: contexteEtudiant(contexte),
-  };
+    contexte: contexteEtudiant(contexte, bilan, retenues),
+  });
 }

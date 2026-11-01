@@ -22,6 +22,7 @@ const scenario = (liste: CoursPropose[]): Scenario => ({
   score: 0,
   cours: liste,
   credits_total: null,
+  credits_par_bloc: {},
 });
 
 const session = (estSimule: boolean): SessionResolue => ({

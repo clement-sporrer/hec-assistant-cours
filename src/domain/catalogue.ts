@@ -36,7 +36,7 @@ const coursSchema = z.object({
   note: z.string().nullable(),
 });
 
-const groupeSchema = z.object({
+export const groupeSchema = z.object({
   id: z.string(),
   cours_id: z.string(),
   session_id: z.string(),

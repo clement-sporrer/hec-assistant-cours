@@ -11,6 +11,7 @@ import { ExportScenario } from "@/components/assistant/resultats/ExportScenario"
 import { ListeBlocages } from "@/components/assistant/resultats/ListeBlocages";
 import { ListeCours, type ActionsCours } from "@/components/assistant/resultats/ListeCours";
 import { NoteFiabilite } from "@/components/assistant/resultats/NoteFiabilite";
+import { ProgressionBlocs } from "@/components/assistant/resultats/ProgressionBlocs";
 import { OngletsScenarios } from "@/components/assistant/resultats/OngletsScenarios";
 import { RecommandationProgramme } from "@/components/assistant/resultats/RecommandationProgramme";
 import { ReglagesRapides } from "@/components/assistant/resultats/ReglagesRapides";
@@ -68,12 +69,23 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
   if (reponse.statut === "erreur")
     return <BanniereEchec echec={{ titre: "Calcul impossible", detail: reponse.message }} />;
 
-  const etapesRecommandees = reponse.contexte.parcours_conseille;
-  const encart = <RecommandationProgramme etapes={etapesRecommandees} />;
-  // La colonne de droite n'existe que s'il y a une recommandation à y mettre.
-  const grille = etapesRecommandees
-    ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]"
-    : "grid items-start gap-6";
+  const { parcours_conseille, blocs, est_credits_presumes } = reponse.contexte;
+  // La colonne de droite n'existe que s'il y a une progression ou une recommandation à y mettre.
+  const grille =
+    parcours_conseille || blocs.length > 0
+      ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]"
+      : "grid items-start gap-6";
+  const encart = (prevus?: Record<string, number>, lettre?: string) => (
+    <div className="space-y-6">
+      <ProgressionBlocs
+        blocs={blocs}
+        prevus={prevus}
+        lettre={lettre}
+        estCreditsPresumes={est_credits_presumes}
+      />
+      <RecommandationProgramme etapes={parcours_conseille} />
+    </div>
+  );
   if (reponse.statut === "aucune_solution")
     return (
       <div className="space-y-6 transition-opacity aria-busy:opacity-60" aria-busy={estOccupe}>
@@ -87,12 +99,14 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
             onAjuster={onAjuster}
             onModifier={onModifier}
           />
-          {encart}
+          {encart()}
         </div>
       </div>
     );
 
-  const scenario = reponse.scenarios[Math.min(selection, reponse.scenarios.length - 1)]!;
+  const indice = Math.min(selection, reponse.scenarios.length - 1);
+  const scenario = reponse.scenarios[indice]!;
+  const lettre = LETTRES[indice] ?? String(indice + 1);
   const demandes = requete.preferences.nombre_cours.valeur;
   return (
     <div className="space-y-6 transition-opacity aria-busy:opacity-60" aria-busy={estOccupe}>
@@ -128,13 +142,9 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
             cours={scenario.cours}
             actions={actionsCours(requete.preferences, estOccupe, onChanger)}
           />
-          <ExportScenario
-            scenario={scenario}
-            lettre={LETTRES[selection] ?? String(selection + 1)}
-            session={reponse.session}
-          />
+          <ExportScenario scenario={scenario} lettre={lettre} session={reponse.session} />
         </section>
-        {encart}
+        {encart(scenario.credits_par_bloc, lettre)}
       </div>
       <NoteFiabilite session={reponse.session} avertissements={reponse.avertissements} />
     </div>

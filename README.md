@@ -2,7 +2,7 @@
 
 Deux interfaces sur un même moteur déterministe :
 - **Étudiant** (`/`) : session visée, cheminement, cours déjà faits, indisponibilités, langues, intérêts. Le moteur renvoie jusqu'à 3 scénarios sans conflit d'horaire, chaque cours avec la raison de son choix.
-- **Direction de programme** (`/direction`) : préalables et concomitants entre cours, modifiables en direct, appliqués immédiatement aux recherches des étudiants.
+- **Direction de programme** (`/direction`) : trois sections. Règles (préalables et concomitants, dont « l'un de ces cours »), tableau de bord des recherches anonymes, import des horaires d'une nouvelle session depuis l'export CSV de HEC. Tout s'applique immédiatement aux recherches des étudiants.
 
 ## Démarrer
 
@@ -34,7 +34,9 @@ Sans les variables Supabase, les règles sont écrites dans `data/regles/` en lo
 | Couche | Qui la modifie | Où | Contenu |
 | --- | --- | --- | --- |
 | Catalogue académique | Registraire, via le classeur | `data/clean/BD_cours_MSc_IA.xlsx` | Cours, horaires, blocs de crédits, parcours types |
+| Horaires importés | Direction, via `/direction` (CSV HEC) | Table Supabase `horaires_importes`, mémoire en local | Groupes d'une session, qui remplacent ceux du catalogue pour cette session |
 | Règles du programme | Direction, via `/direction` | Supabase en production, `data/regles/regles-programme.json` en local | Préalables, concomitants, actifs ou non |
+| Traces anonymes | Écrites par le serveur à chaque recherche | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
 | Profil et préférences | Étudiant, via `/` | Rien n'est stocké | Cheminement, cours faits, contraintes, intérêts |
 
 Le catalogue décrit ce qui existe. Les règles disent ce que le programme impose en plus, et changent sans toucher au catalogue. L'étudiant ne voit les règles qu'à travers leur effet : un cours « pas encore accessible », avec la raison.
@@ -59,6 +61,7 @@ L'export brut (33 onglets) reste l'archive. Le nettoyage garde la version 2025-2
 | Type | Effet sur l'étudiant |
 | --- | --- |
 | Préalable | Le cours n'est pas proposé tant que le cours requis n'est pas réussi. Il apparaît dans « Pas encore accessibles » avec la raison. |
+| Alternatives | Une règle peut nommer jusqu'à 4 autres cours qui remplacent le requis (« 60600, 60602 ou 60619 »). Deux règles sur un même cours s'additionnent. |
 | Concomitant | Le cours n'est proposé que si le cours requis est déjà réussi ou dans le même scénario. |
 
 Chaque règle peut viser tous les étudiants ou seulement ceux dont l'admission exige le cours 20712. Elle vaut aussi pour la variante linguistique du cours. Une règle désactivée reste listée sans s'appliquer. Les règles sont relues à chaque recherche : une modification s'applique à la suivante.
@@ -90,7 +93,7 @@ Pourquoi si peu de critères dans le score : tout ce qui est une exigence (indis
 2. **Votre semaine** : nombre de cours (et combien d'obligatoires), puis une grille lundi-vendredi sur les 4 créneaux HEC. Un clic = à éviter, deux clics = indisponible.
 3. **Vos envies** : domaines, priorité, langues.
 
-Résultats : 3 onglets A, B, C résumés par leurs jours de présence, un calendrier de la semaine (une couleur par cours), la liste des cours avec leurs raisons, la recommandation du programme, un encadré toujours visible sur ce qui reste à confirmer dans HEC en ligne (horaire estimé, crédits supposés, préalables non saisis), et deux exports : copier la liste des cours et groupes, ou imprimer. Pas d'export agenda : la BD ne contient pas les dates de début et de fin des sessions.
+Résultats : 3 onglets A, B, C résumés par leurs jours de présence, un calendrier de la semaine (une couleur par cours), la liste des cours avec leurs raisons, la progression par bloc de crédits (fait, ajouté par le scénario affiché, restant), la recommandation du programme, un encadré toujours visible sur ce qui reste à confirmer dans HEC en ligne (horaire estimé, crédits supposés, préalables non saisis), et deux exports : copier la liste des cours et groupes, ou imprimer. Pas d'export agenda : la BD ne contient pas les dates de début et de fin des sessions.
 
 Les poids sont dans `src/server/moteur/evaluation.ts`, un test par règle dans `src/test/moteur/`.
 
@@ -153,6 +156,8 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 | Moteur | TypeScript pur côté serveur (`src/server/moteur/`), filtres stricts + score additif + recherche exhaustive | Voir « Pourquoi ce modèle » | N8N, LLM décideur, solveur LP/CP |
 | Catalogue | Classeur XLSX (6 onglets) → JSON par `scripts/`, Python bibliothèque standard, validé par zod | Éditable dans Excel, aucune dépendance, contrat typé | Export brut de 33 onglets ; paquet `xlsx` de npm (non maintenu) |
 | Règles du programme | Production : table Postgres `regles_programme` sur Supabase (`supabase/migrations/`), lue et remplacée en une transaction par l'API REST avec la clé secrète, sans paquet ajouté. Local : fichier `data/regles/`, écriture atomique. Validation zod dans les deux cas | Base relationnelle visible dans le tableau de bord Supabase, prête pour l'historique des modifications et les statistiques anonymes de la direction | Fichier dans `/tmp` (effacé au redémarrage) ; Redis (une base de plus à apprendre pour un document) ; `@supabase/supabase-js` (deux appels REST suffisent) |
+| Horaires d'une nouvelle session | La direction dépose l'export CSV de HEC ; lecture en TypeScript sans dépendance, aperçu, puis table `horaires_importes` fusionnée avec le catalogue à chaque recherche. Une cellule sans heure de fin est refusée, jamais complétée | Aucun développeur ni redéploiement à chaque session | Passer par le classeur et les scripts Python (dépend d'un développeur) ; paquet CSV de npm (25 lignes suffisent) |
+| Statistiques de la direction | Une trace anonyme par recherche (table `recherches_anonymes`), agrégée côté serveur, purgée après 12 mois | La direction voit la demande et les règles qui bloquent, sans aucune donnée du dossier de l'étudiant | Compteurs seulement (aucune analyse croisée possible) ; outil d'analytique tiers (envoi hors de l'école) |
 | Accès direction | Code partagé + session signée HMAC dans un cookie httpOnly de 8 h, 5 essais par 15 min | Minimum sûr pour un prototype | Comptes individuels (à brancher sur l'authentification HEC plus tard) |
 | Données du programme | `data/` versionné dans le repo privé (export brut, classeur, catalogue, règles) ; le catalogue est intégré au bundle serveur | Phase MVP : n'importe quel membre de l'équipe ou Vercel construit l'app sans fichier à se passer. Aucune donnée d'étudiant : les tables étudiantes de l'export sont vides et les PDF sont ignorés par git | Données hors git (bloquait le déploiement) |
 | Tests | Vitest, environnement node | Les tests portent sur la logique ; aucun DOM à simuler | jsdom et Testing Library (retirés) |
@@ -160,9 +165,9 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 
 ## Limites connues
 
-- Horaires connus jusqu'à l'été 2026 ; les sessions 2027 sont simulées.
+- Horaires connus jusqu'à l'été 2026 ; les sessions 2027 sont simulées tant que la direction n'a pas importé leur horaire. L'export CSV ne donne pas les numéros de groupe : ils restent provisoires.
 - Crédits par cours absents (3 supposés pour les plafonds de blocs).
-- Préalables absents de la BD : 3 préalables officiels relevés sur hec.ca sont saisis (60629 exige 60600 et 60602, 60656 exige 60105), à valider par la direction ; les autres restent à saisir dans `/direction` (voir `docs/prealables-officiels-2026-10-28.md`).
+- Préalables absents de la BD : 4 préalables officiels relevés sur hec.ca sont saisis (60629 exige 60600 et 60602, 60656 exige 60105, 60105 exige 60600, 60602 ou 60619), à valider par la direction ; les autres restent à saisir dans `/direction` (voir `docs/prealables-officiels-2026-10-28.md`).
 - Numéros de groupe provisoires, aucune capacité ni place disponible.
 - Domaines d'intérêt limités aux 3 domaines du catalogue, faute de syllabus.
 - Modalité (présentiel, en ligne) et lieu absents : non proposés comme critères.
@@ -180,6 +185,7 @@ Le MVP sert à la démonstration en cours. Avant de l'ouvrir à de vrais étudia
 | Règles de la direction | Table Supabase (production), fichier JSON (local) | Base de données gérée, avec historique de chaque modification : qui, quand, avant, après |
 | Accès direction | Code partagé, session signée de 8 h | Comptes individuels via l'authentification HEC, rôle par programme, révocation possible |
 | Relevés de notes | Lus en mémoire, jamais stockés ni journalisés | Inchangé, plus une taille maximale et un contrôle du type réel du fichier, déjà en place, à garder sous test |
+| Traces de recherche | Une ligne anonyme par recherche : programme, session, cours proposés et retenus, blocages. Ni relevé, ni cours réussis, ni IP. Supprimée après 12 mois | Inchangé, durée de conservation à confirmer avec HEC |
 | Réponses du formulaire | Gardées dans le `sessionStorage` de l'onglet pour survivre à un rechargement : codes de cours et préférences, jamais le relevé ni des notes ; effacées à la fermeture de l'onglet ou par « Recommencer » | Inchangé |
 | Secrets | Variables d'environnement Vercel | Inchangé, avec rotation de `DIRECTION_SECRET` et un code distinct par environnement |
 | Hébergement | Vercel, région par défaut | Région au Canada, conforme à la Loi 25 du Québec pour toute donnée personnelle |

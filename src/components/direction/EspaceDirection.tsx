@@ -1,9 +1,10 @@
+import { useState } from "react";
 import { LogOut } from "lucide-react";
 import type { EspaceDirection as Espace } from "@/lib/direction.functions";
-import { useEspaceDirection } from "@/hooks/use-espace-direction";
-import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
-import { FormulaireRegle } from "@/components/direction/FormulaireRegle";
-import { TableRegles } from "@/components/direction/TableRegles";
+import { SECTIONS_DIRECTION, type SectionDirection } from "@/data/direction";
+import { SectionHoraires } from "@/components/direction/SectionHoraires";
+import { SectionRegles } from "@/components/direction/SectionRegles";
+import { TableauBord } from "@/components/direction/TableauBord";
 
 export function EspaceDirection({
   espace,
@@ -12,43 +13,31 @@ export function EspaceDirection({
   espace: Espace;
   onDeconnecter: () => void;
 }) {
-  const gestion = useEspaceDirection(espace.regles);
+  const [section, setSection] = useState<SectionDirection>("regles");
+  const titre = SECTIONS_DIRECTION.find((s) => s.id === section)?.libelle;
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-primary">Règles du programme</h1>
-          <p className="max-w-2xl text-sm text-muted-foreground">
-            Ces règles s'ajoutent au catalogue. Chaque modification s'applique tout de suite aux
-            prochaines recherches des étudiants. Désactiver une règle la garde en mémoire sans
-            l'appliquer.
-          </p>
-        </div>
+        <h1 className="text-2xl font-bold tracking-tight text-primary">{titre}</h1>
         <button type="button" className="btn-secondary" onClick={onDeconnecter}>
           <LogOut className="h-4 w-4" /> Se déconnecter
         </button>
       </div>
-      {espace.estStockageTemporaire && (
-        <p className="rounded-lg bg-warning-soft px-4 py-3 text-sm text-warning-foreground">
-          Version de démonstration : vos modifications s'appliquent tout de suite, mais sont
-          effacées au prochain redémarrage du serveur. Les règles de départ reviennent alors.
-        </p>
-      )}
-      {gestion.erreur && (
-        <BanniereEchec echec={{ titre: "Action refusée", detail: gestion.erreur }} />
-      )}
-      <TableRegles
-        regles={gestion.regles}
-        cours={espace.cours}
-        estOccupe={gestion.estOccupe}
-        onBasculer={(id) => void gestion.basculer(id)}
-        onSupprimer={(id) => void gestion.supprimer(id)}
-      />
-      <FormulaireRegle
-        cours={espace.cours}
-        estOccupe={gestion.estOccupe}
-        onAjouter={gestion.ajouter}
-      />
+      <nav aria-label="Sections de l'espace direction" className="segment flex-wrap">
+        {SECTIONS_DIRECTION.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-current={section === s.id ? "page" : undefined}
+            onClick={() => setSection(s.id)}
+          >
+            {s.libelle}
+          </button>
+        ))}
+      </nav>
+      {section === "regles" && <SectionRegles espace={espace} />}
+      {section === "tableau" && <TableauBord />}
+      {section === "horaires" && <SectionHoraires />}
     </div>
   );
 }

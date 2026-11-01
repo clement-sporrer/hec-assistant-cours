@@ -16,6 +16,8 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
   - `moteur/` : sessions et horaires, admissibilité, règles de la direction, progression (rareté, parcours affiché), évaluation, options, recherche, orchestration.
   - `regles/` : dépôt des règles de la direction ; table Supabase en production (`supabase/migrations/`), `data/regles/regles-programme.json` en local.
   - `direction/` : session de la direction (code + cookie signé).
+  - `horaires/` : lecture de l'export CSV de HEC, aperçu, dépôt des horaires importés et fusion avec le catalogue.
+  - `statistiques/` : trace anonyme de chaque recherche, dépôt (12 mois) et agrégation du tableau de bord.
 - `src/lib/direction.functions.ts` : fonctions serveur de la direction ; chacune vérifie la session.
 - `src/components/direction/` et `src/routes/direction.tsx` : interface direction.
 - Catalogue (classeur) et règles du programme (direction) sont séparés : ne jamais remettre de préalable dans le classeur.
