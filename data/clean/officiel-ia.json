@@ -1,5 +1,5 @@
 {
- "source": "HEC en ligne, recherche de cours (enligne.hec.ca)",
+ "source": "HEC en ligne (recherche de cours) et hec.ca (pages des programmes), lus le 2 nov. 2026",
  "extrait_le": "2026-11-02",
  "sessions": [
   {
@@ -40,11 +40,9 @@
   "60629A": 3.0,
   "60656": 3.0,
   "60700": 3.0,
-  "60700A": 3.0,
   "60701": 3.0,
   "60702": 3.0,
   "60711": 3.0,
-  "60711A": 3.0,
   "60712": 3.0,
   "60720": 3.0,
   "60766": 1.5,
@@ -55,6 +53,8 @@
   "70630": 3.0,
   "70630A": 3.0,
   "80627A": 3.0,
+  "80648A": 3.0,
+  "80723A": 3.0,
   "80724A": 3.0
  },
  "groupes": [
@@ -2964,43 +2964,6 @@
    ]
   },
   {
-   "id": "H2027_60700A_J01",
-   "cours_id": "C_60700A",
-   "session_id": "H2027",
-   "numero": "J01",
-   "numero_classe": "3035",
-   "est_provisoire": false,
-   "statut": "ouvert",
-   "places": {
-    "restantes": 30,
-    "capacite": 30,
-    "est_liste_attente": false
-   },
-   "seances": [
-    {
-     "jour_iso": 3,
-     "debut": "15:30",
-     "fin": "18:30"
-    }
-   ],
-   "seances_ponctuelles": [],
-   "dates": [
-    "2027-01-13",
-    "2027-01-20",
-    "2027-01-27",
-    "2027-02-03",
-    "2027-02-10",
-    "2027-02-17",
-    "2027-02-24",
-    "2027-03-10",
-    "2027-03-17",
-    "2027-03-24",
-    "2027-03-31",
-    "2027-04-07",
-    "2027-04-14"
-   ]
-  },
-  {
    "id": "H2027_60700_DS01",
    "cours_id": "C_60700",
    "session_id": "H2027",
@@ -3163,43 +3126,6 @@
     "2027-03-30",
     "2027-04-06",
     "2027-04-13"
-   ]
-  },
-  {
-   "id": "H2027_60711A_J01",
-   "cours_id": "C_60711A",
-   "session_id": "H2027",
-   "numero": "J01",
-   "numero_classe": "3332",
-   "est_provisoire": false,
-   "statut": "ouvert",
-   "places": {
-    "restantes": 30,
-    "capacite": 30,
-    "est_liste_attente": false
-   },
-   "seances": [
-    {
-     "jour_iso": 4,
-     "debut": "15:30",
-     "fin": "18:30"
-    }
-   ],
-   "seances_ponctuelles": [],
-   "dates": [
-    "2027-01-07",
-    "2027-01-14",
-    "2027-01-21",
-    "2027-01-28",
-    "2027-02-04",
-    "2027-02-11",
-    "2027-02-18",
-    "2027-03-04",
-    "2027-03-11",
-    "2027-03-18",
-    "2027-03-25",
-    "2027-04-08",
-    "2027-04-15"
    ]
   },
   {
@@ -3683,6 +3609,296 @@
     "2027-04-09",
     "2027-04-16"
    ]
+  },
+  {
+   "id": "H2027_80648A_J01",
+   "cours_id": "C_80648A",
+   "session_id": "H2027",
+   "numero": "J01",
+   "numero_classe": "3431",
+   "est_provisoire": false,
+   "statut": "ouvert",
+   "places": {
+    "restantes": 30,
+    "capacite": 30,
+    "est_liste_attente": false
+   },
+   "seances": [
+    {
+     "jour_iso": 2,
+     "debut": "15:30",
+     "fin": "18:30"
+    }
+   ],
+   "seances_ponctuelles": [],
+   "dates": [
+    "2027-01-12",
+    "2027-01-19",
+    "2027-01-26",
+    "2027-02-02",
+    "2027-02-09",
+    "2027-02-16",
+    "2027-02-23",
+    "2027-03-09",
+    "2027-03-16",
+    "2027-03-23",
+    "2027-03-30",
+    "2027-04-06",
+    "2027-04-13"
+   ]
+  },
+  {
+   "id": "H2027_80723A_J01",
+   "cours_id": "C_80723A",
+   "session_id": "H2027",
+   "numero": "J01",
+   "numero_classe": "3383",
+   "est_provisoire": false,
+   "statut": "ouvert",
+   "places": {
+    "restantes": 30,
+    "capacite": 30,
+    "est_liste_attente": false
+   },
+   "seances": [
+    {
+     "jour_iso": 4,
+     "debut": "08:30",
+     "fin": "11:30"
+    }
+   ],
+   "seances_ponctuelles": [],
+   "dates": [
+    "2027-01-07",
+    "2027-01-14",
+    "2027-01-21",
+    "2027-01-28",
+    "2027-02-04",
+    "2027-02-11",
+    "2027-02-18",
+    "2027-03-04",
+    "2027-03-11",
+    "2027-03-18",
+    "2027-03-25",
+    "2027-04-08",
+    "2027-04-15"
+   ]
+  }
+ ],
+ "cours_ajoutes": [
+  {
+   "id": "C_80636A",
+   "code": "80636A",
+   "titre": "Special Topics in Data Science",
+   "type": "cours",
+   "credits": 3.0,
+   "langue": "en",
+   "categorie": "avance",
+   "cheminement": "THESIS",
+   "domaine": null,
+   "exclu_des_cohortes_des": null,
+   "note": "Ajouté depuis https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires (Sciences de la décision)"
+  },
+  {
+   "id": "C_80648",
+   "code": "80648",
+   "titre": "Apprentissage automatique II : Apprentissage profond",
+   "type": "cours",
+   "credits": 3.0,
+   "langue": "fr",
+   "categorie": "avance",
+   "cheminement": "THESIS",
+   "domaine": null,
+   "exclu_des_cohortes_des": null,
+   "note": "Ajouté depuis https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires (Sciences de la décision)"
+  },
+  {
+   "id": "C_80648A",
+   "code": "80648A",
+   "titre": "Apprentissage automatique II : Apprentissage profond",
+   "type": "cours",
+   "credits": 3.0,
+   "langue": "en",
+   "categorie": "avance",
+   "cheminement": "THESIS",
+   "domaine": null,
+   "exclu_des_cohortes_des": null,
+   "note": "Ajouté depuis https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires (Sciences de la décision)"
+  },
+  {
+   "id": "C_80723A",
+   "code": "80723A",
+   "titre": "Human-Computer Interaction",
+   "type": "cours",
+   "credits": 3.0,
+   "langue": "en",
+   "categorie": "avance",
+   "cheminement": "THESIS",
+   "domaine": null,
+   "exclu_des_cohortes_des": null,
+   "note": "Ajouté depuis https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires (Technologie de l’information)"
+  },
+  {
+   "id": "C_80747A",
+   "code": "80747A",
+   "titre": "Information Technologies and Neuroscience",
+   "type": "cours",
+   "credits": 3.0,
+   "langue": "en",
+   "categorie": "avance",
+   "cheminement": "THESIS",
+   "domaine": null,
+   "exclu_des_cohortes_des": null,
+   "note": "Ajouté depuis https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires (Technologie de l’information)"
+  }
+ ],
+ "equivalences": [
+  [
+   "C_20712",
+   "C_20712A"
+  ],
+  [
+   "C_60401",
+   "C_60401A"
+  ],
+  [
+   "C_60607",
+   "C_60607A"
+  ],
+  [
+   "C_60615",
+   "C_60615A"
+  ],
+  [
+   "C_60621",
+   "C_60621A"
+  ],
+  [
+   "C_60629",
+   "C_60629A"
+  ],
+  [
+   "C_70611",
+   "C_70611A"
+  ],
+  [
+   "C_70630",
+   "C_70630A"
+  ],
+  [
+   "C_80648",
+   "C_80648A"
+  ]
+ ],
+ "prealables": [
+  {
+   "cours": "66202",
+   "texte": "ETHI 66200(A) (Co)",
+   "regles": [
+    {
+     "cours": "66202",
+     "type": "concomitant",
+     "requis": "66200",
+     "alternatives": []
+    }
+   ],
+   "raison": null,
+   "source": "https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires"
+  },
+  {
+   "cours": "60105",
+   "texte": "MATH 60600(A) ou MATH 60602 ou MATH 60619 Ce cours s'adresse aux étudiants ayant déjà des connaissances de base du logiciel statistique SAS.",
+   "regles": [
+    {
+     "cours": "60105",
+     "type": "prealable",
+     "requis": "60600",
+     "alternatives": [
+      "60602",
+      "60619"
+     ]
+    }
+   ],
+   "raison": null,
+   "source": "https://www.hec.ca/programmes/dess/dess-gestion-intelligence-affaires"
+  },
+  {
+   "cours": "60629",
+   "texte": "MATH 60600(A) et MATH 60602. Seulement pour les spécialisations autres que Sc. données et analytique d'aff. Le cours de doctorat MATH 80629 est maintenant un cours du programme de M. Sc.",
+   "regles": [
+    {
+     "cours": "60629",
+     "type": "prealable",
+     "requis": "60600",
+     "alternatives": []
+    },
+    {
+     "cours": "60629",
+     "type": "prealable",
+     "requis": "60602",
+     "alternatives": []
+    }
+   ],
+   "raison": "codes hors du catalogue ignorés : 80629",
+   "source": "https://www.hec.ca/programmes/dess/dess-gestion-intelligence-affaires"
+  },
+  {
+   "cours": "60656",
+   "texte": "MARK 60105",
+   "regles": [
+    {
+     "cours": "60656",
+     "type": "prealable",
+     "requis": "60105",
+     "alternatives": []
+    }
+   ],
+   "raison": null,
+   "source": "https://www.hec.ca/programmes/dess/dess-gestion-intelligence-affaires"
+  },
+  {
+   "cours": "70630",
+   "texte": "MATH 60600(A), MATH 60603(A), MATH 60629(A)",
+   "regles": [],
+   "raison": "liste sans « et » ni « ou » : on ne sait pas s'il faut tous les cours ou l'un d'eux",
+   "source": "https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires"
+  },
+  {
+   "cours": "80648",
+   "texte": "MATH 60600(A) ou MATH 60629(A) ou MATH 80629(A) ou être admis au Doctorat (Ph. D.).",
+   "regles": [
+    {
+     "cours": "80648",
+     "type": "prealable",
+     "requis": "60600",
+     "alternatives": [
+      "60629"
+     ]
+    }
+   ],
+   "raison": "codes hors du catalogue ignorés : 80629 ; une condition d'admission ne s'exprime pas en règle de cours",
+   "source": "https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires"
+  },
+  {
+   "cours": "66248",
+   "texte": "ETHI 60113(A) (Co) ou ETHI 66201(A) (Co)",
+   "regles": [
+    {
+     "cours": "66248",
+     "type": "concomitant",
+     "requis": "66201",
+     "alternatives": []
+    }
+   ],
+   "raison": "codes hors du catalogue ignorés : 60113",
+   "source": "https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires"
+  },
+  {
+   "cours": "20712",
+   "texte": "TECH 10701(A)",
+   "regles": [],
+   "raison": "codes hors du catalogue ignorés : 10701",
+   "source": "https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires"
   }
  ]
 }

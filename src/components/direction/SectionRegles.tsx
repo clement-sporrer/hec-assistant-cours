@@ -2,6 +2,7 @@ import type { EspaceDirection as Espace } from "@/lib/direction.functions";
 import { useEspaceDirection } from "@/hooks/use-espace-direction";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { FormulaireRegle } from "@/components/direction/FormulaireRegle";
+import { PrealablesOfficiels } from "@/components/direction/PrealablesOfficiels";
 import { TableRegles } from "@/components/direction/TableRegles";
 
 export function SectionRegles({ espace }: { espace: Espace }) {
@@ -28,6 +29,12 @@ export function SectionRegles({ espace }: { espace: Espace }) {
         estOccupe={gestion.estOccupe}
         onBasculer={(id) => void gestion.basculer(id)}
         onSupprimer={(id) => void gestion.supprimer(id)}
+      />
+      <PrealablesOfficiels
+        prealables={espace.prealablesOfficiels}
+        regles={gestion.regles}
+        estOccupe={gestion.estOccupe}
+        onAjouter={gestion.ajouter}
       />
       <FormulaireRegle
         cours={espace.cours}

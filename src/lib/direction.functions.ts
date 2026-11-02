@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { CoursReferentiel } from "@/domain/recommandation";
 import { coursSatisfaisant, regleSaisieSchema, type Regle } from "@/domain/regles";
+import type { PrealableOfficiel } from "@/domain/horaires";
 import { periodeSchema, type StatistiquesRecherches } from "@/domain/statistiques";
 import {
   csvHorairesSchema,
@@ -10,7 +11,7 @@ import {
   type ApercuHoraires,
   type SessionImportee,
 } from "@/domain/horaires";
-import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";
+import { chargerCatalogue, prealablesOfficiels } from "@/server/catalogue/charger-catalogue.server";
 import { construireReferentiel } from "@/server/catalogue/referentiel";
 import {
   estSessionValide,
@@ -49,6 +50,8 @@ export interface EspaceDirection {
   regles: Regle[];
   cours: CoursReferentiel[];
   estStockageTemporaire: boolean;
+  // Préalables lus sur les pages officielles de hec.ca, que la direction peut reprendre en règles.
+  prealablesOfficiels: PrealableOfficiel[];
 }
 
 class ErreurRegle extends Error {}
@@ -106,6 +109,7 @@ export const obtenirEspaceDirection = createServerFn({ method: "GET" }).handler(
       regles: await lireRegles(),
       cours: coursDuCatalogue(),
       estStockageTemporaire: EST_STOCKAGE_TEMPORAIRE,
+      prealablesOfficiels: prealablesOfficiels(),
     })),
 );
 

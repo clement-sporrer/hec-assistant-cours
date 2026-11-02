@@ -22,7 +22,7 @@ const seanceSchema = z.object({
   fin: HEURE.nullable(),
 });
 
-const coursSchema = z.object({
+export const coursSchema = z.object({
   id: z.string(),
   code: z.string(),
   titre: z.string(),

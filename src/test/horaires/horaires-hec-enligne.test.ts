@@ -77,7 +77,7 @@ describe("horaires extraits de HEC en ligne", () => {
 
   it("ne garde aucun statut d'inscription personnel dans l'extraction", () => {
     const brut = readFileSync(
-      path.join(process.cwd(), "data", "raw", "hec-enligne", "seances.txt"),
+      path.join(process.cwd(), "data", "raw", "hec-enligne", "complet", "cours.jsonl"),
       "utf-8",
     );
     expect(brut).not.toMatch(/Inscrit|Abandonn/);
