@@ -1,0 +1,990 @@
+{"code": "COMP 10903", "crse_id": "013076", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 10903A", "crse_id": "013104", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "COMP 10904", "crse_id": "000903", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 10913", "crse_id": "012754", "offre": "1", "cycle": "APRE", "termes": ["A2026"]}
+{"code": "DDRS 10405", "crse_id": "013123", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "DDRS 10405A", "crse_id": "013363", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "DEVP 10402", "crse_id": "011056", "offre": "1", "cycle": "APRE", "termes": ["A2026"]}
+{"code": "DEVP 10425", "crse_id": "015390", "offre": "1", "cycle": "APRE", "termes": ["A2026"]}
+{"code": "ECON 10803", "crse_id": "009505", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ECON 10803A", "crse_id": "009507", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ECON 10804", "crse_id": "009506", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ECON 10804A", "crse_id": "010783", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ETHI 10403", "crse_id": "013122", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ETHI 10403A", "crse_id": "013240", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 10200", "crse_id": "000635", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 10200A", "crse_id": "000638", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "INTE 10000", "crse_id": "013096", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "INTE 10000A", "crse_id": "013126", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 10100", "crse_id": "000557", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 10100A", "crse_id": "000600", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MATH 10600", "crse_id": "008431", "offre": "1", "cycle": "APRE", "termes": ["A2026", "H2027"]}
+{"code": "MATH 10605", "crse_id": "011432", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 10606", "crse_id": "014768", "offre": "1", "cycle": "APRE", "termes": ["A2026"]}
+{"code": "MATH 10620", "crse_id": "009691", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MATH 10620A", "crse_id": "009504", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 10401", "crse_id": "000680", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 10401A", "crse_id": "008750", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MNGT 10407", "crse_id": "000139", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 10423", "crse_id": "012761", "offre": "1", "cycle": "APRE", "termes": ["A2026"]}
+{"code": "MNGT 10430", "crse_id": "008904", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 10430A", "crse_id": "009280", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "OPER 10500", "crse_id": "000708", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "OPER 10500A", "crse_id": "000712", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 10300", "crse_id": "000659", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 10300A", "crse_id": "000661", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 10701", "crse_id": "008678", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 10701A", "crse_id": "008679", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 11000", "crse_id": "013097", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 11000A", "crse_id": "013364", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ATEL 19031", "crse_id": "015771", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "FINA 20051", "crse_id": "009535", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "INTE 20009", "crse_id": "014735", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INTE 20009A", "crse_id": "010604", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INTE 20014", "crse_id": "009509", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "INTE 20014A", "crse_id": "009510", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INTE 20086", "crse_id": "009537", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "INTE 20086A", "crse_id": "009536", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MNGT 20006A", "crse_id": "008727", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MARK 20101", "crse_id": "012018", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20101A", "crse_id": "014314", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20102A", "crse_id": "012183", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20103", "crse_id": "012020", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MARK 20106", "crse_id": "014767", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MARK 20107", "crse_id": "000599", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20107A", "crse_id": "008899", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20108", "crse_id": "014769", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MARK 20109", "crse_id": "001490", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20109A", "crse_id": "012585", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20115", "crse_id": "014781", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20115A", "crse_id": "014783", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20116A", "crse_id": "009914", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MARK 20118", "crse_id": "011005", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20118A", "crse_id": "012629", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20123", "crse_id": "012022", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20124", "crse_id": "012023", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 20124A", "crse_id": "013861", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20201", "crse_id": "000637", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 20201A", "crse_id": "008898", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20202", "crse_id": "007668", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20202A", "crse_id": "010358", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "FINA 20203", "crse_id": "001531", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20203A", "crse_id": "009575", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20205", "crse_id": "007669", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20208", "crse_id": "001545", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20210", "crse_id": "001556", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20210A", "crse_id": "010357", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 20211", "crse_id": "007670", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20214", "crse_id": "007695", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20219", "crse_id": "012025", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20219A", "crse_id": "014486", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "ETHI 20225", "crse_id": "009219", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20240", "crse_id": "000647", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 20240A", "crse_id": "010356", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "DEVP 20259", "crse_id": "012694", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "FINA 20298", "crse_id": "001627", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FINA 20298A", "crse_id": "009761", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "DRAF 20351", "crse_id": "001699", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 20302", "crse_id": "001636", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "RHRT 20310", "crse_id": "000666", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "RHRT 20330", "crse_id": "001671", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "RHRT 20332", "crse_id": "001672", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 20333", "crse_id": "001677", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "DDRS 20440A", "crse_id": "009596", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "DDRS 20441", "crse_id": "014785", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "DEVP 20402", "crse_id": "001743", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "DRAF 20408", "crse_id": "011682", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "INDV 20416", "crse_id": "015608", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 20401", "crse_id": "001739", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 20403", "crse_id": "001749", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 20404", "crse_id": "001755", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 20405", "crse_id": "000692", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 20405A", "crse_id": "000693", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "PROJ 20406", "crse_id": "010064", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "PROJ 20409", "crse_id": "013324", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "PROJ 20410", "crse_id": "010065", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "PROJ 20415", "crse_id": "015607", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "DDRS 20536A", "crse_id": "015283", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "OPER 20501", "crse_id": "012029", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "OPER 20502", "crse_id": "008687", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "OPER 20503", "crse_id": "010061", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "OPER 20503A", "crse_id": "010379", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "OPER 20505", "crse_id": "008692", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "OPER 20509", "crse_id": "012030", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "OPER 20520", "crse_id": "008693", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "OPER 20525", "crse_id": "008685", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "OPER 20525A", "crse_id": "008901", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "PROJ 20504", "crse_id": "008691", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MATH 20602", "crse_id": "003099", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MATH 20604", "crse_id": "011684", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MATH 20604A", "crse_id": "011791", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MATH 20605", "crse_id": "012013", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MATH 20606", "crse_id": "012016", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "MATH 20607", "crse_id": "012021", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "MATH 20616", "crse_id": "015609", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "TECH 20695", "crse_id": "012718", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "PROJ 20732", "crse_id": "014317", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20700", "crse_id": "012019", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20701", "crse_id": "013075", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20703A", "crse_id": "013108", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "TECH 20704", "crse_id": "013079", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20705", "crse_id": "013938", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20705A", "crse_id": "015687", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "TECH 20709", "crse_id": "008699", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20712", "crse_id": "000863", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20712A", "crse_id": "014835", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "TECH 20715", "crse_id": "003279", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20735", "crse_id": "008684", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "TECH 20790", "crse_id": "007282", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "DDRS 20809", "crse_id": "014787", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "ECON 20801A", "crse_id": "008387", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "ECON 20802A", "crse_id": "009520", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "ECON 20803", "crse_id": "009526", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "ECON 20806", "crse_id": "009527", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ECON 20806A", "crse_id": "012770", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ECON 20811", "crse_id": "015281", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "ECON 20851", "crse_id": "009528", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "ECON 20852", "crse_id": "009529", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "COMP 20900", "crse_id": "013300", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 20905", "crse_id": "009210", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 20910", "crse_id": "009220", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 20911", "crse_id": "009221", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 20916", "crse_id": "009212", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 20921", "crse_id": "009213", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 20925", "crse_id": "009215", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 20929", "crse_id": "008285", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 20930", "crse_id": "008289", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FISC 20902", "crse_id": "009211", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "FISC 20922", "crse_id": "009214", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ENTR 21001", "crse_id": "013612", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "ENTR 21010", "crse_id": "000696", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 21010A", "crse_id": "008677", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 21018", "crse_id": "011470", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21601", "crse_id": "013694", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21601A", "crse_id": "013722", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21602", "crse_id": "013695", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21602A", "crse_id": "013723", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21604", "crse_id": "000981", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21609", "crse_id": "013930", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21610", "crse_id": "014773", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21611", "crse_id": "014775", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21612", "crse_id": "014777", "offre": "1", "cycle": "BAA", "termes": ["A2026"]}
+{"code": "INDV 21613", "crse_id": "014778", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "INDV 25001", "crse_id": "000953", "offre": "1", "cycle": "BAA", "termes": ["A2026", "E2027"]}
+{"code": "ECON 40606", "crse_id": "012004", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "INTE 30000", "crse_id": "013069", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "INTE 30007", "crse_id": "010052", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "INTE 30010", "crse_id": "010055", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MARK 30016", "crse_id": "010518", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "MATH 30602", "crse_id": "011986", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MATH 30606", "crse_id": "011991", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 60306", "crse_id": "012010", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 40713", "crse_id": "011958", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "TECH 40714", "crse_id": "011967", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "ATEL 66242", "crse_id": "012125", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MARK 30100", "crse_id": "001000", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MARK 30102", "crse_id": "008282", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MARK 30103", "crse_id": "009541", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MARK 30113", "crse_id": "009779", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MARK 30115", "crse_id": "001022", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MARK 30116", "crse_id": "011062", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MARK 30118", "crse_id": "011670", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MARK 30136", "crse_id": "001032", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MARK 30170", "crse_id": "008278", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MARK 30190", "crse_id": "008281", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "METH 60425", "crse_id": "012036", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "DRAF 30201", "crse_id": "001146", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 30209", "crse_id": "007215", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 30210", "crse_id": "001063", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 30213", "crse_id": "001066", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 30214", "crse_id": "014752", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 30220", "crse_id": "001073", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 30221", "crse_id": "001074", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 30222", "crse_id": "001075", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 30224", "crse_id": "014755", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "FINA 30225", "crse_id": "008668", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 30230", "crse_id": "001080", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 30240", "crse_id": "001084", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "FINA 30250", "crse_id": "001089", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "FINA 30251", "crse_id": "001090", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "FINA 30254", "crse_id": "001093", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "FINA 30290", "crse_id": "009229", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 30291", "crse_id": "009230", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "DRAF 30352", "crse_id": "009545", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 30600", "crse_id": "001194", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 30610", "crse_id": "001198", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30300", "crse_id": "009231", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30302", "crse_id": "009542", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30303", "crse_id": "009234", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30310", "crse_id": "009235", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30315", "crse_id": "001106", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30320", "crse_id": "001107", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30323", "crse_id": "001152", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30330", "crse_id": "001109", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 30350", "crse_id": "001114", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30353", "crse_id": "009546", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 30355", "crse_id": "008290", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 30356", "crse_id": "008811", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30767", "crse_id": "001311", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "TECH 30773", "crse_id": "007238", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "DDRS 30402", "crse_id": "013304", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "DDRS 30407", "crse_id": "013941", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "DEVP 30417", "crse_id": "011456", "offre": "1", "cycle": "CERT", "termes": ["A2026", "E2027"]}
+{"code": "DRAF 30440", "crse_id": "001511", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FISC 40990", "crse_id": "004476", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MARK 40130", "crse_id": "004509", "offre": "1", "cycle": "DES", "termes": ["A2026", "E2027"]}
+{"code": "MARK 40140", "crse_id": "004513", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 30401", "crse_id": "001126", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 30403", "crse_id": "001128", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 30405", "crse_id": "013306", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "MNGT 30410", "crse_id": "001141", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 30411", "crse_id": "001142", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 30420", "crse_id": "001148", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 30421", "crse_id": "001149", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 30422", "crse_id": "001150", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 30433", "crse_id": "014483", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "MNGT 30451", "crse_id": "008291", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 30452", "crse_id": "008292", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 30460", "crse_id": "007672", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 30461", "crse_id": "007673", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 30462", "crse_id": "007674", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 30490", "crse_id": "009232", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "PROJ 30413", "crse_id": "010292", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "PROJ 30415", "crse_id": "012710", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "PROJ 30424", "crse_id": "012711", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "PROJ 30437", "crse_id": "010293", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "PROJ 30470", "crse_id": "007229", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 40343", "crse_id": "004435", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "DDRS 30515", "crse_id": "010156", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40910", "crse_id": "004802", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40913", "crse_id": "004806", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40915", "crse_id": "004808", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "INDV 40928", "crse_id": "004821", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "OPER 30500", "crse_id": "001166", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "OPER 30502", "crse_id": "009540", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "OPER 30503", "crse_id": "009781", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "OPER 30506", "crse_id": "001172", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "OPER 30507", "crse_id": "001174", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "OPER 30508", "crse_id": "001179", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "OPER 30518", "crse_id": "015274", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "OPER 30522", "crse_id": "015601", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "OPER 30537", "crse_id": "007232", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "OPER 30538", "crse_id": "008286", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "OPER 30550", "crse_id": "008294", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "STAG 40927", "crse_id": "004820", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TEST 91590E", "crse_id": "007191", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 30603", "crse_id": "011987", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MATH 30635", "crse_id": "007234", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "MATH 30650", "crse_id": "008295", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30607", "crse_id": "011994", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "DRAF 30708", "crse_id": "010802", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "GEST 60401", "crse_id": "005700", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 40400", "crse_id": "004585", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 40435", "crse_id": "004615", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "PROJ 30713", "crse_id": "009110", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "PROJ 30793", "crse_id": "001339", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30703", "crse_id": "009782", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30705", "crse_id": "009107", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30706", "crse_id": "009784", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30710", "crse_id": "001242", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30712", "crse_id": "009109", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "TECH 30714", "crse_id": "009111", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30715", "crse_id": "010805", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "TECH 30717", "crse_id": "010807", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "TECH 30718", "crse_id": "010808", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "TECH 30722", "crse_id": "011679", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30724", "crse_id": "013323", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "TECH 30725", "crse_id": "014310", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 30790", "crse_id": "001336", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "COMP 30903", "crse_id": "007678", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30931", "crse_id": "007686", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ECON 30803", "crse_id": "001357", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "ECON 30810", "crse_id": "014312", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30900", "crse_id": "009237", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30904", "crse_id": "012347", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30905", "crse_id": "009241", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30906", "crse_id": "009240", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "COMP 30907", "crse_id": "013128", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30910", "crse_id": "009248", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30911", "crse_id": "009249", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "COMP 30915", "crse_id": "009243", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30916", "crse_id": "009244", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30930", "crse_id": "009112", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 30949", "crse_id": "008296", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FISC 30950", "crse_id": "007680", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FISC 30951", "crse_id": "009245", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FISC 30952", "crse_id": "009246", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 40900", "crse_id": "008650", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ECON 60801", "crse_id": "006234", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ENTR 31001", "crse_id": "013322", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 31005", "crse_id": "001132", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 31026", "crse_id": "011784", "offre": "1", "cycle": "CERT", "termes": ["A2026"]}
+{"code": "ENTR 31031", "crse_id": "001157", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ENTR 31036", "crse_id": "012345", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40909", "crse_id": "004799", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40991", "crse_id": "004477", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40996", "crse_id": "004483", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "INDV 31601", "crse_id": "015276", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "INDV 40504", "crse_id": "007745", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "LANG 91513A", "crse_id": "003107", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "LANG 91514A", "crse_id": "003108", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 40995", "crse_id": "004482", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TEST 91592A", "crse_id": "007161", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "PROJ 40409", "crse_id": "004606", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60702", "crse_id": "009197", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "ATEL 66219", "crse_id": "009608", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ENTR 41022", "crse_id": "007663", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40905", "crse_id": "004791", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60837", "crse_id": "009493", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "OPER 40530", "crse_id": "008271", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 40330", "crse_id": "004582", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RHRT 60370", "crse_id": "005875", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 40705", "crse_id": "004722", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "LANG 91523E", "crse_id": "008172", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "FINA 40207", "crse_id": "010044", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "FINA 40209", "crse_id": "010046", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "INTE 60012A", "crse_id": "009944", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MATH 40601", "crse_id": "010049", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MATH 60602", "crse_id": "009495", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60415", "crse_id": "005905", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "TECH 40732", "crse_id": "010051", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "COMP 60915", "crse_id": "009728", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "ECON 60803", "crse_id": "010298", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60837A", "crse_id": "010366", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60615", "crse_id": "010079", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60609", "crse_id": "009722", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 60417", "crse_id": "010506", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "LANG 91515A", "crse_id": "003109", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 40467", "crse_id": "004625", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MNGT 40470", "crse_id": "004626", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "OPER 60520A", "crse_id": "010827", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "INDV 46008", "crse_id": "010776", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "DEVP 40408", "crse_id": "010891", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "OPER 60515", "crse_id": "008262", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "INDV 35100", "crse_id": "013310", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35110", "crse_id": "014259", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35111", "crse_id": "014260", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35113", "crse_id": "014262", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35114", "crse_id": "014263", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35115", "crse_id": "014264", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35116", "crse_id": "014265", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35117", "crse_id": "014266", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35118", "crse_id": "014267", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35119", "crse_id": "014268", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35120", "crse_id": "014269", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35121", "crse_id": "014270", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35122", "crse_id": "014271", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35123", "crse_id": "014272", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35124", "crse_id": "014273", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35125", "crse_id": "014274", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35126", "crse_id": "014530", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35127", "crse_id": "014531", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 35128", "crse_id": "015023", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "GEST 60401A", "crse_id": "010821", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ENTR 41023", "crse_id": "011444", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40917", "crse_id": "004810", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40926", "crse_id": "011387", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 40443", "crse_id": "011445", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "COMP 40920", "crse_id": "011386", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "COMP 60923", "crse_id": "011402", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "COMP 60924", "crse_id": "011403", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "FINA 40214", "crse_id": "011389", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MNGT 40480", "crse_id": "010713", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MATH 60613", "crse_id": "010509", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "STAG 46044", "crse_id": "011443", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60700", "crse_id": "008255", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "DDRS 40506", "crse_id": "009182", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 40412", "crse_id": "011688", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 40315", "crse_id": "011692", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MATH 60619", "crse_id": "011736", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "ATEL 66242A", "crse_id": "012127", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 40930", "crse_id": "011388", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "COMP 40937", "crse_id": "011950", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 41034", "crse_id": "012142", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MNGT 60408", "crse_id": "005901", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "OPER 60550A", "crse_id": "010132", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "DDRS 40101", "crse_id": "009174", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FINA 40215", "crse_id": "011975", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MATH 60600", "crse_id": "008652", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "STAG 40923", "crse_id": "004816", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "COMP 40940", "crse_id": "007738", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "ECON 40830", "crse_id": "004771", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "ETHI 40401", "crse_id": "008269", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MARK 40170", "crse_id": "004522", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "TECH 40716", "crse_id": "011968", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 61012", "crse_id": "009718", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "INTE 60032A", "crse_id": "011641", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 40411", "crse_id": "011687", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60406", "crse_id": "005900", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "RHRT 40313", "crse_id": "011690", "offre": "1", "cycle": "DES", "termes": ["A2026", "E2027"]}
+{"code": "LANG 91503", "crse_id": "010326", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "LANG 91504", "crse_id": "010327", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 60204A", "crse_id": "010345", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "PROJ 40507", "crse_id": "009462", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "INTE 60006A", "crse_id": "010164", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "TECH 60110", "crse_id": "010502", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "FINA 60204", "crse_id": "008658", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "METH 60302", "crse_id": "009717", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 40436", "crse_id": "012728", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "RECH 66248", "crse_id": "012634", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "RECH 66248A", "crse_id": "012685", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "DDRS 60442", "crse_id": "011078", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "FINA 60206A", "crse_id": "010374", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "FINA 60218A", "crse_id": "012669", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 40460", "crse_id": "007664", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "TECH 40717", "crse_id": "011969", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 40410", "crse_id": "004607", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60435", "crse_id": "010026", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 40405", "crse_id": "010339", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60603A", "crse_id": "013026", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 60766", "crse_id": "011770", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "COMP 40938", "crse_id": "011951", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "DDRS 40402", "crse_id": "009179", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "DDRS 40403", "crse_id": "009180", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "DDRS 40429", "crse_id": "011733", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "ECON 60804", "crse_id": "010299", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "FISC 40903", "crse_id": "013132", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40939", "crse_id": "010341", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MARK 60165", "crse_id": "005798", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60603", "crse_id": "013013", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60604", "crse_id": "013014", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60604A", "crse_id": "013027", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60607", "crse_id": "009720", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60925", "crse_id": "012644", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "OPER 60530A", "crse_id": "011451", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "RHRT 40311", "crse_id": "011103", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "TECH 60704", "crse_id": "013009", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "TECH 60767", "crse_id": "011771", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TEST 99004", "crse_id": "013288", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 60927", "crse_id": "012646", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "LANG 91506", "crse_id": "011707", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 40430", "crse_id": "012714", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 60350", "crse_id": "005871", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "DDRS 60441", "crse_id": "011077", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "FISC 40914", "crse_id": "004807", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "DDRS 60044", "crse_id": "012368", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "METH 60013", "crse_id": "009192", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 60701", "crse_id": "008258", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "DDRS 40801", "crse_id": "009183", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 40303", "crse_id": "011980", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60450", "crse_id": "013628", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "PROJ 40414", "crse_id": "013635", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 40310", "crse_id": "011102", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "DRAF 40445", "crse_id": "004620", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "COMP 40906", "crse_id": "013593", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "LANG 91508", "crse_id": "013191", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MARK 40100", "crse_id": "013004", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MARK 40130A", "crse_id": "010770", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MATH 60615A", "crse_id": "012672", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 60771", "crse_id": "012373", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 40230", "crse_id": "004554", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40919", "crse_id": "008266", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "INTE 60037", "crse_id": "012008", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "FINA 60209", "crse_id": "010020", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "RHRT 40305", "crse_id": "013942", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "RHRT 40314", "crse_id": "011691", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "DDRS 40419", "crse_id": "013636", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "DRAF 40406", "crse_id": "013006", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MNGT 40415", "crse_id": "012715", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MNGT 40418", "crse_id": "011104", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 40435A", "crse_id": "010766", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MNGT 40437", "crse_id": "012727", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 40450", "crse_id": "004621", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 40450A", "crse_id": "010775", "offre": "1", "cycle": "DES", "termes": ["A2026", "E2027"]}
+{"code": "MNGT 40460A", "crse_id": "011466", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "PROJ 40417", "crse_id": "013637", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "OPER 40513", "crse_id": "010553", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "OPER 40513A", "crse_id": "015641", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "PROJ 40509", "crse_id": "014749", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "PROJ 40520", "crse_id": "010228", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MATH 40604", "crse_id": "015653", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "PROJ 40605", "crse_id": "013639", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "PROJ 40703", "crse_id": "013625", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "ECON 40830A", "crse_id": "010774", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "COMP 40907", "crse_id": "013638", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "COMP 40911", "crse_id": "011383", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "FISC 40901", "crse_id": "013130", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40902", "crse_id": "013131", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "FISC 40921", "crse_id": "015406", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "FISC 40925", "crse_id": "004818", "offre": "1", "cycle": "DES", "termes": ["A2026", "E2027"]}
+{"code": "FISC 40941", "crse_id": "011952", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "ENTR 41001", "crse_id": "013607", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "ENTR 41010", "crse_id": "013591", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "ENTR 41032", "crse_id": "012140", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60403", "crse_id": "005897", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MARK 60100", "crse_id": "005781", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60609A", "crse_id": "013972", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60610", "crse_id": "013948", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60610A", "crse_id": "013949", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60629A", "crse_id": "013953", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60646", "crse_id": "013917", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 60431", "crse_id": "013921", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "LANG 91502", "crse_id": "010325", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60413", "crse_id": "013627", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TEST 91595", "crse_id": "013166", "offre": "1", "cycle": "BAA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 60620", "crse_id": "013533", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 60452", "crse_id": "013632", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "OPER 60512A", "crse_id": "012730", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ATEL 46039", "crse_id": "011804", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "INDV 46009", "crse_id": "014568", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MARK 60120A", "crse_id": "013532", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 60620A", "crse_id": "013534", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 46010", "crse_id": "014750", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 46011", "crse_id": "014841", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "STAG 46062", "crse_id": "015610", "offre": "1", "cycle": "DES", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60730", "crse_id": "013594", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60730A", "crse_id": "013595", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60750", "crse_id": "013525", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60750A", "crse_id": "013526", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60751", "crse_id": "013527", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60751A", "crse_id": "013528", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60753", "crse_id": "013535", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "TECH 60753A", "crse_id": "013536", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ATEL 49037", "crse_id": "011805", "offre": "1", "cycle": "DES", "termes": ["A2026"]}
+{"code": "MNGT 46466A", "crse_id": "013481", "offre": "1", "cycle": "INTL", "termes": ["A2026"]}
+{"code": "FINA 60222", "crse_id": "014293", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60816A", "crse_id": "014321", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ATEL 87023", "crse_id": "012835", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "ATEL 87023A", "crse_id": "012845", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "FINA 60222A", "crse_id": "014294", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60699A", "crse_id": "014324", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 50415", "crse_id": "014389", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "MARK 60120", "crse_id": "013531", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 60052", "crse_id": "009610", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "LANG 91521E", "crse_id": "011436", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "LANG 91522E", "crse_id": "011696", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60033A", "crse_id": "010514", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "METH 80426A", "crse_id": "007098", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "TECH 60712", "crse_id": "014309", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "ENTR 51041", "crse_id": "012154", "offre": "1", "cycle": "MBA", "termes": ["A2026"]}
+{"code": "TECH 80724A", "crse_id": "009602", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "METH 60302A", "crse_id": "014793", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60410", "crse_id": "005903", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60424", "crse_id": "011717", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "OPER 60521", "crse_id": "011083", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "TECH 60711", "crse_id": "013928", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "ETHI 60409", "crse_id": "013920", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 80624A", "crse_id": "012033", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "MNGT 60405", "crse_id": "005899", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 60412", "crse_id": "013340", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "TECH 50703", "crse_id": "014407", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "INTE 60016", "crse_id": "009912", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MARK 60107", "crse_id": "008439", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 80667A", "crse_id": "010245", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "RHRT 60300", "crse_id": "005848", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ATEL 66219A", "crse_id": "013862", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ETHI 66200", "crse_id": "014300", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ETHI 66200A", "crse_id": "014385", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ETHI 66201", "crse_id": "014299", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ETHI 66201A", "crse_id": "014384", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "FINA 60206", "crse_id": "010018", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "RHRT 60303", "crse_id": "009734", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ATEL 56103", "crse_id": "056103", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "ATEL 56104", "crse_id": "014027", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "ATEL 56118", "crse_id": "015121", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 50904", "crse_id": "015060", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "COMP 50905", "crse_id": "015062", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "ECON 50802", "crse_id": "015066", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "ECON 50803", "crse_id": "015081", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ECON 60802", "crse_id": "015284", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ENTR 51024A", "crse_id": "015142", "offre": "1", "cycle": "MBA", "termes": ["A2026"]}
+{"code": "FINA 50210", "crse_id": "015090", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "INDV 56181", "crse_id": "015242", "offre": "1", "cycle": "MBA", "termes": ["A2026"]}
+{"code": "MARK 50105", "crse_id": "015096", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 60623A", "crse_id": "014297", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 50482", "crse_id": "015058", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 50486", "crse_id": "015072", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 56124", "crse_id": "015129", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60415A", "crse_id": "014826", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 50761", "crse_id": "012429", "offre": "1", "cycle": "MBA", "termes": ["A2026"]}
+{"code": "TECH 60707A", "crse_id": "013597", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 60720", "crse_id": "007303", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "FINA 60232", "crse_id": "015309", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "FINA 60232A", "crse_id": "015310", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MARK 50106", "crse_id": "015104", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 60230", "crse_id": "015290", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60230A", "crse_id": "015293", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "FINA 50211", "crse_id": "015101", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MATH 60231", "crse_id": "015322", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MATH 60231A", "crse_id": "015323", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "DDRS 50494", "crse_id": "015112", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ENTR 61000", "crse_id": "013011", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 50491", "crse_id": "015099", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 50495", "crse_id": "015116", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "INTE 60001", "crse_id": "014305", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 80618A", "crse_id": "014760", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "OPER 50504", "crse_id": "015119", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "COMP 60926", "crse_id": "012645", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "INTE 60006", "crse_id": "009189", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "INTE 60016A", "crse_id": "010823", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MARK 60111", "crse_id": "010503", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 60419", "crse_id": "013629", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "OPER 60512", "crse_id": "005923", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 60713", "crse_id": "014751", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "MARK 60108", "crse_id": "009494", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "TECH 60707", "crse_id": "013596", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ATEL 56112", "crse_id": "014405", "offre": "1", "cycle": "MBA", "termes": ["A2026", "E2027"]}
+{"code": "ATEL 56128", "crse_id": "015483", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "ATEL 56132", "crse_id": "015490", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ATEL 56133", "crse_id": "015491", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ATEL 99001", "crse_id": "009274", "offre": "1", "cycle": "MBA", "termes": ["A2026"]}
+{"code": "ECON 60820", "crse_id": "007759", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 56125", "crse_id": "015131", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "MNGT 60428", "crse_id": "013633", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ATEL 56101", "crse_id": "013584", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "ATEL 56129", "crse_id": "015484", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027", "E2027"]}
+{"code": "MNGT 56126", "crse_id": "015270", "offre": "1", "cycle": "MBA", "termes": ["A2026", "H2027"]}
+{"code": "OPER 60502", "crse_id": "010507", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "OPER 60520", "crse_id": "005925", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "OPER 60521A", "crse_id": "014794", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "OPER 60530", "crse_id": "008252", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "DDRS 80467A", "crse_id": "012236", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "ECON 60840A", "crse_id": "013164", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "FINA 60220A", "crse_id": "013290", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "FINA 60221", "crse_id": "013944", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "FINA 80223A", "crse_id": "012378", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "INTE 60002A", "crse_id": "015333", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "INTE 60010", "crse_id": "014303", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MARK 60109", "crse_id": "009496", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MARK 80102A", "crse_id": "012235", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "MATH 60607A", "crse_id": "012677", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 80601A", "crse_id": "013615", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "MATH 80685A", "crse_id": "008585", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "METH 60013A", "crse_id": "010385", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "METH 70001A", "crse_id": "015649", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "METH 80745", "crse_id": "015657", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "METH 80746A", "crse_id": "014762", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "OPER 60501", "crse_id": "009719", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "OPER 60551", "crse_id": "012722", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "PROJ 60434", "crse_id": "014298", "offre": "1", "cycle": "MSC", "termes": ["A2026", "H2027"]}
+{"code": "RHRT 80300A", "crse_id": "012375", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "DRAF 60301", "crse_id": "009195", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "ECON 80802A", "crse_id": "009681", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "ENTR 81065A", "crse_id": "010758", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "INTE 80011A", "crse_id": "012653", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "LANG 91524E", "crse_id": "008551", "offre": "1", "cycle": "CERT", "termes": ["A2026", "H2027"]}
+{"code": "MARK 60115", "crse_id": "005793", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MARK 60123", "crse_id": "009609", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MARK 80131A", "crse_id": "012552", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "MATH 60629", "crse_id": "013952", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 60656", "crse_id": "012723", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MATH 80637A", "crse_id": "014292", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "MNGT 60416", "crse_id": "010505", "offre": "1", "cycle": "MSC", "termes": ["A2026"]}
+{"code": "MNGT 80445A", "crse_id": "013029", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "MNGT 80491", "crse_id": "015635", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "OPER 80567A", "crse_id": "015723", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "TECH 60714", "crse_id": "014764", "offre": "1", "cycle": "MSC", "termes": ["A2026", "E2027"]}
+{"code": "TECH 60740", "crse_id": "014734", "offre": "1", "cycle": "MSC", "termes": ["A2026", "E2027"]}
+{"code": "MATH 80816A", "crse_id": "012471", "offre": "1", "cycle": "PHD", "termes": ["A2026"]}
+{"code": "FINA 30253", "crse_id": "001092", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "PROJ 30536", "crse_id": "007231", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "DEVP 10422", "crse_id": "011686", "offre": "1", "cycle": "APRE", "termes": ["H2027"]}
+{"code": "MNGT 10400", "crse_id": "007706", "offre": "1", "cycle": "APRE", "termes": ["H2027"]}
+{"code": "MNGT 10424", "crse_id": "012762", "offre": "1", "cycle": "APRE", "termes": ["H2027"]}
+{"code": "TECH 20785", "crse_id": "007281", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "FISC 40908", "crse_id": "004797", "offre": "1", "cycle": "DES", "termes": ["H2027", "E2027"]}
+{"code": "FISC 30945", "crse_id": "001424", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MATH 10601", "crse_id": "008432", "offre": "1", "cycle": "APRE", "termes": ["H2027", "E2027"]}
+{"code": "MATH 10602", "crse_id": "012759", "offre": "1", "cycle": "APRE", "termes": ["H2027"]}
+{"code": "MATH 10603", "crse_id": "012760", "offre": "1", "cycle": "APRE", "termes": ["H2027", "E2027"]}
+{"code": "MNGT 20006", "crse_id": "000987", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "RHRT 20320", "crse_id": "007703", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 10702", "crse_id": "008715", "offre": "1", "cycle": "APRE", "termes": ["H2027"]}
+{"code": "ECON 10801", "crse_id": "012781", "offre": "1", "cycle": "APRE", "termes": ["H2027"]}
+{"code": "COMP 10904A", "crse_id": "000920", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MARK 20105", "crse_id": "001480", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MARK 20110", "crse_id": "008698", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ECON 20802", "crse_id": "009519", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "FISC 40992", "crse_id": "004478", "offre": "1", "cycle": "DES", "termes": ["H2027", "E2027"]}
+{"code": "MARK 30111", "crse_id": "009539", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "OPER 30501", "crse_id": "008284", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "OPER 20506", "crse_id": "008689", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "OPER 20535", "crse_id": "008694", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "FINA 40206", "crse_id": "010043", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "FINA 40208", "crse_id": "010045", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "FINA 40210", "crse_id": "010047", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "FINA 40211", "crse_id": "010048", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MARK 20104", "crse_id": "010063", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ECON 60810", "crse_id": "006236", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 60105", "crse_id": "008259", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 20051A", "crse_id": "009534", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MATH 60617", "crse_id": "010081", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 20205A", "crse_id": "008725", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MARK 40102", "crse_id": "009498", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MATH 40602", "crse_id": "010050", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "TECH 30704", "crse_id": "009783", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MATH 40616", "crse_id": "007118", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "OPER 60515A", "crse_id": "010826", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "RHRT 20303", "crse_id": "001643", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ENTR 21019", "crse_id": "011471", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "LANG 91531", "crse_id": "009748", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "DDRS 20536", "crse_id": "011150", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "INDV 46027", "crse_id": "010812", "offre": "1", "cycle": "DES", "termes": ["H2027", "E2027"]}
+{"code": "FINA 20218", "crse_id": "009697", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "INTE 20028A", "crse_id": "008696", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 30721", "crse_id": "011457", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "PROJ 20730", "crse_id": "010062", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "RHRT 40312", "crse_id": "011105", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "OPER 60501A", "crse_id": "011998", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "RHRT 60365", "crse_id": "005874", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 20609", "crse_id": "012027", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MATH 40600", "crse_id": "008648", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "ENTR 41031", "crse_id": "012139", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "RHRT 20304", "crse_id": "010547", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 40725", "crse_id": "012404", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "ENTR 31028", "crse_id": "012340", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "INTE 30012", "crse_id": "010057", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "ECON 20800", "crse_id": "004208", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MARK 60106", "crse_id": "009194", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 60202A", "crse_id": "012679", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "ECON 40105", "crse_id": "012006", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "RHRT 20305", "crse_id": "001647", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 40718", "crse_id": "011970", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "ECON 20851A", "crse_id": "012771", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MARK 60104", "crse_id": "012885", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "INTE 30001", "crse_id": "013070", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MARK 60112", "crse_id": "013035", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 60617A", "crse_id": "012671", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MNGT 41020", "crse_id": "004611", "offre": "1", "cycle": "DES", "termes": ["H2027", "E2027"]}
+{"code": "OPER 20502A", "crse_id": "010378", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "OPER 60500A", "crse_id": "013037", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "RHRT 40300", "crse_id": "013007", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "RHRT 60320", "crse_id": "008717", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "TECH 20703", "crse_id": "013078", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 60765", "crse_id": "011769", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 60621", "crse_id": "010510", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 60151", "crse_id": "005794", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "ECON 40802", "crse_id": "013328", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MATH 30636", "crse_id": "007235", "offre": "1", "cycle": "CERT", "termes": ["H2027", "E2027"]}
+{"code": "PROJ 30504", "crse_id": "012039", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "RHRT 30304", "crse_id": "013301", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "DDRS 30901", "crse_id": "013303", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "RHRT 20330A", "crse_id": "010383", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "RHRT 40304", "crse_id": "012729", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "TECH 30795", "crse_id": "009797", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "COMP 60928", "crse_id": "012647", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "RHRT 60315", "crse_id": "005859", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "DDRS 30801", "crse_id": "013302", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MNGT 40424", "crse_id": "012031", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "ENTR 21006", "crse_id": "011051", "offre": "1", "cycle": "BAA", "termes": ["H2027", "E2027"]}
+{"code": "MARK 40143", "crse_id": "011063", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "ETHI 30425", "crse_id": "010362", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "FINA 40200", "crse_id": "013592", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MNGT 60451", "crse_id": "013630", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 60132", "crse_id": "013600", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 60132A", "crse_id": "013599", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 60605", "crse_id": "013601", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 60605A", "crse_id": "013602", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "METH 60708", "crse_id": "013603", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "METH 60708A", "crse_id": "013604", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "TECH 60709", "crse_id": "013605", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "TECH 60709A", "crse_id": "013606", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 60202", "crse_id": "005815", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "LANG 91501", "crse_id": "010324", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MARK 20116", "crse_id": "009533", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MNGT 40421", "crse_id": "012717", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "DDRS 20021A", "crse_id": "011435", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ENTR 21002", "crse_id": "013613", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ETHI 20225A", "crse_id": "010359", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "INTE 60037A", "crse_id": "012035", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "RHRT 60015A", "crse_id": "009945", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "DDRS 20125", "crse_id": "012024", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MARK 20102", "crse_id": "008283", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MARK 20108A", "crse_id": "015379", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MARK 20112", "crse_id": "001493", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "FINA 20204A", "crse_id": "015611", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "RHRT 20301", "crse_id": "007698", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "DDRS 20440", "crse_id": "009595", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MNGT 20414", "crse_id": "014784", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MNGT 20431", "crse_id": "012693", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MNGT 20432", "crse_id": "014780", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "MATH 20671", "crse_id": "003152", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 20704A", "crse_id": "014836", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 20709A", "crse_id": "014837", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 20711", "crse_id": "008700", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 20733", "crse_id": "014318", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "TECH 20734", "crse_id": "014319", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ECON 20801", "crse_id": "004211", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ECON 20804", "crse_id": "004224", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ECON 20815", "crse_id": "011054", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ECON 20816", "crse_id": "012360", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ECON 20852A", "crse_id": "012772", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "COMP 20901", "crse_id": "014316", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ENTR 21016", "crse_id": "011136", "offre": "1", "cycle": "BAA", "termes": ["H2027"]}
+{"code": "ENTR 61040", "crse_id": "011129", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "PROJ 40798", "crse_id": "004760", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "ENTR 61013", "crse_id": "013943", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 30235", "crse_id": "001083", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MARK 30112", "crse_id": "009778", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MATH 60646A", "crse_id": "013918", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 60633", "crse_id": "013950", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "ENTR 31002", "crse_id": "013940", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MATH 60633A", "crse_id": "013951", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "METH 60929", "crse_id": "012648", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 60201A", "crse_id": "012680", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 60218", "crse_id": "005827", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MNGT 60404", "crse_id": "005898", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "COMP 46431A", "crse_id": "011166", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MARK 46439A", "crse_id": "011174", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MARK 46442A", "crse_id": "012318", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MARK 46430A", "crse_id": "014255", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MARK 46434A", "crse_id": "011169", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MARK 46437A", "crse_id": "011172", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MARK 46440A", "crse_id": "011175", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MARK 46443A", "crse_id": "013908", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MATH 60816", "crse_id": "014320", "offre": "1", "cycle": "MSC", "termes": ["H2027", "E2027"]}
+{"code": "MATH 80614A", "crse_id": "006412", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MNGT 30418", "crse_id": "011671", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "ETHI 87019", "crse_id": "014289", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "ETHI 87019A", "crse_id": "014362", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "FINA 30252", "crse_id": "001091", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MARK 30117", "crse_id": "011669", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "PROJ 40505", "crse_id": "013626", "offre": "1", "cycle": "DES", "termes": ["H2027", "E2027"]}
+{"code": "FINA 60201", "crse_id": "008657", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 60209A", "crse_id": "013524", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 46481A", "crse_id": "014686", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "MARK 60119", "crse_id": "014301", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 60621A", "crse_id": "014281", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "METH 80744A", "crse_id": "010646", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MNGT 40425", "crse_id": "014705", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MNGT 60420", "crse_id": "005906", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "COMP 80975A", "crse_id": "009880", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MATH 60606", "crse_id": "005937", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 60606A", "crse_id": "012683", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 60612A", "crse_id": "014795", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 80655A", "crse_id": "010822", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MNGT 30423", "crse_id": "014754", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MNGT 60426", "crse_id": "012732", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MNGT 80430", "crse_id": "006482", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "OPER 40530A", "crse_id": "014135", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "OPER 60550", "crse_id": "010828", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "TECH 60705", "crse_id": "013010", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "TECH 60706", "crse_id": "013012", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "ENTR 51005", "crse_id": "015085", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "MATH 70611", "crse_id": "015303", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MATH 70611A", "crse_id": "015318", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MNGT 50419", "crse_id": "015064", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "MNGT 50427", "crse_id": "015067", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "MNGT 80420A", "crse_id": "013959", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "PROJ 50709", "crse_id": "015143", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "RHRT 50432", "crse_id": "015135", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "ECON 60802A", "crse_id": "015285", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "ENTR 51025A", "crse_id": "015141", "offre": "1", "cycle": "MBA", "termes": ["H2027"]}
+{"code": "MARK 30122", "crse_id": "015277", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MARK 30130", "crse_id": "001027", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MARK 40120", "crse_id": "015278", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MATH 30604", "crse_id": "011988", "offre": "1", "cycle": "CERT", "termes": ["H2027", "E2027"]}
+{"code": "MNGT 40481", "crse_id": "014757", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MNGT 60400", "crse_id": "005894", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "OPER 30521", "crse_id": "015275", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "FINA 30218", "crse_id": "001071", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "INTE 60004", "crse_id": "013913", "offre": "1", "cycle": "MSC", "termes": ["H2027", "E2027"]}
+{"code": "INTE 60019", "crse_id": "015317", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "RHRT 60330", "crse_id": "010025", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "TECH 60700A", "crse_id": "015339", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 70630A", "crse_id": "015337", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MNGT 30430", "crse_id": "014480", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "TECH 80721A", "crse_id": "014763", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "INTE 60038A", "crse_id": "012011", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "OPER 30505", "crse_id": "013939", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "OPER 30516", "crse_id": "015273", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "ENTR 61001", "crse_id": "013015", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "INTE 60001A", "crse_id": "014306", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 60101", "crse_id": "008253", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 30601", "crse_id": "013308", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MNGT 60427", "crse_id": "013631", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MNGT 60429", "crse_id": "013634", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "OPER 60502A", "crse_id": "010508", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "ATEL 87021", "crse_id": "012834", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "ATEL 87021A", "crse_id": "012844", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "ECON 60820A", "crse_id": "012670", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 60208A", "crse_id": "014136", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 60103A", "crse_id": "013039", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MNGT 46480A", "crse_id": "015434", "offre": "1", "cycle": "INTL", "termes": ["H2027"]}
+{"code": "DDRS 50414", "crse_id": "015094", "offre": "1", "cycle": "MBA", "termes": ["H2027"]}
+{"code": "DDRS 50429", "crse_id": "015088", "offre": "1", "cycle": "MBA", "termes": ["H2027"]}
+{"code": "DDRS 50508", "crse_id": "015098", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "ENTR 51023", "crse_id": "015107", "offre": "1", "cycle": "MBA", "termes": ["H2027"]}
+{"code": "FINA 50209", "crse_id": "015080", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "INTE 50003", "crse_id": "015083", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "MARK 50104", "crse_id": "015076", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "METH 80745A", "crse_id": "011765", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MNGT 50428", "crse_id": "015078", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "MNGT 50431", "crse_id": "015091", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "RHRT 50383", "crse_id": "015165", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "TECH 50706", "crse_id": "015109", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "TECH 50707", "crse_id": "015111", "offre": "1", "cycle": "MBA", "termes": ["H2027", "E2027"]}
+{"code": "OPER 60503", "crse_id": "014313", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "TECH 60711A", "crse_id": "015631", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "RHRT 60355", "crse_id": "005872", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 80224A", "crse_id": "012654", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MARK 60106A", "crse_id": "012720", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "ECON 60017A", "crse_id": "010389", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "ETHI 80437A", "crse_id": "014927", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "INTE 60002", "crse_id": "015320", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 80111A", "crse_id": "008973", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MATH 80005A", "crse_id": "010955", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "TECH 80723A", "crse_id": "014761", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "FINA 60221A", "crse_id": "013945", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "INTE 60010A", "crse_id": "014302", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "INTE 80001A", "crse_id": "013916", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MATH 70630", "crse_id": "015319", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "METH 70001", "crse_id": "015648", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "DDRS 60438", "crse_id": "015629", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "FINA 40230A", "crse_id": "010772", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "INTE 40002A", "crse_id": "011465", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "INTE 60012", "crse_id": "009191", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "INTE 60019A", "crse_id": "015332", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "LANG 91516A", "crse_id": "010654", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "LANG 91525E", "crse_id": "013276", "offre": "1", "cycle": "CERT", "termes": ["H2027"]}
+{"code": "MARK 60123A", "crse_id": "010900", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 40604A", "crse_id": "015654", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MATH 60699", "crse_id": "014323", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MATH 80627A", "crse_id": "012380", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MATH 80648A", "crse_id": "015302", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "MNGT 40470A", "crse_id": "010771", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "MNGT 60439", "crse_id": "015630", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MNGT 80468A", "crse_id": "011718", "offre": "1", "cycle": "PHD", "termes": ["H2027"]}
+{"code": "RHRT 40330A", "crse_id": "010773", "offre": "1", "cycle": "DES", "termes": ["H2027"]}
+{"code": "RHRT 60325", "crse_id": "005862", "offre": "1", "cycle": "MSC", "termes": ["H2027"]}
+{"code": "MARK 40139", "crse_id": "004429", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "METH 80459", "crse_id": "007192", "offre": "1", "cycle": "PHD", "termes": ["E2027"]}
+{"code": "DDRS 60414", "crse_id": "010343", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "METH 80459A", "crse_id": "008952", "offre": "1", "cycle": "PHD", "termes": ["E2027"]}
+{"code": "MARK 41003", "crse_id": "011732", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "METH 60772", "crse_id": "012407", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "COMP 40912", "crse_id": "011384", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "DDRS 30119", "crse_id": "013318", "offre": "1", "cycle": "CERT", "termes": ["E2027"]}
+{"code": "DDRS 40934", "crse_id": "010119", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "RHRT 60310", "crse_id": "005855", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "TECH 40719", "crse_id": "011971", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "INTE 60004A", "crse_id": "013914", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "MATH 40603", "crse_id": "013003", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "MNGT 60422", "crse_id": "010825", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "COMP 40916", "crse_id": "011385", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "ENTR 61002", "crse_id": "013614", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "MNGT 46474A", "crse_id": "012320", "offre": "1", "cycle": "INTL", "termes": ["E2027"]}
+{"code": "ENTR 61010A", "crse_id": "013025", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "METH 60769", "crse_id": "012372", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "PROJ 40404", "crse_id": "013005", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "DDRS 30406", "crse_id": "013309", "offre": "1", "cycle": "CERT", "termes": ["E2027"]}
+{"code": "DDRS 40484", "crse_id": "014756", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "ENTR 30009", "crse_id": "010054", "offre": "1", "cycle": "CERT", "termes": ["E2027"]}
+{"code": "FINA 50208", "crse_id": "015139", "offre": "1", "cycle": "MBA", "termes": ["E2027"]}
+{"code": "INDV 56127", "crse_id": "015280", "offre": "1", "cycle": "MBA", "termes": ["E2027"]}
+{"code": "METH 60715", "crse_id": "015314", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "METH 60715A", "crse_id": "015334", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "TECH 30726", "crse_id": "014311", "offre": "1", "cycle": "CERT", "termes": ["E2027"]}
+{"code": "DDRS 50496", "crse_id": "015404", "offre": "1", "cycle": "MBA", "termes": ["E2027"]}
+{"code": "ENTR 51022", "crse_id": "015103", "offre": "1", "cycle": "MBA", "termes": ["E2027"]}
+{"code": "FINA 50207", "crse_id": "015137", "offre": "1", "cycle": "MBA", "termes": ["E2027"]}
+{"code": "MATH 50604", "crse_id": "015114", "offre": "1", "cycle": "MBA", "termes": ["E2027"]}
+{"code": "PROJ 50433", "crse_id": "015145", "offre": "1", "cycle": "MBA", "termes": ["E2027"]}
+{"code": "OPER 60505", "crse_id": "005920", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "DDRS 60432", "crse_id": "013667", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "MATH 60612", "crse_id": "014765", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "MNGT 60430", "crse_id": "008890", "offre": "1", "cycle": "MSC", "termes": ["E2027"]}
+{"code": "FINA 40203", "crse_id": "015769", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "FISC 40952", "crse_id": "015759", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "COMP 40942", "crse_id": "015768", "offre": "1", "cycle": "DES", "termes": ["E2027"]}
+{"code": "MNGT 50435", "crse_id": "015846", "offre": "1", "cycle": "MBA", "termes": ["E2027"]}
