@@ -1,72 +1,47 @@
-# Passation (28 oct. 2026)
+# Passation (mise à jour le 2 nov. 2026)
 
-Où en est le projet, ce qui reste à faire, et dans quel ordre. Le fonctionnement détaillé est dans le README.
+Où en est le projet et ce qui reste à faire. Le fonctionnement détaillé et les décisions verrouillées sont dans le README.
 
-## État au 28 oct. 2026
+## État
 
-- **Moteur déterministe** côté serveur (`src/server/moteur/`). Il remplace N8N et le LLM. Filtres stricts, puis score additif, puis recherche exhaustive. Chaque cours proposé porte ses raisons.
+- **Production** : https://hec-assistant-cours.vercel.app, déployée depuis la branche `clement`. Règles, traces anonymes, échecs de connexion et horaires importés dans Supabase (région Canada).
 - **Interface étudiant** (`/`) :
-  - 3 étapes (dossier, semaine, envies) ;
-  - import du relevé PDF ;
-  - grille de disponibilités cliquable ;
-  - résultats en onglets A, B, C avec un calendrier de la semaine.
-- **Interface direction** (`/direction`) : préalables et concomitants modifiables en direct, protégés par un code et une session signée.
-- **Données :**
-  - un classeur Excel de travail (6 onglets), converti en JSON validé ;
-  - les règles de la direction, stockées à part dans `data/regles/`.
-- **Stack nettoyée :** sans Lovable, sans kit shadcn, 9 dépendances de production, serveur Node autonome.
-- **Vérifié :** 47 tests, lint et typecheck propres, build OK, parcours testé en dev et sur le build de production.
+  - M. Sc., D.E.S.S. et microprogramme en intelligence d'affaires ;
+  - 3 étapes (dossier, semaine, envies), relevé PDF ou cases à cocher, brouillon gardé dans l'onglet ;
+  - jusqu'à 3 scénarios sans conflit, chaque cours avec sa raison, progression par bloc de crédits ;
+  - ajustements depuis les résultats (garder, écarter, nombre de cours) ;
+  - un horaire impossible nomme la contrainte qui bloque et les cours en cause.
+- **Interface direction** (`/direction`) :
+  - règles du programme, dont « l'un de ces cours » et les préalables publiés par HEC à valider un par un ;
+  - tableau de bord anonyme (12 mois) ;
+  - import CSV des horaires d'une session.
+- **Données** : extraction complète 2026-2027 de HEC en ligne et de hec.ca, reliée dans `data/clean/referentiel-hec.json` (méthode : README, « Collecte des données officielles »). Le moteur n'en lit que la part des programmes IA (`data/clean/officiel-ia.json`).
+- **Vérifié** : 146 tests, lint, typecheck et build ; parcours étudiant et direction testés dans le navigateur.
 
-## Ajouts du 29 oct. 2026
+## À faire par la direction (dans `/direction`)
 
-- **Programmes :** l'étudiant choisit M. Sc., D.E.S.S. ou microprogramme en intelligence d'affaires. Leurs blocs (relevés sur hec.ca le 29 oct.) sont dans `src/data/programmes.ts` ; `src/server/catalogue/vue-programme.ts` réduit le catalogue aux cours du programme. Le cours au choix du D.E.S.S. n'est pas planifié (avertissement affiché).
-- **Thèmes d'intérêt :** en plus des 3 domaines, 14 thèmes par cours dans `src/data/etiquettes.ts`, attribués par l'équipe à partir des titres. À faire valider par la direction.
-- **Cours à suivre absolument :** menu déroulant à l'étape « Vos envies » ; le moteur les place dans chaque scénario ou explique pourquoi c'est impossible.
-- **Sans relevé :** un interrupteur remplace l'import par la liste de cours à cocher.
+- Ajouter les préalables officiels encore absents : 80648 exige 60600 ou 60629 ; 66202 et 66248 ont un concomitant.
+- Trancher les préalables ambigus de 70630 (« 60600, 60603, 60629 » : tous ou l'un d'eux ?).
+- Valider les thèmes d'intérêt attribués par l'équipe (`src/data/etiquettes.ts`).
 
-## À faire
+## Prochaines étapes, dans l'ordre
 
-### 1. Vérifications en attente (rapides, sans code)
-- [ ] Tester l'interface soi-même (`bun run dev`, puis http://localhost:8080).
-- [ ] Déposer un vrai relevé HEC anonymisé dans `data/raw/`, puis caler `src/server/releve/reconnaitre-cours.ts` dessus. Aujourd'hui la lecture n'est validée que sur un PDF fictif, et les cours échoués ne sont pas distingués des cours réussis.
-- [ ] Ouvrir `data/clean/BD_cours_MSc_IA.xlsx` dans Excel une fois, pour confirmer qu'il s'ouvre sans message de réparation.
-- [ ] Supprimer `.env.example` (variables N8N, plus utilisées) et les dossiers vides `n8n/workflows`, `src/components/assistant/formulaire`, `src/components/assistant/primitives`.
-- [ ] Dans `/direction`, supprimer ou confirmer la règle de test « 60701 exige 20712 ».
-- [ ] Faire valider par la direction du programme les règles et les blocs de crédits (onglet Points_ouverts du classeur).
+1. **Expérience et clarté de chaque page**, avant d'élargir : relire chaque écran du point de vue d'un étudiant et de la direction.
+2. **Étendre à d'autres programmes** : le référentiel relie déjà 153 programmes à leurs cours et groupes. Il faut généraliser la vue par programme (aujourd'hui codée en dur pour le D.E.S.S. et le microprogramme dans `src/data/programmes.ts`) à partir de `programmes-hec.json`.
+3. **Export agenda `.ics`** : les dates réelles de chaque séance sont maintenant connues.
+4. **Places et liste d'attente** : collectées, pas encore utilisées (signaler un groupe complet).
+5. **Sécurité** : limite de débit par IP sur la recherche (pare-feu Vercel), CSP.
+6. **Chat explicatif** (P2) : le LLM reformule les résultats du moteur, ne décide rien, ne reçoit aucune donnée de relevé.
 
-### 2. Chat pour discuter des scénarios (prochaine fonctionnalité)
+## À savoir
 
-**But.** L'étudiant peut approfondir sans que l'écran se charge de justifications : « Pourquoi ce cours plutôt qu'un autre ? », « Et si je ne veux rien le vendredi ? », « Que se passe-t-il si je repousse 60105 ? ». Le chat explique et explore. Il ne décide jamais.
-
-**Principe (décision de la séance 6, toujours valable).** Le LLM est une interface, le moteur reste le seul à décider.
-- Pour **expliquer**, le LLM reçoit la requête, les scénarios, les raisons et les avertissements déjà calculés. Il reformule, il n'invente ni cours, ni horaire, ni règle.
-- Pour **explorer**, le LLM traduit la demande en changement de préférences (outil `modifier_preferences`). Le moteur recalcule, et la réponse montre les nouveaux scénarios dans l'interface existante.
-- Pour **comparer**, un outil `comparer_scenarios(a, b)` renvoie les différences calculées par le code. Le LLM les commente.
-
-**Éléments à construire**
-- [ ] `src/server/chat/` : contexte envoyé au modèle (requête, scénarios, raisons, règles applicables) et définition des outils, avec la validation zod des arguments.
-- [ ] `src/lib/chat.functions.ts` : fonction serveur, clé d'API côté serveur seulement (`ANTHROPIC_API_KEY`), limite de messages par session, délai maximal.
-- [ ] Composant de chat repliable sur l'écran de résultats, avec des questions suggérées : « Pourquoi ce scénario ? », « Comparer A et B ».
-- [ ] Tests : outils appelés avec des arguments valides, refus des demandes hors sujet, aucune donnée de relevé envoyée au modèle.
-- [ ] Choix du modèle : un modèle Claude récent, la version Haiku par défaut pour le coût, Sonnet si les explications manquent de finesse. Vérifier les prix et les identifiants au moment de coder.
-
-**Garde-fous**
-- Rien du relevé de notes n'est envoyé : seulement les codes de cours déjà cochés.
-- Toute affirmation sur un cours vient d'un résultat du moteur ou du catalogue, jamais de la mémoire du modèle.
-- Le chat est facultatif : l'application reste complète sans lui.
-
-### 3. Pistes pour aller plus loin
-- [ ] **Règles de la direction en SQLite** (`bun:sqlite` ou `node:sqlite`) au lieu du fichier JSON. On y gagne l'historique des modifications (qui, quand, avant, après), des écritures sûres avec plusieurs instances, et une base prête pour les comptes direction.
-- [ ] **Hébergement :** choisir la cible (machine Node, Railway, Render, Fly). Le serveur actuel tourne avec `node .output/server/index.mjs` et a besoin d'un disque persistant pour les règles, sauf passage à SQLite sur un volume ou à une base gérée.
-- [ ] **Police hébergée dans le projet** (Plus Jakarta Sans en woff2 dans `public/`) au lieu de Google Fonts : une requête externe en moins au chargement, et plus aucun appel tiers.
-- [ ] **Passer zod en v4** : bundle client plus léger et validation plus rapide.
-- [ ] **Comptes direction individuels** branchés sur l'authentification HEC, en remplacement du code partagé.
-- [ ] **Analyse à l'échelle** (intérêts contre parcours, demande par cours) : seulement avec consentement, durée de conservation définie et accord de HEC, puisque cela suppose de stocker des données étudiantes.
-- [ ] **Comparaison des scénarios** avec checklist d'exigences : le moteur doit d'abord renvoyer l'état de chaque bloc de crédits.
+- La collecte est une photo du 2 nov. 2026 : places et enseignants changent. La relancer à chaque publication d'horaire (README, « Méthode »).
+- Les plans de cours ne sont pas collectés (ZoneCours, droit d'auteur des professeurs).
+- Les spécialisations du B.A.A. ne sont publiées qu'en PDF : 146 cours du B.A.A. restent sans programme rattaché.
+- Le relevé de notes n'est validé que sur un PDF fictif ; les cours échoués ne sont pas distingués.
 
 ## Repères
 
-- Lancer : `bun install`, `bun run catalogue`, `bun run dev`. Pour `/direction`, définir `DIRECTION_CODE` et `DIRECTION_SECRET`.
-- Production : `bun run build`, puis `node .output/server/index.mjs`.
-- Règles du projet : `CLAUDE.md` et `AGENTS.md`. Décisions de stack : la section « Décisions verrouillées » du README.
-- Historique de la refonte : `docs/diagnostic-2026-10-28.md`.
+- Lancer : `bun install`, `bun run dev`. Pour `/direction` en local, définir `DIRECTION_CODE` et `DIRECTION_SECRET`.
+- Régénérer les données : `bun run catalogue` (classeur), `bun run hec-complet` (données officielles).
+- Règles du projet : `CLAUDE.md` et `AGENTS.md`.

@@ -27,7 +27,7 @@ Espace direction : définir deux variables d'environnement avant `bun run dev`, 
 
 Vérifications : `bun run lint` · `bun run test` · `bun run build`
 
-Sans les variables Supabase, les règles sont écrites dans `data/regles/` en local, et dans `/tmp` sur Vercel, où elles s'effacent au redémarrage (l'espace direction le signale). Le fichier `.env.example` hérité de l'époque N8N peut être supprimé.
+Sans les variables Supabase, les règles sont écrites dans `data/regles/` en local, et dans `/tmp` sur Vercel, où elles s'effacent au redémarrage (l'espace direction le signale).
 
 ## Trois couches de données, trois responsables
 
