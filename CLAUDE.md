@@ -7,6 +7,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 ## Structure
 - `scripts/` : Python, bibliothèque standard seulement.
   - `nettoyer_bd.py` : export brut (`data/raw/`, 33 onglets) vers le classeur de travail `data/clean/BD_cours_MSc_IA.xlsx` (6 onglets).
+  - `structurer_hec_enligne.py` : extraction HEC en ligne (`data/raw/hec-enligne/`) vers `data/clean/horaires-hec-enligne.json`, appliquée au catalogue au chargement.
   - `importer_catalogue.py` : classeur de travail vers `data/clean/catalogue.json`, lu par le moteur.
   - `classeur/` : lecture et écriture XLSX.
 - `src/domain/` : types et schémas zod partagés (catalogue, profil, préférences, contrat requête/réponse).

@@ -101,8 +101,11 @@ function listerAvertissements(
   contexte: ContexteMoteur,
   regles: Regle[],
   requete: Requete,
+  retenues: Combinaison[],
 ): string[] {
-  const avertissements = [AVERTISSEMENT_GROUPES];
+  const avertissements: string[] = [];
+  if (retenues.some((c) => c.options.some((o) => o.est_groupe_provisoire)))
+    avertissements.push(AVERTISSEMENT_GROUPES);
   if (requete.profil.programme === "dess") avertissements.push(AVERTISSEMENT_COURS_AU_CHOIX_DESS);
   if (contexte.admissibilite.estHypotheseCreditsUtilisee)
     avertissements.push(AVERTISSEMENT_CREDITS);
@@ -205,7 +208,7 @@ export function recommanderAvecTrace(
     cheminement: profil.cheminement,
     scenarios: retenues.map((c, i) => versScenario(c, i + 1, bilan)),
     limites: expliquerLimites(contexte, contexteSansRegles, preferences, calcul.taille),
-    avertissements: listerAvertissements(contexte, regles, requete),
+    avertissements: listerAvertissements(contexte, regles, requete, retenues),
     contexte: contexteEtudiant(contexte, bilan, retenues),
   });
 }

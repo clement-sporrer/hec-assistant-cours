@@ -156,6 +156,7 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 | Moteur | TypeScript pur côté serveur (`src/server/moteur/`), filtres stricts + score additif + recherche exhaustive | Voir « Pourquoi ce modèle » | N8N, LLM décideur, solveur LP/CP |
 | Catalogue | Classeur XLSX (6 onglets) → JSON par `scripts/`, Python bibliothèque standard, validé par zod | Éditable dans Excel, aucune dépendance, contrat typé | Export brut de 33 onglets ; paquet `xlsx` de npm (non maintenu) |
 | Règles du programme | Production : table Postgres `regles_programme` sur Supabase (`supabase/migrations/`), lue et remplacée en une transaction par l'API REST avec la clé secrète, sans paquet ajouté. Local : fichier `data/regles/`, écriture atomique. Validation zod dans les deux cas | Base relationnelle visible dans le tableau de bord Supabase, prête pour l'historique des modifications et les statistiques anonymes de la direction | Fichier dans `/tmp` (effacé au redémarrage) ; Redis (une base de plus à apprendre pour un document) ; `@supabase/supabase-js` (deux appels REST suffisent) |
+| Horaires officiels 2026-2027 | Extraits de HEC en ligne (recherche de cours, session étudiante) par lecture des pages, structurés par `scripts/structurer_hec_enligne.py`, versionnés dans `data/`. Un créneau vu moins de 3 fois est une séance ponctuelle (journée de reprise), jamais placée dans la semaine | Vrais groupes, crédits et dates de session, sans attendre l'export de la direction | Simuler 2027 à partir de 2026 ; saisir à la main |
 | Horaires d'une nouvelle session | La direction dépose l'export CSV de HEC ; lecture en TypeScript sans dépendance, aperçu, puis table `horaires_importes` fusionnée avec le catalogue à chaque recherche. Une cellule sans heure de fin est refusée, jamais complétée | Aucun développeur ni redéploiement à chaque session | Passer par le classeur et les scripts Python (dépend d'un développeur) ; paquet CSV de npm (25 lignes suffisent) |
 | Statistiques de la direction | Une trace anonyme par recherche (table `recherches_anonymes`), agrégée côté serveur, purgée après 12 mois | La direction voit la demande et les règles qui bloquent, sans aucune donnée du dossier de l'étudiant | Compteurs seulement (aucune analyse croisée possible) ; outil d'analytique tiers (envoi hors de l'école) |
 | Accès direction | Code partagé + session signée HMAC dans un cookie httpOnly de 8 h, 5 essais par 15 min | Minimum sûr pour un prototype | Comptes individuels (à brancher sur l'authentification HEC plus tard) |
@@ -165,10 +166,10 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 
 ## Limites connues
 
-- Horaires connus jusqu'à l'été 2026 ; les sessions 2027 sont simulées tant que la direction n'a pas importé leur horaire. L'export CSV ne donne pas les numéros de groupe : ils restent provisoires.
-- Crédits par cours absents (3 supposés pour les plafonds de blocs).
+- Horaires officiels d'Automne 2026, Hiver 2027 et Été 2027 extraits de HEC en ligne le 2 nov. 2026, avec les vrais numéros de groupe et les crédits. Automne 2027 reste simulé à partir d'Automne 2026. Les places restantes ne sont qu'une photo du 2 nov. : elles ne servent pas au choix. Un import CSV de la direction ne donne pas les numéros de groupe : ils restent provisoires.
+- Cours absents de l'extraction (60622, 80101A, 80109A, 80621A : introuvables dans la recherche HEC en ligne pour ces 3 sessions) : crédits inconnus, 3 supposés pour les plafonds de blocs. 60700A et 60711A existent dans HEC en ligne mais pas dans la BD.
 - Préalables absents de la BD : 4 préalables officiels relevés sur hec.ca sont saisis (60629 exige 60600 et 60602, 60656 exige 60105, 60105 exige 60600, 60602 ou 60619), à valider par la direction ; les autres restent à saisir dans `/direction` (voir `docs/prealables-officiels-2026-10-28.md`).
-- Numéros de groupe provisoires, aucune capacité ni place disponible.
+- Sessions sans extraction : numéros de groupe provisoires, aucune capacité ni place disponible.
 - Domaines d'intérêt limités aux 3 domaines du catalogue, faute de syllabus.
 - Modalité (présentiel, en ligne) et lieu absents : non proposés comme critères.
 - Lecture du relevé validée sur un PDF fictif seulement : à confirmer sur un vrai relevé HEC (les cours échoués ne sont pas encore distingués).

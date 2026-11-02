@@ -7,6 +7,8 @@ export interface Option {
   cours: Cours;
   cle: string;
   groupe: string | null;
+  // Numéro de groupe repris d'un ancien horaire : à confirmer dans HEC en ligne.
+  est_groupe_provisoire: boolean;
   seances: SeanceProposee[];
   evaluation: Evaluation;
 }

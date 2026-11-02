@@ -36,3 +36,34 @@ export interface ApercuHoraires {
   // Cellules dont l'horaire n'a pas pu être lu, avec leur emplacement.
   erreurs: string[];
 }
+
+// Horaires officiels extraits de HEC en ligne (data/clean/horaires-hec-enligne.json, scripts/structurer_hec_enligne.py).
+// Les champs propres à l'extraction (places, séances ponctuelles, dates) s'ajoutent au groupe du catalogue.
+const HEURE = z.string().regex(/^\d{2}:\d{2}$/);
+const DATE = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+export const groupeHecSchema = groupeSchema.extend({
+  numero_classe: z.string(),
+  statut: z.enum(["ouvert", "liste_attente", "ferme"]),
+  places: z
+    .object({
+      restantes: z.number().int(),
+      capacite: z.number().int(),
+      est_liste_attente: z.boolean(),
+    })
+    .nullable(),
+  // Journées de reprise et séances isolées : datées, jamais placées dans la grille de la semaine.
+  seances_ponctuelles: z.array(z.object({ date: DATE, debut: HEURE, fin: HEURE })),
+  dates: z.array(DATE),
+});
+
+export const horairesHecSchema = z.object({
+  source: z.string(),
+  extrait_le: DATE,
+  sessions: z.array(z.object({ id: SESSION_ID, premiere_seance: DATE, derniere_seance: DATE })),
+  // Crédits par code tels qu'affichés par HEC en ligne.
+  credits: z.record(z.string(), z.number().positive()),
+  groupes: z.array(groupeHecSchema),
+});
+
+export type HorairesHec = z.infer<typeof horairesHecSchema>;
