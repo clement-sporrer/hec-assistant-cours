@@ -6,7 +6,7 @@
   "scripts": {
     "nettoyer-bd": "python3 scripts/nettoyer_bd.py data/raw/BD_projet_intelligence_affaires.xlsx data/clean/BD_cours_MSc_IA.xlsx",
     "catalogue": "python3 scripts/importer_catalogue.py data/clean/BD_cours_MSc_IA.xlsx data/clean/catalogue.json",
-    "hec-complet": "python3 scripts/structurer_hec_enligne_complet.py data/raw/hec-enligne/complet data/clean/hec-enligne-complet.json data/raw/hec-ca && python3 scripts/structurer_hec_ca.py data/raw/hec-ca data/clean/programmes-hec.json && python3 scripts/construire_officiel_ia.py data/clean data/clean/officiel-ia.json",
+    "hec-complet": "python3 scripts/structurer_hec_enligne_complet.py data/raw/hec-enligne/complet data/clean/hec-enligne-complet.json data/raw/hec-ca && python3 scripts/structurer_hec_ca.py data/raw/hec-ca data/clean/programmes-hec.json && python3 scripts/relier_hec.py data/clean data/clean/referentiel-hec.json && python3 scripts/construire_officiel_ia.py data/clean data/clean/officiel-ia.json",
     "dev": "vite dev",
     "build": "vite build",
     "build:dev": "vite build --mode development",

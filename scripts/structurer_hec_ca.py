@@ -2,9 +2,10 @@
 
 Usage : python3 scripts/structurer_hec_ca.py data/raw/hec-ca data/clean/programmes-hec.json
 
-Sur une page de programme, le contenu suit l'ordre des titres :
-h2 cheminement (« Mémoire »), h3 bloc (« 6 cours obligatoires (18 crédits) »), h4 sous-bloc (« 5 cours de spécialisation »),
-puis pour chaque cours un h2 portant son code (« MARK 60105 ») suivi de sa fiche (matière, crédits, remarques).
+Sur une page de programme, le contenu suit l'ordre des titres. Un h2 qui reprend un choix du menu de la page
+(« Mémoire », « Finance ») ouvre un parcours ; les autres titres h2 à h5 forment le chemin jusqu'au cours
+(« 6 cours obligatoires (18 crédits) » > « 5 cours de spécialisation »). Chaque cours est un h2 portant son code
+(« MARK 60105 ») suivi de sa fiche. Le bloc est le titre du chemin qui annonce des crédits.
 Un code dans plusieurs blocs reste listé dans chacun. Rien n'est complété : un champ absent reste null.
 """
 
@@ -18,6 +19,10 @@ CREDITS = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:à\s*(\d+(?:[.,]\d+)?)\s*)?crédit
 LIBELLES_FICHE = {"Matière", "Programme", "Lieu", "Mode d'enseignement", "Crédits", "Thèmes couverts"}
 FIN_COURS = "Voir la page web du cours"
 REMARQUES = "Remarques importantes"
+DEBUT_MENU = "sélectionner..."
+FIN_MENU = "Afficher"
+# Niveau d'un titre : un titre ferme tous ceux de niveau égal ou plus profond ouverts avant lui.
+NIVEAUX = {"h2": 2, "h3": 3, "h4": 4, "h5": 5}
 
 
 def nombre(texte):
@@ -50,27 +55,51 @@ def lire_cours(segments, debut):
     return {"code": code, "titre": textes[0] if textes else None, "credits": credits, "remarques": remarques}, i
 
 
+def options_des_selecteurs(segments):
+    """Libellés proposés par les menus de la page (« Mémoire », « Finance »…), entre « sélectionner... » et « Afficher »."""
+    options, dans_menu = set(), False
+    for _, texte in segments:
+        if texte == DEBUT_MENU:
+            dans_menu = True
+        elif texte == FIN_MENU:
+            dans_menu = False
+        elif dans_menu:
+            options.add(texte)
+    return options
+
+
+def bloc_du_chemin(chemin):
+    """Le bloc est le titre qui annonce des crédits (« 6 cours obligatoires (18 crédits) ») ; à défaut, le plus profond."""
+    avec_credits = [t for t in chemin if CREDITS.search(t)]
+    bloc = avec_credits[0] if avec_credits else (chemin[-1] if chemin else None)
+    sous_bloc = chemin[-1] if chemin and chemin[-1] != bloc else None
+    return bloc, sous_bloc
+
+
 def structurer(page):
     segments = page["segments"]
-    cheminement = bloc = sous_bloc = None
+    options = options_des_selecteurs(segments)
+    parcours, pile = None, []
     cours = []
     i = 0
     while i < len(segments):
         balise, texte = segments[i]
         if balise == "h2" and CODE.match(texte):
             fiche, i = lire_cours(segments, i)
+            chemin = [t for _, t in pile]
+            bloc, sous_bloc = bloc_du_chemin(chemin)
             minimum, maximum = credits_du_titre(bloc)
-            cours.append({**fiche, "cheminement": cheminement, "bloc": bloc, "bloc_credits_min": minimum,
-                          "bloc_credits_max": maximum, "sous_bloc": sous_bloc})
+            cours.append({**fiche, "parcours": parcours, "chemin": chemin, "bloc": bloc,
+                          "bloc_credits_min": minimum, "bloc_credits_max": maximum, "sous_bloc": sous_bloc})
             continue
-        if balise == "h2":
-            cheminement, bloc, sous_bloc = texte, None, None
-        elif balise == "h3":
-            bloc, sous_bloc = texte, None
-        elif balise == "h4":
-            sous_bloc = texte
+        if balise == "h2" and texte in options:
+            parcours, pile = texte, []
+        elif balise in NIVEAUX:
+            niveau = NIVEAUX[balise]
+            pile = [(n, t) for n, t in pile if n < niveau] + [(niveau, texte)]
         i += 1
-    return {"url": page["url"], "titre": page["titre"], "cours": cours}
+    return {"url": page["url"], "titre": page["titre"], "parcours": sorted({c["parcours"] for c in cours if c["parcours"]}),
+            "cours": cours}
 
 
 def main():

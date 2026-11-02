@@ -20,8 +20,10 @@ from pathlib import Path
 PLANS_DU_SITE = ["https://www.hec.ca/sitemap-https.xml", "https://www.hec.ca/hec-sitemap/sitemap.xml"]
 COURS = re.compile(r"^https://www\.hec\.ca/cours/[a-z]+-\d{5}")
 PROGRAMME = re.compile(
-    r"^https://www\.hec\.ca/programmes/(maitrises|dess|microprogrammes-[123]e-cycle|certificats|phd|mba|baccalaureats?)/[^/]+/?$"
+    r"^https://www\.hec\.ca/programmes/(maitrises|dess|microprogrammes-(?:1er|2e|3e)-cycle|certificats|phd|mba|baccalaureats?)/[^/]+/?$"
 )
+# Programmes publiés à la racine de leur type plutôt que sous une page de liste.
+PROGRAMMES_RACINE = ["https://www.hec.ca/programmes/mba"]
 DELAI_S = 1.0
 AGENT = "Mozilla/5.0 (assistant de choix de cours, projet TECH60711)"
 LIBELLES = ["Matière", "Programme", "Lieu", "Mode d'enseignement", "Crédits"]
@@ -137,7 +139,7 @@ def main():
     for plan in PLANS_DU_SITE:
         urls += [html.unescape(u) for u in re.findall(r"<loc>([^<]+)</loc>", lire(plan))]
     cours = sorted({u for u in urls if COURS.match(u)})
-    programmes = sorted({u for u in urls if PROGRAMME.match(u)})
+    programmes = sorted({u for u in urls if PROGRAMME.match(u)} | set(PROGRAMMES_RACINE))
     print(f"{len(cours)} fiches de cours, {len(programmes)} programmes")
     erreurs = extraire(programmes, dossier / "programmes.jsonl", page_programme)
     erreurs += extraire(cours, dossier / "cours.jsonl", fiche_cours)

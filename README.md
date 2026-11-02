@@ -66,6 +66,43 @@ L'export brut (33 onglets) reste l'archive. Le nettoyage garde la version 2025-2
 
 Chaque règle peut viser tous les étudiants ou seulement ceux dont l'admission exige le cours 20712. Elle vaut aussi pour la variante linguistique du cours. Une règle désactivée reste listée sans s'appliquer. Les règles sont relues à chaque recherche : une modification s'applique à la suivante.
 
+## Collecte des données officielles (2 nov. 2026)
+
+Le classeur de travail vient d'un export de la BD du cours. Pour 2026-2027, l'outil le complète avec ce que HEC publie lui-même. Tout est lu, jamais deviné ; chaque étape est un script de `scripts/` (Python, bibliothèque standard), et `bun run hec-complet` régénère tout ce qui suit l'extraction.
+
+### Sources
+
+| Source | Accès | Ce qu'on en tire | Volume |
+| --- | --- | --- | --- |
+| HEC en ligne, recherche de cours | Session étudiante d'un membre de l'équipe, dans son navigateur | Cours offerts, groupes, dates de session, chaque séance datée (jour, heures, salle, enseignant), places, crédits | Automne 2026, Hiver 2027, Été 2027 : 990 cours, 2 679 groupes, 26 348 séances |
+| hec.ca, fiches de cours | Pages publiques, listées par le plan du site | Titre, description, thèmes, mode d'enseignement, préalables, concomitants, équivalences, exclusions | 1 018 fiches |
+| hec.ca, pages de programmes | Pages publiques | Parcours (mémoire, projet, profil), blocs avec leurs crédits, sous-blocs, cours de chaque bloc | 163 pages, 153 avec une liste de cours |
+
+### Méthode
+
+1. **Inventaire HEC en ligne.** La recherche de cours accepte un préfixe de numéro (« 606 » renvoie tous les cours 606xx) et s'arrête à 50 résultats. On cherche chaque préfixe de 10 à 99 pour chaque session ; un préfixe qui atteint la limite est redécoupé d'un chiffre, jusqu'au numéro complet. Chaque résultat donne l'identifiant interne du cours et son cycle.
+2. **Fiches et séances.** Pour chaque cours et chaque session, la page du cours liste ses groupes. Le lien « Plus de séances de cours disponibles » de chaque groupe donne toutes les séances datées : le résumé n'affiche que le premier jour, ce qui faisait perdre le jeudi d'un cours d'été donné lundi et jeudi.
+3. **Rythme et sécurité.** Une requête à la fois, avec une pause, en lecture seule : aucune inscription, aucun panier. Les données sortent du navigateur vers un récepteur local (127.0.0.1), écrit au fil de l'eau dans `data/raw/hec-enligne/complet/`. Durée : environ 2 h 30.
+4. **hec.ca.** `scripts/extraire_hec_ca.py` lit le plan du site, puis chaque fiche de cours et chaque page de programme, une par seconde, en s'identifiant comme projet de cours. Une page déjà lue n'est pas relue.
+5. **Structuration.**
+   - `structurer_hec_enligne_complet.py` : un créneau vu au moins 3 fois dans un groupe est hebdomadaire ; les autres sont des séances ponctuelles (journée de reprise d'un jour férié, samedi intensif), gardées avec leur date. La fiche hec.ca du cours y est jointe.
+   - `structurer_hec_ca.py` : sur une page de programme, un titre qui reprend un choix du menu (« Mémoire », « Projet supervisé ») ouvre un parcours ; les titres suivants forment le chemin jusqu'au cours, et le bloc est celui qui annonce des crédits (« 6 cours obligatoires (18 crédits) »).
+   - `relier_hec.py` : un référentiel unique, `data/clean/referentiel-hec.json`, où chaque cours connaît ses programmes (parcours, bloc, sous-bloc) et ses groupes, et chaque programme ses cours. La version anglaise d'un cours (code en A) suit les blocs de sa version française.
+   - `construire_officiel_ia.py` : la part que lit le moteur, pour les programmes en intelligence d'affaires (`data/clean/officiel-ia.json`).
+6. **Préalables.** Les phrases officielles sont converties en règles quand elles sont sans ambiguïté : « ou » donne des alternatives, « et » des règles séparées, « (Co) » un concomitant. Une liste sans « et » ni « ou », un code hors catalogue ou une condition d'admission restent non convertis, avec leur raison. Aucune ne s'applique d'office : la direction les ajoute dans `/direction`.
+
+### Vérifications
+
+- Tests d'intégrité (`src/test/donnees/`, `src/test/horaires/`) : chaque lien programme ↔ cours existe dans les deux sens, 60619 est bien dans les obligatoires des deux cheminements de la M. Sc. IA, un bloc du D.E.S.S. n'est pas pris pour un parcours, aucune séance hebdomadaire n'est inventée.
+- Le statut d'inscription de la personne qui a extrait (« Inscrit », « Abandonnée ») apparaissait sur 5 groupes ; il est retiré à la source et un test vérifie qu'il ne revient pas.
+
+### Ce que la collecte ne couvre pas
+
+- **Plans de cours** : dans ZoneCours, derrière une connexion, et propriété de chaque professeur (article 11 du Règlement sur l'utilisation des ressources informationnelles de HEC). Non copiés.
+- **Spécialisations du B.A.A.** : hec.ca n'en publie la structure qu'en PDF ; 146 cours du B.A.A. restent sans programme rattaché.
+- **Sessions passées**, exigences propres à un groupe (priorités d'inscription), et 184 cours offerts sans fiche publique (titre et description null).
+- **Photo du 2 nov. 2026** : places et enseignants changent ; il faut relancer la collecte à chaque publication d'horaire.
+
 ## Comment le moteur décide
 
 1. **Session.** Si l'horaire de la session visée n'est pas publié, il est repris de la dernière session de même saison (Hiver 2027 reprend Hiver 2026), et c'est affiché.

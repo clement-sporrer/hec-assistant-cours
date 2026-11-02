@@ -118,7 +118,7 @@ def main():
         numero = code_complet.split()[1]
         if numero in codes_catalogue or fiche["bloc"] is None or "option" not in (fiche["bloc"] or "").lower():
             continue
-        if fiche["cheminement"] != "Mémoire":
+        if fiche["parcours"] != "Mémoire":
             continue
         for variante in (numero, f"{numero}A" if not numero.endswith("A") else None):
             if variante is None or variante in codes_catalogue:
