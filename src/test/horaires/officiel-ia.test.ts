@@ -26,6 +26,7 @@ const officiel = (extra: Partial<OfficielIa> = {}): OfficielIa => ({
   extrait_le: "2026-11-02",
   sessions: [],
   credits: {},
+  titres: {},
   groupes: [],
   cours_ajoutes: [coursAjoute("90001"), coursAjoute("90001A")],
   equivalences: [["C_90001", "C_90001A"]],
@@ -52,6 +53,14 @@ describe("données officielles des programmes IA", () => {
   it("relie la version anglaise déclarée par hec.ca", () => {
     const cle = construireClesEquivalence(appliquerOfficielIa(catalogueTest(), officiel()));
     expect(cle("C_90001A")).toBe(cle("C_90001"));
+  });
+
+  it("corrige un titre du classeur par le titre publié", () => {
+    const catalogue = appliquerOfficielIa(
+      catalogueTest(),
+      officiel({ titres: { "10001": "Titre officiel" } }),
+    );
+    expect(catalogue.cours.find((c) => c.code === "10001")?.titre).toBe("Titre officiel");
   });
 
   it("ignore une équivalence vers un cours inconnu", () => {

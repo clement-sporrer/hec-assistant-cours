@@ -57,6 +57,16 @@
   "80723A": 3.0,
   "80724A": 3.0
  },
+ "titres": {
+  "60401": "Regards croisés sur les grands enjeux de société et l'entreprise",
+  "60629": "Apprentissage automatique I : analyse des mégadonnées et prise de décision",
+  "60700": "Transformation numérique",
+  "60711": "Réalisation d'applications d'intelligence artificielle",
+  "60720": "Refonte des processus d'affaires assistée par l'intelligence artificielle",
+  "66200": "La conduite responsable de la recherche : Des normes à la pratique",
+  "66201": "La conduite responsable de la recherche : Des normes à la pratique",
+  "80109A": "Textual Analysis and Psychophysiological Measures"
+ },
  "groupes": [
   {
    "id": "A2026_20712A_A01",

@@ -1,7 +1,12 @@
 import type { Scenario } from "@/domain/recommandation";
-import { decrireSoirs, LETTRES, resumerScenario } from "@/lib/scenario-affichage";
+import {
+  decrireSoirs,
+  differenceAvecPremier,
+  LETTRES,
+  resumerScenario,
+} from "@/lib/scenario-affichage";
 
-// Chaque onglet résume ce qui distingue le scénario : jours de présence et soirs.
+// Chaque onglet résume ce qui distingue le scénario : jours de présence, soirs, et cours qui changent par rapport à A.
 export function OngletsScenarios({
   scenarios,
   selection,
@@ -15,6 +20,7 @@ export function OngletsScenarios({
     <div role="tablist" aria-label="Scénarios" className="grid grid-cols-3 gap-2">
       {scenarios.map((scenario, i) => {
         const resume = resumerScenario(scenario);
+        const difference = differenceAvecPremier(scenarios, i);
         const estChoisi = i === selection;
         return (
           <button
@@ -50,6 +56,13 @@ export function OngletsScenarios({
               {resume.joursCourts}
               <span className="hidden sm:inline"> · {decrireSoirs(resume.nombreSoirs)}</span>
             </span>
+            {difference && (
+              <span
+                className={`chiffres mt-0.5 block text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
+              >
+                {difference}
+              </span>
+            )}
           </button>
         );
       })}

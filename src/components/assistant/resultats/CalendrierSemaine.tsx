@@ -1,18 +1,20 @@
 import type { CoursPropose } from "@/domain/recommandation";
 import { JOURS_OUVRES } from "@/data/creneaux";
-import { teinteCours } from "@/lib/scenario-affichage";
+import { PAS_REPERES, plageHoraire, teinteCours } from "@/lib/scenario-affichage";
 
-const HEURE_DEBUT = 8;
-const HEURE_FIN = 22;
 const PIXELS_PAR_HEURE = 32;
-const HEURES_REPERES = [8, 10, 12, 14, 16, 18, 20, 22];
 
 const enHeures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
-const position = (hhmm: string) => (enHeures(hhmm) - HEURE_DEBUT) * PIXELS_PAR_HEURE;
 
-// Vue semaine : chaque séance est un bloc à sa place, une teinte par cours.
+// Vue semaine : chaque séance est un bloc à sa place, une teinte par cours, sur les seules heures utilisées.
 export function CalendrierSemaine({ cours }: { cours: CoursPropose[] }) {
-  const hauteur = (HEURE_FIN - HEURE_DEBUT) * PIXELS_PAR_HEURE;
+  const { debut: heureDebut, fin: heureFin } = plageHoraire(cours.flatMap((c) => c.seances));
+  const heuresReperes = Array.from(
+    { length: (heureFin - heureDebut) / PAS_REPERES + 1 },
+    (_, i) => heureDebut + i * PAS_REPERES,
+  );
+  const position = (hhmm: string) => (enHeures(hhmm) - heureDebut) * PIXELS_PAR_HEURE;
+  const hauteur = (heureFin - heureDebut) * PIXELS_PAR_HEURE;
   return (
     <div className="grid grid-cols-[2.5rem_repeat(5,minmax(0,1fr))] text-xs" aria-hidden>
       <span />
@@ -25,11 +27,11 @@ export function CalendrierSemaine({ cours }: { cours: CoursPropose[] }) {
         </span>
       ))}
       <div className="relative" style={{ height: hauteur }}>
-        {HEURES_REPERES.map((h) => (
+        {heuresReperes.map((h) => (
           <span
             key={h}
             className="chiffres absolute right-2 -translate-y-1/2 text-muted-foreground"
-            style={{ top: (h - HEURE_DEBUT) * PIXELS_PAR_HEURE }}
+            style={{ top: (h - heureDebut) * PIXELS_PAR_HEURE }}
           >
             {h} h
           </span>
@@ -37,11 +39,11 @@ export function CalendrierSemaine({ cours }: { cours: CoursPropose[] }) {
       </div>
       {JOURS_OUVRES.map((jour) => (
         <div key={jour.iso} className="relative border-l border-border" style={{ height: hauteur }}>
-          {HEURES_REPERES.map((h) => (
+          {heuresReperes.map((h) => (
             <span
               key={h}
               className="absolute inset-x-0 border-t border-dashed border-border"
-              style={{ top: (h - HEURE_DEBUT) * PIXELS_PAR_HEURE }}
+              style={{ top: (h - heureDebut) * PIXELS_PAR_HEURE }}
             />
           ))}
           {cours.flatMap((c, index) =>

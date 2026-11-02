@@ -13,10 +13,10 @@ import { brouillonDepuis, versRequete } from "@/components/assistant/etapes/brou
 import { useBrouillonOnglet } from "@/hooks/use-brouillon-onglet";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
 
-const TITRE = "Choix de cours : M. Sc. en intelligence d'affaires";
+const TITRE = "Choix de cours en intelligence d'affaires";
 const DESCRIPTION =
   "Trois questions, puis jusqu'à trois horaires sans conflit, avec la raison de chaque cours.";
-const SOUS_TITRE = "M. Sc. en intelligence d'affaires";
+const SOUS_TITRE = "M. Sc., D.E.S.S. et microprogramme en intelligence d'affaires";
 const CONFIRMATION_RECOMMENCER = "Effacer toutes vos réponses et recommencer ?";
 
 export const Route = createFileRoute("/")({

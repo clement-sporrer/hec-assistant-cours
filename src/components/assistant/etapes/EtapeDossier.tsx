@@ -1,9 +1,8 @@
 import { CHEMINEMENTS } from "@/domain/catalogue";
 import { PROGRAMMES, SAISONS_ENTREE } from "@/domain/profil";
-import type { Referentiel } from "@/domain/recommandation";
+import type { Referentiel, SessionReferentiel } from "@/domain/recommandation";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { DESCRIPTION_PROGRAMME, LIBELLE_PROGRAMME } from "@/data/programmes";
-import { SESSIONS_CIBLES } from "@/data/sessions";
 import type { Brouillon } from "@/components/assistant/etapes/brouillon";
 import { Champ } from "@/components/assistant/etapes/Champ";
 import { ImportReleve } from "@/components/assistant/champs/ImportReleve";
@@ -16,7 +15,17 @@ const DESCRIPTION_CHEMINEMENT = {
   PROJECT: "Projet appliqué, davantage de cours à option",
 } as const;
 
-const OPTIONS_SESSION = SESSIONS_CIBLES.map((s) => ({ valeur: s.id, libelle: s.libelle }));
+// « Hiver 2027 et Été 2027 : horaire officiel… » : l'étudiant sait avant de choisir si l'horaire est sûr.
+function provenanceDesHoraires(sessions: SessionReferentiel[]): string {
+  const officielles = sessions.filter((s) => s.est_horaire_officiel).map((s) => s.libelle);
+  const estimees = sessions
+    .filter((s) => !s.est_horaire_officiel && s.source_libelle)
+    .map((s) => `${s.libelle} : estimé d'après ${s.source_libelle}`);
+  const parties = [];
+  if (officielles.length > 0)
+    parties.push(`${officielles.join(" et ")} : horaire officiel de HEC en ligne`);
+  return [...parties, ...estimees].join(". ") + ".";
+}
 const OPTIONS_ENTREE = SAISONS_ENTREE.map((s) => ({
   valeur: s,
   libelle: s === "automne" ? "À l'automne" : "À l'hiver",
@@ -39,10 +48,10 @@ export function EtapeDossier({
 
   return (
     <div className="space-y-9">
-      <Champ titre="Pour quelle session ?">
+      <Champ titre="Pour quelle session ?" aide={provenanceDesHoraires(referentiel.sessions)}>
         <Segmente
           label="Session visée"
-          options={OPTIONS_SESSION}
+          options={referentiel.sessions.map((s) => ({ valeur: s.id, libelle: s.libelle }))}
           valeur={brouillon.session_cible}
           onChange={(session_cible) => set({ session_cible })}
         />
@@ -92,8 +101,8 @@ export function EtapeDossier({
       >
         {!brouillon.est_sans_releve && <ImportReleve onCoursReconnus={ajouterCoursFaits} />}
         <Interrupteur
-          libelle="Je n'ai pas encore de relevé"
-          aide="Cochez vous-même vos cours, y compris ceux en cours. Aucun si vous commencez."
+          libelle="Cocher mes cours moi-même, sans relevé"
+          aide="Cochez les cours réussis ou en cours. Vous commencez le programme ? Ne cochez rien."
           valeur={brouillon.est_sans_releve}
           onChange={(est_sans_releve) => set({ est_sans_releve })}
         />

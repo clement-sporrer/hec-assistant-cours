@@ -89,6 +89,8 @@ export const prealableOfficielSchema = z.object({
 
 // Données officielles des programmes en intelligence d'affaires (scripts/construire_officiel_ia.py).
 export const officielIaSchema = horairesHecSchema.extend({
+  // Titres publiés par hec.ca qui corrigent ceux du classeur, par code.
+  titres: z.record(z.string(), z.string()),
   cours_ajoutes: z.array(coursSchema),
   equivalences: z.array(z.tuple([z.string(), z.string()])),
   prealables: z.array(prealableOfficielSchema),

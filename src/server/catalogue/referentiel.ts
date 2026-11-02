@@ -2,6 +2,8 @@ import type { Catalogue } from "@/domain/catalogue";
 import { PROGRAMMES, type Programme } from "@/domain/profil";
 import type { CoursReferentiel, Referentiel } from "@/domain/recommandation";
 import { ETIQUETTES, etiquettesDuCode } from "@/data/etiquettes";
+import { SESSIONS_CIBLES } from "@/data/sessions";
+import { resoudreSession } from "@/server/moteur/horaires";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 
 // Ce que l'interface a besoin de connaître du catalogue : les intérêts proposés et les cours à cocher,
@@ -32,8 +34,18 @@ export function construireReferentiel(catalogue: Catalogue): Referentiel {
     id,
     libelle,
   }));
+  const sessions = SESSIONS_CIBLES.map(({ id, libelle }) => {
+    const resolue = resoudreSession(catalogue, id);
+    return {
+      id,
+      libelle,
+      est_horaire_officiel: resolue !== null && !resolue.est_horaire_simule,
+      source_libelle: resolue?.session_source.libelle ?? null,
+    };
+  });
   return {
     version_programme: catalogue.version_programme.annee_reference,
+    sessions,
     domaines,
     etiquettes,
     cours,

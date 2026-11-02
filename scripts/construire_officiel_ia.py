@@ -7,6 +7,7 @@ Sortie :
 - cours_ajoutes : cours listés sur la page officielle d'un programme IA mais absents du classeur ;
 - equivalences : paires français/anglais déclarées par hec.ca (« Cours en anglais : MATH 60600A ») ;
 - credits : crédits officiels par code ;
+- titres : titres publiés par hec.ca quand ils diffèrent du classeur ;
 - sessions et groupes : horaires officiels de tous ces cours (séances hebdomadaires, ponctuelles, dates, places) ;
 - prealables : préalables officiels lus sur hec.ca, à valider par la direction (jamais appliqués d'office).
 Rien n'est deviné : une règle qu'on ne sait pas exprimer est gardée avec sa raison, sans être convertie.
@@ -150,6 +151,15 @@ def main():
                     prealables.append({"cours": numero, "texte": texte, "regles": regles, "raison": raison,
                                        "source": fiche["url_programme"]})
 
+    # Titres publiés par hec.ca quand ils diffèrent du classeur (coquilles, titres mis à jour).
+    titres_classeur = {c["code"]: c["titre"] for c in catalogue["cours"]}
+    titres = {}
+    for code_complet, fiche in fiches.items():
+        numero = code_complet.split()[1]
+        officiel = (offerts.get(numero) or {}).get("titre") or fiche["titre"]
+        if numero in titres_classeur and officiel and officiel != titres_classeur[numero]:
+            titres[numero] = officiel
+
     codes_officiels = connus
     credits = {code: c["credits"] for code, c in offerts.items() if code in codes_officiels and c["credits"]}
     groupes = groupes_officiels(complet, codes_officiels)
@@ -163,6 +173,7 @@ def main():
         "extrait_le": "2026-11-02",
         "sessions": [{"id": s, "premiere_seance": d, "derniere_seance": f} for s, (d, f) in sorted(bornes.items())],
         "credits": credits,
+        "titres": dict(sorted(titres.items())),
         "groupes": groupes,
         "cours_ajoutes": ajoutes,
         "equivalences": sorted(equivalences),

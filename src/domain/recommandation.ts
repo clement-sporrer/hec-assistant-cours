@@ -128,8 +128,19 @@ export interface EtiquetteReferentiel {
   libelle: string;
 }
 
+// Session proposée à l'étudiant, et d'où vient son horaire.
+export interface SessionReferentiel {
+  id: string;
+  libelle: string;
+  // Faux quand l'horaire est repris d'une session antérieure de même saison.
+  est_horaire_officiel: boolean;
+  // Session dont l'horaire est repris ; null si aucun horaire n'existe pour cette saison.
+  source_libelle: string | null;
+}
+
 export interface Referentiel {
   version_programme: string;
+  sessions: SessionReferentiel[];
   domaines: string[];
   // Thèmes portés par au moins un cours du catalogue.
   etiquettes: EtiquetteReferentiel[];

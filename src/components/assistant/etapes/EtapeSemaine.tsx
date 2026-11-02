@@ -28,7 +28,7 @@ export function EtapeSemaine({
     <div className="space-y-9">
       <Champ
         titre="Combien de cours cette session ?"
-        aide="Un cours de 3 crédits, c'est une séance de 3 heures par semaine."
+        aide="Un cours de 3 crédits, c'est une séance de 3 heures par semaine, souvent deux en été."
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <Compteur
