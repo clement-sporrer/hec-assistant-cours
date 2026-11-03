@@ -9,6 +9,7 @@ import { Segmente } from "@/components/assistant/champs/Segmente";
 import { BandeauIndicateurs, Classement, Indicateur } from "@/components/direction/Indicateurs";
 import { part } from "@/lib/proportions";
 import { ECOLE } from "@/data/ecole";
+import { NOM_PRODUIT } from "@/data/produit";
 
 const OPTIONS_SESSION = SESSIONS_CIBLES.map((s) => ({ valeur: s.id, libelle: s.libelle }));
 
@@ -151,7 +152,13 @@ export function RapportSession() {
             <Printer className="h-4 w-4" /> Imprimer
           </button>
         </div>
+        <p className="w-full text-xs text-muted-foreground">
+          Pour l'envoyer : Imprimer, puis Enregistrer en PDF.
+        </p>
       </div>
+      <p className="hidden text-sm font-semibold text-primary print:block">
+        {NOM_PRODUIT} · Rapport de session · {libelleSession(session)}
+      </p>
       {erreur && <BanniereEchec echec={{ titre: "Rapport indisponible", detail: erreur }} />}
       <div className="transition-opacity aria-busy:opacity-60" aria-busy={estOccupe}>
         {rapport && <Contenu r={rapport} />}

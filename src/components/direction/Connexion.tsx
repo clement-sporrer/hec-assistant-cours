@@ -34,6 +34,9 @@ export function Connexion({ onConnecte }: { onConnecte: () => void }) {
       <h1 className="flex items-center gap-2 text-xl font-semibold text-primary">
         Espace direction de programme
       </h1>
+      <p className="text-sm text-muted-foreground">
+        Le code vous est transmis par l'équipe Credo de votre programme.
+      </p>
       <label className="block text-sm">
         Code d'accès
         <input

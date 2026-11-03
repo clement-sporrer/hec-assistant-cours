@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { lireCsv } from "@/server/horaires/lire-csv";
 import { lireHorairesHec } from "@/server/horaires/lire-horaires-hec";
+import { CONTENU_EXEMPLE } from "@/data/horaires-exemple";
 
 const EXPORT_HEC = [
   "﻿Intelligence d'affaires,,,,",
@@ -73,5 +74,16 @@ describe("lecture de l'export HEC", () => {
     const ancien = lireExport("horaire_A2024-E2025.csv");
     expect(ancien.erreurs.length).toBeGreaterThan(0);
     expect(ancien.groupes.every((g) => g.seances.every((s) => s.fin !== null))).toBe(true);
+  });
+});
+
+describe("fichier d'exemple proposé à la direction", () => {
+  const lus = lireHorairesHec(CONTENU_EXEMPLE, new Set(["60619", "60701"]));
+
+  it("se lit sans erreur ni code inconnu", () => {
+    expect(lus.sessions).toEqual(["H2027", "E2027"]);
+    expect(lus.erreurs).toEqual([]);
+    expect(lus.codesInconnus).toEqual([]);
+    expect(lus.groupes.length).toBeGreaterThan(0);
   });
 });

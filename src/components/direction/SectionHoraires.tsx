@@ -1,10 +1,21 @@
-import { Trash2, Upload } from "lucide-react";
+import { Download, Upload } from "lucide-react";
+import { BoutonConfirme } from "@/components/direction/BoutonConfirme";
 import { libelleSession } from "@/data/sessions";
 import { dateCourte } from "@/lib/dates";
 import { pluriel } from "@/lib/scenario-affichage";
 import { useHorairesDirection } from "@/hooks/use-horaires-direction";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { ECOLE } from "@/data/ecole";
+import { CONTENU_EXEMPLE, NOM_FICHIER_EXEMPLE } from "@/data/horaires-exemple";
+
+const telechargerExemple = () => {
+  const url = URL.createObjectURL(new Blob([CONTENU_EXEMPLE], { type: "text/csv" }));
+  const lien = document.createElement("a");
+  lien.href = url;
+  lien.download = NOM_FICHIER_EXEMPLE;
+  lien.click();
+  URL.revokeObjectURL(url);
+};
 
 // La direction publie les horaires d'une nouvelle session sans passer par un développeur.
 export function SectionHoraires() {
@@ -39,15 +50,12 @@ export function SectionHoraires() {
                   · {pluriel(s.nombre_groupes, "groupe")} · publiée le {dateCourte(s.importe_le)}
                 </span>
               </span>
-              <button
-                type="button"
-                className="rounded p-2 text-muted-foreground hover:text-destructive"
-                aria-label={`Retirer les horaires de ${libelleSession(s.session_id)}`}
-                disabled={h.estOccupe}
-                onClick={() => void h.retirer(s.session_id)}
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
+              <BoutonConfirme
+                libelle={`Retirer les horaires de ${libelleSession(s.session_id)}`}
+                confirmation="Retirer"
+                estOccupe={h.estOccupe}
+                onConfirmer={() => void h.retirer(s.session_id)}
+              />
             </li>
           ))}
         </ul>
@@ -55,20 +63,30 @@ export function SectionHoraires() {
 
       <section className="surface space-y-4 p-5">
         <h2 className="font-semibold text-primary">Importer un horaire</h2>
-        <label className="btn-secondary w-fit cursor-pointer">
-          <Upload className="h-4 w-4" /> Choisir le fichier CSV
-          <input
-            type="file"
-            accept=".csv,text/csv"
-            className="sr-only"
-            disabled={h.estOccupe}
-            onChange={(e) => {
-              const fichier = e.target.files?.[0];
-              if (fichier) void h.choisirFichier(fichier);
-              e.target.value = "";
-            }}
-          />
-        </label>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="btn-secondary w-fit cursor-pointer">
+            <Upload className="h-4 w-4" /> Choisir le fichier CSV
+            <input
+              type="file"
+              accept=".csv,text/csv"
+              className="sr-only"
+              disabled={h.estOccupe}
+              onChange={(e) => {
+                const fichier = e.target.files?.[0];
+                if (fichier) void h.choisirFichier(fichier);
+                e.target.value = "";
+              }}
+            />
+          </label>
+          <button
+            type="button"
+            className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            onClick={telechargerExemple}
+          >
+            <Download className="mr-1 inline h-4 w-4" />
+            Télécharger un exemple
+          </button>
+        </div>
 
         {h.apercu && (
           <div className="space-y-4 text-sm">

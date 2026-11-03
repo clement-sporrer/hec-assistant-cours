@@ -18,7 +18,7 @@ export function StructureProgramme({ parcours }: { parcours: ParcoursOfficiel[] 
         <p className="mt-1 text-sm text-muted-foreground">
           {aRelire.length === 0
             ? "La nature de chaque bloc vient de son titre publié ou d'une correction."
-            : `${aRelire.length} blocs ont une nature déduite : vérifiez-les. Une erreur se corrige dans data/corrections/natures-blocs.json.`}
+            : `${aRelire.length} exigences ont été classées par Credo (obligatoire ou à option) sans être écrites telles quelles sur la page du programme : vérifiez-les. Une erreur ? Signalez-la à l'équipe Credo, la correction vaut pour tous vos étudiants.`}
         </p>
       </div>
       {parcours.map((p) => (

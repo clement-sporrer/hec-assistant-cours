@@ -14,7 +14,7 @@ export function EspaceDirection({
   espace: Espace;
   onDeconnecter: () => void;
 }) {
-  const [section, setSection] = useState<SectionDirection>("regles");
+  const [section, setSection] = useState<SectionDirection>(SECTIONS_DIRECTION[0].id);
   const titre = SECTIONS_DIRECTION.find((s) => s.id === section)?.libelle;
   return (
     <div className="space-y-6">

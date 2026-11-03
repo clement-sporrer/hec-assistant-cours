@@ -1,9 +1,10 @@
-// Sections de l'espace direction et libellés du tableau de bord.
+// Sections de l'espace direction, dans l'ordre d'une session : publier l'horaire, tenir les règles, suivre la
+// demande, transmettre le rapport.
 export const SECTIONS_DIRECTION = [
+  { id: "horaires", libelle: "Horaires de la session" },
   { id: "regles", libelle: "Règles du programme" },
-  { id: "tableau", libelle: "Tableau de bord" },
+  { id: "tableau", libelle: "Suivi" },
   { id: "rapport", libelle: "Rapport de session" },
-  { id: "horaires", libelle: "Horaires" },
 ] as const;
 
 export type SectionDirection = (typeof SECTIONS_DIRECTION)[number]["id"];

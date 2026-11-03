@@ -11,6 +11,19 @@ import { StructureProgramme } from "@/components/direction/StructureProgramme";
 import { TableRegles } from "@/components/direction/TableRegles";
 import { Squelette } from "@/components/mise-en-page/Squelette";
 
+// Les trois façons dont une règle existe, dites une fois en tête de section.
+const STATUTS_REGLE = [
+  { nom: "Ajoutée par vous", sens: "Saisie ici ; vous pouvez la désactiver ou la supprimer." },
+  {
+    nom: "Publiée par l'école",
+    sens: "Lue sur la page officielle et appliquée d'office ; vous pouvez la désactiver.",
+  },
+  {
+    nom: "Proposée, à valider",
+    sens: "Lue sur la page officielle ; elle s'applique une fois que vous l'ajoutez.",
+  },
+] as const;
+
 const memeLien = (a: Regle, b: Regle) =>
   a.cours === b.cours && a.type === b.type && a.requis === b.requis;
 
@@ -30,6 +43,14 @@ export function SectionRegles({ espace }: { espace: Espace }) {
         de suite aux prochaines recherches de ses étudiants. Désactiver une règle la garde en
         mémoire sans l'appliquer.
       </p>
+      <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
+        {STATUTS_REGLE.map(({ nom, sens }) => (
+          <div key={nom}>
+            <dt className="font-semibold text-primary">{nom}</dt>
+            <dd className="text-muted-foreground">{sens}</dd>
+          </div>
+        ))}
+      </dl>
       <section className="space-y-2" aria-label="Programme">
         <h2 className="text-sm font-semibold text-primary">Programme</h2>
         <ChoixProgramme
