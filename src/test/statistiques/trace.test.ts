@@ -108,3 +108,22 @@ describe("agrégation du tableau de bord", () => {
     expect([stats.total, stats.cours_proposes.length]).toEqual([0, 0]);
   });
 });
+
+describe("adoption et erreurs évitées", () => {
+  it("compte les scénarios gardés et les recherches où un préalable manquant a été retenu", () => {
+    const garde = {
+      programme: "msc",
+      session_cible: "H2027",
+      rang: 1,
+      survenue_le: MAINTENANT.toISOString(),
+    };
+    const stats = agregerTraces(
+      [trace({ cours_retenus_par_regles: ["60629"] }), trace({})],
+      30,
+      new Map(),
+      new Map(),
+      [garde, garde],
+    );
+    expect([stats.scenarios_gardes, stats.prealables_evites]).toEqual([2, 1]);
+  });
+});

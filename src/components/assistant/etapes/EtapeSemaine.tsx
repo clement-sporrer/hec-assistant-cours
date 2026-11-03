@@ -1,8 +1,22 @@
 import { NOMBRE_COURS_MAX, NOMBRE_COURS_MIN, type Preferences } from "@/domain/preferences";
+import type { SessionReferentiel } from "@/domain/recommandation";
 import { Champ } from "@/components/assistant/etapes/Champ";
+import { Segmente } from "@/components/assistant/champs/Segmente";
 import { Compteur } from "@/components/assistant/champs/Compteur";
 import { GrilleSemaine } from "@/components/assistant/champs/GrilleSemaine";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
+
+// « Hiver 2027 et Été 2027 : horaire officiel… » : l'étudiant sait avant de choisir si l'horaire est sûr.
+function provenanceDesHoraires(sessions: SessionReferentiel[]): string {
+  const officielles = sessions.filter((s) => s.est_horaire_officiel).map((s) => s.libelle);
+  const estimees = sessions
+    .filter((s) => !s.est_horaire_officiel && s.source_libelle)
+    .map((s) => `${s.libelle} : estimé d'après ${s.source_libelle}`);
+  const parties = [];
+  if (officielles.length > 0)
+    parties.push(`${officielles.join(" et ")} : horaire officiel de HEC en ligne`);
+  return [...parties, ...estimees].join(". ") + ".";
+}
 
 const AU_CHOIX = "";
 
@@ -10,9 +24,15 @@ const plafonner = (valeur: number | null, maximum: number) =>
   valeur === null ? null : Math.min(valeur, maximum);
 
 export function EtapeSemaine({
+  sessions,
+  sessionCible,
+  setSessionCible,
   preferences,
   setPreferences,
 }: {
+  sessions: SessionReferentiel[];
+  sessionCible: string | null;
+  setSessionCible: (session: string) => void;
   preferences: Preferences;
   setPreferences: (p: Partial<Preferences>) => void;
 }) {
@@ -26,6 +46,15 @@ export function EtapeSemaine({
 
   return (
     <div className="space-y-9">
+      <Champ titre="Pour quelle session ?" aide={provenanceDesHoraires(sessions)}>
+        <Segmente
+          label="Session visée"
+          options={sessions.map((s) => ({ valeur: s.id, libelle: s.libelle }))}
+          valeur={sessionCible}
+          onChange={setSessionCible}
+        />
+      </Champ>
+
       <Champ
         titre="Combien de cours cette session ?"
         aide="Un cours de 3 crédits, c'est une séance de 3 heures par semaine, souvent deux en été."

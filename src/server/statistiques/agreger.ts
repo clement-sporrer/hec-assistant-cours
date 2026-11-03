@@ -1,4 +1,9 @@
-import type { Compte, StatistiquesRecherches, TraceRecherche } from "@/domain/statistiques";
+import type {
+  Compte,
+  ScenarioGarde,
+  StatistiquesRecherches,
+  TraceRecherche,
+} from "@/domain/statistiques";
 import { libelleProgramme } from "@/data/programmes";
 import { libelleSession } from "@/data/sessions";
 
@@ -18,6 +23,8 @@ export function classer(valeurs: string[], limite = LIGNES_PAR_CLASSEMENT): Comp
 export const nommerCours = (titres: Map<string, string>) => (code: string) =>
   titres.has(code) ? `${code} ${titres.get(code)}` : code;
 
+export const aEviteUnPrealable = (t: TraceRecherche) => t.cours_retenus_par_regles.length > 0;
+
 // Un horaire a été trouvé, mais avec moins de cours que demandé.
 export const estIncomplete = (t: TraceRecherche) =>
   t.statut === "scenarios_disponibles" && t.nombre_cours_obtenus < t.nombre_cours_demandes;
@@ -30,6 +37,7 @@ export function agregerTraces(
   titres: Map<string, string> = new Map(),
   // id -> titre officiel, pour nommer les programmes hors intelligence d'affaires.
   programmes: Map<string, string> = new Map(),
+  gardes: ScenarioGarde[] = [],
 ): StatistiquesRecherches {
   const nommer = nommerCours(titres);
   return {
@@ -37,6 +45,8 @@ export function agregerTraces(
     total: traces.length,
     sans_solution: traces.filter((t) => t.statut === "aucune_solution").length,
     incompletes: traces.filter(estIncomplete).length,
+    scenarios_gardes: gardes.length,
+    prealables_evites: traces.filter(aEviteUnPrealable).length,
     par_programme: classer(
       traces.map((t) => libelleProgramme(t.programme, programmes.get(t.programme))),
     ),

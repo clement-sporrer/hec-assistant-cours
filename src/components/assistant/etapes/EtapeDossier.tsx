@@ -1,7 +1,7 @@
 import { CHEMINEMENTS } from "@/domain/catalogue";
 import { SAISONS_ENTREE } from "@/domain/profil";
 import type { ChoixProgramme as Programme } from "@/domain/programmes";
-import type { Referentiel, SessionReferentiel } from "@/domain/recommandation";
+import type { Referentiel } from "@/domain/recommandation";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { ANNEES_ADMISSION_PROPOSEES } from "@/data/programmes";
 import type { Brouillon } from "@/components/assistant/etapes/brouillon";
@@ -17,17 +17,6 @@ const DESCRIPTION_CHEMINEMENT = {
   PROJECT: "Projet appliqué, davantage de cours à option",
 } as const;
 
-// « Hiver 2027 et Été 2027 : horaire officiel… » : l'étudiant sait avant de choisir si l'horaire est sûr.
-function provenanceDesHoraires(sessions: SessionReferentiel[]): string {
-  const officielles = sessions.filter((s) => s.est_horaire_officiel).map((s) => s.libelle);
-  const estimees = sessions
-    .filter((s) => !s.est_horaire_officiel && s.source_libelle)
-    .map((s) => `${s.libelle} : estimé d'après ${s.source_libelle}`);
-  const parties = [];
-  if (officielles.length > 0)
-    parties.push(`${officielles.join(" et ")} : horaire officiel de HEC en ligne`);
-  return [...parties, ...estimees].join(". ") + ".";
-}
 const OPTIONS_ENTREE = SAISONS_ENTREE.map((s) => ({
   valeur: s,
   libelle: s === "automne" ? "À l'automne" : "À l'hiver",
@@ -64,15 +53,6 @@ export function EtapeDossier({
 
   return (
     <div className="space-y-9">
-      <Champ titre="Pour quelle session ?" aide={provenanceDesHoraires(referentiel.sessions)}>
-        <Segmente
-          label="Session visée"
-          options={referentiel.sessions.map((s) => ({ valeur: s.id, libelle: s.libelle }))}
-          valeur={brouillon.session_cible}
-          onChange={(session_cible) => set({ session_cible })}
-        />
-      </Champ>
-
       <Champ
         titre="Votre programme"
         aide={

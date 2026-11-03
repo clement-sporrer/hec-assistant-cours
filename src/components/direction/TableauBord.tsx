@@ -17,8 +17,18 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
     );
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
         <Indicateur libelle="Recherches" valeur={String(s.total)} />
+        <Indicateur
+          libelle="Scénario gardé"
+          valeur={`${part(s.scenarios_gardes, s.total)} %`}
+          detail={pluriel(s.scenarios_gardes, "clic")}
+        />
+        <Indicateur
+          libelle="Préalable évité"
+          valeur={`${part(s.prealables_evites, s.total)} %`}
+          detail="Cours retenu faute de préalable"
+        />
         <Indicateur
           libelle="Sans solution"
           valeur={`${part(s.sans_solution, s.total)} %`}

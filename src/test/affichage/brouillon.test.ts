@@ -3,6 +3,8 @@ import {
   brouillonInitial,
   brouillonSchema,
   champsManquants,
+  champsManquantsSession,
+  versProfil,
   versRequete,
 } from "@/components/assistant/etapes/brouillon";
 
@@ -47,5 +49,18 @@ describe("dossier d'un programme officiel", () => {
       "Projet supervisé",
     ]);
     expect([requete?.profil.parcours, requete?.profil.cheminement]).toEqual(["Mémoire", null]);
+  });
+});
+
+describe("profil gardé sur l'appareil", () => {
+  const dossier = { ...brouillonInitial(), cheminement: "THESIS" as const, annee_admission: 2025 };
+
+  it("existe dès que le dossier est complet, sans session visée", () => {
+    expect(versProfil(dossier)?.annee_admission).toBe(2025);
+    expect(champsManquantsSession(dossier)).toEqual(["la session visée"]);
+  });
+
+  it("n'existe pas tant que le dossier est incomplet", () => {
+    expect(versProfil({ ...dossier, annee_admission: null })).toBeNull();
   });
 });

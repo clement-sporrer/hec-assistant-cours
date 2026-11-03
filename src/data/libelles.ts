@@ -3,6 +3,7 @@ import {
   SEPARATEUR_CATEGORIE,
   type Cheminement,
   type Langue,
+  type Saison,
 } from "@/domain/catalogue";
 import type { Priorite } from "@/domain/preferences";
 import type { SaisonEntree } from "@/domain/profil";
@@ -81,3 +82,10 @@ export const LIBELLE_CONDITION_REGLE: Record<ConditionRegle, string> = {
 
 export const CREDITS_PRESUMES_AFFICHES =
   "Crédits par cours absents de la base : 3 crédits supposés. Mémoire et projet supervisé ne sont pas comptés.";
+
+// « Donné seulement à l'hiver » : la saison dans une phrase.
+export const SAISON_DANS_LA_PHRASE: Record<Saison, string> = {
+  automne: "à l'automne",
+  hiver: "à l'hiver",
+  ete: "à l'été",
+};

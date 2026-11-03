@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { ChoixProgramme } from "@/domain/programmes";
-import { anneeAdmissionSchema, PROGRAMMES, programmeSchema } from "@/domain/profil";
+import { anneeAdmissionSchema, PROGRAMMES, profilSchema, programmeSchema } from "@/domain/profil";
 import { estCatalogueParBlocs } from "@/domain/catalogue";
 import { requeteSchema, type Referentiel, type Reponse } from "@/domain/recommandation";
 import {
@@ -12,11 +12,15 @@ import { construireReferentiel } from "@/server/catalogue/referentiel";
 import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { listerChoixProgrammes } from "@/server/catalogue/programmes/choix-programmes";
 import { recommanderAvecTrace } from "@/server/moteur/recommander";
+import { construireBilanProgramme } from "@/server/moteur/bilan-programme";
+import type { BilanProgramme } from "@/domain/bilan";
 import { reglesApplicables } from "@/server/regles/regles-officielles";
 import { porteeDuProgramme } from "@/domain/regles";
 import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { ErreurDepotRegles, lireRegles } from "@/server/regles/depot-regles.server";
 import { depotTraces } from "@/server/statistiques/depot-traces.server";
+import { depotScenariosGardes } from "@/server/statistiques/depot-scenarios-gardes.server";
+import { scenarioGardeSaisieSchema } from "@/domain/statistiques";
 import { construireTrace } from "@/server/statistiques/trace";
 
 const MESSAGE_DONNEES_INDISPONIBLES =
@@ -53,6 +57,49 @@ export const obtenirReferentiel = createServerFn({ method: "GET" })
 export const listerProgrammes = createServerFn({ method: "GET" }).handler(
   async (): Promise<ChoixProgramme[]> => listerChoixProgrammes(listerProgrammesOfficiels()),
 );
+
+export type ResultatBilan =
+  { estDisponible: true; bilan: BilanProgramme } | { estDisponible: false; raison: string };
+
+// « Où j'en suis » : le dossier de l'étudiant face à son programme, avec les mêmes règles que la recherche.
+export const obtenirBilan = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ profil: profilSchema }).parse(d))
+  .handler(async ({ data }): Promise<ResultatBilan> => {
+    try {
+      const [chargement, regles] = await Promise.all([
+        chargerCatalogueEtudiant(data.profil),
+        lireRegles(),
+      ]);
+      if (!chargement.estDisponible) return chargement;
+      const appliquees = reglesApplicables(
+        regles,
+        chargement.reglesOfficielles,
+        porteeDuProgramme(data.profil.programme),
+      );
+      return {
+        estDisponible: true,
+        bilan: construireBilanProgramme(chargement.catalogue, appliquees, data.profil),
+      };
+    } catch (erreur) {
+      if (!(erreur instanceof ErreurDepotRegles || erreur instanceof ErreurDepotHoraires))
+        throw erreur;
+      console.error(erreur.message);
+      return { estDisponible: false, raison: MESSAGE_DONNEES_INDISPONIBLES };
+    }
+  });
+
+// Clic « J'ai gardé ce scénario » : anonyme, et jamais une erreur pour l'étudiant s'il ne s'écrit pas.
+export const noterScenarioGarde = createServerFn({ method: "POST" })
+  .validator((d: unknown) => scenarioGardeSaisieSchema.parse(d))
+  .handler(async ({ data }): Promise<{ estNote: boolean }> => {
+    try {
+      await depotScenariosGardes.enregistrer({ ...data, survenue_le: new Date().toISOString() });
+      return { estNote: true };
+    } catch (erreur) {
+      console.error(`Scénario gardé non enregistré : ${String(erreur)}`);
+      return { estNote: false };
+    }
+  });
 
 // Une trace qui ne s'écrit pas ne doit jamais priver l'étudiant de sa réponse.
 async function tracer(...args: Parameters<typeof construireTrace>) {

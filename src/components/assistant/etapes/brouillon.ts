@@ -6,6 +6,7 @@ import {
   estProgrammeIa,
   programmeSchema,
   SAISONS_ENTREE,
+  type Profil,
   type Programme,
   type SaisonEntree,
 } from "@/domain/profil";
@@ -66,10 +67,10 @@ export const brouillonDepuis = (requete: Requete): Brouillon => ({
   preferences: requete.preferences,
 });
 
-// parcoursProposes : parcours publiés par le programme choisi ; l'étudiant en choisit un s'il y en a plusieurs.
+// Ce qui manque au dossier (gardé sur l'appareil). parcoursProposes : parcours publiés par le programme choisi ;
+// l'étudiant en choisit un s'il y en a plusieurs.
 export function champsManquants(brouillon: Brouillon, parcoursProposes: string[] = []): string[] {
   const manque: string[] = [];
-  if (!brouillon.session_cible) manque.push("la session visée");
   if (brouillon.programme === "msc" && !brouillon.cheminement) manque.push("votre cheminement");
   if (brouillon.annee_admission === null) manque.push("votre année d'admission");
   if (parcoursProposes.length > 1 && !parcoursProposes.includes(brouillon.parcours ?? ""))
@@ -77,22 +78,28 @@ export function champsManquants(brouillon: Brouillon, parcoursProposes: string[]
   return manque;
 }
 
-export function versRequete(brouillon: Brouillon, parcoursProposes: string[] = []): Requete | null {
-  if (champsManquants(brouillon, parcoursProposes).length > 0 || !brouillon.session_cible)
-    return null;
+// Ce qui manque pour lancer une recherche, en plus du dossier : la session visée.
+export const champsManquantsSession = (brouillon: Brouillon): string[] =>
+  brouillon.session_cible ? [] : ["la session visée"];
+
+// Le profil envoyé au moteur, une fois le dossier complet ; null sinon.
+export function versProfil(brouillon: Brouillon, parcoursProposes: string[] = []): Profil | null {
+  if (champsManquants(brouillon, parcoursProposes).length > 0) return null;
   // Cheminement, parcours type et préparation 20712 n'existent qu'à la M. Sc.
   const estMsc = brouillon.programme === "msc";
   return {
-    session_cible: brouillon.session_cible,
-    profil: {
-      programme: brouillon.programme,
-      cheminement: estMsc ? brouillon.cheminement : null,
-      parcours: estProgrammeIa(brouillon.programme) ? null : brouillon.parcours,
-      annee_admission: brouillon.annee_admission,
-      saison_entree: estMsc ? brouillon.saison_entree : null,
-      est_preparation_exigee: estMsc && brouillon.est_preparation_exigee,
-      cours_reussis: brouillon.cours_reussis,
-    },
-    preferences: brouillon.preferences,
+    programme: brouillon.programme,
+    cheminement: estMsc ? brouillon.cheminement : null,
+    parcours: estProgrammeIa(brouillon.programme) ? null : brouillon.parcours,
+    annee_admission: brouillon.annee_admission,
+    saison_entree: estMsc ? brouillon.saison_entree : null,
+    est_preparation_exigee: estMsc && brouillon.est_preparation_exigee,
+    cours_reussis: brouillon.cours_reussis,
   };
+}
+
+export function versRequete(brouillon: Brouillon, parcoursProposes: string[] = []): Requete | null {
+  const profil = versProfil(brouillon, parcoursProposes);
+  if (!profil || !brouillon.session_cible) return null;
+  return { session_cible: brouillon.session_cible, profil, preferences: brouillon.preferences };
 }

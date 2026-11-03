@@ -6,23 +6,18 @@ import {
 } from "@/components/assistant/etapes/brouillon";
 import { DERNIERE_ETAPE } from "@/data/etapes";
 
-// sessionStorage : survit au rechargement de l'onglet, disparaît à sa fermeture.
-// On n'y garde que les réponses du formulaire (codes de cours, jamais le relevé ni les notes).
-const CLE = "hec-assistant-cours:brouillon";
+// Le dossier vit sur l'appareil de l'étudiant (localStorage) : il survit à la fermeture du navigateur, ne quitte
+// jamais l'appareil et s'efface d'un clic. On n'y garde que des codes de cours et des préférences, jamais le relevé.
+const CLE = "hec-assistant-cours:dossier:v1";
+// Ancien emplacement (onglet seulement) : repris une fois, puis effacé.
+const CLE_ONGLET = "hec-assistant-cours:brouillon";
 
 interface Sauvegarde {
   brouillon: Brouillon;
   etape: number;
 }
 
-function relire(): Sauvegarde | null {
-  let brut: string | null;
-  try {
-    brut = window.sessionStorage.getItem(CLE);
-  } catch {
-    // Stockage bloqué (navigation privée stricte) : le formulaire marche sans.
-    return null;
-  }
+function lireSauvegarde(brut: string | null): Sauvegarde | null {
   if (!brut) return null;
   try {
     const contenu = JSON.parse(brut) as { brouillon?: unknown; etape?: unknown };
@@ -31,22 +26,35 @@ function relire(): Sauvegarde | null {
     if (!brouillon.success) return null;
     return { brouillon: brouillon.data, etape: Math.min(Math.max(0, etape), DERNIERE_ETAPE) };
   } catch {
-    // JSON illisible : on repart d'un formulaire vide.
+    // JSON illisible : on repart d'un dossier vide.
+    return null;
+  }
+}
+
+function relire(): Sauvegarde | null {
+  try {
+    const sauvegarde = lireSauvegarde(window.localStorage.getItem(CLE));
+    if (sauvegarde) return sauvegarde;
+    const ancienne = lireSauvegarde(window.sessionStorage.getItem(CLE_ONGLET));
+    window.sessionStorage.removeItem(CLE_ONGLET);
+    return ancienne;
+  } catch {
+    // Stockage bloqué (navigation privée stricte) : le formulaire marche sans.
     return null;
   }
 }
 
 function ecrire(sauvegarde: Sauvegarde | null) {
   try {
-    if (sauvegarde) window.sessionStorage.setItem(CLE, JSON.stringify(sauvegarde));
-    else window.sessionStorage.removeItem(CLE);
+    if (sauvegarde) window.localStorage.setItem(CLE, JSON.stringify(sauvegarde));
+    else window.localStorage.removeItem(CLE);
   } catch {
-    // Stockage plein ou bloqué : seule la reprise après rechargement est perdue.
+    // Stockage plein ou bloqué : seule la reprise à la prochaine visite est perdue.
   }
 }
 
-// Brouillon et étape du formulaire, repris après un rechargement de l'onglet.
-export function useBrouillonOnglet() {
+// Dossier et étape du formulaire, repris à chaque visite sur cet appareil.
+export function useDossierAppareil() {
   const [brouillon, setBrouillon] = useState<Brouillon>(brouillonInitial);
   const [etape, setEtape] = useState(0);
   const [estRelu, setEstRelu] = useState(false);
@@ -71,5 +79,5 @@ export function useBrouillonOnglet() {
     setEtape(0);
   }
 
-  return { brouillon, setBrouillon, etape, setEtape, effacer };
+  return { brouillon, setBrouillon, etape, setEtape, effacer, estRelu };
 }
