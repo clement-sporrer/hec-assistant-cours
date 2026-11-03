@@ -103,7 +103,7 @@ describe("recommander : sujet libre", () => {
     expect(sansDescription.length).toBeGreaterThan(0);
     for (const cours of sansDescription)
       expect(cours.remarques).toContain(
-        "Pas de description publique : votre sujet n'a pas pu être comparé à ce cours",
+        "Pas de description publique : vos intérêts n'ont pas pu être comparés à ce cours",
       );
   });
 
@@ -121,7 +121,9 @@ describe("recommander : sujet libre", () => {
   it("avertit quand les descriptions n'ont pas pu être lues, au lieu d'ignorer le sujet en silence", () => {
     const reponse = executer({ ...DEUX_COURS, interets: interets("marketing") }, null);
     if (reponse.statut !== "scenarios_disponibles") throw new Error("scénarios attendus");
-    expect(reponse.avertissements.join(" ")).toContain("n'a pas pu être comparé aux descriptions");
+    expect(reponse.avertissements.join(" ")).toContain(
+      "n'ont pas pu être comparés aux descriptions",
+    );
   });
 
   it("ne dit rien quand l'étudiant n'a donné aucun sujet", () => {

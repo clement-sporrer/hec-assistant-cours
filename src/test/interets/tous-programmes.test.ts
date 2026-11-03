@@ -8,7 +8,7 @@ import {
   catalogueDuParcours,
   catalogueDuProgrammeEntier,
 } from "@/server/catalogue/programmes/vers-catalogue";
-import { classerParInteret } from "@/server/moteur/pertinence/classer";
+import { pertinencesDesInterets } from "@/server/moteur/pertinence/fusion";
 import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
 import { lirePertinence } from "@/server/moteur/pertinence/lecture";
 import { recommander } from "@/server/moteur/recommander";
@@ -31,7 +31,8 @@ describe.skipIf(programmes.length === 0 || !existsSync(CHEMIN_DESCRIPTIONS))(
     const index = construireIndexCours(
       JSON.parse(readFileSync(CHEMIN_DESCRIPTIONS, "utf-8")) as Record<string, FicheIndexee>,
     );
-    const pertinences = classerParInteret(index, SUJET);
+    const interets = { texte: SUJET, familles: ["finance", "strategie_leadership"] };
+    const pertinences = pertinencesDesInterets(index, interets)!;
 
     it("trouve une description pour chaque cours de chaque programme, sauf ceux connus", async () => {
       const sans = new Set<string>();
@@ -63,7 +64,7 @@ describe.skipIf(programmes.length === 0 || !existsSync(CHEMIN_DESCRIPTIONS))(
           requeteTest(
             {
               ...preferences,
-              interets: { domaines: [], etiquettes: [], texte: SUJET, imperatif: false },
+              interets: { domaines: [], etiquettes: [], ...interets, imperatif: false },
             },
             { profil },
           ),

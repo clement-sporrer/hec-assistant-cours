@@ -4,6 +4,9 @@ import type { PertinenceCours, PertinenceInterets } from "@/server/moteur/pertin
 // En dessous de cette part du meilleur score, un recoupement de vocabulaire est du bruit : ni bonus ni raison.
 export const SEUIL_PERTINENCE = 0.3;
 
+// Une famille d'intérêts est plus large qu'un sujet : seuls les cours nettement dedans en font partie.
+export const SEUIL_FAMILLE = 0.3;
+
 export type LecturePertinence =
   | { statut: "proche"; pertinence: PertinenceCours }
   // Une description publique existe, mais ne recoupe pas assez le sujet.
@@ -27,12 +30,19 @@ export function lirePertinence(pertinences: PertinenceInterets, code: string): L
     : { statut: "hors_sujet" };
 }
 
-export function raisonsDePertinence(texte: string, pertinence: PertinenceCours): string[] {
+export function raisonsDePertinence(pertinence: PertinenceCours): string[] {
+  const { origine } = pertinence;
+  if (origine.type === "famille")
+    return [
+      pertinence.extrait
+        ? `Famille « ${origine.libelle} » : « ${pertinence.extrait} »`
+        : `Famille « ${origine.libelle} » : son titre et sa description s'en rapprochent`,
+    ];
   const termes =
     pertinence.termes.length > 0
       ? ` : ${pertinence.termes.join(", ")}`
       : " (expressions équivalentes)";
-  const raisons = [`Sa description recoupe votre sujet « ${texte} »${termes}`];
+  const raisons = [`Sa description recoupe votre sujet « ${origine.libelle} »${termes}`];
   if (pertinence.extrait) raisons.push(`Dans sa description : « ${pertinence.extrait} »`);
   return raisons;
 }

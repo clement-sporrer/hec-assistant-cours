@@ -27,7 +27,7 @@ export const LIBELLE_SAISON_ENTREE: Record<SaisonEntree, string> = {
 
 export const LIBELLE_PRIORITE: Record<Priorite, string> = {
   obligatoires: "Avancer mes cours obligatoires",
-  interets: "Explorer mes domaines d'intérêt",
+  interets: "Explorer mes intérêts",
 };
 
 export const LIBELLE_CATEGORIE: Record<string, string> = {

@@ -1,6 +1,6 @@
 # ADR-002 : recherche par intérêt, lexicale et déterministe
 
-**Statut :** Acceptée (lexical retenu, dense mesuré et écarté pour l'instant)
+**Statut :** Acceptée (lexical retenu, dense mesuré et écarté pour l'instant ; familles d'intérêts ajoutées le 3 nov.)
 **Date :** 3 nov. 2026
 **Décideurs :** Clément Sporrer (équipe TECH60711)
 
@@ -113,7 +113,38 @@ Raisons :
 - Le texte du sujet n'est ni stocké ni tracé (`construireTrace` ne le lit pas).
 - Calcul côté serveur (`src/server/moteur/pertinence/`, un fichier par rôle) ; le navigateur ne fait que saisir le texte.
 
+## Familles d'intérêts
+
+Un étudiant ne doit pas faire face à des centaines de sujets. L'écran des envies propose donc des **familles** (18), choisies par programme, et garde « Un sujet précis » en champ libre facultatif. Les trois domaines du classeur et les thèmes fins ne sont plus affichés ; un ancien brouillon qui les contient se relit sans erreur et ils sont neutralisés à l'envoi (`versRequete`).
+
+### Définition
+
+`src/data/familles-interets.ts` : pour chaque famille, un identifiant, un libellé et quelques facettes (mots-clés français et anglais). Une famille est classée par le même moteur BM25 que le sujet libre, sur la concaténation de ses facettes ; aucun cours n'est étiqueté à la main. Un cours est de la famille si sa proximité dépasse `SEUIL_FAMILLE` (0,3) et si son titre ou sa description contient au moins 2 mots distincts de la famille (un mot générique seul ne suffit pas).
+
+Familles : Finance et investissement ; Marketing et ventes ; Analytique, IA et science des données ; Statistique, mathématiques et optimisation ; Technologies, données et cybersécurité ; Design et expérience utilisateur ; Comptabilité, audit et fiscalité ; Ressources humaines ; Opérations et chaîne logistique ; Stratégie, leadership et management ; Entrepreneuriat et innovation ; Affaires internationales ; Droit, éthique et gouvernance ; Développement durable et transition ; Gestion de projet ; Économie ; Sport, arts et culture ; Santé, philanthropie et OBNL.
+
+Une famille « Communication et langues des affaires » a été écrite puis retirée : elle ne ressortait dans aucun programme (les cours de langues n'appartiennent à aucun des 153 programmes lus).
+
+### Qualité (`bun run evaluer-familles`)
+
+- **Précision@10 relue à la main : 0,96** en moyenne (7 cours hors sujet sur 180 relus). Hors sujet relevés : un cours de logistique du commerce électronique en marketing ; la refonte de processus par l'IA et le marketing de l'expérience client en design UX ; la gestion des achats en droit ; trois cours de comptabilité et de projets en santé. La famille la plus faible est Santé, philanthropie et OBNL (0,70).
+- Rappel@5 sur les cours jugés pertinents : 0,99. Cette mesure est en partie circulaire : les cours que j'ai acceptés viennent du top 10 lui-même.
+- **Cours attendus écrits à part** (10 par famille, rédigés d'après les titres sans regarder le classement) **retrouvés dans le top 30 : 0,76.** C'est la mesure la plus honnête ; les familles larges (finance : 116 cours, stratégie : 96) sont celles où le top 30 ne suffit pas à tout contenir.
+- Le top 10 de chaque famille est vérifié à la main et affiché par `bun run evaluer-familles -- --top`.
+
+Essais écartés : une facette = un mini-classement normalisé à part (le maximum des facettes) a fait gonfler les familles à plus de 200 cours et la précision tombait à 0,46 ; un seuil de 0,4 donnait 1,4 famille par programme en moyenne.
+
+### Couverture par programme
+
+Une famille n'est proposée que si le programme compte au moins 2 cours qui en font partie ; le serveur la calcule (`obtenirReferentiel`), le navigateur ne fait que l'afficher. Familles proposées par programme (moyenne, minimum, maximum) : baccalauréat 7 (7 à 7) ; certificat 3,3 (1 à 17) ; D.E.S.S. 3,7 (1 à 16) ; maîtrise 4,5 (2 à 8) ; MBA 12 ; microprogramme 1er cycle 2,6 (1 à 17) ; microprogramme 2e cycle 2,5 (0 à 16) ; microprogramme 3e cycle 0,5 (0 à 2) ; doctorat 0,6 (0 à 2).
+
+Aucun programme ne se voit proposer une famille vide. En revanche, **12 programmes sur 153 n'en ont aucune** (surtout des doctorats et de petits microprogrammes de 3 à 5 cours) : l'écran n'affiche alors que « Un sujet précis ». Les familles les plus répandues sont Stratégie (56 programmes), Gestion de projet (50) et Technologies (42) ; les plus rares Design et expérience utilisateur (11), Sport, arts et culture (10) et Droit, éthique et gouvernance (14).
+
+### Dans le moteur
+
+`preferences.interets.familles` (identifiants) ; une famille inconnue est ignorée (jamais d'erreur sur un ancien brouillon). Le bonus est le même que pour le sujet libre (`BONUS_DOMAINE[priorité] × proximité`, sous 0,3 rien) et pris sur la meilleure origine (domaine, sujet ou famille). Raison affichée : « Famille « Finance et investissement » : « phrase de la description » ». Les familles ne filtrent jamais ; un avertissement apparaît si aucun cours proposé n'en est.
+
 ## Conséquences
 
 - Les titres entrent dans `descriptions-cours.json` (champ `titre`, `scripts/construire_descriptions.py`).
-- Dettes ouvertes : n° 20 (dense), n° 21 (glossaire et jeux non validés par la direction), n° 22 (le planificateur ignore le sujet). Dette n° 19 : les thèmes fins n'ont plus de raison d'être.
+- Dettes ouvertes : n° 20 (dense), n° 21 (glossaire, familles et jeux non validés par la direction), n° 22 (le planificateur ignore le sujet et les familles). Dette n° 19 : thèmes fins et domaines du classeur retirés de l'écran, code à supprimer.

@@ -5,13 +5,11 @@ import {
   TEXTE_INTERET_MAX,
   type Preferences,
 } from "@/domain/preferences";
-import type { EtiquetteReferentiel } from "@/domain/recommandation";
-import { EST_ETIQUETTES_PROPOSEES, NOTE_ETIQUETTES } from "@/data/etiquettes";
+import type { FamilleReferentiel } from "@/domain/recommandation";
 import { LIBELLE_LANGUE, LIBELLE_PRIORITE } from "@/data/libelles";
 import type { CoursAffiche } from "@/lib/cours-du-programme";
 import { Champ } from "@/components/assistant/etapes/Champ";
 import { ChoixCours } from "@/components/assistant/champs/ChoixCours";
-import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 
 const OPTIONS_PRIORITE = PRIORITES.map((p) => ({ valeur: p, libelle: LIBELLE_PRIORITE[p] }));
@@ -20,20 +18,18 @@ const basculer = <T,>(liste: T[], valeur: T) =>
   liste.includes(valeur) ? liste.filter((x) => x !== valeur) : [...liste, valeur];
 
 export function EtapeEnvies({
-  domainesDisponibles,
-  etiquettesDisponibles,
+  famillesDisponibles,
   coursProposables,
   preferences,
   setPreferences,
 }: {
-  domainesDisponibles: string[];
-  etiquettesDisponibles: EtiquetteReferentiel[];
+  famillesDisponibles: FamilleReferentiel[];
   coursProposables: CoursAffiche[];
   preferences: Preferences;
   setPreferences: (p: Partial<Preferences>) => void;
 }) {
   const { interets, langues, cours_imposes, cours_exclus } = preferences;
-  const nombreInterets = interets.domaines.length + interets.etiquettes.length;
+  const familles = interets.familles ?? [];
 
   return (
     <div className="space-y-9">
@@ -64,9 +60,34 @@ export function EtapeEnvies({
         />
       </Champ>
 
+      {famillesDisponibles.length > 0 && (
+        <Champ
+          titre="Ce qui vous intéresse"
+          aide="Facultatif. Choisissez une ou plusieurs familles : leurs cours passent en premier, aucun n'est écarté."
+        >
+          <div className="flex flex-wrap gap-2">
+            {famillesDisponibles.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={familles.includes(f.id)}
+                onClick={() =>
+                  setPreferences({
+                    interets: { ...interets, familles: basculer(familles, f.id) },
+                  })
+                }
+                className="tuile flex-row! px-3! py-1.5! text-sm"
+              >
+                <span className="text-primary">{f.libelle}</span>
+              </button>
+            ))}
+          </div>
+        </Champ>
+      )}
+
       <Champ
         titre="Un sujet précis"
-        aide="Facultatif. Écrivez-le comme il vous vient : les cours dont la description s'en rapproche passent en premier, aucun n'est écarté."
+        aide="Facultatif. Écrivez-le comme il vous vient : les cours dont la description s'en rapproche passent aussi en premier."
       >
         <input
           type="text"
@@ -77,62 +98,6 @@ export function EtapeEnvies({
           value={interets.texte ?? ""}
           onChange={(e) => setPreferences({ interets: { ...interets, texte: e.target.value } })}
         />
-      </Champ>
-
-      <Champ
-        titre="Domaines qui vous intéressent"
-        aide="Facultatif. Un grand domaine ou des thèmes précis : les cours qui y correspondent passent en premier."
-      >
-        <div className="grid gap-3 sm:grid-cols-3">
-          {domainesDisponibles.map((d) => (
-            <button
-              key={d}
-              type="button"
-              aria-pressed={interets.domaines.includes(d)}
-              onClick={() =>
-                setPreferences({
-                  interets: { ...interets, domaines: basculer(interets.domaines, d) },
-                })
-              }
-              className="tuile justify-center! py-4!"
-            >
-              <span className="font-semibold text-primary">{d}</span>
-            </button>
-          ))}
-        </div>
-        {EST_ETIQUETTES_PROPOSEES && etiquettesDisponibles.length > 0 && (
-          <div className="space-y-2 pt-1">
-            <p className="text-sm font-semibold text-foreground">Préciser par thème</p>
-            <div className="flex flex-wrap gap-2">
-              {etiquettesDisponibles.map((e) => (
-                <button
-                  key={e.id}
-                  type="button"
-                  aria-pressed={interets.etiquettes.includes(e.id)}
-                  onClick={() =>
-                    setPreferences({
-                      interets: { ...interets, etiquettes: basculer(interets.etiquettes, e.id) },
-                    })
-                  }
-                  className="tuile flex-row! px-3! py-1.5! text-sm"
-                >
-                  <span className="text-primary">{e.libelle}</span>
-                </button>
-              ))}
-            </div>
-            <p className="text-xs text-muted-foreground">{NOTE_ETIQUETTES}</p>
-          </div>
-        )}
-        {nombreInterets > 0 && (
-          <div className="max-w-md pt-1">
-            <Interrupteur
-              libelle="Exiger au moins un cours de ces domaines"
-              aide="Sinon, ils passent seulement en premier quand l'horaire le permet."
-              valeur={interets.imperatif}
-              onChange={(imperatif) => setPreferences({ interets: { ...interets, imperatif } })}
-            />
-          </div>
-        )}
       </Champ>
 
       <Champ

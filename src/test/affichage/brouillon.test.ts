@@ -53,6 +53,35 @@ describe("dossier d'un programme officiel", () => {
     expect([requete?.profil.parcours, requete?.profil.cheminement]).toEqual(["Mémoire", null]);
   });
 
+  it("lit un ancien brouillon (domaines, thèmes, exiger) sans le casser et sans filtrer en silence", () => {
+    const ancien = {
+      ...brouillon,
+      parcours: "Mémoire",
+      session_cible: "H2027",
+      preferences: {
+        ...brouillon.preferences,
+        interets: { domaines: ["Marketing"], etiquettes: ["statistique"], imperatif: true },
+      },
+    };
+    expect(brouillonSchema.safeParse(ancien).success).toBe(true);
+    const { interets } = versRequete(ancien, ["Mémoire"])!.preferences;
+    expect([interets.domaines, interets.etiquettes, interets.imperatif]).toEqual([[], [], false]);
+  });
+
+  it("garde les familles et le sujet choisis", () => {
+    const choisi = {
+      ...brouillon,
+      parcours: "Mémoire",
+      session_cible: "H2027",
+      preferences: {
+        ...brouillon.preferences,
+        interets: { ...brouillon.preferences.interets, familles: ["finance"], texte: "risque" },
+      },
+    };
+    const { interets } = versRequete(choisi, ["Mémoire"])!.preferences;
+    expect([interets.familles, interets.texte]).toEqual([["finance"], "risque"]);
+  });
+
   it("n'envoie pas un thème gardé tant que les thèmes ne sont pas proposés", () => {
     const avecTheme = {
       ...brouillon,

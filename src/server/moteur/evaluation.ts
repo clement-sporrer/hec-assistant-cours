@@ -5,7 +5,7 @@ import { jourLabel } from "@/data/libelles";
 import { seChevauchent } from "@/server/moteur/horaires";
 import { interetsSatisfaits } from "@/server/moteur/interets";
 import { lirePertinence, raisonsDePertinence } from "@/server/moteur/pertinence/lecture";
-import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
+import { aDesCriteres, type PertinenceInterets } from "@/server/moteur/pertinence/types";
 import type { Progression } from "@/server/moteur/progression";
 
 // Le score ne départage que ce qui est déjà permis : indisponibilités, langues et règles du programme
@@ -50,7 +50,7 @@ export const touchePlage = (seances: SeanceProposee[], plage: Plage) =>
     seChevauchent(s, { jour_iso: plage.jour_iso, debut: plage.debut, fin: plage.fin }),
   );
 
-// Le sujet libre ne fait que monter un cours dans le classement, au prorata de sa proximité : jamais d'exclusion.
+// Le sujet libre et les familles ne font que monter un cours dans le classement, au prorata de sa proximité : jamais d'exclusion.
 // Retourne le bonus ; ajoute la raison ou la remarque qui l'explique.
 function appliquerSujetLibre(
   cours: Cours,
@@ -58,16 +58,16 @@ function appliquerSujetLibre(
   pertinences: PertinenceInterets | null,
   evaluation: Evaluation,
 ): number {
-  if (!pertinences || pertinences.texte === "") return 0;
+  if (!pertinences || !aDesCriteres(pertinences)) return 0;
   const lecture = lirePertinence(pertinences, cours.code);
   if (lecture.statut === "sans_description") {
     evaluation.remarques.push(
-      "Pas de description publique : votre sujet n'a pas pu être comparé à ce cours",
+      "Pas de description publique : vos intérêts n'ont pas pu être comparés à ce cours",
     );
     return 0;
   }
   if (lecture.statut === "hors_sujet") return 0;
-  evaluation.raisons.push(...raisonsDePertinence(pertinences.texte, lecture.pertinence));
+  evaluation.raisons.push(...raisonsDePertinence(lecture.pertinence));
   return Math.round(BONUS_DOMAINE[preferences.priorite] * lecture.pertinence.score);
 }
 

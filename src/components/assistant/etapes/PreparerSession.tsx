@@ -4,7 +4,6 @@ import type { Referentiel } from "@/domain/recommandation";
 import { champsManquantsSession, type Brouillon } from "@/components/assistant/etapes/brouillon";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
-import { etiquettesDuCode } from "@/data/etiquettes";
 import { sessionAvecArticle } from "@/lib/phrase-etat";
 import { coursDuProgramme, uneLigneParCours, varianteAnglaise } from "@/lib/cours-du-programme";
 
@@ -38,8 +37,7 @@ interface Props {
 const aDesEnvies = (p: Preferences) =>
   p.cours_imposes.length > 0 ||
   p.cours_exclus.length > 0 ||
-  p.interets.domaines.length > 0 ||
-  p.interets.etiquettes.length > 0 ||
+  (p.interets.familles ?? []).length > 0 ||
   (p.interets.texte ?? "").trim() !== "" ||
   p.priorite !== "obligatoires" ||
   p.langues.length < 2;
@@ -58,10 +56,6 @@ export function PreparerSession({
     onBrouillon((precedent) => ({ ...precedent, preferences: { ...precedent.preferences, ...p } }));
   const manque = champsManquantsSession(brouillon);
   const proposables = coursProposables(referentiel, brouillon);
-  // Un thème sans cours dans le programme choisi n'est pas proposé.
-  const etiquettesDisponibles = referentiel.etiquettes.filter((e) =>
-    proposables.some((c) => etiquettesDuCode(c.code).some((x) => x.id === e.id)),
-  );
   // Un cours gardé devenu fait ou hors programme (dossier modifié) est retiré avant la recherche.
   const soumettre = () => {
     setPreferences({
@@ -104,8 +98,7 @@ export function PreparerSession({
           </summary>
           <div className="mt-8">
             <EtapeEnvies
-              domainesDisponibles={referentiel.domaines}
-              etiquettesDisponibles={etiquettesDisponibles}
+              famillesDisponibles={referentiel.familles}
               coursProposables={proposables}
               preferences={brouillon.preferences}
               setPreferences={setPreferences}

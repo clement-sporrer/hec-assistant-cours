@@ -16,6 +16,7 @@
     "test": "vitest run && python3 -m unittest discover -s scripts/tests",
     "test:watch": "vitest",
     "evaluer-interets": "bun scripts/evaluer_interets.ts",
+    "evaluer-familles": "bun scripts/evaluer_familles.ts",
     "descriptions": "python3 scripts/construire_descriptions.py data/raw/hec-ca/cours.jsonl data/clean/descriptions-cours.json"
   },
   "overrides": {

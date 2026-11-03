@@ -51,6 +51,7 @@ export function construireReferentiel(
     sessions,
     domaines,
     etiquettes,
+    familles: [],
     cours,
   };
 }

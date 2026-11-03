@@ -173,11 +173,20 @@ export interface SessionReferentiel {
   source_libelle: string | null;
 }
 
+// Famille d'intérêts qui a assez de cours dans le programme de l'étudiant pour lui être proposée.
+export interface FamilleReferentiel {
+  id: string;
+  libelle: string;
+  nombre_cours: number;
+}
+
 export interface Referentiel {
   version_programme: string;
   sessions: SessionReferentiel[];
   domaines: string[];
   // Thèmes portés par au moins un cours du catalogue.
   etiquettes: EtiquetteReferentiel[];
+  // Familles d'intérêts proposées pour ce programme ; vide tant que les descriptions ne sont pas lues.
+  familles: FamilleReferentiel[];
   cours: CoursReferentiel[];
 }

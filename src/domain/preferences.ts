@@ -11,6 +11,7 @@ export const COURS_IMPOSES_MAX = NOMBRE_COURS_MAX;
 export const COURS_EXCLUS_MAX = 60;
 // Sujet libre de l'étudiant (« gouvernance des données ») : classe les cours, ne filtre jamais.
 export const TEXTE_INTERET_MAX = 120;
+export const FAMILLES_CHOISIES_MAX = 20;
 export const PRIORITES = ["obligatoires", "interets"] as const;
 
 // indisponible : aucun cours ne peut toucher la plage ; a_eviter : permis, mais moins bien classé et signalé.
@@ -42,6 +43,8 @@ export const preferencesSchema = z
       etiquettes: z.array(z.string().max(40)).max(20),
       // Sujet en texte libre : le moteur le compare aux descriptions publiques des cours. Il ne rend rien obligatoire.
       texte: z.string().max(TEXTE_INTERET_MAX).optional(),
+      // Familles d'intérêts choisies (src/data/familles-interets.ts) : elles classent les cours, n'en écartent aucun.
+      familles: z.array(z.string().max(40)).max(FAMILLES_CHOISIES_MAX).optional(),
       imperatif: z.boolean(),
     }),
     // Identifiants de cours à placer dans chaque scénario (une variante linguistique suffit).
@@ -75,7 +78,7 @@ export const preferencesInitiales = (): Preferences => ({
   nombre_cours: { valeur: 3, imperatif: false },
   nombre_obligatoires: null,
   plages_interdites: [],
-  interets: { domaines: [], etiquettes: [], texte: "", imperatif: false },
+  interets: { domaines: [], etiquettes: [], familles: [], texte: "", imperatif: false },
   cours_imposes: [],
   cours_exclus: [],
   priorite: "obligatoires",

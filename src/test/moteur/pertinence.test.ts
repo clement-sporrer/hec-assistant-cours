@@ -132,7 +132,17 @@ describe("pertinence : lecture par cours", () => {
     expect(SEUIL_PERTINENCE).toBeGreaterThan(0);
     const faible = {
       ...pertinences,
-      parCode: new Map([["60004", { score: SEUIL_PERTINENCE - 0.01, termes: [], extrait: null }]]),
+      parCode: new Map([
+        [
+          "60004",
+          {
+            score: SEUIL_PERTINENCE - 0.01,
+            termes: [],
+            extrait: null,
+            origine: { type: "sujet" as const, libelle: "x" },
+          },
+        ],
+      ]),
     };
     expect(lirePertinence(faible, "60004").statut).toBe("hors_sujet");
   });

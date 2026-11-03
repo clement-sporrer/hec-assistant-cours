@@ -22,7 +22,7 @@ import { interetInconnu } from "@/server/moteur/interets";
 import { construireProgression } from "@/server/moteur/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
 import { lirePertinence } from "@/server/moteur/pertinence/lecture";
-import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
+import { decrireCriteres, type PertinenceInterets } from "@/server/moteur/pertinence/types";
 import { appliquerRegles, retirerBloques, type ApplicationRegles } from "@/server/moteur/regles";
 import { ECOLE } from "@/data/ecole";
 import { groupesDuCours } from "@/server/moteur/groupes-du-cours";
@@ -141,26 +141,28 @@ function listerAvertissements(
   return avertissements;
 }
 
-// Le sujet libre ne doit jamais être ignoré en silence : on dit s'il n'a pas pu être lu ou s'il ne recoupe aucun cours proposé.
+// Le sujet libre et les familles ne doivent jamais être ignorés en silence : on dit s'ils n'ont pas pu être lus
+// ou s'ils ne recoupent aucun cours proposé.
 function avertissementsSujet(
   contexte: ContexteMoteur,
   requete: Requete,
   retenues: Combinaison[],
 ): string[] {
-  const sujet = requete.preferences.interets.texte?.trim() ?? "";
-  if (sujet === "") return [];
-  if (!contexte.pertinences)
-    return [
-      `Votre sujet « ${sujet} » n'a pas pu être comparé aux descriptions des cours (descriptions indisponibles) : il n'influence pas le classement.`,
-    ];
+  const { interets } = requete.preferences;
+  const aDemande = (interets.texte?.trim() ?? "") !== "" || (interets.familles?.length ?? 0) > 0;
+  if (!aDemande) return [];
   const pertinences = contexte.pertinences;
+  if (!pertinences)
+    return [
+      "Vos intérêts n'ont pas pu être comparés aux descriptions des cours (descriptions indisponibles) : ils n'influencent pas le classement.",
+    ];
   const estProche = retenues.some((c) =>
     c.options.some((o) => lirePertinence(pertinences, o.cours.code).statut === "proche"),
   );
   return estProche
     ? []
     : [
-        `Aucun cours proposé ne recoupe votre sujet « ${sujet} » dans sa description publique : il n'a pas changé le classement.`,
+        `Aucun cours proposé ne recoupe ${decrireCriteres(pertinences)} dans sa description publique : ils n'ont pas changé le classement.`,
       ];
 }
 

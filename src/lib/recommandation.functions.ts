@@ -4,13 +4,21 @@ import { z } from "zod";
 import type { ChoixProgramme } from "@/domain/programmes";
 import { anneeAdmissionSchema, PROGRAMMES, profilSchema, programmeSchema } from "@/domain/profil";
 import { estCatalogueParBlocs } from "@/domain/catalogue";
-import { requeteSchema, type Referentiel, type Reponse } from "@/domain/recommandation";
+import {
+  requeteSchema,
+  type Referentiel,
+  type Reponse,
+  type Requete,
+} from "@/domain/recommandation";
 import {
   chargerCatalogueDuProgramme,
   chargerCatalogueEtudiant,
 } from "@/server/catalogue/programmes/catalogue-etudiant.server";
-import { pertinencesDuSujet } from "@/server/catalogue/index-interets.server";
 import { ErreurDescriptions } from "@/server/catalogue/descriptions.server";
+import {
+  famillesDuCatalogue,
+  pertinencesDeLEtudiant,
+} from "@/server/catalogue/index-interets.server";
 import { construireReferentiel } from "@/server/catalogue/referentiel";
 import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { listerChoixProgrammes } from "@/server/catalogue/programmes/choix-programmes";
@@ -52,7 +60,10 @@ export const obtenirReferentiel = createServerFn({ method: "GET" })
     const programmes = estCatalogueParBlocs(chargement.catalogue) ? [programme] : undefined;
     return {
       estDisponible: true,
-      referentiel: construireReferentiel(chargement.catalogue, programmes),
+      referentiel: {
+        ...construireReferentiel(chargement.catalogue, programmes),
+        familles: await famillesDuCatalogue(chargement.catalogue),
+      },
     };
   });
 
@@ -156,12 +167,10 @@ async function tracer(...args: Parameters<typeof construireTrace>) {
   }
 }
 
-// Descriptions illisibles : la recherche continue sans le sujet, et la réponse le dit (avertissement du moteur).
-async function lireSujet(texte: string | undefined) {
-  const sujet = texte?.trim() ?? "";
-  if (sujet === "") return null;
+// Descriptions illisibles : la recherche continue sans les intérêts, et la réponse le dit (avertissement du moteur).
+async function lireInterets(interets: Requete["preferences"]["interets"]) {
   try {
-    return await pertinencesDuSujet(sujet);
+    return await pertinencesDeLEtudiant(interets);
   } catch (erreur) {
     if (!(erreur instanceof ErreurDescriptions)) throw erreur;
     console.error(erreur.message);
@@ -179,7 +188,7 @@ export const obtenirScenarios = createServerFn({ method: "POST" })
         lireRegles(),
       ]);
       if (!chargement.estDisponible) return { statut: "erreur", message: chargement.raison };
-      const pertinences = await lireSujet(data.preferences.interets.texte);
+      const pertinences = await lireInterets(data.preferences.interets);
       const { reponse, coursRetenusParRegles } = recommanderAvecTrace(
         chargement.catalogue,
         reglesApplicables(
