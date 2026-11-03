@@ -74,9 +74,11 @@ function Raisons({ raisons }: { raisons: string[] }) {
 export function ListeCours({
   cours,
   actions,
+  onOuvrir,
 }: {
   cours: CoursPropose[];
   actions?: ActionsCours | undefined;
+  onOuvrir: (cours: CoursPropose) => void;
 }) {
   return (
     <ul className="divide-y divide-border">
@@ -89,8 +91,15 @@ export function ListeCours({
           />
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="chiffres font-semibold text-primary">{c.code}</span>
-              <span className="font-semibold text-foreground">{c.titre}</span>
+              <button
+                type="button"
+                onClick={() => onOuvrir(c)}
+                className="text-left font-semibold underline-offset-4 hover:underline"
+                aria-label={`Fiche du cours ${c.code} ${c.titre}`}
+              >
+                <span className="chiffres text-primary">{c.code}</span>{" "}
+                <span className="text-foreground">{c.titre}</span>
+              </button>
               <RepereObligatoire categorie={c.categorie} />
             </div>
             <p className="chiffres text-sm text-muted-foreground">

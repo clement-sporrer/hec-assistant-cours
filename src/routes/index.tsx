@@ -21,21 +21,17 @@ import {
 import { useDossierAppareil } from "@/hooks/use-dossier-appareil";
 import { useFocusTitre } from "@/hooks/use-focus-titre";
 import { useBilan } from "@/hooks/use-bilan";
-import { usePlan } from "@/hooks/use-plan";
-import { PlanDiplome } from "@/components/accueil/PlanDiplome";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { Accueil } from "@/components/accueil/Accueil";
 import { ActionsDossier } from "@/components/accueil/ActionsDossier";
 import { Bienvenue } from "@/components/dossier/Bienvenue";
 import { MonDossier } from "@/components/dossier/MonDossier";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
-import { ECOLE } from "@/data/ecole";
 import { ACCROCHE, NOM_PRODUIT } from "@/data/produit";
 
 const TITRE = `${NOM_PRODUIT} : ${ACCROCHE.toLowerCase()}`;
 const DESCRIPTION =
   "Trois questions, puis jusqu'à trois horaires sans conflit, avec la raison de chaque cours.";
-const SOUS_TITRE = `Programmes de ${ECOLE.nom}`;
 const CONFIRMATION_RECOMMENCER = "Effacer toutes vos réponses et recommencer ?";
 
 export const Route = createFileRoute("/")({
@@ -61,7 +57,7 @@ function Index() {
   if (!resultat.estDisponible) {
     return (
       <div className="min-h-screen bg-muted">
-        <EnTete sousTitre={SOUS_TITRE} />
+        <EnTete sousTitre={ACCROCHE} />
         <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
           <BanniereEchec echec={{ titre: "Service non configuré", detail: resultat.raison }} />
         </main>
@@ -73,7 +69,7 @@ function Index() {
 }
 
 type Ecran = "bienvenue" | "accueil" | "dossier" | "saisie" | "resultats";
-// Sans session choisie, le plan part de la première session qu'un étudiant peut viser.
+// Sans session choisie, « Préparer » propose la première session qu'un étudiant peut viser.
 const SESSION_DEPART_PAR_DEFAUT = SESSIONS_CIBLES[0]!.id;
 
 function Assistant({
@@ -94,17 +90,6 @@ function Assistant({
   const profil = versProfil(brouillon, parcoursProposes);
   const bilan = useBilan(profil);
   const [ecran, setEcran] = useState<Ecran | null>(null);
-  const [estEteInclus, setEstEteInclus] = useState(false);
-  const plan = usePlan(
-    profil && ecran === "accueil"
-      ? {
-          profil,
-          preferences: brouillon.preferences,
-          session_depart: brouillon.session_cible ?? SESSION_DEPART_PAR_DEFAUT,
-          est_ete_inclus: estEteInclus,
-        }
-      : null,
-  );
 
   // Dossier relu sur l'appareil : complet, on ouvre le bilan ; sinon, le formulaire.
   useEffect(() => {
@@ -168,7 +153,7 @@ function Assistant({
   return (
     <div className="min-h-screen bg-muted">
       <EnTete
-        sousTitre={SOUS_TITRE}
+        sousTitre={ACCROCHE}
         onRecommencer={aCommence && ecran !== "bienvenue" ? recommencer : undefined}
         onAccueil={
           profil && ecran !== "accueil" && ecran !== "bienvenue"
@@ -185,7 +170,6 @@ function Assistant({
             parcours={parcoursAffiche(brouillon)}
             bilan={bilan.bilan}
             erreur={bilan.erreur}
-            plan={plan.plan}
             sessionAPreparer={brouillon.session_cible ?? SESSION_DEPART_PAR_DEFAUT}
             onPreparer={() => {
               // Le bouton nomme la session : elle arrive déjà choisie.
@@ -193,15 +177,6 @@ function Assistant({
               ouvrirSaisie();
             }}
             onModifierDossier={() => setEcran("dossier")}
-            planification={
-              <PlanDiplome
-                plan={plan.plan}
-                erreur={plan.erreur}
-                estOccupe={plan.estOccupe}
-                estEteInclus={estEteInclus}
-                onEteInclus={setEstEteInclus}
-              />
-            }
           />
         )}
 

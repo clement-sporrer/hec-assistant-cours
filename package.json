@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run && python3 -m unittest discover -s scripts/tests",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "descriptions": "python3 scripts/construire_descriptions.py data/raw/hec-ca/cours.jsonl data/clean/descriptions-cours.json"
   },
   "overrides": {
     "rolldown": "1.2.1"

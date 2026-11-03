@@ -6,11 +6,12 @@ import { ACCROCHE } from "@/data/produit";
 import { champsManquants, type Brouillon } from "@/components/assistant/etapes/brouillon";
 import { ChampAdmission } from "@/components/dossier/ChampAdmission";
 import { ChampCoursFaits } from "@/components/dossier/ChampCoursFaits";
+import { ChampEcole } from "@/components/dossier/ChampEcole";
 import { ChampProgramme } from "@/components/dossier/ChampProgramme";
 import { useFocusTitre } from "@/hooks/use-focus-titre";
 
 const QUESTIONS = [
-  "Quel est votre programme ?",
+  "Votre école et votre programme",
   "Quand avez-vous commencé ?",
   "Quels cours avez-vous déjà faits ?",
 ] as const;
@@ -56,8 +57,8 @@ export function Bienvenue({
         <div className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">{ACCROCHE}</h1>
           <p className="text-lg text-muted-foreground">
-            Trois questions, puis votre bilan : ce qu'il vous reste, ce qu'il ne faut pas rater, et
-            quand vous finissez. Vos réponses restent sur cet appareil.
+            Trois questions, puis votre bilan : les crédits faits et ce qu'il vous reste. Vos
+            réponses restent sur cet appareil.
           </p>
         </div>
       )}
@@ -76,14 +77,18 @@ export function Bienvenue({
           <h2 className="text-2xl font-bold tracking-tight text-primary">{QUESTIONS[question]}</h2>
         </header>
 
+        {question === 0 && <ChampEcole />}
         {question === 0 && (
-          <ChampProgramme
-            programmes={programmes}
-            brouillon={brouillon}
-            set={set}
-            estRechercheOuverte={!aChoisiProgramme}
-            onChoisi={() => setAChoisiProgramme(true)}
-          />
+          <div className="space-y-2">
+            <p className="text-sm font-semibold text-foreground">Programme</p>
+            <ChampProgramme
+              programmes={programmes}
+              brouillon={brouillon}
+              set={set}
+              estRechercheOuverte={!aChoisiProgramme}
+              onChoisi={() => setAChoisiProgramme(true)}
+            />
+          </div>
         )}
         {question === 1 && <ChampAdmission parcours={parcours} brouillon={brouillon} set={set} />}
         {question === 2 && (

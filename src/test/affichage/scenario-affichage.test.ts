@@ -45,20 +45,15 @@ describe("ce qui distingue un scénario du premier", () => {
 });
 
 describe("plage d'heures du calendrier", () => {
-  it("se limite aux heures des séances, arrondies aux repères pairs", () => {
-    expect(
-      plageHoraire([
-        { debut: "12:00", fin: "15:00" },
-        { debut: "08:30", fin: "11:30" },
-      ]),
-    ).toEqual({ debut: 8, fin: 16 });
+  it("montre toujours la journée de 8 h à 22 h, même quand les cours commencent à midi", () => {
+    expect(plageHoraire([{ debut: "12:00", fin: "15:00" }])).toEqual({ debut: 8, fin: 22 });
   });
 
   it("montre la journée entière sans séance", () => {
     expect(plageHoraire([])).toEqual({ debut: 8, fin: 22 });
   });
 
-  it("ne dépasse jamais 22 h", () => {
-    expect(plageHoraire([{ debut: "18:45", fin: "21:45" }])).toEqual({ debut: 18, fin: 22 });
+  it("s'élargit pour une séance hors de la journée, arrondie aux repères pairs", () => {
+    expect(plageHoraire([{ debut: "07:00", fin: "22:30" }])).toEqual({ debut: 6, fin: 24 });
   });
 });

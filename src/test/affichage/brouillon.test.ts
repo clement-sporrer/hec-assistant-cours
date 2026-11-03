@@ -52,6 +52,23 @@ describe("dossier d'un programme officiel", () => {
     ]);
     expect([requete?.profil.parcours, requete?.profil.cheminement]).toEqual(["Mémoire", null]);
   });
+
+  it("n'envoie pas un thème gardé tant que les thèmes ne sont pas proposés", () => {
+    const avecTheme = {
+      ...brouillon,
+      parcours: "Mémoire",
+      session_cible: "H2027",
+      preferences: {
+        ...brouillon.preferences,
+        interets: {
+          ...brouillon.preferences.interets,
+          etiquettes: ["statistique"],
+          imperatif: true,
+        },
+      },
+    };
+    expect(versRequete(avecTheme, ["Mémoire"])?.preferences.interets.etiquettes).toEqual([]);
+  });
 });
 
 describe("profil gardé sur l'appareil", () => {

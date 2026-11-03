@@ -59,6 +59,8 @@ export interface BlocProgression {
   // null quand le programme ne publie pas de maximum.
   credits_max: number | null;
   credits_faits: number;
+  // Bloc de cours obligatoires (ou de préparation exigée) ; sinon, un bloc à option.
+  est_obligatoire: boolean;
 }
 
 // Une contrainte qui empêche l'horaire demandé, avec les cours qu'elle retient.

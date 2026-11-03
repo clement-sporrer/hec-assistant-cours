@@ -8,6 +8,10 @@ export interface Etiquette {
   codes: string[];
 }
 
+// Les thèmes ne sont pas proposés tant que la direction n'a pas étiqueté ses cours : un thème deviné
+// classerait mal les cours. Les domaines du catalogue restent proposés.
+export const EST_ETIQUETTES_PROPOSEES = false;
+
 export const NOTE_ETIQUETTES =
   "Thèmes attribués par l'équipe à partir des titres de cours, pas encore validés par la direction.";
 

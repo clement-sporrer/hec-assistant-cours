@@ -6,8 +6,15 @@ const PIXELS_PAR_HEURE = 32;
 
 const enHeures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
 
-// Vue semaine : chaque séance est un bloc à sa place, une teinte par cours, sur les seules heures utilisées.
-export function CalendrierSemaine({ cours }: { cours: CoursPropose[] }) {
+// Vue semaine de 8 h à 22 h : chaque séance est un bloc à sa place, une teinte par cours.
+// Un clic sur un bloc ouvre la fiche du cours ; au clavier, la liste des cours y mène aussi.
+export function CalendrierSemaine({
+  cours,
+  onOuvrir,
+}: {
+  cours: CoursPropose[];
+  onOuvrir: (cours: CoursPropose) => void;
+}) {
   const { debut: heureDebut, fin: heureFin } = plageHoraire(cours.flatMap((c) => c.seances));
   const heuresReperes = Array.from(
     { length: (heureFin - heureDebut) / PAS_REPERES + 1 },
@@ -50,9 +57,12 @@ export function CalendrierSemaine({ cours }: { cours: CoursPropose[] }) {
             c.seances
               .filter((s) => s.jour_iso === jour.iso)
               .map((s) => (
-                <div
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  onClick={() => onOuvrir(c)}
                   key={`${c.id}-${s.debut}`}
-                  className="bloc-cours absolute inset-x-1 overflow-hidden rounded-md px-1.5 py-1"
+                  className="bloc-cours absolute inset-x-1 flex cursor-pointer flex-col items-start justify-start overflow-hidden rounded-md px-1.5 py-1 text-left hover:brightness-95"
                   style={{
                     ["--teinte" as string]: teinteCours(index),
                     top: position(s.debut),
@@ -64,7 +74,7 @@ export function CalendrierSemaine({ cours }: { cours: CoursPropose[] }) {
                   <span className="chiffres mt-0.5 hidden opacity-80 md:block">
                     {s.debut} à {s.fin}
                   </span>
-                </div>
+                </button>
               )),
           )}
         </div>

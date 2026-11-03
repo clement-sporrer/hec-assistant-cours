@@ -23,13 +23,23 @@ export function sessionDansLaPhrase(id: string): string {
 }
 
 // L'activité de fin de programme nommée d'après le parcours quand on la connaît.
-export function libelleActivite(parcours: string | null, credits: number): string {
-  const nom = (parcours ?? "").toLowerCase();
-  if (nom.includes("mémoire")) return `le mémoire (${credits} crédits)`;
-  if (nom.includes("projet")) return `le projet supervisé (${credits} crédits)`;
-  if (nom.includes("stage")) return `le stage (${credits} crédits)`;
-  return `l'activité de fin de programme (${credits} crédits)`;
-}
+const ACTIVITES = [
+  { indice: "mémoire", nom: "Mémoire", dansLaPhrase: "le mémoire" },
+  { indice: "projet", nom: "Projet supervisé", dansLaPhrase: "le projet supervisé" },
+  { indice: "stage", nom: "Stage", dansLaPhrase: "le stage" },
+];
+const ACTIVITE_INCONNUE = {
+  nom: "Activité de fin de programme",
+  dansLaPhrase: "l'activité de fin de programme",
+};
+
+const activiteDu = (parcours: string | null) =>
+  ACTIVITES.find((a) => (parcours ?? "").toLowerCase().includes(a.indice)) ?? ACTIVITE_INCONNUE;
+
+export const nomActivite = (parcours: string | null) => activiteDu(parcours).nom;
+
+export const libelleActivite = (parcours: string | null, credits: number) =>
+  `${activiteDu(parcours).dansLaPhrase} (${credits} crédits)`;
 
 // Où en est l'étudiant, en une phrase.
 export function phraseEtat(credits: CreditsBilan | null, parcours: string | null): string {

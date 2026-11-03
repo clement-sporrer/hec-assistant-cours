@@ -24,6 +24,14 @@ describe("bilan des blocs de crédits", () => {
     });
   });
 
+  it("distingue les blocs obligatoires des blocs à option", () => {
+    const { blocs } = construireBilanBlocs(catalogueTest(), profilTest({ cheminement: "PROJECT" }));
+    expect(Object.fromEntries(blocs.map((b) => [b.id, b.est_obligatoire]))).toEqual({
+      B_REQ: true,
+      B_OPT_P: false,
+    });
+  });
+
   it("donne pour chaque scénario les crédits qu'il ajoute à chaque bloc", () => {
     const reponse = scenariosDe(recommander(catalogueTest(), [], requeteTest()));
     for (const scenario of reponse.scenarios) {

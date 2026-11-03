@@ -1,13 +1,20 @@
 import { useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import type { Preferences } from "@/domain/preferences";
-import type { Ajustement, CoursReferentiel, Reponse, Requete } from "@/domain/recommandation";
+import type {
+  Ajustement,
+  CoursPropose,
+  CoursReferentiel,
+  Reponse,
+  Requete,
+} from "@/domain/recommandation";
 import { LETTRES, pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AucuneSolution } from "@/components/assistant/resultats/AucuneSolution";
 import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche";
 import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
 import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
+import { FicheCours } from "@/components/assistant/resultats/FicheCours";
 import { GarderScenario } from "@/components/assistant/resultats/GarderScenario";
 import { ListeBlocages } from "@/components/assistant/resultats/ListeBlocages";
 import { ListeCours, type ActionsCours } from "@/components/assistant/resultats/ListeCours";
@@ -57,6 +64,7 @@ function actionsCours(
 
 export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onModifier }: Props) {
   const [selection, setSelection] = useState(0);
+  const [coursOuvert, setCoursOuvert] = useState<CoursPropose | null>(null);
   const onAjuster = (a: Ajustement) => onChanger(a.preferences);
   const reglages = (
     <ReglagesRapides
@@ -141,9 +149,10 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
           <p aria-hidden className="hidden text-xl font-bold text-primary print:block">
             Horaire {LETTRES[selection]}
           </p>
-          <CalendrierSemaine cours={scenario.cours} />
+          <CalendrierSemaine cours={scenario.cours} onOuvrir={setCoursOuvert} />
           <ListeCours
             cours={scenario.cours}
+            onOuvrir={setCoursOuvert}
             actions={actionsCours(requete.preferences, estOccupe, onChanger)}
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -160,6 +169,7 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
         {encart(scenario.credits_par_bloc, lettre)}
       </div>
       <NoteFiabilite session={reponse.session} avertissements={reponse.avertissements} />
+      <FicheCours cours={coursOuvert} onFermer={() => setCoursOuvert(null)} />
     </div>
   );
 }

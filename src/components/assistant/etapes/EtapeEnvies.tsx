@@ -1,7 +1,7 @@
 import { LANGUES, type Langue } from "@/domain/catalogue";
 import { COURS_EXCLUS_MAX, PRIORITES, type Preferences } from "@/domain/preferences";
 import type { EtiquetteReferentiel } from "@/domain/recommandation";
-import { NOTE_ETIQUETTES } from "@/data/etiquettes";
+import { EST_ETIQUETTES_PROPOSEES, NOTE_ETIQUETTES } from "@/data/etiquettes";
 import { LIBELLE_LANGUE, LIBELLE_PRIORITE } from "@/data/libelles";
 import type { CoursAffiche } from "@/lib/cours-du-programme";
 import { Champ } from "@/components/assistant/etapes/Champ";
@@ -80,7 +80,7 @@ export function EtapeEnvies({
             </button>
           ))}
         </div>
-        {etiquettesDisponibles.length > 0 && (
+        {EST_ETIQUETTES_PROPOSEES && etiquettesDisponibles.length > 0 && (
           <div className="space-y-2 pt-1">
             <p className="text-sm font-semibold text-foreground">Préciser par thème</p>
             <div className="flex flex-wrap gap-2">

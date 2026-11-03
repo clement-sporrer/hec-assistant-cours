@@ -44,15 +44,16 @@ const HEURE_MIN_GRILLE = 8;
 const HEURE_MAX_GRILLE = 22;
 export const PAS_REPERES = 2;
 
-// Plage d'heures à montrer : celle des séances, arrondie aux repères pairs, jamais hors de 8 h à 22 h.
+// Plage d'heures à montrer : toujours la journée entière, de 8 h à 22 h, pour qu'on voie d'un coup d'œil
+// quand la journée commence et finit. Une séance hors de cette plage l'élargit, arrondie aux repères pairs.
 export function plageHoraire(seances: { debut: string; fin: string }[]) {
-  if (seances.length === 0) return { debut: HEURE_MIN_GRILLE, fin: HEURE_MAX_GRILLE };
   const heures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
-  const premiere = Math.min(...seances.map((s) => heures(s.debut)));
-  const derniere = Math.max(...seances.map((s) => heures(s.fin)));
-  const debut = Math.max(HEURE_MIN_GRILLE, Math.floor(premiere / PAS_REPERES) * PAS_REPERES);
-  const fin = Math.min(HEURE_MAX_GRILLE, Math.ceil(derniere / PAS_REPERES) * PAS_REPERES);
-  return { debut, fin: Math.max(fin, debut + PAS_REPERES) };
+  const premiere = Math.min(HEURE_MIN_GRILLE, ...seances.map((s) => heures(s.debut)));
+  const derniere = Math.max(HEURE_MAX_GRILLE, ...seances.map((s) => heures(s.fin)));
+  return {
+    debut: Math.floor(premiere / PAS_REPERES) * PAS_REPERES,
+    fin: Math.ceil(derniere / PAS_REPERES) * PAS_REPERES,
+  };
 }
 
 // Une teinte par cours, cyclique sur les variables --cours-1 à --cours-6 de styles.css.

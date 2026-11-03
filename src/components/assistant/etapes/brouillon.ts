@@ -12,6 +12,7 @@ import {
   type SaisonEntree,
 } from "@/domain/profil";
 import type { Requete } from "@/domain/recommandation";
+import { EST_ETIQUETTES_PROPOSEES } from "@/data/etiquettes";
 
 // État du formulaire : la session et le cheminement restent vides tant que l'étudiant ne les a pas choisis.
 export interface Brouillon {
@@ -106,7 +107,14 @@ export function versProfil(brouillon: Brouillon, parcoursProposes: string[] = []
 export function versRequete(brouillon: Brouillon, parcoursProposes: string[] = []): Requete | null {
   const profil = versProfil(brouillon, parcoursProposes);
   if (!profil || !brouillon.session_cible) return null;
-  return { session_cible: brouillon.session_cible, profil, preferences: brouillon.preferences };
+  // Un thème choisi avant qu'ils soient retirés de l'écran ne doit pas filtrer en silence.
+  const preferences = EST_ETIQUETTES_PROPOSEES
+    ? brouillon.preferences
+    : {
+        ...brouillon.preferences,
+        interets: { ...brouillon.preferences.interets, etiquettes: [] },
+      };
+  return { session_cible: brouillon.session_cible, profil, preferences };
 }
 
 // Le parcours tel que l'étudiant le voit : à la M. Sc. IA, son cheminement (« Mémoire ») ; ailleurs, le parcours publié.

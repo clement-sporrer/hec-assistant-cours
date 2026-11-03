@@ -1,7 +1,7 @@
 import type { Catalogue, Cours } from "@/domain/catalogue";
 import type { BlocProgression } from "@/domain/recommandation";
 import type { Profil } from "@/domain/profil";
-import { libelleBloc } from "@/data/libelles";
+import { estCategorieObligatoire, libelleBloc } from "@/data/libelles";
 import { CREDITS_PAR_COURS_PRESUMES, estPlanifiable } from "@/server/moteur/admissibilite";
 
 export interface BilanBlocs {
@@ -49,6 +49,7 @@ export function construireBilanBlocs(catalogue: Catalogue, profil: Profil): Bila
       credits_min: b.credits_min!,
       credits_max: b.credits_max,
       credits_faits: faits[b.id] ?? 0,
+      est_obligatoire: estCategorieObligatoire(b.categorie),
     })),
     creditsPrevus: sommeParBloc,
     estPresume,

@@ -20,10 +20,13 @@ Tenu à jour à chaque décision qui en crée ou en retire. Une ligne par dette,
 | 11 | Collecte = photo du 2 nov. 2026, relancée à la main (2 h 30, session étudiante personnelle) | Infrastructure | 4 | 4 | 4 | 16 | Pas d'accès officiel aux données de HEC | Accord de HEC ; export officiel ou collecte planifiée |
 | 9 | Écriture des règles en remplacement complet : deux instances qui écrivent en même temps peuvent s'écraser | Architecture | 2 | 3 | 3 | 15 | Une seule direction au départ | Écritures ligne par ligne avec contrôle de version |
 | 16 | Prix des reports non calculé pour les gros programmes (budget de 1,5 s), et horizon du plan fixé à 9 sessions | Performance | 2 | 2 | 3 | 12 | Le certificat multidisciplinaire (166 cours) prend 3 s pour un plan et ses reports | Calcul en arrière-plan ou mis en cache par dossier ; recherche plus rapide pour les gros catalogues |
+| 18 | Le planificateur jusqu'à la fin des cours (`src/server/moteur/plan/`, `obtenirPlan`, `usePlan`, `phraseFin`) n'est plus affiché : « Où j'en suis » se limite au bilan des crédits (3 nov.) | Code | 2 | 1 | 1 | 15 | Retiré de l'écran à la demande de l'équipe, gardé côté serveur avec ses tests | Le réafficher ailleurs (vue direction) ou le supprimer avec ses tests |
+| 19 | Thèmes fins (`src/data/etiquettes.ts`) masqués et ignorés tant que la direction n'a pas étiqueté ses cours | Données | 2 | 1 | 2 | 12 | Thèmes attribués par l'équipe d'après les titres, jamais validés | Étiquetage par la direction, puis `EST_ETIQUETTES_PROPOSEES` à vrai |
 | 17 | Une session vide du plan renvoie à une recherche au lieu d'expliquer elle-même ce qui bloque | UX | 1 | 1 | 2 | 8 | Le diagnostic complet coûte trop cher pour chaque session du plan | Diagnostic à la demande, au clic sur la session |
 
 ## Décisions à trancher, hors dette
 
+- Crédits à réussir avant le projet supervisé de la M. Sc. IA : aucune donnée publiée (seule la M.M. annonce 30 crédits avant son projet d'intégration). À demander à la direction avant de l'afficher.
 - Préalables officiels des programmes IA : validés un par un par leur direction (28 oct.), alors que les autres programmes les reçoivent d'office (2 nov.). À confirmer avec la direction de la M. Sc. IA.
 
 ## Dettes réglées
