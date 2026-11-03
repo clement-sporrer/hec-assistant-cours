@@ -38,6 +38,8 @@ export interface CreditsProgramme {
   reserves: number;
   // Crédits de cours encore permis ; 0 = programme complet côté cours.
   restants: number;
+  // Crédits qui manquent encore aux blocs obligatoires : une option ne peut pas les prendre.
+  manque_obligatoires: number;
 }
 
 export interface Admissibilite {
@@ -90,26 +92,44 @@ function calculerCreditsProgramme(
   const comptes = reussis.filter((c) => !estHorsTotal(c));
   const faits = comptes.reduce((s, c) => s + creditsDe(c).credits, 0);
   let reserves = 0;
+  let manque_obligatoires = 0;
   for (const bloc of catalogue.blocs) {
+    if (bloc.credits_min === null) continue;
+    if (bloc.cheminement !== null && bloc.cheminement !== profil.cheminement) continue;
     const estActivite =
       !estPlanifiable(bloc.categorie) && natureCategorie(bloc.categorie) !== CATEGORIE_PREPARATION;
-    if (!estActivite || bloc.credits_min === null) continue;
-    if (bloc.cheminement !== null && bloc.cheminement !== profil.cheminement) continue;
+    if (!estActivite && !estObligatoire(bloc.categorie)) continue;
     const dansLeBloc = comptes.filter((c) => c.categorie === bloc.categorie);
-    reserves += Math.max(
+    const manque = Math.max(
       0,
       bloc.credits_min - dansLeBloc.reduce((s, c) => s + creditsDe(c).credits, 0),
     );
+    if (estActivite) reserves += manque;
+    else manque_obligatoires += manque;
   }
+  const restants = Math.max(0, total - faits - reserves);
   return {
-    credits: { total, faits, reserves, restants: Math.max(0, total - faits - reserves) },
+    credits: {
+      total,
+      faits,
+      reserves,
+      restants,
+      manque_obligatoires: Math.min(manque_obligatoires, restants),
+    },
     estPresume: comptes.some((c) => creditsDe(c).estPresume),
   };
 }
 
+// Crédits qu'un cours peut prendre : tout le reste pour un obligatoire, seulement ce que les obligatoires laissent
+// pour une option.
+export const placePour = (cours: Cours, credits: CreditsProgramme) =>
+  estObligatoire(cours.categorie)
+    ? credits.restants
+    : credits.restants - credits.manque_obligatoires;
+
 // Vrai si le cours entre encore dans les crédits du programme (la préparation exigée y échappe).
 export const tientDansLeProgramme = (cours: Cours, credits: CreditsProgramme | null) =>
-  credits === null || estHorsTotal(cours) || creditsDe(cours).credits <= credits.restants;
+  credits === null || estHorsTotal(cours) || creditsDe(cours).credits <= placePour(cours, credits);
 
 function calculerPlafonds(catalogue: Catalogue, profil: Profil, reussis: Cours[]) {
   const plafonds = new Map<string, number>();

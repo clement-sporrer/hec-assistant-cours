@@ -12,12 +12,15 @@ Tenu à jour à chaque décision qui en crée ou en retire. Une ligne par dette,
 | 4 | 109 blocs sur 459 ont une nature déduite (14 par les crédits, 95 supposés à option), pas encore relus | Données | 3 | 4 | 2 | 28 | Pages hec.ca non structurées ; la source de chaque nature est maintenant notée et montrée dans `/direction` | Relecture par chaque direction, corrections dans `data/corrections/natures-blocs.json` |
 | 8 | Pas de limite de requêtes par IP, pas de CSP, code de direction partagé | Infrastructure | 2 | 4 | 2 | 24 | Prototype de cours | Règle du pare-feu Vercel, CSP avec nonce, comptes via l'authentification HEC |
 | 12 | Migrations Supabase appliquées à la main, jamais rejouées en intégration continue | Infrastructure | 2 | 3 | 2 | 20 | Pas d'environnement de préproduction | Base de préproduction Supabase et application des migrations au déploiement |
+| 15 | Plan glouton : chaque session prend le meilleur horaire du moment, sans revenir en arrière ; un autre ordre peut finir plus tôt | Logique métier | 3 | 3 | 3 | 18 | Le plus simple qui tient en temps réel | Recherche en faisceau (quelques plans gardés par session), sous le même budget de calcul |
 | 1 | Deux chemins de données pour les programmes IA : classeur (2025-2026) et pages officielles (2026-2027) | Architecture | 3 | 3 | 3 | 18 | ADR-001 : chaque cohorte suit sa version | Collecter la version 2025-2026 au format des pages officielles, puis retirer le classeur |
 | 2 | Hors IA, une seule version (2026-2027) : un étudiant admis avant reçoit un avertissement, pas sa structure | Architecture | 4 | 4 | 4 | 16 | Seule la version courante est publiée sur hec.ca | Archiver la collecte de chaque année ; obtenir de HEC les structures antérieures |
 | 5 | Parcours types et retraits de cohorte absents de la version officielle des programmes IA | Données | 2 | 2 | 2 | 16 | Ils n'existent que dans le classeur | Les reporter en corrections par code, après confirmation qu'ils valent en 2026-2027 |
 | 6 | En 2026-2027, 60401 pèse comme un obligatoire de spécialisation (100 au lieu de 80) | Logique métier | 2 | 2 | 2 | 16 | La page officielle fusionne les deux blocs d'obligatoires | Demander à la direction si la priorité spécialisation avant programme tient encore |
 | 11 | Collecte = photo du 2 nov. 2026, relancée à la main (2 h 30, session étudiante personnelle) | Infrastructure | 4 | 4 | 4 | 16 | Pas d'accès officiel aux données de HEC | Accord de HEC ; export officiel ou collecte planifiée |
 | 9 | Écriture des règles en remplacement complet : deux instances qui écrivent en même temps peuvent s'écraser | Architecture | 2 | 3 | 3 | 15 | Une seule direction au départ | Écritures ligne par ligne avec contrôle de version |
+| 16 | Prix des reports non calculé pour les gros programmes (budget de 1,5 s), et horizon du plan fixé à 9 sessions | Performance | 2 | 2 | 3 | 12 | Le certificat multidisciplinaire (166 cours) prend 3 s pour un plan et ses reports | Calcul en arrière-plan ou mis en cache par dossier ; recherche plus rapide pour les gros catalogues |
+| 17 | Une session vide du plan renvoie à une recherche au lieu d'expliquer elle-même ce qui bloque | UX | 1 | 1 | 2 | 8 | Le diagnostic complet coûte trop cher pour chaque session du plan | Diagnostic à la demande, au clic sur la session |
 
 ## Décisions à trancher, hors dette
 
@@ -35,6 +38,7 @@ Tenu à jour à chaque décision qui en crée ou en retire. Une ligne par dette,
 | 3 nov. 2026 | n° 10 : avertissement lint dans `use-horaires-direction.ts` | `executer` stable (`useCallback`) et ajouté aux dépendances |
 | 3 nov. 2026 | n° 13 : `ERREUR_RESEAU` dans un hook de la direction | Déplacé dans `src/lib/erreurs.ts` |
 | 3 nov. 2026 | n° 14 : dossier visible du suivant sur un ordinateur partagé | Consigne « effacez-le avant de partir » sous le dossier ; seulement des codes de cours, jamais de notes |
+| 3 nov. 2026 | Options qui comblaient le total au détriment d'un obligatoire (le plan déclarait « fini » sans 60105) | Crédits dus aux blocs obligatoires réservés ; une option ne prend que le reste ; test de non-régression |
 
 ## Plan de remboursement, avec le travail produit
 

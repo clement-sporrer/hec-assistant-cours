@@ -6,6 +6,7 @@ import type {
   Reponse,
   Requete,
   Scenario,
+  SessionResolue,
 } from "@/domain/recommandation";
 import type { Regle } from "@/domain/regles";
 import { LIBELLE_LANGUE } from "@/data/libelles";
@@ -20,7 +21,7 @@ import { diagnostiquer } from "@/server/moteur/diagnostic/diagnostiquer";
 import { interetInconnu } from "@/server/moteur/interets";
 import { construireProgression } from "@/server/moteur/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
-import { appliquerRegles, retirerBloques } from "@/server/moteur/regles";
+import { appliquerRegles, retirerBloques, type ApplicationRegles } from "@/server/moteur/regles";
 
 export const NOMBRE_SCENARIOS = 3;
 
@@ -162,24 +163,25 @@ export interface RecommandationTracee {
 export const recommander = (catalogue: Catalogue, regles: Regle[], requete: Requete): Reponse =>
   recommanderAvecTrace(catalogue, regles, requete).reponse;
 
-export function recommanderAvecTrace(
+export interface ContextePrepare {
+  catalogue: Catalogue;
+  session: SessionResolue;
+  contexte: ContexteMoteur;
+  // Même dossier sans les règles de la direction : sert seulement à dire si ce sont elles qui bloquent.
+  contexteSansRegles: ContexteMoteur;
+  application: ApplicationRegles;
+}
+
+// Tout ce qui ne dépend que du dossier, de la session et des règles, avant toute recherche de combinaison.
+export function preparerContexte(
   catalogueComplet: Catalogue,
   regles: Regle[],
   requete: Requete,
-): RecommandationTracee {
-  const sansTrace = (reponse: Reponse) => ({ reponse, coursRetenusParRegles: [] });
-  const inconnu = interetInconnu(catalogueComplet, requete.preferences.interets);
-  if (inconnu)
-    return sansTrace({ statut: "erreur", message: `Intérêt inconnu du catalogue : ${inconnu}.` });
+): ContextePrepare | { message: string } {
   const catalogue = catalogueDuProgramme(catalogueComplet, requete.profil.programme);
   const session = resoudreSession(catalogue, requete.session_cible);
-  if (!session)
-    return sansTrace({
-      statut: "erreur",
-      message: "Aucun horaire publié pour cette saison dans la base de cours.",
-    });
-
-  const { profil, preferences } = requete;
+  if (!session) return { message: "Aucun horaire publié pour cette saison dans la base de cours." };
+  const { profil } = requete;
   const admissibiliteCatalogue = analyserAdmissibilite(catalogue, profil);
   const application = appliquerRegles(catalogue, profil, admissibiliteCatalogue, regles);
   const admissibilite = retirerBloques(admissibiliteCatalogue, application);
@@ -190,12 +192,32 @@ export function recommanderAvecTrace(
     regles: application,
     progression: construireProgression(catalogue, profil, admissibilite, session.saison),
   };
-  // Même dossier sans les règles de la direction : sert seulement à dire si ce sont elles qui bloquent.
-  const contexteSansRegles: ContexteMoteur = {
-    ...contexte,
-    admissibilite: admissibiliteCatalogue,
-    regles: { bloques: [], concomitants: new Map() },
+  return {
+    catalogue,
+    session,
+    contexte,
+    contexteSansRegles: {
+      ...contexte,
+      admissibilite: admissibiliteCatalogue,
+      regles: { bloques: [], concomitants: new Map() },
+    },
+    application,
   };
+}
+
+export function recommanderAvecTrace(
+  catalogueComplet: Catalogue,
+  regles: Regle[],
+  requete: Requete,
+): RecommandationTracee {
+  const sansTrace = (reponse: Reponse) => ({ reponse, coursRetenusParRegles: [] });
+  const inconnu = interetInconnu(catalogueComplet, requete.preferences.interets);
+  if (inconnu)
+    return sansTrace({ statut: "erreur", message: `Intérêt inconnu du catalogue : ${inconnu}.` });
+  const prepare = preparerContexte(catalogueComplet, regles, requete);
+  if ("message" in prepare) return sansTrace({ statut: "erreur", message: prepare.message });
+  const { catalogue, session, contexte, contexteSansRegles, application } = prepare;
+  const { profil, preferences } = requete;
   const calcul = calculer(contexte, preferences);
   const bilan = construireBilanBlocs(catalogue, profil);
   const tracer = (reponse: Reponse) => ({

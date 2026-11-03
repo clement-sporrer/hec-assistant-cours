@@ -64,7 +64,14 @@ describe("bilan du programme (où j'en suis)", () => {
       [],
       profilTest({ cours_reussis: ["C_10001"] }),
     );
-    expect(bilan.credits).toEqual({ total: 45, faits: 3, reserves: 0, restants: 42 });
+    // 9 crédits d'obligatoires exigés dans le catalogue de test, 3 faits : il en manque 6.
+    expect(bilan.credits).toEqual({
+      total: 45,
+      faits: 3,
+      reserves: 0,
+      restants: 42,
+      manque_obligatoires: 6,
+    });
     expect(bilan.est_credits_presumes).toBe(true);
   });
 });

@@ -8,7 +8,7 @@ Où en est le projet et ce qui reste à faire. Le fonctionnement détaillé et l
 - **Interface étudiant** (`/`) :
   - tous les programmes publiés par HEC (153), choisis par recherche, avec leur parcours ; les trois programmes IA restent servis par le classeur ;
   - dossier gardé sur l'appareil (programme, année d'admission, cours faits), exportable dans un fichier ;
-  - page « Où j'en suis » : crédits du programme, blocs, obligatoires rares, cours qui débloquent la suite, obligatoires restants ;
+  - page « Où j'en suis » : crédits du programme, blocs, obligatoires rares, cours qui débloquent la suite, obligatoires restants, et plan jusqu'à la fin des cours avec le prix d'un report ;
   - préparation d'une session en 2 étapes (session et semaine, envies), relevé PDF ou cases à cocher ;
   - bouton « Je garde ce scénario », compté de façon anonyme dans le tableau de bord et le rapport de session ;
   - jusqu'à 3 scénarios sans conflit, chaque cours avec sa raison, progression par bloc de crédits ;

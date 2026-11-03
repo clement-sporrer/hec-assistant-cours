@@ -19,6 +19,9 @@ import {
 } from "@/components/assistant/etapes/brouillon";
 import { useDossierAppareil } from "@/hooks/use-dossier-appareil";
 import { useBilan } from "@/hooks/use-bilan";
+import { usePlan } from "@/hooks/use-plan";
+import { PlanDiplome } from "@/components/accueil/PlanDiplome";
+import { SESSIONS_CIBLES } from "@/data/sessions";
 import { Accueil } from "@/components/accueil/Accueil";
 import { ActionsDossier } from "@/components/accueil/ActionsDossier";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
@@ -63,6 +66,8 @@ function Index() {
 }
 
 type Ecran = "accueil" | "saisie" | "resultats";
+// Sans session choisie, le plan part de la première session qu'un étudiant peut viser.
+const SESSION_DEPART_PAR_DEFAUT = SESSIONS_CIBLES[0]!.id;
 
 function Assistant({
   referentielIa,
@@ -81,6 +86,17 @@ function Assistant({
   const profil = versProfil(brouillon, parcoursProposes);
   const bilan = useBilan(profil);
   const [ecran, setEcran] = useState<Ecran | null>(null);
+  const [estEteInclus, setEstEteInclus] = useState(false);
+  const plan = usePlan(
+    profil && ecran === "accueil"
+      ? {
+          profil,
+          preferences: brouillon.preferences,
+          session_depart: brouillon.session_cible ?? SESSION_DEPART_PAR_DEFAUT,
+          est_ete_inclus: estEteInclus,
+        }
+      : null,
+  );
 
   // Dossier relu sur l'appareil : complet, on ouvre le bilan ; sinon, le formulaire.
   useEffect(() => {
@@ -148,6 +164,15 @@ function Assistant({
             estOccupe={bilan.estOccupe}
             onPreparer={() => ouvrirSaisie(1)}
             onModifierDossier={() => ouvrirSaisie(0)}
+            planification={
+              <PlanDiplome
+                plan={plan.plan}
+                erreur={plan.erreur}
+                estOccupe={plan.estOccupe}
+                estEteInclus={estEteInclus}
+                onEteInclus={setEstEteInclus}
+              />
+            }
             actions={
               <ActionsDossier brouillon={brouillon} onImporter={importer} onEffacer={recommencer} />
             }

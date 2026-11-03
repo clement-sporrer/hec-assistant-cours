@@ -109,7 +109,7 @@ Le classeur de travail vient d'un export de la BD du cours. Pour 2026-2027, l'ou
 1. **Session.** Si l'horaire de la session visée n'est pas publié, il est repris de la dernière session de même saison (Hiver 2027 reprend Hiver 2026), et c'est affiché.
 2. **Admissibilité selon le catalogue.** Restent les cours du cheminement non encore faits ; une variante française ou anglaise compte comme faite. Sont exclus les activités de recherche, les cours retirés pour les cohortes A2025 et suivantes et les blocs déjà remplis. Le cours de préparation 20712 n'entre que si l'admission l'exige.
 3. **Règles de la direction.** Les préalables manquants retirent des cours ; les concomitants deviennent une contrainte de scénario.
-3 bis. **Total du programme.** Les crédits faits (un cours compté une fois, quelle que soit sa langue ; la préparation exigée à l'admission hors total), plus les crédits gardés pour une activité pas encore faite (mémoire, projet supervisé, stage), ne laissent qu'un reste : aucun scénario ne le dépasse. Un étudiant qui a atteint le total ne reçoit aucun cours, avec la raison. Total lu dans les caractéristiques de chaque page de hec.ca (null pour le MBA, qui ne l'affiche pas).
+3 bis. **Total du programme.** Les crédits faits (un cours compté une fois, quelle que soit sa langue ; la préparation exigée à l'admission hors total), plus les crédits gardés pour une activité pas encore faite (mémoire, projet supervisé, stage), ne laissent qu'un reste : aucun scénario ne le dépasse. Une option ne prend que les crédits que les obligatoires restants lui laissent : le total ne se comble jamais avec des options au détriment d'un obligatoire. Un étudiant qui a atteint le total ne reçoit aucun cours, avec la raison. Total lu dans les caractéristiques de chaque page de hec.ca (null pour le MBA, qui ne l'affiche pas).
 4. **Contraintes strictes de l'étudiant.** Aucun cours sur une case « indisponible ». Aucun cours dans une langue non cochée. Aucun cours écarté par l'étudiant (ni sa variante linguistique), depuis le formulaire ou d'un clic sur « Écarter » dans les résultats. Si des domaines sont marqués obligatoires, chaque scénario en contient au moins un. Si un nombre de cours obligatoires est fixé, chaque scénario en contient exactement ce nombre.
 5. **Score.** Il ne départage que ce qui reste permis :
 
@@ -125,6 +125,10 @@ Le classeur de travail vient d'un export de la BD du cours. Pour 2026-2027, l'ou
 La recommandation des professeurs (parcours type) s'affiche à côté des scénarios, avec les cours déjà faits cochés. Elle guide l'étudiant sans modifier le choix.
 
 Pourquoi si peu de critères dans le score : tout ce qui est une exigence (indisponibilité, langue, règle de la direction, nombre d'obligatoires, domaine obligatoire) est un filtre, pas des points. Le score ne départage que les horaires déjà valides, avec 4 critères que l'étudiant comprend en lisant les raisons affichées.
+
+## Plan jusqu'à la fin des cours
+
+Sur « Où j'en suis », le moteur enchaîne les sessions (sans l'été, sauf si l'étudiant le demande) : chacune reçoit le meilleur horaire du moment, avec les cours faits avant elle, jusqu'à ce que le programme soit complet côté cours (`src/server/moteur/plan/`). Il donne la dernière session de cours, les crédits encore dus au mémoire, au projet ou au stage, et, pour chaque cours de la première session, ce que coûte son report (on refait le plan sans lui). Hypothèses affichées : au-delà des sessions publiées, l'offre reprend celle de la même saison ; le plan est glouton. Il ne dit jamais « fini » quand des crédits restent sans cours connus (spécialisations du B.A.A.). Horizon de 9 sessions ; au-delà d'un budget de calcul, le prix des reports n'est pas calculé, et la page le dit.
 
 ## L'expérience étudiant
 
