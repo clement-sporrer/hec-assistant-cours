@@ -1,7 +1,7 @@
 import type { Catalogue, Cours, Groupe } from "@/domain/catalogue";
 import { preferencesInitiales, type Preferences } from "@/domain/preferences";
 import type { Profil } from "@/domain/profil";
-import type { Regle } from "@/domain/regles";
+import { PORTEE_IA, type Regle } from "@/domain/regles";
 import type { Requete } from "@/domain/recommandation";
 
 // Catalogue minimal de test, indépendant des vraies données HEC.
@@ -138,6 +138,7 @@ export const profilTest = (extra: Partial<Profil> = {}): Profil => ({
   cheminement: "PROJECT",
   parcours: null,
   saison_entree: null,
+  annee_admission: null,
   est_preparation_exigee: false,
   cours_reussis: [],
   ...extra,
@@ -157,6 +158,7 @@ export function requeteTest(
 
 export const regleTest = (extra: Partial<Regle> = {}): Regle => ({
   id: "00000000-0000-4000-8000-000000000001",
+  programme: PORTEE_IA,
   type: "prealable",
   cours: "60701",
   requis: "20712",

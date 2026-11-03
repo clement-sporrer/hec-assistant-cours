@@ -113,6 +113,15 @@ export const STRUCTURES_PROGRAMME: Record<Exclude<ProgrammeIa, "msc">, Structure
 export const AVERTISSEMENT_COURS_AU_CHOIX_DESS =
   "Le D.E.S.S. permet de remplacer un cours à option par un cours au choix hors programme : il n'est pas proposé ici.";
 
+// Première année d'admission dont la structure est celle des pages hec.ca lues le 2 nov. 2026 (version 2026-2027).
+// Avant, les programmes IA suivent le classeur (version 2025-2026).
+export const ANNEE_VERSION_OFFICIELLE = 2026;
+export const estVersionOfficielle = (annee: number | null) =>
+  annee !== null && annee >= ANNEE_VERSION_OFFICIELLE;
+
+// Années d'admission proposées, de la plus récente à la plus ancienne ; au-delà, l'étudiant choisit la plus ancienne.
+export const ANNEES_ADMISSION_PROPOSEES = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
+
 // Familles de programmes publiées par hec.ca, dans l'ordre où l'étudiant les cherche.
 export const LIBELLE_TYPE_PROGRAMME: Record<string, string> = {
   maitrise: "Maîtrises",

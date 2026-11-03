@@ -38,7 +38,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - `src/lib/scenario-affichage.ts` : comptes d'affichage d'un scénario (jours, soirs), aucune décision.
 - `src/hooks/` : état et appels serveur des écrans (recherche, import du relevé, espace direction).
 - `src/test/` : tests du moteur (fixture fictive + catalogue réel s'il est présent), du relevé et du routage. Environnement node, pas de DOM simulé.
-- `docs/` : notes de séance, diagnostic, décisions.
+- `docs/` : notes de séance, diagnostic, décisions. `docs/adr/` : décisions d'architecture. `docs/dette-technique.md` : registre de dette, à tenir à jour à chaque décision qui en crée ou en retire.
 - `data/` : BD Excel, catalogue généré et règles de départ, versionnés pour le MVP (aucune donnée d'étudiant, PDF ignorés).
 
 ## Commandes

@@ -93,4 +93,7 @@ export type Bloc = z.infer<typeof blocSchema>;
 // Dans un programme tiré des pages officielles, chaque bloc a sa propre catégorie (« option_specialisation:finance »)
 // pour que ses crédits se comptent à part ; la partie avant le séparateur donne le poids, le libellé et la planification.
 export const SEPARATEUR_CATEGORIE = ":";
+// Catalogue tiré des pages officielles : ses blocs portent déjà leur propre catégorie.
+export const estCatalogueParBlocs = (catalogue: { blocs: { categorie: string }[] }) =>
+  catalogue.blocs.some((b) => b.categorie.includes(SEPARATEUR_CATEGORIE));
 export const natureCategorie = (categorie: string) => categorie.split(SEPARATEUR_CATEGORIE)[0]!;

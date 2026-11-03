@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { estProgrammeIa, programmeSchema, type Programme } from "@/domain/profil";
 
 // Règles du programme : gérées par la direction, appliquées par-dessus le catalogue, modifiables à tout moment.
 // Elles ne vivent ni dans le catalogue (BD académique) ni côté étudiant.
@@ -9,6 +10,16 @@ export const TYPES_REGLE = ["prealable", "concomitant"] as const;
 // toujours : s'applique à tous ; preparation_exigee : seulement si la lettre d'admission exige 20712.
 export const CONDITIONS_REGLE = ["toujours", "preparation_exigee"] as const;
 
+// Portée d'une règle : le programme qu'elle vise. Les trois programmes en intelligence d'affaires partagent leurs cours
+// et leur direction : une seule portée pour eux.
+export const PORTEE_IA = "intelligence-affaires";
+export const porteeDuProgramme = (programme: Programme) =>
+  estProgrammeIa(programme) ? PORTEE_IA : programme;
+const porteeSchema = programmeSchema;
+
+// Note d'une règle de la direction qui ne sert qu'à désactiver un préalable officiel.
+export const NOTE_DESACTIVATION = "Préalable officiel désactivé par la direction";
+
 const CODE_COURS = z.string().regex(/^\d{5}A?$/, "Code de cours attendu (ex. 60701)");
 // « 60600 ou 60602 ou 60619 » : le requis plus au plus 4 autres cours qui le remplacent.
 export const ALTERNATIVES_MAX = 4;
@@ -18,6 +29,7 @@ const alternativesSchema = z.array(CODE_COURS).max(ALTERNATIVES_MAX).default([])
 
 export const regleSaisieSchema = z
   .object({
+    programme: porteeSchema,
     type: z.enum(TYPES_REGLE),
     cours: CODE_COURS,
     requis: CODE_COURS,
@@ -36,6 +48,8 @@ export const regleSaisieSchema = z
 
 export const regleSchema = z.object({
   id: z.string().uuid(),
+  // Absente des règles enregistrées avant le 3 nov. 2026, toutes saisies pour les programmes IA.
+  programme: porteeSchema.default(PORTEE_IA),
   type: z.enum(TYPES_REGLE),
   cours: CODE_COURS,
   requis: CODE_COURS,

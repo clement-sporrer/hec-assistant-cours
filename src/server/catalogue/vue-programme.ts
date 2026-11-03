@@ -1,4 +1,4 @@
-import type { Bloc, Catalogue } from "@/domain/catalogue";
+import { estCatalogueParBlocs, type Bloc, type Catalogue } from "@/domain/catalogue";
 import { estProgrammeIa, type Programme } from "@/domain/profil";
 import { codeDeBase } from "@/data/etiquettes";
 import {
@@ -11,7 +11,8 @@ import {
 // sans cheminement ni parcours type. Les horaires et les équivalences restent ceux de la M. Sc.
 export function catalogueDuProgramme(catalogue: Catalogue, programme: Programme): Catalogue {
   // La M. Sc. et les programmes officiels arrivent déjà découpés pour l'étudiant.
-  if (!estProgrammeIa(programme)) return catalogue;
+  // Un programme officiel, ou un programme IA dans sa version officielle, arrive déjà découpé.
+  if (!estProgrammeIa(programme) || estCatalogueParBlocs(catalogue)) return catalogue;
   const credits_programme = CREDITS_PROGRAMME_IA[programme];
   if (programme === "msc") return { ...catalogue, credits_programme };
   const structure = STRUCTURES_PROGRAMME[programme];

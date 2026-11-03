@@ -1,6 +1,6 @@
 import { Check, Plus } from "lucide-react";
 import type { PrealableOfficiel } from "@/domain/horaires";
-import type { Regle, RegleSaisie } from "@/domain/regles";
+import { PORTEE_IA, type Regle, type RegleSaisie } from "@/domain/regles";
 import type { TypeRegle } from "@/domain/regles";
 
 const NOTE_MAX = 300;
@@ -31,6 +31,7 @@ const estSaisie = (proposee: Proposee, regles: Regle[]) =>
   );
 
 const versSaisie = (proposee: Proposee, prealable: PrealableOfficiel): RegleSaisie => ({
+  programme: PORTEE_IA,
   type: proposee.type,
   cours: proposee.cours,
   requis: proposee.requis,

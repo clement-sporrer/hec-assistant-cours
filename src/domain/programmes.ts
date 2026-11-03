@@ -12,10 +12,15 @@ export const NATURES_BLOC = [
   "activite",
 ] as const;
 
+// D'où vient la nature d'un bloc : une correction relue, le titre publié, ou une déduction à relire.
+export const SOURCES_NATURE = ["correction", "titre", "calcul", "defaut"] as const;
+export const SOURCES_A_RELIRE: readonly (typeof SOURCES_NATURE)[number][] = ["calcul", "defaut"];
+
 const blocOfficielSchema = z.object({
   id: z.string(),
   nom: z.string(),
   nature: z.enum(NATURES_BLOC),
+  nature_source: z.enum(SOURCES_NATURE),
   credits_min: z.number().nullable(),
   credits_max: z.number().nullable(),
   codes: z.array(z.string()),
@@ -62,6 +67,8 @@ export const resumeProgrammeSchema = z.object({
   parcours: z.array(z.string()),
   nombre_cours: z.number().int(),
   nombre_groupes: z.number().int(),
+  // Blocs dont la nature est déduite, à relire par la direction du programme.
+  blocs_a_relire: z.number().int(),
 });
 
 export type ProgrammeOfficiel = z.infer<typeof programmeOfficielSchema>;

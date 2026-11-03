@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { Resultat } from "@/lib/direction.functions";
-
-export const ERREUR_RESEAU = "Impossible de joindre le serveur.";
+import { ERREUR_RESEAU } from "@/lib/erreurs";
 
 // État commun aux actions de l'espace direction : une action à la fois, son erreur, et la suite en cas de réussite.
 export function useActionDirection() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [estOccupe, setEstOccupe] = useState(false);
 
-  async function executer<T>(
+  // Stable d'un rendu à l'autre : un effet peut l'appeler sans se relancer.
+  const executer = useCallback(async function executer<T>(
     action: () => Promise<Resultat<T>>,
     suite: (donnees: T) => void,
   ): Promise<boolean> {
@@ -28,7 +28,7 @@ export function useActionDirection() {
     } finally {
       setEstOccupe(false);
     }
-  }
+  }, []);
 
   return { erreur, setErreur, estOccupe, executer };
 }

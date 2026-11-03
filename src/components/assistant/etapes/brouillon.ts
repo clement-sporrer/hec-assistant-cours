@@ -2,6 +2,7 @@ import { z } from "zod";
 import { cheminementSchema, type Cheminement } from "@/domain/catalogue";
 import { preferencesInitiales, preferencesSchema, type Preferences } from "@/domain/preferences";
 import {
+  anneeAdmissionSchema,
   estProgrammeIa,
   programmeSchema,
   SAISONS_ENTREE,
@@ -17,6 +18,8 @@ export interface Brouillon {
   cheminement: Cheminement | null;
   // Parcours d'un programme officiel qui en publie plusieurs.
   parcours: string | null;
+  // Choisit la version du programme ; obligatoire pour lancer une recherche.
+  annee_admission: number | null;
   saison_entree: SaisonEntree | null;
   est_preparation_exigee: boolean;
   cours_reussis: string[];
@@ -34,6 +37,7 @@ export const brouillonSchema: z.ZodType<Brouillon> = z.object({
   programme: programmeSchema,
   cheminement: cheminementSchema.nullable(),
   parcours: z.string().max(200).nullable(),
+  annee_admission: anneeAdmissionSchema.nullable(),
   saison_entree: z.enum(SAISONS_ENTREE).nullable(),
   est_preparation_exigee: z.boolean(),
   cours_reussis: z.array(z.string().max(20)).max(60),
@@ -46,6 +50,7 @@ export const brouillonInitial = (): Brouillon => ({
   programme: "msc",
   cheminement: null,
   parcours: null,
+  annee_admission: null,
   saison_entree: null,
   est_preparation_exigee: false,
   cours_reussis: [],
@@ -66,6 +71,7 @@ export function champsManquants(brouillon: Brouillon, parcoursProposes: string[]
   const manque: string[] = [];
   if (!brouillon.session_cible) manque.push("la session visée");
   if (brouillon.programme === "msc" && !brouillon.cheminement) manque.push("votre cheminement");
+  if (brouillon.annee_admission === null) manque.push("votre année d'admission");
   if (parcoursProposes.length > 1 && !parcoursProposes.includes(brouillon.parcours ?? ""))
     manque.push("votre parcours");
   return manque;
@@ -82,6 +88,7 @@ export function versRequete(brouillon: Brouillon, parcoursProposes: string[] = [
       programme: brouillon.programme,
       cheminement: estMsc ? brouillon.cheminement : null,
       parcours: estProgrammeIa(brouillon.programme) ? null : brouillon.parcours,
+      annee_admission: brouillon.annee_admission,
       saison_entree: estMsc ? brouillon.saison_entree : null,
       est_preparation_exigee: estMsc && brouillon.est_preparation_exigee,
       cours_reussis: brouillon.cours_reussis,

@@ -1,7 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { CoursReferentiel } from "@/domain/recommandation";
-import { coursSatisfaisant, regleSaisieSchema, type Regle } from "@/domain/regles";
+import {
+  coursSatisfaisant,
+  PORTEE_IA,
+  regleSaisieSchema,
+  TYPES_REGLE,
+  type Regle,
+} from "@/domain/regles";
+import { programmeSchema } from "@/domain/profil";
+import type { ChoixProgramme, ParcoursOfficiel } from "@/domain/programmes";
 import type { PrealableOfficiel } from "@/domain/horaires";
 import {
   periodeSchema,
@@ -22,6 +30,17 @@ import {
   prealablesOfficiels,
 } from "@/server/catalogue/charger-catalogue.server";
 import { construireReferentiel } from "@/server/catalogue/referentiel";
+import { chargerCatalogueDuProgramme } from "@/server/catalogue/programmes/catalogue-etudiant.server";
+import {
+  chargerProgrammeOfficiel,
+  ErreurProgramme,
+} from "@/server/catalogue/programmes/charger-programme.server";
+import { listerChoixProgrammes } from "@/server/catalogue/programmes/choix-programmes";
+import {
+  cleRegleOfficielle,
+  NOTE_DESACTIVATION,
+  reglesOfficielles,
+} from "@/server/regles/regles-officielles";
 import {
   estSessionValide,
   fermerSession,
@@ -58,7 +77,9 @@ import { construireRapportSession, placesParCours } from "@/server/statistiques/
 export type Resultat<T> = { estReussi: true; donnees: T } | { estReussi: false; message: string };
 
 export interface EspaceDirection {
+  // Toutes les règles de la direction, toutes portées : l'interface montre celles du programme choisi.
   regles: Regle[];
+  programmes: ChoixProgramme[];
   cours: CoursReferentiel[];
   estStockageTemporaire: boolean;
   // Préalables lus sur les pages officielles de hec.ca, que la direction peut reprendre en règles.
@@ -118,22 +139,100 @@ export const obtenirEspaceDirection = createServerFn({ method: "GET" }).handler(
   async (): Promise<Resultat<EspaceDirection>> =>
     executerPourDirection(async () => ({
       regles: await lireRegles(),
+      programmes: listerChoixProgrammes(listerProgrammesOfficiels()),
       cours: coursDuCatalogue(),
       estStockageTemporaire: EST_STOCKAGE_TEMPORAIRE,
       prealablesOfficiels: prealablesOfficiels(),
     })),
 );
 
+// Cours d'une portée : ceux des programmes IA, ou ceux du programme officiel visé.
+async function coursDeLaPortee(portee: string): Promise<CoursReferentiel[]> {
+  if (portee === PORTEE_IA) return coursDuCatalogue();
+  const chargement = await chargerCatalogueDuProgramme(portee);
+  if (!chargement.estDisponible) throw new ErreurRegle(chargement.raison);
+  return construireReferentiel(chargement.catalogue, [portee]).cours;
+}
+
+export interface PorteeDirection {
+  cours: CoursReferentiel[];
+  // Structure officielle du programme, pour relire la nature déduite de chaque bloc ; vide pour les programmes IA.
+  parcours: ParcoursOfficiel[];
+  // Préalables publiés par HEC appliqués d'office à ce programme (vide pour les programmes IA, qui les valident un par un).
+  reglesOfficielles: Regle[];
+}
+
+export const obtenirPorteeDirection = createServerFn({ method: "GET" })
+  .validator((d: unknown) => z.object({ programme: programmeSchema }).parse(d))
+  .handler(async ({ data }): Promise<Resultat<PorteeDirection>> =>
+    executerPourDirection(async () => {
+      const cours = await coursDeLaPortee(data.programme);
+      if (data.programme === PORTEE_IA) return { cours, parcours: [], reglesOfficielles: [] };
+      try {
+        const officiel = await chargerProgrammeOfficiel(data.programme);
+        return {
+          cours,
+          parcours: officiel.parcours,
+          reglesOfficielles: reglesOfficielles(officiel),
+        };
+      } catch (erreur) {
+        if (erreur instanceof ErreurProgramme) throw new ErreurRegle(erreur.message);
+        throw erreur;
+      }
+    }),
+  );
+
+const lienOfficiel = z.object({
+  programme: programmeSchema,
+  type: z.enum(TYPES_REGLE),
+  cours: z.string().regex(/^\d{5}A?$/),
+  requis: z.string().regex(/^\d{5}A?$/),
+});
+
+// Désactive un préalable officiel pour un programme (règle de la direction inactive sur le même lien),
+// ou le rétablit en retirant cette règle.
+export const basculerRegleOfficielle = createServerFn({ method: "POST" })
+  .validator((d: unknown) => lienOfficiel.parse(d))
+  .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
+    executerPourDirection(async () => {
+      const officielle = reglesOfficielles(await chargerProgrammeOfficiel(data.programme)).find(
+        (r) => cleRegleOfficielle(data.programme, r) === cleRegleOfficielle(data.programme, data),
+      );
+      if (!officielle) throw new ErreurRegle("Ce préalable n'est pas publié pour ce programme.");
+      const cle = cleRegleOfficielle(data.programme, data);
+      return modifierRegles((regles) => {
+        const estRemplacee = (r: Regle) =>
+          r.programme === data.programme && cleRegleOfficielle(data.programme, r) === cle;
+        if (regles.some(estRemplacee)) return regles.filter((r) => !estRemplacee(r));
+        return [
+          ...regles,
+          {
+            ...officielle,
+            id: crypto.randomUUID(),
+            note: NOTE_DESACTIVATION,
+            est_active: false,
+            mis_a_jour_le: new Date().toISOString(),
+          },
+        ];
+      });
+    }),
+  );
+
 export const ajouterRegle = createServerFn({ method: "POST" })
   .validator((d: unknown) => regleSaisieSchema.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
     executerPourDirection(async () => {
-      const codes = new Set(coursDuCatalogue().map((c) => c.code));
+      const codes = new Set((await coursDeLaPortee(data.programme)).map((c) => c.code));
       for (const code of [data.cours, ...coursSatisfaisant(data)])
         if (!codes.has(code))
-          throw new ErreurRegle(`Le cours ${code} n'existe pas dans le catalogue.`);
+          throw new ErreurRegle(`Le cours ${code} n'existe pas dans ce programme.`);
       return modifierRegles((regles) => {
-        if (regles.some((r) => r.cours === data.cours && r.requis === data.requis))
+        if (
+          regles.some(
+            (r) =>
+              r.programme === data.programme && r.cours === data.cours && r.requis === data.requis,
+          )
+        )
           throw new ErreurRegle(`Une règle lie déjà ${data.cours} à ${data.requis}.`);
         return [
           ...regles,

@@ -32,7 +32,7 @@ Le profil limite aussi ce que le moteur charge : seulement le programme de l'ét
 | Phase | Contenu | Dépend de |
 | --- | --- | --- |
 | 0 | Entrevue avec la direction M. Sc. IA (5 questions de la recherche client) ; test chronométré avec 5 étudiants sur l'outil actuel | Rien, en parallèle du code |
-| 1 | Données : référentiel officiel comme source pour tous les programmes, chargé par programme ; classeur réduit aux corrections ; préalables officiels non ambigus appliqués, désactivables par programme. **Livré le 3 nov.** sauf deux points : la désactivation par programme dans `/direction`, et le passage des trois programmes IA sur le référentiel (le classeur fait encore foi pour eux) | Rien |
+| 1 | Données : référentiel officiel comme source pour tous les programmes, chargé par programme ; classeur réduit aux corrections ; préalables officiels non ambigus appliqués, désactivables par programme. **Livré le 3 nov.**, règles par programme et désactivation des préalables officiels comprises. Reste une décision : le passage des trois programmes IA sur le référentiel change leur comportement (structure officielle différente du classeur), il n'est pas fait | Rien |
 | 2 | Profil sur l'appareil, page « Où j'en suis », génération depuis le profil, pour n'importe quel programme ; mesures du gain | 1 |
 | 3 | Plan jusqu'au diplôme et prix d'un choix (« repousse le diplôme de 4 mois ») | 1, 2 |
 | 4 | Intérêts : taxonomie et rattachement des cours | Décision de méthode |

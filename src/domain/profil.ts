@@ -3,6 +3,15 @@ import { cheminementSchema } from "@/domain/catalogue";
 
 export const SAISONS_ENTREE = ["automne", "hiver"] as const;
 
+// Année d'admission : choisit la version du programme dont l'étudiant suit la structure.
+export const ANNEE_ADMISSION_MIN = 2015;
+export const ANNEE_ADMISSION_MAX = 2030;
+export const anneeAdmissionSchema = z
+  .number()
+  .int()
+  .min(ANNEE_ADMISSION_MIN)
+  .max(ANNEE_ADMISSION_MAX);
+
 // Programmes en intelligence d'affaires : la M. Sc. et ses deux portes d'entrée plus courtes, servis par le classeur.
 export const PROGRAMMES = ["msc", "dess", "microprogramme"] as const;
 // Tout autre programme de HEC : l'identifiant de sa page officielle (data/clean/programmes/index.json).
@@ -17,6 +26,8 @@ export const profilSchema = z
     cheminement: cheminementSchema.nullable(),
     // Parcours publié par un autre programme (« Mémoire », « Finance ») ; null s'il n'en a pas.
     parcours: z.string().max(200).nullable().default(null),
+    // null : inconnue ; le moteur garde alors la version par défaut et le dit.
+    annee_admission: anneeAdmissionSchema.nullable().default(null),
     // Choisit le parcours type (ordre conseillé) ; null = pas de bonus de progression.
     saison_entree: z.enum(SAISONS_ENTREE).nullable(),
     // Cours de préparation 20712 exigé dans la lettre d'admission.

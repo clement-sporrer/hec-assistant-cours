@@ -10,6 +10,7 @@ from construire_programmes import (  # noqa: E402
     NATURE_ACTIVITE,
     NATURE_OBLIGATOIRE,
     NATURE_OPTION,
+    appliquer_corrections,
     blocs_du_parcours,
     cours_du_programme,
     identifiants_uniques,
@@ -26,21 +27,41 @@ def entree(code, bloc, credits=3.0, credits_max=None, parcours=None):
 class NatureDesBlocs(unittest.TestCase):
     def test_le_titre_decide_d_abord(self):
         self.assertEqual(nature_du_bloc("6 cours obligatoires (18 crédits)", [entree("MATH 60600", "x")]),
+                         (NATURE_OBLIGATOIRE, "titre"))
+        self.assertEqual(nature_du_bloc("Cours du tronc commun (21 crédits)", [entree("MATH 60600", "x")])[0],
                          NATURE_OBLIGATOIRE)
-        self.assertEqual(nature_du_bloc("Cours du tronc commun (21 crédits)", [entree("MATH 60600", "x")]),
-                         NATURE_OBLIGATOIRE)
-        self.assertEqual(nature_du_bloc("Mémoire (24 crédits)", [entree("MEMO 60000", "x")]), NATURE_ACTIVITE)
+        self.assertEqual(nature_du_bloc("Mémoire (24 crédits)", [entree("MEMO 60000", "x")])[0], NATURE_ACTIVITE)
 
-    def test_un_bloc_qui_exige_tous_ses_credits_est_obligatoire(self):
+    def test_un_bloc_qui_exige_tous_ses_credits_est_obligatoire_par_calcul(self):
         entrees = [entree("FINA 10200", "Finance", credits_max=6.0), entree("FINA 10201", "Finance", credits_max=6.0)]
-        self.assertEqual(nature_du_bloc("Finance", entrees), NATURE_OBLIGATOIRE)
+        self.assertEqual(nature_du_bloc("Finance", entrees), (NATURE_OBLIGATOIRE, "calcul"))
 
-    def test_un_bloc_a_choisir_est_a_option(self):
+    def test_un_bloc_a_choisir_est_a_option_par_defaut(self):
         entrees = [entree(f"FINA 1020{i}", "Finance", credits_max=3.0) for i in range(3)]
-        self.assertEqual(nature_du_bloc("Finance", entrees), NATURE_OPTION)
+        self.assertEqual(nature_du_bloc("Finance", entrees), (NATURE_OPTION, "defaut"))
 
-    def test_sans_credits_publies_le_bloc_est_a_option(self):
-        self.assertEqual(nature_du_bloc("Marketing", [entree("MARK 60105", "Marketing")]), NATURE_OPTION)
+    def test_sans_credits_publies_le_bloc_est_a_option_par_defaut(self):
+        self.assertEqual(nature_du_bloc("Marketing", [entree("MARK 60105", "Marketing")]),
+                         (NATURE_OPTION, "defaut"))
+
+
+class Corrections(unittest.TestCase):
+    def parcours(self):
+        return [{"nom": None, "blocs": [{"id": "finance", "nature": NATURE_OPTION, "nature_source": "defaut"}]}]
+
+    def test_une_correction_remplace_la_nature_deduite(self):
+        parcours = self.parcours()
+        appliquer_corrections("p", parcours, {"p": {"finance": {"nature": NATURE_OBLIGATOIRE}}})
+        self.assertEqual(parcours[0]["blocs"][0], {"id": "finance", "nature": NATURE_OBLIGATOIRE,
+                                                   "nature_source": "correction"})
+
+    def test_une_correction_sur_un_bloc_inconnu_arrete_tout(self):
+        with self.assertRaises(SystemExit):
+            appliquer_corrections("p", self.parcours(), {"p": {"inconnu": {"nature": NATURE_OPTION}}})
+
+    def test_une_nature_inconnue_arrete_tout(self):
+        with self.assertRaises(SystemExit):
+            appliquer_corrections("p", self.parcours(), {"p": {"finance": {"nature": "facultatif"}}})
 
 
 class Blocs(unittest.TestCase):

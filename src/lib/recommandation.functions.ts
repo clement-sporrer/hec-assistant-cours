@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { ChoixProgramme } from "@/domain/programmes";
-import { estProgrammeIa, PROGRAMMES, programmeSchema } from "@/domain/profil";
+import { anneeAdmissionSchema, PROGRAMMES, programmeSchema } from "@/domain/profil";
+import { estCatalogueParBlocs } from "@/domain/catalogue";
 import { requeteSchema, type Referentiel, type Reponse } from "@/domain/recommandation";
 import {
   chargerCatalogueDuProgramme,
@@ -11,6 +12,8 @@ import { construireReferentiel } from "@/server/catalogue/referentiel";
 import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { listerChoixProgrammes } from "@/server/catalogue/programmes/choix-programmes";
 import { recommanderAvecTrace } from "@/server/moteur/recommander";
+import { reglesApplicables } from "@/server/regles/regles-officielles";
+import { porteeDuProgramme } from "@/domain/regles";
 import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { ErreurDepotRegles, lireRegles } from "@/server/regles/depot-regles.server";
 import { depotTraces } from "@/server/statistiques/depot-traces.server";
@@ -23,17 +26,23 @@ export type ResultatReferentiel =
   { estDisponible: true; referentiel: Referentiel } | { estDisponible: false; raison: string };
 
 const PROGRAMME_PAR_DEFAUT = PROGRAMMES[0];
-const choixReferentiel = z.object({ programme: programmeSchema.optional() }).optional();
+const choixReferentiel = z
+  .object({
+    programme: programmeSchema.optional(),
+    annee_admission: anneeAdmissionSchema.nullable().optional(),
+  })
+  .optional();
 
 // Référentiel des programmes en intelligence d'affaires par défaut, ou d'un autre programme de HEC.
 export const obtenirReferentiel = createServerFn({ method: "GET" })
   .validator((d: unknown) => choixReferentiel.parse(d))
   .handler(async ({ data }): Promise<ResultatReferentiel> => {
     const programme = data?.programme ?? PROGRAMME_PAR_DEFAUT;
-    const chargement = await chargerCatalogueDuProgramme(programme);
+    const annee = data?.annee_admission ?? null;
+    const chargement = await chargerCatalogueDuProgramme(programme, annee);
     if (!chargement.estDisponible) return chargement;
-    // Les programmes IA partagent un référentiel (une catégorie par programme) ; un autre arrive seul.
-    const programmes = estProgrammeIa(programme) ? undefined : [programme];
+    // Le classeur des programmes IA sert les trois (une catégorie par programme) ; une page officielle arrive seule.
+    const programmes = estCatalogueParBlocs(chargement.catalogue) ? [programme] : undefined;
     return {
       estDisponible: true,
       referentiel: construireReferentiel(chargement.catalogue, programmes),
@@ -66,7 +75,11 @@ export const obtenirScenarios = createServerFn({ method: "POST" })
       if (!chargement.estDisponible) return { statut: "erreur", message: chargement.raison };
       const { reponse, coursRetenusParRegles } = recommanderAvecTrace(
         chargement.catalogue,
-        [...regles, ...chargement.reglesOfficielles],
+        reglesApplicables(
+          regles,
+          chargement.reglesOfficielles,
+          porteeDuProgramme(data.profil.programme),
+        ),
         data,
       );
       await tracer(data, reponse, coursRetenusParRegles, new Date());
