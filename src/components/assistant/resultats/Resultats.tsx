@@ -15,6 +15,9 @@ import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche"
 import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
 import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
 import { FicheCours } from "@/components/assistant/resultats/FicheCours";
+import { useAjustementHoraire } from "@/hooks/use-ajustement-horaire";
+import { useImpression } from "@/hooks/use-impression";
+import { ImpressionHoraire } from "@/components/assistant/impression/ImpressionHoraire";
 import { GarderScenario } from "@/components/assistant/resultats/GarderScenario";
 import { ListeBlocages } from "@/components/assistant/resultats/ListeBlocages";
 import { ListeCours, type ActionsCours } from "@/components/assistant/resultats/ListeCours";
@@ -32,6 +35,8 @@ interface Props {
   estOccupe: boolean;
   onChanger: (preferences: Preferences) => void;
   onModifier: () => void;
+  // Nom du programme, en tête de l'horaire imprimé.
+  titreProgramme: string;
 }
 
 const sans = (liste: string[], id: string) => liste.filter((x) => x !== id);
@@ -62,9 +67,30 @@ function actionsCours(
   };
 }
 
-export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onModifier }: Props) {
+export function Resultats({
+  requete,
+  reponse,
+  cours,
+  estOccupe,
+  onChanger,
+  onModifier,
+  titreProgramme,
+}: Props) {
   const [selection, setSelection] = useState(0);
-  const [coursOuvert, setCoursOuvert] = useState<CoursPropose | null>(null);
+  const [idCoursOuvert, setIdCoursOuvert] = useState<string | null>(null);
+  const ajustement = useAjustementHoraire(requete, reponse);
+  // L'horaire affiché (ajusté s'il l'a été), connu avant les retours anticipés : l'impression en dépend.
+  const scenarios =
+    reponse.statut === "scenarios_disponibles"
+      ? reponse.scenarios.map((s) => ajustement.ajustes[s.rang] ?? s)
+      : [];
+  const indice = Math.min(selection, Math.max(scenarios.length - 1, 0));
+  const scenario = scenarios[indice];
+  const impression = useImpression(scenario?.cours.map((c) => c.code) ?? []);
+  const ouvrir = (c: CoursPropose) => {
+    ajustement.effacerErreur();
+    setIdCoursOuvert(c.id);
+  };
   const onAjuster = (a: Ajustement) => onChanger(a.preferences);
   const reglages = (
     <ReglagesRapides
@@ -113,63 +139,101 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
       </div>
     );
 
-  const indice = Math.min(selection, reponse.scenarios.length - 1);
-  const scenario = reponse.scenarios[indice]!;
+  if (!scenario) return null;
+  const estAjuste = ajustement.ajustes[scenario.rang] !== undefined;
+  const coursOuvert = scenario.cours.find((c) => c.id === idCoursOuvert) ?? null;
   const lettre = LETTRES[indice] ?? String(indice + 1);
   const demandes = requete.preferences.nombre_cours.valeur;
   return (
-    <div className="space-y-6 transition-opacity aria-busy:opacity-60" aria-busy={estOccupe}>
-      <BarreRecherche requete={requete} onModifier={onModifier} />
-      {reglages}
-      {scenario.cours.length < demandes && (
-        <details className="surface p-4 text-sm">
-          <summary className="flex cursor-pointer items-center gap-2 text-warning-foreground">
-            <AlertTriangle className="h-4 w-4" aria-hidden />
-            Votre horaire permet {pluriel(scenario.cours.length, "cours", "cours")} sur les{" "}
-            {demandes} demandés. Voir pourquoi
-          </summary>
-          <div className="mt-4">
-            <ListeBlocages blocages={reponse.limites} />
-          </div>
-        </details>
-      )}
-      <OngletsScenarios
-        scenarios={reponse.scenarios}
-        selection={selection}
-        onSelection={setSelection}
-      />
-      <div className={grille}>
-        <section
-          id="scenario-courant"
-          role="tabpanel"
-          aria-labelledby={`onglet-${selection}`}
-          className="surface space-y-8 p-4 sm:p-6"
-        >
-          <h2 className="sr-only">Horaire {LETTRES[selection]}</h2>
-          <p aria-hidden className="hidden text-xl font-bold text-primary print:block">
-            Horaire {LETTRES[selection]}
-          </p>
-          <CalendrierSemaine cours={scenario.cours} onOuvrir={setCoursOuvert} />
-          <ListeCours
-            cours={scenario.cours}
-            onOuvrir={setCoursOuvert}
-            actions={actionsCours(requete.preferences, estOccupe, onChanger)}
-          />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <ExportScenario scenario={scenario} lettre={lettre} session={reponse.session} />
-            <GarderScenario
-              key={JSON.stringify(requete)}
-              programme={requete.profil.programme}
-              sessionCible={requete.session_cible}
-              rang={scenario.rang}
-              lettre={lettre}
+    <>
+      <div
+        className="space-y-6 transition-opacity aria-busy:opacity-60 print:hidden"
+        aria-busy={estOccupe}
+      >
+        <BarreRecherche requete={requete} onModifier={onModifier} />
+        {reglages}
+        {scenario.cours.length < demandes && (
+          <details className="surface p-4 text-sm">
+            <summary className="flex cursor-pointer items-center gap-2 text-warning-foreground">
+              <AlertTriangle className="h-4 w-4" aria-hidden />
+              Votre horaire permet {pluriel(scenario.cours.length, "cours", "cours")} sur les{" "}
+              {demandes} demandés. Voir pourquoi
+            </summary>
+            <div className="mt-4">
+              <ListeBlocages blocages={reponse.limites} />
+            </div>
+          </details>
+        )}
+        <OngletsScenarios scenarios={scenarios} selection={selection} onSelection={setSelection} />
+        <div className={grille}>
+          <section
+            id="scenario-courant"
+            role="tabpanel"
+            aria-labelledby={`onglet-${selection}`}
+            className="surface space-y-8 p-4 sm:p-6"
+          >
+            <h2 className="sr-only">Horaire {LETTRES[selection]}</h2>
+            <CalendrierSemaine cours={scenario.cours} onOuvrir={ouvrir} />
+            <ListeCours
+              cours={scenario.cours}
+              onOuvrir={ouvrir}
+              actions={actionsCours(requete.preferences, estOccupe, onChanger)}
             />
-          </div>
-        </section>
-        {encart(scenario.credits_par_bloc, lettre)}
+            {estAjuste && (
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground print:hidden">
+                Horaire {lettre} changé à la main.
+                <button
+                  type="button"
+                  className="font-semibold text-primary underline"
+                  onClick={() => ajustement.retablir(scenario.rang)}
+                >
+                  Revenir à l'horaire proposé
+                </button>
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <ExportScenario
+                scenario={scenario}
+                lettre={lettre}
+                session={reponse.session}
+                estImpressionPrete={!impression.estEnPreparation}
+                onImprimer={impression.imprimer}
+              />
+              <GarderScenario
+                key={JSON.stringify(requete)}
+                programme={requete.profil.programme}
+                sessionCible={requete.session_cible}
+                rang={scenario.rang}
+                lettre={lettre}
+              />
+            </div>
+          </section>
+          {encart(scenario.credits_par_bloc, lettre)}
+        </div>
+        <NoteFiabilite session={reponse.session} avertissements={reponse.avertissements} />
+        <FicheCours
+          cours={coursOuvert}
+          onFermer={() => setIdCoursOuvert(null)}
+          estOccupe={ajustement.estOccupe}
+          erreurAjustement={ajustement.erreur}
+          onChoisirGroupe={(groupeId) => {
+            if (!coursOuvert) return;
+            void ajustement
+              .changerGroupe(scenario, coursOuvert.id, groupeId)
+              .then((estAccepte) => estAccepte && setIdCoursOuvert(null));
+          }}
+        />
       </div>
-      <NoteFiabilite session={reponse.session} avertissements={reponse.avertissements} />
-      <FicheCours cours={coursOuvert} onFermer={() => setCoursOuvert(null)} />
-    </div>
+      {impression.mode && (
+        <ImpressionHoraire
+          scenario={scenario}
+          lettre={lettre}
+          session={reponse.session}
+          titreProgramme={titreProgramme}
+          mode={impression.mode}
+          fiches={impression.fiches}
+        />
+      )}
+    </>
   );
 }

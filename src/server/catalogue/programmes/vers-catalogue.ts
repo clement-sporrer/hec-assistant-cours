@@ -77,13 +77,15 @@ export function catalogueDuParcours(
       .filter(([fr, en]) => ids.has(fr) && ids.has(en)),
     groupes: programme.groupes
       .filter((g) => ids.has(g.cours_id))
-      .map(({ id, cours_id, session_id, numero, est_provisoire, seances }) => ({
+      .map(({ id, cours_id, session_id, numero, est_provisoire, seances, lieu, places }) => ({
         id,
         cours_id,
         session_id,
         numero,
         est_provisoire,
         seances,
+        lieu: lieu ?? null,
+        places,
       })),
     blocs: parcours.blocs.map((b) => ({
       id: b.id,

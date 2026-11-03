@@ -40,7 +40,7 @@ export interface Evaluation {
   remarques: string[];
 }
 
-const decrirePlage = (p: Plage) =>
+export const decrirePlage = (p: Plage) =>
   `${jourLabel(p.jour_iso).toLowerCase()} de ${p.debut} à ${p.fin}`;
 
 export const touchePlage = (seances: SeanceProposee[], plage: Plage) =>

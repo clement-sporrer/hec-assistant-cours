@@ -27,7 +27,7 @@ function critereConcomitants(contexte: ContexteMoteur): Critere | null {
 }
 
 // Contraintes sur le scénario entier : règles concomitantes, intérêt obligatoire, nombre d'obligatoires choisi.
-function critereScenario(contexte: ContexteMoteur, preferences: Preferences) {
+export function critereScenario(contexte: ContexteMoteur, preferences: Preferences) {
   const criteres: Critere[] = [];
   const concomitants = critereConcomitants(contexte);
   if (concomitants) criteres.push(concomitants);

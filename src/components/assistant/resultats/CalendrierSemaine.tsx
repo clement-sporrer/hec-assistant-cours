@@ -13,7 +13,8 @@ export function CalendrierSemaine({
   onOuvrir,
 }: {
   cours: CoursPropose[];
-  onOuvrir: (cours: CoursPropose) => void;
+  // Absent pour la version imprimée : les blocs ne sont alors pas cliquables.
+  onOuvrir?: (cours: CoursPropose) => void;
 }) {
   const { debut: heureDebut, fin: heureFin } = plageHoraire(cours.flatMap((c) => c.seances));
   const heuresReperes = Array.from(
@@ -60,9 +61,10 @@ export function CalendrierSemaine({
                 <button
                   type="button"
                   tabIndex={-1}
-                  onClick={() => onOuvrir(c)}
+                  disabled={!onOuvrir}
+                  onClick={() => onOuvrir?.(c)}
                   key={`${c.id}-${s.debut}`}
-                  className="bloc-cours absolute inset-x-1 flex cursor-pointer flex-col items-start justify-start overflow-hidden rounded-md px-1.5 py-1 text-left hover:brightness-95"
+                  className="bloc-cours absolute inset-x-1 flex flex-col items-start justify-start overflow-hidden rounded-md px-1.5 py-1 text-left enabled:cursor-pointer enabled:hover:brightness-95"
                   style={{
                     ["--teinte" as string]: teinteCours(index),
                     top: position(s.debut),

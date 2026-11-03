@@ -35,6 +35,11 @@ export const scenarioGardeSaisieSchema = z.object({
 export const scenarioGardeSchema = scenarioGardeSaisieSchema.extend({ survenue_le: z.string() });
 export type ScenarioGarde = z.infer<typeof scenarioGardeSchema>;
 
+// Un profil créé sur un appareil : compte les utilisateurs sans rien garder d'eux, sauf leur programme.
+export const profilCreeSaisieSchema = z.object({ programme: programmeSchema });
+export const profilCreeSchema = profilCreeSaisieSchema.extend({ survenue_le: z.string() });
+export type ProfilCree = z.infer<typeof profilCreeSchema>;
+
 // Périodes proposées dans le tableau de bord, en jours.
 export const PERIODES_STATISTIQUES = [7, 30, 365] as const;
 export const periodeSchema = z.object({
@@ -54,6 +59,8 @@ export interface StatistiquesRecherches {
   incompletes: number;
   // Clics « J'ai gardé ce scénario » sur la période.
   scenarios_gardes: number;
+  // Profils créés sur un appareil pendant la période : le nombre d'utilisateurs, sans les identifier.
+  profils_crees: number;
   // Recherches où une règle a retenu un cours dont le préalable manquait : une erreur d'inscription évitée.
   prealables_evites: number;
   par_programme: Compte[];

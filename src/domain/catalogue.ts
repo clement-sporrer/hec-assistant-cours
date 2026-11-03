@@ -43,6 +43,16 @@ export const groupeSchema = z.object({
   numero: z.string().nullable(),
   est_provisoire: z.boolean(),
   seances: z.array(seanceSchema),
+  // Données officielles seulement (HEC en ligne) : absentes du classeur et des horaires importés en CSV.
+  lieu: z.string().nullable().optional(),
+  places: z
+    .object({
+      restantes: z.number().int(),
+      capacite: z.number().int(),
+      est_liste_attente: z.boolean(),
+    })
+    .nullable()
+    .optional(),
 });
 
 const blocSchema = z.object({

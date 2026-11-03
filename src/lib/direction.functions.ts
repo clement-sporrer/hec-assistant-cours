@@ -71,6 +71,7 @@ import { agregerTraces } from "@/server/statistiques/agreger";
 import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { depotTraces, limiteConservation } from "@/server/statistiques/depot-traces.server";
 import { depotScenariosGardes } from "@/server/statistiques/depot-scenarios-gardes.server";
+import { depotProfilsCrees } from "@/server/statistiques/depot-profils-crees.server";
 import { construireRapportSession, placesParCours } from "@/server/statistiques/rapport-session";
 
 // Chaque fonction réservée vérifie la session elle-même : protéger la page ne protège pas ces points d'accès.
@@ -278,11 +279,12 @@ export const obtenirStatistiques = createServerFn({ method: "GET" })
       try {
         const titres = new Map(coursDuCatalogue().map((c) => [c.code, c.titre]));
         const programmes = new Map(listerProgrammesOfficiels().map((p) => [p.id, p.titre]));
-        const [traces, gardes] = await Promise.all([
+        const [traces, gardes, profils] = await Promise.all([
           depotTraces.lireDepuis(depuis),
           depotScenariosGardes.lireDepuis(depuis),
+          depotProfilsCrees.lireDepuis(depuis),
         ]);
-        return agregerTraces(traces, data.jours, titres, programmes, gardes);
+        return agregerTraces(traces, data.jours, titres, programmes, gardes, profils);
       } catch (erreur) {
         console.error(`Lecture des traces impossible : ${String(erreur)}`);
         throw new ErreurStatistiques("Statistiques momentanément indisponibles.");

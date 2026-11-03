@@ -1,5 +1,6 @@
 import type {
   Compte,
+  ProfilCree,
   ScenarioGarde,
   StatistiquesRecherches,
   TraceRecherche,
@@ -38,6 +39,7 @@ export function agregerTraces(
   // id -> titre officiel, pour nommer les programmes hors intelligence d'affaires.
   programmes: Map<string, string> = new Map(),
   gardes: ScenarioGarde[] = [],
+  profils: ProfilCree[] = [],
 ): StatistiquesRecherches {
   const nommer = nommerCours(titres);
   return {
@@ -46,6 +48,7 @@ export function agregerTraces(
     sans_solution: traces.filter((t) => t.statut === "aucune_solution").length,
     incompletes: traces.filter(estIncomplete).length,
     scenarios_gardes: gardes.length,
+    profils_crees: profils.length,
     prealables_evites: traces.filter(aEviteUnPrealable).length,
     par_programme: classer(
       traces.map((t) => libelleProgramme(t.programme, programmes.get(t.programme))),

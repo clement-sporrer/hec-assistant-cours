@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { MESSAGE_DONNEES_INDISPONIBLES } from "@/lib/erreurs";
 import { z } from "zod";
 import type { ChoixProgramme } from "@/domain/programmes";
 import { anneeAdmissionSchema, PROGRAMMES, profilSchema, programmeSchema } from "@/domain/profil";
@@ -22,11 +23,9 @@ import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { ErreurDepotRegles, lireRegles } from "@/server/regles/depot-regles.server";
 import { depotTraces } from "@/server/statistiques/depot-traces.server";
 import { depotScenariosGardes } from "@/server/statistiques/depot-scenarios-gardes.server";
-import { scenarioGardeSaisieSchema } from "@/domain/statistiques";
+import { profilCreeSaisieSchema, scenarioGardeSaisieSchema } from "@/domain/statistiques";
+import { depotProfilsCrees } from "@/server/statistiques/depot-profils-crees.server";
 import { construireTrace } from "@/server/statistiques/trace";
-
-const MESSAGE_DONNEES_INDISPONIBLES =
-  "Les règles ou les horaires du programme sont momentanément indisponibles. Réessayez dans un instant.";
 
 export type ResultatReferentiel =
   { estDisponible: true; referentiel: Referentiel } | { estDisponible: false; raison: string };
@@ -117,6 +116,19 @@ export const obtenirPlan = createServerFn({ method: "POST" })
         throw erreur;
       console.error(erreur.message);
       return { estDisponible: false, raison: MESSAGE_DONNEES_INDISPONIBLES };
+    }
+  });
+
+// Fin de la bienvenue : un profil de plus, compté sans rien garder du dossier. Jamais une erreur pour l'étudiant.
+export const noterProfilCree = createServerFn({ method: "POST" })
+  .validator((d: unknown) => profilCreeSaisieSchema.parse(d))
+  .handler(async ({ data }): Promise<{ estNote: boolean }> => {
+    try {
+      await depotProfilsCrees.enregistrer({ ...data, survenue_le: new Date().toISOString() });
+      return { estNote: true };
+    } catch (erreur) {
+      console.error(`Profil créé non enregistré : ${String(erreur)}`);
+      return { estNote: false };
     }
   });
 

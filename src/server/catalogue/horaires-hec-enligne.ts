@@ -10,13 +10,15 @@ export function appliquerHorairesHec(catalogue: Catalogue, hec: HorairesHec): Ca
     importe_le: hec.extrait_le,
     groupes: hec.groupes
       .filter((g) => g.session_id === session_id)
-      .map(({ id, cours_id, session_id: s, numero, est_provisoire, seances }) => ({
+      .map(({ id, cours_id, session_id: s, numero, est_provisoire, seances, lieu, places }) => ({
         id,
         cours_id,
         session_id: s,
         numero,
         est_provisoire,
         seances,
+        lieu: lieu ?? null,
+        places,
       })),
   }));
   const fusionne = fusionnerHoraires(catalogue, sessions);

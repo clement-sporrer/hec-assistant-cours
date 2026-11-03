@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { Check, Copy, Printer } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import type { Scenario, SessionResolue } from "@/domain/recommandation";
 import { scenarioEnTexte } from "@/lib/scenario-texte";
+import { ChoixImpression } from "@/components/assistant/impression/ChoixImpression";
+import type { ModeImpression } from "@/components/assistant/impression/ImpressionHoraire";
 
 const DUREE_CONFIRMATION_MS = 2000;
 
@@ -12,10 +14,14 @@ export function ExportScenario({
   scenario,
   lettre,
   session,
+  estImpressionPrete,
+  onImprimer,
 }: {
   scenario: Scenario;
   lettre: string;
   session: SessionResolue;
+  estImpressionPrete: boolean;
+  onImprimer: (mode: ModeImpression) => void;
 }) {
   const [etat, setEtat] = useState<EtatCopie>("attente");
 
@@ -38,9 +44,7 @@ export function ExportScenario({
         {etat === "copie" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
         {etat === "copie" ? "Liste copiée" : "Copier la liste des cours"}
       </button>
-      <button type="button" className="btn-secondary" onClick={() => window.print()}>
-        <Printer className="h-4 w-4" /> Imprimer
-      </button>
+      <ChoixImpression estPrepare={estImpressionPrete} onImprimer={onImprimer} />
       {etat === "echec" && (
         <label className="block w-full space-y-1 text-sm text-warning-foreground">
           <span role="alert">Copie refusée par le navigateur : copiez la liste ci-dessous.</span>

@@ -11,7 +11,10 @@ const cours = (code: string): CoursPropose => ({
   domaine: null,
   langue: "fr",
   groupe: "J01",
+  groupe_id: `H2027_${code}_J01`,
+  lieu: null,
   seances: [],
+  groupes: [],
   raisons: [],
   remarques: [],
 });

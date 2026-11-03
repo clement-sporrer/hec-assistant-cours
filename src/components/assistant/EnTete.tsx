@@ -1,47 +1,40 @@
-import { LayoutDashboard, RotateCcw } from "lucide-react";
+import type { ReactNode } from "react";
+import { RotateCcw } from "lucide-react";
 import { NOM_PRODUIT } from "@/data/produit";
 
+// La marque, une phrase qui dit ce qu'est l'outil, puis la navigation de l'écran quand il y en a une.
 export function EnTete({
   sousTitre,
+  navigation,
   onRecommencer,
-  onAccueil,
 }: {
   sousTitre: string;
+  navigation?: ReactNode;
   onRecommencer?: (() => void) | undefined;
-  // Retour au bilan « Où j'en suis », quand le dossier est complet.
-  onAccueil?: (() => void) | undefined;
 }) {
   return (
     <header className="border-b border-border bg-card print:hidden">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <div className="flex items-baseline gap-3">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 sm:px-6">
+        <div className="flex items-baseline gap-3 py-3">
           <p className="text-xl font-bold tracking-tight text-primary">{NOM_PRODUIT}</p>
-          <p className="text-xs text-muted-foreground">{sousTitre}</p>
+          <p className="hidden text-xs text-muted-foreground lg:block">{sousTitre}</p>
         </div>
-        <div className="flex items-center gap-1">
-          {onAccueil && (
-            <button
-              type="button"
-              className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-primary"
-              onClick={onAccueil}
-              aria-label="Où j'en suis"
-            >
-              <LayoutDashboard className="h-4 w-4" aria-hidden />
-              <span className="hidden sm:inline">Où j'en suis</span>
-            </button>
-          )}
-          {onRecommencer && (
-            <button
-              type="button"
-              className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-primary"
-              onClick={onRecommencer}
-              aria-label="Recommencer"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden />
-              <span className="hidden sm:inline">Recommencer</span>
-            </button>
-          )}
-        </div>
+        {(navigation || onRecommencer) && (
+          <div className="order-last flex w-full min-w-0 items-center justify-between gap-2 md:order-none md:w-auto">
+            {navigation}
+            {onRecommencer && (
+              <button
+                type="button"
+                className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-primary"
+                onClick={onRecommencer}
+                aria-label="Recommencer depuis le début"
+                title="Recommencer depuis le début"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </header>
   );

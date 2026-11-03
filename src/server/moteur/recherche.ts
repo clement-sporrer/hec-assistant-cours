@@ -13,6 +13,7 @@ export interface Option {
   cours: Cours;
   cle: string;
   groupe: string | null;
+  groupe_id: string;
   // Numéro de groupe repris d'un ancien horaire : à confirmer dans HEC en ligne.
   est_groupe_provisoire: boolean;
   seances: SeanceProposee[];
@@ -57,6 +58,21 @@ function estCompatible(option: Option, choisies: Option[], limites: Limites): bo
   const plafond = plafonds.get(option.cours.categorie);
   if (plafond === undefined) return true;
   return choisies.filter((c) => c.cours.categorie === option.cours.categorie).length < plafond;
+}
+
+// Une combinaison donnée de l'extérieur (un horaire ajusté à la main) passe les mêmes contrôles que la recherche :
+// pas de doublon, pas de chevauchement, plafonds des blocs et crédits du programme, contraintes sur l'horaire entier.
+export function estCombinaisonPermise(
+  options: Option[],
+  limites: Limites,
+  estAcceptable: (choisies: Option[]) => boolean = () => true,
+): boolean {
+  const choisies: Option[] = [];
+  for (const option of options) {
+    if (!estCompatible(option, choisies, limites)) return false;
+    choisies.push(option);
+  }
+  return estAcceptable(choisies);
 }
 
 // Énumère toutes les combinaisons de `taille` options sans conflit d'horaire, sans doublon d'équivalence, dans les plafonds de blocs,

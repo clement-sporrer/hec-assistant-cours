@@ -23,6 +23,7 @@ import { construireProgression } from "@/server/moteur/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
 import { appliquerRegles, retirerBloques, type ApplicationRegles } from "@/server/moteur/regles";
 import { ECOLE } from "@/data/ecole";
+import { groupesDuCours } from "@/server/moteur/groupes-du-cours";
 
 export const NOMBRE_SCENARIOS = 3;
 
@@ -39,7 +40,13 @@ export function avertissementVersion(version: string, anneeAdmission: number | n
 }
 const AVERTISSEMENT_PREALABLES = `Aucun préalable n'est encore saisi par la direction du programme : vérifiez les préalables de chaque cours dans ${ECOLE.portail}.`;
 
-function versScenario(combinaison: Combinaison, rang: number, bilan: BilanBlocs): Scenario {
+export function versScenario(
+  combinaison: Combinaison,
+  rang: number,
+  bilan: BilanBlocs,
+  contexte: ContexteMoteur,
+  preferences: Preferences,
+): Scenario {
   const cours = combinaison.options.map((o) => ({
     id: o.cours.id,
     code: o.cours.code,
@@ -49,7 +56,10 @@ function versScenario(combinaison: Combinaison, rang: number, bilan: BilanBlocs)
     domaine: o.cours.domaine,
     langue: o.cours.langue,
     groupe: o.groupe,
+    groupe_id: o.groupe_id,
+    lieu: contexte.catalogue.groupes.find((g) => g.id === o.groupe_id)?.lieu ?? null,
     seances: o.seances,
+    groupes: groupesDuCours(contexte, preferences, o, combinaison.options),
     raisons: o.evaluation.raisons,
     remarques: o.evaluation.remarques,
   }));
@@ -241,7 +251,7 @@ export function recommanderAvecTrace(
     session,
     programme: profil.programme,
     cheminement: profil.cheminement,
-    scenarios: retenues.map((c, i) => versScenario(c, i + 1, bilan)),
+    scenarios: retenues.map((c, i) => versScenario(c, i + 1, bilan, contexte, preferences)),
     limites: expliquerLimites(contexte, contexteSansRegles, preferences, calcul.taille),
     avertissements: listerAvertissements(contexte, regles, requete, retenues),
     contexte: contexteEtudiant(contexte, bilan, retenues),

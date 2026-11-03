@@ -41,6 +41,7 @@ Sans les variables Supabase, les règles sont écrites dans `data/regles/` en lo
 | Traces anonymes | Écrites par le serveur à chaque recherche | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
 | Dossier de l'étudiant | Étudiant, via `/` | Son appareil seulement (`localStorage`), exportable dans un fichier ; rien sur le serveur | Programme, année d'admission, parcours, cours faits, semaine type, préférences |
 | Scénarios gardés | Clic anonyme de l'étudiant | Table Supabase `scenarios_gardes`, mémoire en local, 12 mois | Programme, session visée, rang du scénario |
+| Profils créés | Fin de la bienvenue, une fois par appareil | Table Supabase `profils_crees`, mémoire en local, 12 mois | Programme et date seulement : ni dossier, ni cours, ni identifiant |
 
 Le catalogue décrit ce qui existe. Les règles disent ce que le programme impose en plus, et changent sans toucher au catalogue. L'étudiant ne voit les règles qu'à travers leur effet : un cours « pas encore accessible », avec la raison.
 

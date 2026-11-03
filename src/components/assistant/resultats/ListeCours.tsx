@@ -105,6 +105,7 @@ export function ListeCours({
             <p className="chiffres text-sm text-muted-foreground">
               {c.seances.map((s) => `${jourLabel(s.jour_iso)} ${s.debut} à ${s.fin}`).join(", ")}
               {c.groupe && ` · groupe ${c.groupe}`}
+              {c.lieu && ` · ${c.lieu}`}
               {c.langue && ` · ${LIBELLE_LANGUE[c.langue]}`}
             </p>
             <Raisons raisons={c.raisons} />

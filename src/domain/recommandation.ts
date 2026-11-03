@@ -11,6 +11,16 @@ export const requeteSchema = z.object({
 
 export type Requete = z.infer<typeof requeteSchema>;
 
+// Un horaire ajusté à la main : la même requête, le rang de l'horaire de départ et les groupes retenus.
+export const MAX_GROUPES_AJUSTES = 12;
+export const demandeAjustementSchema = z.object({
+  requete: requeteSchema,
+  rang: z.number().int().min(1),
+  groupes: z.array(z.string().min(1).max(80)).min(1).max(MAX_GROUPES_AJUSTES),
+});
+
+export type DemandeAjustement = z.infer<typeof demandeAjustementSchema>;
+
 export interface SessionResolue {
   id: string;
   libelle: string;
@@ -26,6 +36,25 @@ export interface SeanceProposee {
   fin: string;
 }
 
+// Un groupe d'un cours proposé, et ce qu'il deviendrait s'il remplaçait le groupe choisi dans l'horaire.
+// « chevauche » nomme les cours de l'horaire qu'il recouvre ; « indisponible » touche une indisponibilité.
+export const ETATS_GROUPE = ["choisi", "possible", "chevauche", "indisponible"] as const;
+export type EtatGroupe = (typeof ETATS_GROUPE)[number];
+
+export interface GroupeDuCours {
+  id: string;
+  numero: string | null;
+  seances: SeanceProposee[];
+  lieu: string | null;
+  // Places publiées ; null pour un horaire sans données officielles.
+  places: { restantes: number; capacite: number; est_liste_attente: boolean } | null;
+  etat: EtatGroupe;
+  // Codes des cours de l'horaire recouverts (état « chevauche »).
+  conflits: string[];
+  // Préférences souples que ce groupe ne respecte pas (créneau à éviter).
+  remarques: string[];
+}
+
 export interface CoursPropose {
   id: string;
   code: string;
@@ -35,7 +64,11 @@ export interface CoursPropose {
   domaine: string | null;
   langue: Langue | null;
   groupe: string | null;
+  groupe_id: string;
+  lieu: string | null;
   seances: SeanceProposee[];
+  // Tous les groupes du cours cette session, le choisi compris, pour changer de groupe sans relancer.
+  groupes: GroupeDuCours[];
   raisons: string[];
   // Préférences souples que ce cours ne respecte pas (ex. créneau à éviter).
   remarques: string[];

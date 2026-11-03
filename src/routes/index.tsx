@@ -7,6 +7,8 @@ import { listerProgrammes, obtenirReferentiel } from "@/lib/recommandation.funct
 import { useReferentiel } from "@/hooks/use-referentiel";
 import { useRecherche } from "@/hooks/use-recherche";
 import { EnTete } from "@/components/assistant/EnTete";
+import { NavigationEtudiant } from "@/components/mise-en-page/NavigationEtudiant";
+import { sessionAvecArticle } from "@/lib/phrase-etat";
 import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
 import { Attente } from "@/components/assistant/etat/Attente";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
@@ -20,6 +22,7 @@ import {
 } from "@/components/assistant/etapes/brouillon";
 import { useDossierAppareil } from "@/hooks/use-dossier-appareil";
 import { useFocusTitre } from "@/hooks/use-focus-titre";
+import { useCompteProfil } from "@/hooks/use-compte-profil";
 import { useBilan } from "@/hooks/use-bilan";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { Accueil } from "@/components/accueil/Accueil";
@@ -80,6 +83,7 @@ function Assistant({
   programmes: ChoixProgramme[];
 }) {
   const recherche = useRecherche();
+  const compterProfil = useCompteProfil();
   const { brouillon, setBrouillon, effacer, estRelu } = useDossierAppareil();
   const charge = useReferentiel(referentielIa, brouillon.programme, brouillon.annee_admission);
   // Pendant un chargement, le référentiel IA ne sert qu'aux sessions ; la liste des cours attend le bon.
@@ -116,6 +120,11 @@ function Assistant({
     setEcran("saisie");
   };
   const ouvrirSaisie = () => setEcran("saisie");
+  // Le bouton nomme la session : elle arrive déjà choisie.
+  const ouvrirPreparation = () => {
+    if (!brouillon.session_cible) set({ session_cible: SESSION_DEPART_PAR_DEFAUT });
+    ouvrirSaisie();
+  };
   const recommencer = () => {
     if (!window.confirm(CONFIRMATION_RECOMMENCER)) return;
     recherche.reinitialiser();
@@ -155,10 +164,16 @@ function Assistant({
       <EnTete
         sousTitre={ACCROCHE}
         onRecommencer={aCommence && ecran !== "bienvenue" ? recommencer : undefined}
-        onAccueil={
-          profil && ecran !== "accueil" && ecran !== "bienvenue"
-            ? () => setEcran("accueil")
-            : undefined
+        navigation={
+          profil &&
+          ecran !== "bienvenue" && (
+            <NavigationEtudiant
+              actif={ecran}
+              libellePreparer={`Préparer ${sessionAvecArticle(brouillon.session_cible ?? SESSION_DEPART_PAR_DEFAUT)}`}
+              estResultatsDisponibles={recherche.requete !== null}
+              onAller={(lieu) => (lieu === "saisie" ? ouvrirPreparation() : setEcran(lieu))}
+            />
+          )
         }
       />
       <main ref={principal} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
@@ -171,11 +186,7 @@ function Assistant({
             bilan={bilan.bilan}
             erreur={bilan.erreur}
             sessionAPreparer={brouillon.session_cible ?? SESSION_DEPART_PAR_DEFAUT}
-            onPreparer={() => {
-              // Le bouton nomme la session : elle arrive déjà choisie.
-              if (!brouillon.session_cible) set({ session_cible: SESSION_DEPART_PAR_DEFAUT });
-              ouvrirSaisie();
-            }}
+            onPreparer={ouvrirPreparation}
             onModifierDossier={() => setEcran("dossier")}
           />
         )}
@@ -183,7 +194,10 @@ function Assistant({
         {ecran === "bienvenue" && (
           <Bienvenue
             {...champsDuDossier}
-            onTerminer={() => setEcran("accueil")}
+            onTerminer={() => {
+              compterProfil(brouillon.programme);
+              setEcran("accueil");
+            }}
             importer={
               <ActionsDossier
                 brouillon={brouillon}
@@ -244,6 +258,7 @@ function Assistant({
                 estOccupe={recherche.estOccupe}
                 onChanger={changer}
                 onModifier={modifier}
+                titreProgramme={choisi?.titre ?? brouillon.programme}
               />
             )}
           </div>

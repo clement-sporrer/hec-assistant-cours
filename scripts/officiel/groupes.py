@@ -14,6 +14,8 @@ def groupe_officiel(cours, session, groupe):
         "est_provisoire": False,
         "statut": groupe["statut"] if groupe["statut"] in STATUTS_CONNUS else STATUT_PAR_DEFAUT,
         "places": groupe["places"],
+        # Édifice et salle tels que publiés (« Côte-des-Neiges, À communiquer ») ; null si absent.
+        "lieu": groupe.get("lieu") or None,
         "seances": groupe["seances_hebdo"],
         "seances_ponctuelles": [{"date": seance["date"], "debut": seance["debut"], "fin": seance["fin"]}
                                 for seance in groupe["seances_ponctuelles"]],

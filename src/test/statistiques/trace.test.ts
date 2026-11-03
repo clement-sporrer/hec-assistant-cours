@@ -123,7 +123,10 @@ describe("adoption et erreurs évitées", () => {
       new Map(),
       new Map(),
       [garde, garde],
+      [{ programme: "msc", survenue_le: MAINTENANT.toISOString() }],
     );
-    expect([stats.scenarios_gardes, stats.prealables_evites]).toEqual([2, 1]);
+    expect([stats.scenarios_gardes, stats.prealables_evites, stats.profils_crees]).toEqual([
+      2, 1, 1,
+    ]);
   });
 });

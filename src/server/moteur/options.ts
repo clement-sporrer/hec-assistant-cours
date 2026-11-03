@@ -67,6 +67,7 @@ export function construireOptions(
         cours,
         cle,
         groupe: groupe.numero,
+        groupe_id: groupe.id,
         est_groupe_provisoire: groupe.est_provisoire,
         seances: seances!,
         evaluation: evaluerOption(
