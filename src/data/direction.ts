@@ -2,6 +2,7 @@
 export const SECTIONS_DIRECTION = [
   { id: "regles", libelle: "Règles du programme" },
   { id: "tableau", libelle: "Tableau de bord" },
+  { id: "rapport", libelle: "Rapport de session" },
   { id: "horaires", libelle: "Horaires" },
 ] as const;
 

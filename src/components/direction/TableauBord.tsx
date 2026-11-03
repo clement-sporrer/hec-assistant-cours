@@ -1,74 +1,12 @@
-import type { Compte, StatistiquesRecherches } from "@/domain/statistiques";
+import type { StatistiquesRecherches } from "@/domain/statistiques";
 import { DUREE_CONSERVATION_MOIS } from "@/domain/statistiques";
 import { OPTIONS_PERIODE } from "@/data/direction";
 import { useStatistiques } from "@/hooks/use-statistiques";
 import { pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Segmente } from "@/components/assistant/champs/Segmente";
-
-const part = (n: number, total: number) => (total === 0 ? 0 : Math.round((n / total) * 100));
-
-function Indicateur({
-  libelle,
-  valeur,
-  detail,
-}: {
-  libelle: string;
-  valeur: string;
-  detail?: string;
-}) {
-  return (
-    <div className="surface p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {libelle}
-      </p>
-      <p className="chiffres mt-1 text-2xl font-bold text-primary">{valeur}</p>
-      {detail && <p className="mt-0.5 text-xs text-muted-foreground">{detail}</p>}
-    </div>
-  );
-}
-
-function Classement({
-  titre,
-  aide,
-  comptes,
-  total,
-}: {
-  titre: string;
-  aide?: string;
-  comptes: Compte[];
-  total: number;
-}) {
-  const max = Math.max(1, ...comptes.map((c) => c.nombre));
-  return (
-    <section className="surface p-5">
-      <h3 className="font-semibold text-primary">{titre}</h3>
-      {aide && <p className="mt-1 text-xs text-muted-foreground">{aide}</p>}
-      {comptes.length === 0 ? (
-        <p className="mt-4 text-sm text-muted-foreground">Rien sur la période.</p>
-      ) : (
-        <ol className="mt-4 space-y-2.5 text-sm">
-          {comptes.map((c) => (
-            <li key={c.libelle}>
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-foreground">{c.libelle}</span>
-                <span className="chiffres shrink-0 text-muted-foreground">
-                  {c.nombre} · {part(c.nombre, total)} %
-                </span>
-              </div>
-              <div className="mt-1 h-1.5 rounded-full bg-muted">
-                <div
-                  className="h-1.5 rounded-full bg-accent"
-                  style={{ width: `${(c.nombre / max) * 100}%` }}
-                />
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-    </section>
-  );
-}
+import { Classement, Indicateur } from "@/components/direction/Indicateurs";
+import { part } from "@/lib/proportions";
 
 function Contenu({ s }: { s: StatistiquesRecherches }) {
   if (s.total === 0)

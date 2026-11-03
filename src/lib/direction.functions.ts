@@ -3,7 +3,12 @@ import { z } from "zod";
 import type { CoursReferentiel } from "@/domain/recommandation";
 import { coursSatisfaisant, regleSaisieSchema, type Regle } from "@/domain/regles";
 import type { PrealableOfficiel } from "@/domain/horaires";
-import { periodeSchema, type StatistiquesRecherches } from "@/domain/statistiques";
+import {
+  periodeSchema,
+  rapportSessionSchema,
+  type RapportSession,
+  type StatistiquesRecherches,
+} from "@/domain/statistiques";
 import {
   csvHorairesSchema,
   publicationHorairesSchema,
@@ -11,7 +16,11 @@ import {
   type ApercuHoraires,
   type SessionImportee,
 } from "@/domain/horaires";
-import { chargerCatalogue, prealablesOfficiels } from "@/server/catalogue/charger-catalogue.server";
+import {
+  chargerCatalogue,
+  groupesOfficiels,
+  prealablesOfficiels,
+} from "@/server/catalogue/charger-catalogue.server";
 import { construireReferentiel } from "@/server/catalogue/referentiel";
 import {
   estSessionValide,
@@ -40,7 +49,8 @@ import {
 } from "@/server/horaires/depot-horaires.server";
 import { lireHorairesHec } from "@/server/horaires/lire-horaires-hec";
 import { agregerTraces } from "@/server/statistiques/agreger";
-import { depotTraces } from "@/server/statistiques/depot-traces.server";
+import { depotTraces, limiteConservation } from "@/server/statistiques/depot-traces.server";
+import { construireRapportSession, placesParCours } from "@/server/statistiques/rapport-session";
 
 // Chaque fonction réservée vérifie la session elle-même : protéger la page ne protège pas ces points d'accès.
 
@@ -170,6 +180,38 @@ export const obtenirStatistiques = createServerFn({ method: "GET" })
       } catch (erreur) {
         console.error(`Lecture des traces impossible : ${String(erreur)}`);
         throw new ErreurStatistiques("Statistiques momentanément indisponibles.");
+      }
+    }),
+  );
+
+export const obtenirRapportSession = createServerFn({ method: "GET" })
+  .validator((d: unknown) => rapportSessionSchema.parse(d))
+  .handler(async ({ data }): Promise<Resultat<RapportSession>> =>
+    executerPourDirection(async () => {
+      const maintenant = new Date();
+      const chargement = chargerCatalogue();
+      if (!chargement.estDisponible) throw new ErreurRegle(chargement.raison);
+      const cours = chargement.catalogue.cours;
+      const titres = new Map(cours.map((c) => [c.code, c.titre]));
+      const officiels = groupesOfficiels();
+      const places = placesParCours(
+        officiels?.groupes ?? [],
+        data.session_id,
+        new Map(cours.map((c) => [c.id, c.code])),
+      );
+      try {
+        const traces = await depotTraces.lireDepuis(limiteConservation(maintenant));
+        return construireRapportSession(
+          traces,
+          data.session_id,
+          places,
+          titres,
+          officiels?.extrait_le ?? null,
+          maintenant,
+        );
+      } catch (erreur) {
+        console.error(`Lecture des traces impossible : ${String(erreur)}`);
+        throw new ErreurStatistiques("Rapport momentanément indisponible.");
       }
     }),
   );

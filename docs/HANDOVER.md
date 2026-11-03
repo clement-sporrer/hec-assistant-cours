@@ -14,6 +14,7 @@ Où en est le projet et ce qui reste à faire. Le fonctionnement détaillé et l
 - **Interface direction** (`/direction`) :
   - règles du programme, dont « l'un de ces cours » et les préalables publiés par HEC à valider un par un ;
   - tableau de bord anonyme (12 mois) ;
+  - rapport de session à transmettre : demande par cours face aux places publiées, règles et blocages (pourquoi : `docs/recherche-client-universite-2026-11-02.md`) ;
   - import CSV des horaires d'une session.
 - **Données** : extraction complète 2026-2027 de HEC en ligne et de hec.ca, reliée dans `data/clean/referentiel-hec.json` (méthode : README, « Collecte des données officielles »). Le moteur n'en lit que la part des programmes IA (`data/clean/officiel-ia.json`).
 - **Vérifié** : 146 tests, lint, typecheck et build ; parcours étudiant et direction testés dans le navigateur.

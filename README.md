@@ -2,7 +2,7 @@
 
 Deux interfaces sur un même moteur déterministe :
 - **Étudiant** (`/`) : session visée, cheminement, cours déjà faits, indisponibilités, langues, intérêts. Le moteur renvoie jusqu'à 3 scénarios sans conflit d'horaire, chaque cours avec la raison de son choix.
-- **Direction de programme** (`/direction`) : trois sections. Règles (préalables et concomitants, dont « l'un de ces cours »), tableau de bord des recherches anonymes, import des horaires d'une nouvelle session depuis l'export CSV de HEC. Tout s'applique immédiatement aux recherches des étudiants.
+- **Direction de programme** (`/direction`) : quatre sections. Règles (préalables et concomitants, dont « l'un de ces cours »), tableau de bord des recherches anonymes, rapport de session imprimable (demande par cours face aux places publiées par HEC, règles et contraintes qui bloquent), import des horaires d'une nouvelle session depuis l'export CSV de HEC. Tout s'applique immédiatement aux recherches des étudiants.
 
 ## Démarrer
 

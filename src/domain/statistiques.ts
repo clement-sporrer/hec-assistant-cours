@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { programmeSchema } from "@/domain/profil";
+import { SESSION_ID } from "@/domain/horaires";
 
 // Trace anonyme d'une recherche, gardée 12 mois pour le tableau de bord de la direction.
 // Ni relevé, ni cours réussis, ni préférences horaires, ni adresse IP : seulement ce que la direction doit voir.
@@ -46,4 +47,33 @@ export interface StatistiquesRecherches {
   cours_proposes: Compte[];
   cours_retenus_par_regles: Compte[];
   causes_decisives: Compte[];
+}
+
+// Rapport d'une session, que la direction transmet : demande, places publiées, règles et blocages.
+export const rapportSessionSchema = z.object({ session_id: SESSION_ID });
+
+export interface DemandeCours {
+  code: string;
+  titre: string | null;
+  // Recherches où le cours figure dans au moins un scénario. Un étudiant peut chercher plusieurs fois.
+  recherches: number;
+  // Somme des capacités publiées des groupes de la session ; null si HEC n'a publié aucune capacité.
+  places: number | null;
+  groupes: number;
+}
+
+export interface RapportSession {
+  session_id: string;
+  genere_le: string;
+  // Bornes des recherches retenues ; null sans recherche.
+  premiere_recherche: string | null;
+  derniere_recherche: string | null;
+  total: number;
+  sans_solution: number;
+  incompletes: number;
+  demande: DemandeCours[];
+  cours_retenus_par_regles: Compte[];
+  causes_decisives: Compte[];
+  // Date de la photo des places publiées par HEC ; null sans données officielles.
+  places_relevees_le: string | null;
 }

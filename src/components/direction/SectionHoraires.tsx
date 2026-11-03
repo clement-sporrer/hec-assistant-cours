@@ -1,11 +1,9 @@
 import { Trash2, Upload } from "lucide-react";
 import { libelleSession } from "@/data/sessions";
+import { dateCourte } from "@/lib/dates";
 import { pluriel } from "@/lib/scenario-affichage";
 import { useHorairesDirection } from "@/hooks/use-horaires-direction";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
-
-const dateCourte = (iso: string) =>
-  new Date(iso).toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" });
 
 // La direction publie les horaires d'une nouvelle session sans passer par un développeur.
 export function SectionHoraires() {

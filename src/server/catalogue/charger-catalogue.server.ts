@@ -1,5 +1,5 @@
 import { catalogueSchema, type Catalogue } from "@/domain/catalogue";
-import { officielIaSchema, type PrealableOfficiel } from "@/domain/horaires";
+import { officielIaSchema, type HorairesHec, type PrealableOfficiel } from "@/domain/horaires";
 import { appliquerOfficielIa } from "@/server/catalogue/officiel-ia";
 
 // Le catalogue est généré localement (scripts/importer_catalogue.py), les données officielles des programmes IA par
@@ -52,6 +52,14 @@ function lireOfficiel() {
 export function prealablesOfficiels(): PrealableOfficiel[] {
   const officiel = lireOfficiel();
   return officiel?.success ? officiel.data.prealables : [];
+}
+
+// Groupes officiels avec leurs places, et la date de la photo ; null sans données officielles valides.
+export function groupesOfficiels(): { groupes: HorairesHec["groupes"]; extrait_le: string } | null {
+  const officiel = lireOfficiel();
+  return officiel?.success
+    ? { groupes: officiel.data.groupes, extrait_le: officiel.data.extrait_le }
+    : null;
 }
 
 export function chargerCatalogue(): ChargementCatalogue {

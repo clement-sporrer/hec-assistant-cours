@@ -2,6 +2,7 @@ import { useState } from "react";
 import { LogOut } from "lucide-react";
 import type { EspaceDirection as Espace } from "@/lib/direction.functions";
 import { SECTIONS_DIRECTION, type SectionDirection } from "@/data/direction";
+import { RapportSession } from "@/components/direction/RapportSession";
 import { SectionHoraires } from "@/components/direction/SectionHoraires";
 import { SectionRegles } from "@/components/direction/SectionRegles";
 import { TableauBord } from "@/components/direction/TableauBord";
@@ -19,11 +20,11 @@ export function EspaceDirection({
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <h1 className="text-2xl font-bold tracking-tight text-primary">{titre}</h1>
-        <button type="button" className="btn-secondary" onClick={onDeconnecter}>
+        <button type="button" className="btn-secondary print:hidden" onClick={onDeconnecter}>
           <LogOut className="h-4 w-4" /> Se déconnecter
         </button>
       </div>
-      <nav aria-label="Sections de l'espace direction" className="segment flex-wrap">
+      <nav aria-label="Sections de l'espace direction" className="segment flex-wrap print:hidden">
         {SECTIONS_DIRECTION.map((s) => (
           <button
             key={s.id}
@@ -37,6 +38,7 @@ export function EspaceDirection({
       </nav>
       {section === "regles" && <SectionRegles espace={espace} />}
       {section === "tableau" && <TableauBord />}
+      {section === "rapport" && <RapportSession />}
       {section === "horaires" && <SectionHoraires />}
     </div>
   );
