@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  avecParcours,
   brouillonInitial,
   brouillonSchema,
   champsManquants,
   champsManquantsSession,
+  parcoursAffiche,
   versProfil,
   versRequete,
 } from "@/components/assistant/etapes/brouillon";
@@ -62,5 +64,23 @@ describe("profil gardé sur l'appareil", () => {
 
   it("n'existe pas tant que le dossier est incomplet", () => {
     expect(versProfil({ ...dossier, annee_admission: null })).toBeNull();
+  });
+});
+
+describe("parcours unifié", () => {
+  const msc = { ...brouillonInitial(), programme: "msc", annee_admission: 2025 };
+
+  it("fait choisir le mémoire de la M. Sc. IA comme un parcours", () => {
+    const choisi = { ...msc, ...avecParcours(msc, "Mémoire") };
+    expect([choisi.cheminement, parcoursAffiche(choisi)]).toEqual(["THESIS", "Mémoire"]);
+  });
+
+  it("garde le parcours publié des autres programmes", () => {
+    const finance = { ...brouillonInitial(), programme: "maitrise-finance" };
+    expect(avecParcours(finance, "Projet supervisé")).toEqual({ parcours: "Projet supervisé" });
+  });
+
+  it("demande « votre parcours » à la M. Sc. IA sans cheminement", () => {
+    expect(champsManquants(msc, ["Mémoire", "Projet supervisé"])).toEqual(["votre parcours"]);
   });
 });

@@ -17,13 +17,16 @@ export function ChoixProgramme({
   programmes,
   valeur,
   onChange,
+  estRechercheOuverte = false,
 }: {
   programmes: Programme[];
   valeur: string;
   onChange: (id: string) => void;
+  // À la bienvenue, l'étudiant cherche son programme : rien n'est choisi à sa place.
+  estRechercheOuverte?: boolean;
 }) {
   const choisi = programmes.find((p) => p.id === valeur) ?? null;
-  const [estEnRecherche, setEstEnRecherche] = useState(choisi === null);
+  const [estEnRecherche, setEstEnRecherche] = useState(estRechercheOuverte || choisi === null);
   const [recherche, setRecherche] = useState("");
   const resultats = chercherProgrammes(programmes, recherche, RESULTATS_PROGRAMME_MAX);
 
@@ -86,7 +89,7 @@ export function ChoixProgramme({
           ))}
         </ul>
       )}
-      {choisi && (
+      {choisi && !estRechercheOuverte && (
         <button type="button" className="btn-secondary" onClick={() => setEstEnRecherche(false)}>
           Garder {choisi.titre}
         </button>

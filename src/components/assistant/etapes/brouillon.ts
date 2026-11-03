@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { cheminementSchema, type Cheminement } from "@/domain/catalogue";
+import { CHEMINEMENTS, cheminementSchema, type Cheminement } from "@/domain/catalogue";
+import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { preferencesInitiales, preferencesSchema, type Preferences } from "@/domain/preferences";
 import {
   anneeAdmissionSchema,
@@ -71,9 +72,13 @@ export const brouillonDepuis = (requete: Requete): Brouillon => ({
 // l'étudiant en choisit un s'il y en a plusieurs.
 export function champsManquants(brouillon: Brouillon, parcoursProposes: string[] = []): string[] {
   const manque: string[] = [];
-  if (brouillon.programme === "msc" && !brouillon.cheminement) manque.push("votre cheminement");
   if (brouillon.annee_admission === null) manque.push("votre année d'admission");
-  if (parcoursProposes.length > 1 && !parcoursProposes.includes(brouillon.parcours ?? ""))
+  if (brouillon.programme === "msc" && !brouillon.cheminement) manque.push("votre parcours");
+  if (
+    brouillon.programme !== "msc" &&
+    parcoursProposes.length > 1 &&
+    !parcoursProposes.includes(brouillon.parcours ?? "")
+  )
     manque.push("votre parcours");
   return manque;
 }
@@ -102,4 +107,19 @@ export function versRequete(brouillon: Brouillon, parcoursProposes: string[] = [
   const profil = versProfil(brouillon, parcoursProposes);
   if (!profil || !brouillon.session_cible) return null;
   return { session_cible: brouillon.session_cible, profil, preferences: brouillon.preferences };
+}
+
+// Le parcours tel que l'étudiant le voit : à la M. Sc. IA, son cheminement (« Mémoire ») ; ailleurs, le parcours publié.
+export const parcoursAffiche = (brouillon: Brouillon): string | null =>
+  brouillon.programme === "msc"
+    ? brouillon.cheminement
+      ? LIBELLE_CHEMINEMENT[brouillon.cheminement]
+      : null
+    : brouillon.parcours;
+
+// Choisir un parcours : à la M. Sc. IA, c'est choisir son cheminement, que lit le moteur.
+export function avecParcours(brouillon: Brouillon, nom: string): Partial<Brouillon> {
+  if (brouillon.programme !== "msc") return { parcours: nom };
+  const cheminement = CHEMINEMENTS.find((c) => LIBELLE_CHEMINEMENT[c] === nom) ?? null;
+  return { cheminement, parcours: null };
 }

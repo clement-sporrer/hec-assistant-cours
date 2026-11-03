@@ -14,10 +14,13 @@ export function ActionsDossier({
   brouillon,
   onImporter,
   onEffacer,
+  estImportSeul = false,
 }: {
   brouillon: Brouillon;
   onImporter: (brouillon: Brouillon) => void;
   onEffacer: () => void;
+  // À la bienvenue, il n'y a rien à exporter ni à effacer : seulement reprendre un dossier existant.
+  estImportSeul?: boolean;
 }) {
   const champ = useRef<HTMLInputElement>(null);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -39,6 +42,39 @@ export function ActionsDossier({
     onImporter(dossier);
   };
 
+  const champFichier = (
+    <input
+      ref={champ}
+      type="file"
+      accept="application/json,.json"
+      className="sr-only"
+      onChange={(e) => {
+        const fichier = e.target.files?.[0];
+        if (fichier) void importer(fichier);
+        e.target.value = "";
+      }}
+    />
+  );
+  if (estImportSeul)
+    return (
+      <p className="text-sm text-muted-foreground">
+        Vous avez exporté votre dossier sur un autre appareil ?{" "}
+        <button
+          type="button"
+          className="font-semibold text-primary underline"
+          onClick={() => champ.current?.click()}
+        >
+          Le reprendre ici
+        </button>
+        {champFichier}
+        {erreur && (
+          <span role="alert" className="block text-destructive">
+            {erreur}
+          </span>
+        )}
+      </p>
+    );
+
   return (
     <section className="space-y-2 text-sm" aria-label="Votre dossier sur cet appareil">
       <p className="text-muted-foreground">
@@ -55,17 +91,7 @@ export function ActionsDossier({
         <button type="button" className="btn-secondary" onClick={onEffacer}>
           <Trash2 className="h-4 w-4" aria-hidden /> Effacer mon dossier
         </button>
-        <input
-          ref={champ}
-          type="file"
-          accept="application/json,.json"
-          className="sr-only"
-          onChange={(e) => {
-            const fichier = e.target.files?.[0];
-            if (fichier) void importer(fichier);
-            e.target.value = "";
-          }}
-        />
+        {champFichier}
       </div>
       {erreur && (
         <p role="alert" className="text-destructive">

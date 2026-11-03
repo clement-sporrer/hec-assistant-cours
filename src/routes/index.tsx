@@ -25,6 +25,8 @@ import { PlanDiplome } from "@/components/accueil/PlanDiplome";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { Accueil } from "@/components/accueil/Accueil";
 import { ActionsDossier } from "@/components/accueil/ActionsDossier";
+import { Bienvenue } from "@/components/dossier/Bienvenue";
+import { MonDossier } from "@/components/dossier/MonDossier";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
 import { ECOLE } from "@/data/ecole";
 import { ACCROCHE, NOM_PRODUIT } from "@/data/produit";
@@ -69,7 +71,7 @@ function Index() {
   return <Assistant referentielIa={resultat.referentiel} programmes={programmes} />;
 }
 
-type Ecran = "accueil" | "saisie" | "resultats";
+type Ecran = "bienvenue" | "accueil" | "dossier" | "saisie" | "resultats";
 // Sans session choisie, le plan part de la première session qu'un étudiant peut viser.
 const SESSION_DEPART_PAR_DEFAUT = SESSIONS_CIBLES[0]!.id;
 
@@ -86,6 +88,7 @@ function Assistant({
   // Pendant un chargement, le référentiel IA ne sert qu'aux sessions ; la liste des cours attend le bon.
   const referentiel = charge.referentiel ?? referentielIa;
   const choisi = programmes.find((p) => p.id === brouillon.programme);
+  const parcoursDe = (id: string) => programmes.find((p) => p.id === id)?.parcours ?? [];
   const parcoursProposes = choisi?.parcours ?? [];
   const profil = versProfil(brouillon, parcoursProposes);
   const bilan = useBilan(profil);
@@ -104,7 +107,7 @@ function Assistant({
 
   // Dossier relu sur l'appareil : complet, on ouvre le bilan ; sinon, le formulaire.
   useEffect(() => {
-    if (estRelu && ecran === null) setEcran(profil ? "accueil" : "saisie");
+    if (estRelu && ecran === null) setEcran(profil ? "accueil" : "bienvenue");
   }, [estRelu, ecran, profil]);
 
   const soumettre = () => {
@@ -136,12 +139,27 @@ function Assistant({
     if (!window.confirm(CONFIRMATION_RECOMMENCER)) return;
     recherche.reinitialiser();
     effacer();
-    setEcran("saisie");
+    setEcran("bienvenue");
   };
   const importer = (dossier: Brouillon) => {
     recherche.reinitialiser();
     setBrouillon(dossier);
-    setEcran("accueil");
+    setEcran(versProfil(dossier, parcoursDe(dossier.programme)) ? "accueil" : "dossier");
+  };
+  // Mises à jour fonctionnelles : une réponse asynchrone (relevé) n'écrase pas une saisie faite entre-temps.
+  const set = (b: Partial<Brouillon>) => setBrouillon((precedent) => ({ ...precedent, ...b }));
+  const ajouterCoursFaits = (ids: string[]) =>
+    setBrouillon((precedent) => ({
+      ...precedent,
+      cours_reussis: [...new Set([...precedent.cours_reussis, ...ids])],
+    }));
+  const champsDuDossier = {
+    programmes,
+    referentiel,
+    estReferentielPret: charge.referentiel !== null,
+    brouillon,
+    set,
+    ajouterCoursFaits,
   };
   // Changer d'écran ou d'étape ramène en haut : on lit une nouvelle page depuis son début.
   useEffect(() => {
@@ -154,8 +172,12 @@ function Assistant({
     <div className="min-h-screen bg-muted">
       <EnTete
         sousTitre={SOUS_TITRE}
-        onRecommencer={aCommence ? recommencer : undefined}
-        onAccueil={profil && ecran !== "accueil" ? () => setEcran("accueil") : undefined}
+        onRecommencer={aCommence && ecran !== "bienvenue" ? recommencer : undefined}
+        onAccueil={
+          profil && ecran !== "accueil" && ecran !== "bienvenue"
+            ? () => setEcran("accueil")
+            : undefined
+        }
       />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         {ecran === null && <Attente message="Lecture de votre dossier…" />}
@@ -166,8 +188,8 @@ function Assistant({
             bilan={bilan.bilan}
             erreur={bilan.erreur}
             estOccupe={bilan.estOccupe}
-            onPreparer={() => ouvrirSaisie(1)}
-            onModifierDossier={() => ouvrirSaisie(0)}
+            onPreparer={() => ouvrirSaisie(0)}
+            onModifierDossier={() => setEcran("dossier")}
             planification={
               <PlanDiplome
                 plan={plan.plan}
@@ -177,6 +199,29 @@ function Assistant({
                 onEteInclus={setEstEteInclus}
               />
             }
+            actions={null}
+          />
+        )}
+
+        {ecran === "bienvenue" && (
+          <Bienvenue
+            {...champsDuDossier}
+            onTerminer={() => setEcran("accueil")}
+            importer={
+              <ActionsDossier
+                brouillon={brouillon}
+                onImporter={importer}
+                onEffacer={recommencer}
+                estImportSeul
+              />
+            }
+          />
+        )}
+
+        {ecran === "dossier" && (
+          <MonDossier
+            {...champsDuDossier}
+            onRetour={() => setEcran("accueil")}
             actions={
               <ActionsDossier brouillon={brouillon} onImporter={importer} onEffacer={recommencer} />
             }
@@ -185,37 +230,25 @@ function Assistant({
 
         {ecran === "saisie" && (
           <div className="space-y-8">
-            {etape === 0 && !profil && (
-              <div className="mx-auto max-w-3xl">
-                <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
-                  Votre horaire de la prochaine session
-                </h1>
-                <p className="mt-2 text-lg text-muted-foreground">{DESCRIPTION}</p>
-                <div className="mt-4">
-                  <ActionsDossier
-                    brouillon={brouillon}
-                    onImporter={importer}
-                    onEffacer={recommencer}
-                  />
-                </div>
-              </div>
-            )}
             {charge.erreur && (
               <BanniereEchec
                 echec={{ titre: "Cours du programme indisponibles", detail: charge.erreur }}
               />
             )}
-            <AssistantEtapes
-              programmes={programmes}
-              referentiel={referentiel}
-              estReferentielPret={charge.referentiel !== null}
-              brouillon={brouillon}
-              onBrouillon={setBrouillon}
-              etape={etape}
-              onEtape={setEtape}
-              onSoumettre={soumettre}
-              estOccupe={recherche.estOccupe}
-            />
+            {charge.referentiel === null && !charge.erreur && (
+              <Attente message="Chargement des cours du programme…" />
+            )}
+            {charge.referentiel !== null && (
+              <AssistantEtapes
+                referentiel={referentiel}
+                brouillon={brouillon}
+                onBrouillon={setBrouillon}
+                etape={etape}
+                onEtape={setEtape}
+                onSoumettre={soumettre}
+                estOccupe={recherche.estOccupe}
+              />
+            )}
           </div>
         )}
 

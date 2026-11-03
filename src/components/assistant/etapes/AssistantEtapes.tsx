@@ -1,14 +1,8 @@
 import { ArrowLeft } from "lucide-react";
 import type { Preferences } from "@/domain/preferences";
 import { natureCategorie } from "@/domain/catalogue";
-import type { ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/recommandation";
-import {
-  champsManquants,
-  champsManquantsSession,
-  type Brouillon,
-} from "@/components/assistant/etapes/brouillon";
-import { EtapeDossier } from "@/components/assistant/etapes/EtapeDossier";
+import { champsManquantsSession, type Brouillon } from "@/components/assistant/etapes/brouillon";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
 import { Progression } from "@/components/assistant/etapes/Progression";
@@ -17,7 +11,6 @@ import { etiquettesDuCode } from "@/data/etiquettes";
 import { coursDuProgramme, uneLigneParCours, varianteAnglaise } from "@/lib/cours-du-programme";
 
 const CATEGORIE_PREPARATION = "preparation";
-const MANQUE_COURS_DU_PROGRAMME = "la liste des cours du programme (chargement)";
 
 // Cours qu'on peut encore demander : du programme, pas déjà faits (ni leur variante), hors préparation.
 function coursProposables(referentiel: Referentiel, brouillon: Brouillon) {
@@ -36,10 +29,7 @@ function coursProposables(referentiel: Referentiel, brouillon: Brouillon) {
 }
 
 interface Props {
-  programmes: ChoixProgramme[];
   referentiel: Referentiel;
-  // Faux pendant le chargement des cours d'un autre programme : la liste affichée serait fausse.
-  estReferentielPret: boolean;
   brouillon: Brouillon;
   onBrouillon: React.Dispatch<React.SetStateAction<Brouillon>>;
   etape: number;
@@ -48,10 +38,9 @@ interface Props {
   estOccupe: boolean;
 }
 
+// Préparer une session : la session et la semaine, puis les envies. Le dossier se modifie ailleurs (« Mon dossier »).
 export function AssistantEtapes({
-  programmes,
   referentiel,
-  estReferentielPret,
   brouillon,
   onBrouillon,
   etape,
@@ -63,17 +52,8 @@ export function AssistantEtapes({
   const set = (b: Partial<Brouillon>) => onBrouillon((precedent) => ({ ...precedent, ...b }));
   const setPreferences = (p: Partial<Preferences>) =>
     onBrouillon((precedent) => ({ ...precedent, preferences: { ...precedent.preferences, ...p } }));
-  const ajouterCoursFaits = (ids: string[]) =>
-    onBrouillon((precedent) => ({
-      ...precedent,
-      cours_reussis: [...new Set([...precedent.cours_reussis, ...ids])],
-    }));
-  const parcoursProposes = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];
-  const manqueDossier = [
-    ...champsManquants(brouillon, parcoursProposes),
-    ...(estReferentielPret ? [] : [MANQUE_COURS_DU_PROGRAMME]),
-  ];
-  const manque = etape === 0 ? manqueDossier : etape === 1 ? champsManquantsSession(brouillon) : [];
+  const manqueSession = champsManquantsSession(brouillon);
+  const manque = etape === 0 ? manqueSession : [];
   const proposables = coursProposables(referentiel, brouillon);
   // Un thème sans cours dans le programme choisi n'est pas proposé.
   const etiquettesDisponibles = referentiel.etiquettes.filter((e) =>
@@ -96,7 +76,7 @@ export function AssistantEtapes({
     <div className="mx-auto max-w-3xl space-y-8">
       <Progression
         courante={etape}
-        estDossierComplet={manqueDossier.length === 0}
+        estDossierComplet={manqueSession.length === 0}
         onAller={aller}
       />
 
@@ -112,16 +92,6 @@ export function AssistantEtapes({
           <p className="text-sm text-muted-foreground">{ETAPES[etape]?.but}</p>
         </header>
         {etape === 0 && (
-          <EtapeDossier
-            programmes={programmes}
-            referentiel={referentiel}
-            estReferentielPret={estReferentielPret}
-            brouillon={brouillon}
-            set={set}
-            ajouterCoursFaits={ajouterCoursFaits}
-          />
-        )}
-        {etape === 1 && (
           <EtapeSemaine
             sessions={referentiel.sessions}
             sessionCible={brouillon.session_cible}
@@ -130,7 +100,7 @@ export function AssistantEtapes({
             setPreferences={setPreferences}
           />
         )}
-        {etape === 2 && (
+        {etape === 1 && (
           <EtapeEnvies
             domainesDisponibles={referentiel.domaines}
             etiquettesDisponibles={etiquettesDisponibles}
