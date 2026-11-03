@@ -38,6 +38,7 @@ export function Accueil({
   estOccupe,
   onPreparer,
   onModifierDossier,
+  planification,
   actions,
 }: {
   titreProgramme: string;
@@ -46,6 +47,8 @@ export function Accueil({
   estOccupe: boolean;
   onPreparer: () => void;
   onModifierDossier: () => void;
+  // Plan jusqu'à la fin des cours, calculé à part (plus long que le bilan).
+  planification: React.ReactNode;
   actions: React.ReactNode;
 }) {
   return (
@@ -114,6 +117,7 @@ export function Accueil({
           </div>
         </div>
       )}
+      {bilan && planification}
       {actions}
     </div>
   );

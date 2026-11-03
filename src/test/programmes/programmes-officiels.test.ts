@@ -155,6 +155,31 @@ describe("catalogue d'un programme officiel", () => {
     expect(reponse.scenarios.every((s) => s.cours.length === 1)).toBe(true);
   });
 
+  it("ne laisse pas des options prendre les crédits qui manquent aux obligatoires", () => {
+    // Bloc à option sans maximum publié : seul le total du programme le limite.
+    const base = programmeTest();
+    const parcours = base.parcours[0]!;
+    const programme = programmeTest({
+      parcours: [
+        {
+          ...parcours,
+          blocs: parcours.blocs.map((b) => (b.id === "options" ? { ...b, credits_max: null } : b)),
+        },
+      ],
+    });
+    const requete = requeteProgramme(3);
+    const reponse = recommander(catalogueDuParcours(programme, parcoursUnique(programme)), [], {
+      ...requete,
+      preferences: { ...requete.preferences, cours_exclus: ["C_22222"] },
+    });
+    if (reponse.statut !== "scenarios_disponibles") throw new Error(reponse.statut);
+    // 15 crédits, 6 gardés pour le stage, 6 dus aux obligatoires : une seule option possible.
+    for (const scenario of reponse.scenarios)
+      expect(
+        scenario.cours.filter((c) => c.code.startsWith("3") || c.code.startsWith("4")),
+      ).toHaveLength(1);
+  });
+
   it("dit que le programme est complet quand il ne reste aucun crédit de cours", () => {
     const programme = programmeTest();
     const profil = profilTest({

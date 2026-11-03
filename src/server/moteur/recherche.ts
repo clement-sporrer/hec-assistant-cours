@@ -1,5 +1,10 @@
 import type { Cours } from "@/domain/catalogue";
-import { creditsDuCours, estHorsTotal, type CreditsProgramme } from "@/server/moteur/admissibilite";
+import {
+  creditsDuCours,
+  estHorsTotal,
+  estObligatoire,
+  type CreditsProgramme,
+} from "@/server/moteur/admissibilite";
 import type { SeanceProposee } from "@/domain/recommandation";
 import type { Evaluation } from "@/server/moteur/evaluation";
 import { groupesSeChevauchent } from "@/server/moteur/horaires";
@@ -34,10 +39,14 @@ export interface Limites {
 function depasseLeProgramme(option: Option, choisies: Option[], limites: Limites): boolean {
   const credits = limites.creditsProgramme;
   if (credits === null) return false;
-  const somme = [...choisies, option]
-    .filter((o) => !estHorsTotal(o.cours))
-    .reduce((s, o) => s + creditsDuCours(o.cours), 0);
-  return somme > credits.restants;
+  const comptes = [...choisies, option].filter((o) => !estHorsTotal(o.cours));
+  const somme = (liste: Option[]) => liste.reduce((s, o) => s + creditsDuCours(o.cours), 0);
+  // Les options n'ont droit qu'aux crédits que les obligatoires restants leur laissent.
+  const options = comptes.filter((o) => !estObligatoire(o.cours.categorie));
+  return (
+    somme(comptes) > credits.restants ||
+    somme(options) > credits.restants - credits.manque_obligatoires
+  );
 }
 
 function estCompatible(option: Option, choisies: Option[], limites: Limites): boolean {
