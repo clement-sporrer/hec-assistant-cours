@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 
 const POLICE =
-  "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap";
 
 function PageIntrouvable() {
   return (

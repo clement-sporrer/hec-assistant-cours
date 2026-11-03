@@ -32,7 +32,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Atkinson Hyperlegible Next : dessinée pour la lisibilité ; son zéro barré distingue 0 et O dans les codes de cours. */
+  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {

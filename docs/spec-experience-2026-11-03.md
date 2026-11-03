@@ -144,7 +144,7 @@ Un bouton : « Voir mes horaires ».
 | Règle | Concrètement |
 | --- | --- |
 | Moins de cartes | `.surface` réservée aux éléments autonomes (un horaire, une fiche). Le reste est séparé par l'espace et des filets fins. Jamais de carte dans une carte. |
-| Hiérarchie typographique | Un seul titre par écran. L'état clé en grand, le reste en corps de texte. Plus Jakarta Sans gardée, limitée à 3 graisses (400, 600, 700). |
+| Hiérarchie typographique | Un seul titre par écran. L'état clé en grand, le reste en corps de texte. Atkinson Hyperlegible Next, 3 graisses (400, 600, 700). |
 | Icônes avec un sens | Une icône seulement si elle dit l'action (imprimer, copier, supprimer). Pas d'icône décorative devant les titres ni les boutons principaux. On retire Sparkles et le médaillon d'import. |
 | Couleur avec un rôle | Marine pour le texte et l'action principale, turquoise pour l'état « fait » et les sélections, ambre pour « à éviter » et les avertissements. Pas de turquoise décoratif. |
 | Badges | Un repère « obligatoire » au plus par cours ; aucun badge de catégorie. |
@@ -188,7 +188,7 @@ Un bouton : « Voir mes horaires ».
 | D1 | Nom de l'outil | **Credo** : identique en français et en anglais, il évoque les crédits. Affiché en mot-symbole typographique, sans logo dessiné. |
 | D2 | Comment citer l'école | Pied de page neutre : « Outil indépendant, non affilié à HEC Montréal. Données publiques de hec.ca, relevées le 2 nov. 2026. » |
 | D3 | Le portail d'inscription | L'outil doit servir n'importe quelle école. Le nom de l'école, de son portail et de sa source de données vient d'une fiche de configuration (`src/data/ecole.ts`). La seule fiche aujourd'hui est HEC Montréal (portail « HEC en ligne »). La marque du produit reste Credo, jamais celle de l'école. |
-| D4 | Police | Plus Jakarta Sans gardée, limitée à 3 graisses (non bloquant). |
+| D4 | Police | **Atkinson Hyperlegible Next** (400, 600, 700), choisie sur planche le 3 nov. : dessinée pour la lisibilité, zéro barré qui distingue 0 et O dans les codes de cours, rare dans les interfaces générées. Remplace Plus Jakarta Sans, signalée trop répandue par le détecteur. |
 
 ## 10. Plan par étapes
 
