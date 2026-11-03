@@ -47,8 +47,9 @@ def lire_cours(segments, debut):
         i += 1
     credits = None
     if "Crédits" in textes:
-        k = textes.index("Crédits")
-        credits = nombre(textes[k + 1]) if k + 1 < len(textes) and re.match(r"^\d", textes[k + 1]) else None
+        rang = textes.index("Crédits")
+        suivant = textes[rang + 1] if rang + 1 < len(textes) else ""
+        credits = nombre(suivant) if re.match(r"^\d", suivant) else None
     remarques = []
     if REMARQUES in textes:
         remarques = textes[textes.index(REMARQUES) + 1 :]
@@ -70,7 +71,7 @@ def options_des_selecteurs(segments):
 
 def bloc_du_chemin(chemin):
     """Le bloc est le titre qui annonce des crédits (« 6 cours obligatoires (18 crédits) ») ; à défaut, le plus profond."""
-    avec_credits = [t for t in chemin if CREDITS.search(t)]
+    avec_credits = [titre for titre in chemin if CREDITS.search(titre)]
     bloc = avec_credits[0] if avec_credits else (chemin[-1] if chemin else None)
     sous_bloc = chemin[-1] if chemin and chemin[-1] != bloc else None
     return bloc, sous_bloc
@@ -86,7 +87,7 @@ def structurer(page):
         balise, texte = segments[i]
         if balise == "h2" and CODE.match(texte):
             fiche, i = lire_cours(segments, i)
-            chemin = [t for _, t in pile]
+            chemin = [titre for _, titre in pile]
             bloc, sous_bloc = bloc_du_chemin(chemin)
             minimum, maximum = credits_du_titre(bloc)
             cours.append({**fiche, "parcours": parcours, "chemin": chemin, "bloc": bloc,
@@ -96,20 +97,21 @@ def structurer(page):
             parcours, pile = texte, []
         elif balise in NIVEAUX:
             niveau = NIVEAUX[balise]
-            pile = [(n, t) for n, t in pile if n < niveau] + [(niveau, texte)]
+            pile = [(profondeur, titre) for profondeur, titre in pile if profondeur < niveau] + [(niveau, texte)]
         i += 1
-    return {"url": page["url"], "titre": page["titre"], "parcours": sorted({c["parcours"] for c in cours if c["parcours"]}),
-            "cours": cours}
+    parcours_de_la_page = sorted({membre["parcours"] for membre in cours if membre["parcours"]})
+    return {"url": page["url"], "titre": page["titre"], "parcours": parcours_de_la_page, "cours": cours}
 
 
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     dossier, sortie = Path(sys.argv[1]), Path(sys.argv[2])
-    pages = [json.loads(l) for l in (dossier / "programmes.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    programmes = sorted((structurer(p) for p in pages), key=lambda p: p["url"])
+    lignes = (dossier / "programmes.jsonl").read_text(encoding="utf-8").splitlines()
+    pages = [json.loads(ligne) for ligne in lignes if ligne.strip()]
+    programmes = sorted((structurer(page) for page in pages), key=lambda programme: programme["url"])
     sortie.write_text(json.dumps(programmes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    avec_cours = sum(1 for p in programmes if p["cours"])
+    avec_cours = sum(1 for programme in programmes if programme["cours"])
     print(f"{len(programmes)} programmes, {avec_cours} avec une liste de cours -> {sortie}")
 
 

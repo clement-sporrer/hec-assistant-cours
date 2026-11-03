@@ -51,7 +51,11 @@ def seances_du_resume(horaire):
     """Sans liste de séances, l'horaire résumé (« Mardi 15:30 à 18:30 ») donne le créneau de la semaine."""
     morceaux = re.findall(r"(Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche)\s+(\d{2}:\d{2}) à (\d{2}:\d{2})",
                           horaire or "")
-    return [{"jour_iso": JOURS[j], "debut": d, "fin": f} for j, d, f in morceaux]
+    return [{"jour_iso": JOURS[jour], "debut": debut, "fin": fin} for jour, debut, fin in morceaux]
+
+
+def creneau(seance):
+    return seance["jour_iso"], seance["debut"], seance["fin"]
 
 
 def lire_groupe(brut):
@@ -59,16 +63,16 @@ def lire_groupe(brut):
     statut_texte = (brut.get("statut") or "").split(" / ")[0].strip()
     places = PLACES.search(brut.get("places") or "")
     dates = DATES.search(brut.get("dates") or "")
-    seances = [s for s in (lire_seance(l) for l in (brut.get("seances") or [])) if s]
-    creneaux = Counter((s["jour_iso"], s["debut"], s["fin"]) for s in seances)
-    hebdo = [c for c, n in creneaux.items() if n >= SEANCES_HEBDO_MIN]
+    seances = [seance for seance in (lire_seance(ligne) for ligne in (brut.get("seances") or [])) if seance]
+    creneaux = Counter(creneau(seance) for seance in seances)
+    hebdo = [cle for cle, occurrences in creneaux.items() if occurrences >= SEANCES_HEBDO_MIN]
     if seances:
-        seances_hebdo = [{"jour_iso": j, "debut": d, "fin": f} for j, d, f in sorted(hebdo)]
+        seances_hebdo = [{"jour_iso": jour, "debut": debut, "fin": fin} for jour, debut, fin in sorted(hebdo)]
     else:
         seances_hebdo = seances_du_resume(brut.get("horaire"))
-    enseignants = sorted({s["enseignant"] for s in seances if s["enseignant"]})
+    enseignants = sorted({seance["enseignant"] for seance in seances if seance["enseignant"]})
     if not enseignants and brut.get("enseignant") and brut["enseignant"] != NON_COMMUNIQUE:
-        enseignants = [e.strip() for e in brut["enseignant"].split(",") if e.strip()]
+        enseignants = [nom.strip() for nom in brut["enseignant"].split(",") if nom.strip()]
     return {
         "numero": trouve[1] if trouve else brut.get("groupe"),
         "numero_classe": trouve[2] if trouve else None,
@@ -81,7 +85,7 @@ def lire_groupe(brut):
         "places": {"restantes": int(places[1]), "capacite": int(places[2]),
                    "est_liste_attente": "attente" in (brut.get("places") or "")} if places else None,
         "seances_hebdo": seances_hebdo,
-        "seances_ponctuelles": [s for s in seances if (s["jour_iso"], s["debut"], s["fin"]) not in hebdo],
+        "seances_ponctuelles": [seance for seance in seances if creneau(seance) not in hebdo],
         "seances": seances,
         "est_seances_completes": brut.get("seances") is not None,
     }
@@ -98,7 +102,8 @@ def lire_cours(brut):
         "credits": nombre(brut.get("credits")),
         "bareme": brut.get("bareme"),
         "volets": brut.get("volets"),
-        "sessions": {s: [lire_groupe(g) for g in groupes] for s, groupes in sorted(brut.get("sessions", {}).items())},
+        "sessions": {session: [lire_groupe(groupe) for groupe in groupes]
+                     for session, groupes in sorted(brut.get("sessions", {}).items())},
     }
 
 
@@ -107,8 +112,8 @@ def fiches_hec_ca(dossier):
     if dossier is None:
         return {}
     fichier = dossier / "cours.jsonl"
-    fiches = [json.loads(l) for l in fichier.read_text(encoding="utf-8").splitlines() if l.strip()]
-    return {f["code"]: f for f in fiches if f.get("code")}
+    fiches = [json.loads(ligne) for ligne in fichier.read_text(encoding="utf-8").splitlines() if ligne.strip()]
+    return {fiche["code"]: fiche for fiche in fiches if fiche.get("code")}
 
 
 def completer(cours, fiches):
@@ -129,18 +134,19 @@ def main():
         sys.exit(__doc__)
     dossier, sortie = Path(sys.argv[1]), Path(sys.argv[2])
     fiches = fiches_hec_ca(Path(sys.argv[3]) if len(sys.argv) == 4 else None)
-    bruts = [json.loads(l) for l in (dossier / "cours.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    lignes = (dossier / "cours.jsonl").read_text(encoding="utf-8").splitlines()
+    bruts = [json.loads(ligne) for ligne in lignes if ligne.strip()]
     vus = {}
     for brut in bruts:
         # Une reprise d'extraction peut renvoyer un cours deux fois : la dernière lecture l'emporte.
         vus[(brut.get("crse_id"), brut.get("offre"), brut.get("cycle"))] = brut
-    cours = sorted((completer(lire_cours(b), fiches) for b in vus.values()),
-                   key=lambda c: (c["code"] or "", c["cycle"] or ""))
-    groupes = [g for c in cours for gs in c["sessions"].values() for g in gs]
-    sans_seances = sum(1 for g in groupes if not g["est_seances_completes"])
+    cours = sorted((completer(lire_cours(brut), fiches) for brut in vus.values()),
+                   key=lambda fiche: (fiche["code"] or "", fiche["cycle"] or ""))
+    groupes = [groupe for fiche in cours for liste in fiche["sessions"].values() for groupe in liste]
+    sans_seances = sum(1 for groupe in groupes if not groupe["est_seances_completes"])
     sortie.write_text(json.dumps({"source": "HEC en ligne, recherche de cours", "cours": cours},
                                  ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    avec_fiche = sum(1 for c in cours if c["url_fiche"])
+    avec_fiche = sum(1 for fiche in cours if fiche["url_fiche"])
     print(f"{len(cours)} cours ({avec_fiche} avec fiche hec.ca), {len(groupes)} groupes "
           f"({sans_seances} sans liste de séances) -> {sortie}")
 

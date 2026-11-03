@@ -4,6 +4,7 @@ import {
   type TraceRecherche,
 } from "@/domain/statistiques";
 import { clientSupabase } from "@/server/supabase/client.server";
+import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 
 // Traces anonymes des recherches. Supabase en production (table recherches_anonymes),
 // mémoire de l'instance en local : rien n'est écrit sur disque.
@@ -62,8 +63,6 @@ function depotEnMemoire(): DepotTraces {
   };
 }
 
-const URL_SUPABASE = process.env["SUPABASE_URL"];
-const CLE_SUPABASE = process.env["SUPABASE_SECRET_KEY"];
-
-export const depotTraces: DepotTraces =
-  URL_SUPABASE && CLE_SUPABASE ? depotSupabase(URL_SUPABASE, CLE_SUPABASE) : depotEnMemoire();
+export const depotTraces: DepotTraces = CONFIGURATION_SUPABASE
+  ? depotSupabase(CONFIGURATION_SUPABASE.url, CONFIGURATION_SUPABASE.cle)
+  : depotEnMemoire();

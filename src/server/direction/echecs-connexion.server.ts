@@ -1,4 +1,5 @@
 import { clientSupabase } from "@/server/supabase/client.server";
+import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 
 // Échecs récents de connexion à l'espace direction. Sur Vercel, chaque instance a sa propre mémoire :
 // avec Supabase configuré, le compte est partagé par toutes les instances ; sinon (local), il reste en mémoire.
@@ -40,8 +41,6 @@ function echecsEnMemoire(): EchecsConnexion {
   };
 }
 
-const URL_SUPABASE = process.env["SUPABASE_URL"];
-const CLE_SUPABASE = process.env["SUPABASE_SECRET_KEY"];
-
-export const echecsConnexion: EchecsConnexion =
-  URL_SUPABASE && CLE_SUPABASE ? echecsSupabase(URL_SUPABASE, CLE_SUPABASE) : echecsEnMemoire();
+export const echecsConnexion: EchecsConnexion = CONFIGURATION_SUPABASE
+  ? echecsSupabase(CONFIGURATION_SUPABASE.url, CONFIGURATION_SUPABASE.cle)
+  : echecsEnMemoire();

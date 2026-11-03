@@ -78,10 +78,10 @@ def segments_de(page):
 
 
 def fiche_cours(url, segments):
-    textes = [t for _, t in segments]
+    textes = [texte for _, texte in segments]
     fin = textes.index(FIN_FICHE) if FIN_FICHE in textes else len(textes)
     textes = textes[:fin]
-    reperes = [i for i, t in enumerate(textes) if t in LIBELLES or t in SECTIONS] + [len(textes)]
+    reperes = [i for i, texte in enumerate(textes) if texte in LIBELLES or texte in SECTIONS] + [len(textes)]
     champs = {}
     for debut, suivant in zip(reperes, reperes[1:]):
         champs[textes[debut]] = textes[debut + 1 : suivant]
@@ -102,14 +102,14 @@ def fiche_cours(url, segments):
 
 
 def page_programme(url, segments):
-    titre = next((t for balise, t in segments if balise == "h1"), None)
-    return {"url": url, "titre": titre, "segments": [[b, t] for b, t in segments]}
+    titre = next((texte for balise, texte in segments if balise == "h1"), None)
+    return {"url": url, "titre": titre, "segments": [[balise, texte] for balise, texte in segments]}
 
 
 def deja_lues(fichier):
     if not fichier.exists():
         return set()
-    return {json.loads(l)["url"] for l in fichier.read_text(encoding="utf-8").splitlines() if l.strip()}
+    return {json.loads(ligne)["url"] for ligne in fichier.read_text(encoding="utf-8").splitlines() if ligne.strip()}
 
 
 def extraire(urls, fichier, construire):
@@ -137,9 +137,9 @@ def main():
     dossier.mkdir(parents=True, exist_ok=True)
     urls = []
     for plan in PLANS_DU_SITE:
-        urls += [html.unescape(u) for u in re.findall(r"<loc>([^<]+)</loc>", lire(plan))]
-    cours = sorted({u for u in urls if COURS.match(u)})
-    programmes = sorted({u for u in urls if PROGRAMME.match(u)} | set(PROGRAMMES_RACINE))
+        urls += [html.unescape(url) for url in re.findall(r"<loc>([^<]+)</loc>", lire(plan))]
+    cours = sorted({url for url in urls if COURS.match(url)})
+    programmes = sorted({url for url in urls if PROGRAMME.match(url)} | set(PROGRAMMES_RACINE))
     print(f"{len(cours)} fiches de cours, {len(programmes)} programmes")
     erreurs = extraire(programmes, dossier / "programmes.jsonl", page_programme)
     erreurs += extraire(cours, dossier / "cours.jsonl", fiche_cours)

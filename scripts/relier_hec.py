@@ -50,17 +50,19 @@ def main():
     pages = lire(dossier / "programmes-hec.json")
 
     cours = {}
-    for c in offerts:
-        cle = f"{c['sigle']} {c['code']}"
+    for offre in offerts:
+        cle = f"{offre['sigle']} {offre['code']}"
         existant = cours.get(cle)
         if existant:
             # Un même cours peut être offert sous deux cycles (M. Sc. et D.E.S.S.) : ses groupes s'additionnent.
-            existant["cycles"] = sorted(set(existant["cycles"]) | {c["cycle"]})
-            for session, groupes in c["sessions"].items():
-                vus = {g["numero_classe"] for g in existant["sessions"].get(session, [])}
-                existant["sessions"].setdefault(session, []).extend(g for g in groupes if g["numero_classe"] not in vus)
+            existant["cycles"] = sorted(set(existant["cycles"]) | {offre["cycle"]})
+            for session, groupes in offre["sessions"].items():
+                vus = {groupe["numero_classe"] for groupe in existant["sessions"].get(session, [])}
+                existant["sessions"].setdefault(session, []).extend(
+                    groupe for groupe in groupes if groupe["numero_classe"] not in vus)
             continue
-        cours[cle] = {**{k: v for k, v in c.items() if k not in ("cycle", "crse_id")}, "cycles": [c["cycle"]],
+        cours[cle] = {**{champ: valeur for champ, valeur in offre.items() if champ not in ("cycle", "crse_id")},
+                      "cycles": [offre["cycle"]],
                       "programmes": []}
 
     programmes = []
@@ -69,29 +71,31 @@ def main():
             continue
         identifiant, type_programme = identifier(page["url"])
         programmes.append({"id": identifiant, "type": type_programme, "titre": page["titre"], "url": page["url"],
-                           "parcours": page["parcours"], "cours": sorted({c["code"] for c in page["cours"]})})
-        for c in page["cours"]:
-            cible = cours.setdefault(c["code"], {**cours_vide(c["code"], c), "cycles": [], "programmes": []})
-            cible["programmes"].append({k: c[k] for k in ("parcours", "bloc", "sous_bloc", "bloc_credits_min",
+                           "parcours": page["parcours"], "cours": sorted({membre["code"] for membre in page["cours"]})})
+        for membre in page["cours"]:
+            cible = cours.setdefault(membre["code"], {**cours_vide(membre["code"], membre), "cycles": [],
+                                                      "programmes": []})
+            cible["programmes"].append({champ: membre[champ] for champ in ("parcours", "bloc", "sous_bloc", "bloc_credits_min",
                                                            "bloc_credits_max")} | {"programme": identifiant})
             if cible.get("titre") is None:
-                cible["titre"] = c["titre"]
+                cible["titre"] = membre["titre"]
 
-    for cle, c in cours.items():
-        c["variante_de"] = cle[:-1] if cle.endswith("A") and cle[:-1] in cours else None
-        c["est_offert"] = any(c["sessions"].values())
+    for cle, fiche in cours.items():
+        fiche["variante_de"] = cle[:-1] if cle.endswith("A") and cle[:-1] in cours else None
+        fiche["est_offert"] = any(fiche["sessions"].values())
     # La version anglaise appartient aux mêmes blocs que sa version française : les pages ne la citent qu'en remarque.
-    for c in cours.values():
-        if c["variante_de"] and not c["programmes"]:
-            c["programmes"] = [{**p, "par_variante": True} for p in cours[c["variante_de"]]["programmes"]]
+    for fiche in cours.values():
+        if fiche["variante_de"] and not fiche["programmes"]:
+            fiche["programmes"] = [{**appartenance, "par_variante": True}
+                                   for appartenance in cours[fiche["variante_de"]]["programmes"]]
     resultat = {
         "sources": ["HEC en ligne, recherche de cours (2 nov. 2026)", "hec.ca, fiches de cours et pages de programmes (2 nov. 2026)"],
-        "programmes": sorted(programmes, key=lambda p: p["id"]),
-        "cours": [dict(code_complet=cle, **c) for cle, c in sorted(cours.items())],
+        "programmes": sorted(programmes, key=lambda programme: programme["id"]),
+        "cours": [dict(code_complet=cle, **fiche) for cle, fiche in sorted(cours.items())],
     }
     sortie.write_text(json.dumps(resultat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    sans_programme = sum(1 for c in cours.values() if not c["programmes"])
-    non_offerts = sum(1 for c in cours.values() if not c["est_offert"])
+    sans_programme = sum(1 for fiche in cours.values() if not fiche["programmes"])
+    non_offerts = sum(1 for fiche in cours.values() if not fiche["est_offert"])
     print(f"{len(programmes)} programmes, {len(cours)} cours ({non_offerts} non offerts en 2026-2027, "
           f"{sans_programme} hors des pages de programmes) -> {sortie}")
 

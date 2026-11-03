@@ -4,8 +4,7 @@ import type { StatistiquesRecherches } from "@/domain/statistiques";
 import { periodeSchema } from "@/domain/statistiques";
 import { obtenirStatistiques } from "@/lib/direction.functions";
 import { PERIODE_PAR_DEFAUT } from "@/data/direction";
-
-const ERREUR_RESEAU = "Impossible de joindre le serveur.";
+import { ERREUR_RESEAU } from "@/hooks/use-action-direction";
 
 // Statistiques de la période choisie, rechargées à chaque changement de période.
 export function useStatistiques() {

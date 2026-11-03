@@ -4,23 +4,23 @@ import { reglesProgrammeSchema, type Regle } from "@/domain/regles";
 import type { StockageRegles } from "@/server/regles/stockage";
 import { stockageFichier } from "@/server/regles/stockage-fichier.server";
 import { stockageSupabase } from "@/server/regles/stockage-supabase.server";
+import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 
 // Règles du programme, hors du catalogue, modifiées en direct par la direction. Trois emplacements :
 // - Supabase si SUPABASE_URL et SUPABASE_SECRET_KEY sont définis : persistant (production) ;
 // - sinon sur Vercel, /tmp : effacé au redémarrage d'une instance, l'espace direction le dit ;
 // - sinon en local, data/regles/ dans le repo.
-const URL_SUPABASE = process.env["SUPABASE_URL"];
-const CLE_SUPABASE = process.env["SUPABASE_SECRET_KEY"];
 const EST_SUR_VERCEL = Boolean(process.env["VERCEL"]);
 
 function choisirStockage(): StockageRegles {
-  if (URL_SUPABASE && CLE_SUPABASE) return stockageSupabase(URL_SUPABASE, CLE_SUPABASE);
+  if (CONFIGURATION_SUPABASE)
+    return stockageSupabase(CONFIGURATION_SUPABASE.url, CONFIGURATION_SUPABASE.cle);
   if (EST_SUR_VERCEL) return stockageFichier(path.join(tmpdir(), "regles"));
   return stockageFichier(path.join(process.cwd(), "data", "regles"));
 }
 
 const stockage = choisirStockage();
-export const EST_STOCKAGE_TEMPORAIRE = EST_SUR_VERCEL && !(URL_SUPABASE && CLE_SUPABASE);
+export const EST_STOCKAGE_TEMPORAIRE = EST_SUR_VERCEL && CONFIGURATION_SUPABASE === null;
 
 // Règles versionnées dans le repo, intégrées au bundle : point de départ quand aucun fichier n'existe.
 const CHEMIN_REGLES_INITIALES = "/data/regles/regles-programme.json";

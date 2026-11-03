@@ -1,5 +1,6 @@
 import { sessionImporteeSchema, type SessionImportee } from "@/domain/horaires";
 import { clientSupabase } from "@/server/supabase/client.server";
+import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 
 // Horaires importés par la direction. Supabase en production (table horaires_importes, une ligne par session),
 // mémoire de l'instance en local.
@@ -56,13 +57,10 @@ function depotEnMemoire(): DepotHoraires {
   };
 }
 
-const URL_SUPABASE = process.env["SUPABASE_URL"];
-const CLE_SUPABASE = process.env["SUPABASE_SECRET_KEY"];
-
-export const EST_HORAIRES_EN_MEMOIRE = !(URL_SUPABASE && CLE_SUPABASE);
-export const depotHoraires: DepotHoraires = EST_HORAIRES_EN_MEMOIRE
-  ? depotEnMemoire()
-  : depotSupabase(URL_SUPABASE!, CLE_SUPABASE!);
+export const EST_HORAIRES_EN_MEMOIRE = CONFIGURATION_SUPABASE === null;
+export const depotHoraires: DepotHoraires = CONFIGURATION_SUPABASE
+  ? depotSupabase(CONFIGURATION_SUPABASE.url, CONFIGURATION_SUPABASE.cle)
+  : depotEnMemoire();
 
 // Lecture qui dit ce qui a échoué sans exposer la réponse du stockage.
 export async function lireHorairesImportes(): Promise<SessionImportee[]> {

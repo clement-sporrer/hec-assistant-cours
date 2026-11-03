@@ -7,10 +7,9 @@ import {
   publierHoraires,
   retirerHoraires,
   type EtatHoraires,
-  type Resultat,
 } from "@/lib/direction.functions";
+import { useActionDirection } from "@/hooks/use-action-direction";
 
-const ERREUR_RESEAU = "Impossible de joindre le serveur.";
 const ERREUR_TAILLE = `Fichier trop lourd : ${TAILLE_CSV_MAX / 1000} Ko au plus.`;
 
 // Import des horaires : lire le fichier, montrer l'aperçu, publier les sessions cochées.
@@ -23,22 +22,7 @@ export function useHorairesDirection() {
   const [csv, setCsv] = useState<string | null>(null);
   const [apercu, setApercu] = useState<ApercuHoraires | null>(null);
   const [choisies, setChoisies] = useState<string[]>([]);
-  const [erreur, setErreur] = useState<string | null>(null);
-  const [estOccupe, setEstOccupe] = useState(false);
-
-  async function executer<T>(action: () => Promise<Resultat<T>>, suite: (donnees: T) => void) {
-    setEstOccupe(true);
-    setErreur(null);
-    try {
-      const resultat = await action();
-      if (resultat.estReussi) suite(resultat.donnees);
-      else setErreur(resultat.message);
-    } catch {
-      setErreur(ERREUR_RESEAU);
-    } finally {
-      setEstOccupe(false);
-    }
-  }
+  const { erreur, setErreur, estOccupe, executer } = useActionDirection();
 
   useEffect(() => {
     void executer(() => obtenirEtat(), setEtat);
@@ -53,13 +37,15 @@ export function useHorairesDirection() {
       () => previsualiser({ data: { csv: texte } }),
       (donnees) => {
         setApercu(donnees);
-        setChoisies(donnees.sessions.map((s) => s.session_id));
+        setChoisies(donnees.sessions.map((session) => session.session_id));
       },
     );
   }
 
   const basculer = (id: string) =>
-    setChoisies((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
+    setChoisies((actuelles) =>
+      actuelles.includes(id) ? actuelles.filter((autre) => autre !== id) : [...actuelles, id],
+    );
 
   const publierChoisies = () =>
     csv &&
