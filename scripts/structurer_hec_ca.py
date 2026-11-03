@@ -21,6 +21,11 @@ FIN_COURS = "Voir la page web du cours"
 REMARQUES = "Remarques importantes"
 DEBUT_MENU = "sélectionner..."
 FIN_MENU = "Afficher"
+# Encadré « Caractéristiques du programme » : « 2ᵉ cycle », puis « 45 crédits », le total du programme.
+DEBUT_CARACTERISTIQUES = "Caractéristiques"
+TOTAL_CREDITS = re.compile(r"^(\d+)\s*crédits$")
+# L'encadré tient en quelques lignes : plus loin, un « 30 crédits » appartient à un bloc.
+PORTEE_CARACTERISTIQUES = 8
 # Niveau d'un titre : un titre ferme tous ceux de niveau égal ou plus profond ouverts avant lui.
 NIVEAUX = {"h2": 2, "h3": 3, "h4": 4, "h5": 5}
 
@@ -77,6 +82,19 @@ def bloc_du_chemin(chemin):
     return bloc, sous_bloc
 
 
+def credits_du_programme(segments):
+    """Total publié dans l'encadré des caractéristiques ; null si la page ne l'annonce pas."""
+    textes = [texte for _, texte in segments]
+    if DEBUT_CARACTERISTIQUES not in textes:
+        return None
+    debut = textes.index(DEBUT_CARACTERISTIQUES)
+    for texte in textes[debut:debut + PORTEE_CARACTERISTIQUES]:
+        trouve = TOTAL_CREDITS.match(texte or "")
+        if trouve:
+            return float(trouve[1])
+    return None
+
+
 def structurer(page):
     segments = page["segments"]
     options = options_des_selecteurs(segments)
@@ -100,7 +118,8 @@ def structurer(page):
             pile = [(profondeur, titre) for profondeur, titre in pile if profondeur < niveau] + [(niveau, texte)]
         i += 1
     parcours_de_la_page = sorted({membre["parcours"] for membre in cours if membre["parcours"]})
-    return {"url": page["url"], "titre": page["titre"], "parcours": parcours_de_la_page, "cours": cours}
+    return {"url": page["url"], "titre": page["titre"], "credits_total": credits_du_programme(segments),
+            "parcours": parcours_de_la_page, "cours": cours}
 
 
 def main():

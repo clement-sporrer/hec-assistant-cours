@@ -69,6 +69,7 @@ export function catalogueDuParcours(
       id: programme.id,
       annee_reference: anneeUniversitaire(programme.extrait_le),
     },
+    credits_programme: programme.credits_total,
     sessions: sessionsDuProgramme(programme),
     cours,
     equivalences: programme.equivalences

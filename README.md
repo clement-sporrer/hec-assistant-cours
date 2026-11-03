@@ -108,6 +108,7 @@ Le classeur de travail vient d'un export de la BD du cours. Pour 2026-2027, l'ou
 1. **Session.** Si l'horaire de la session visée n'est pas publié, il est repris de la dernière session de même saison (Hiver 2027 reprend Hiver 2026), et c'est affiché.
 2. **Admissibilité selon le catalogue.** Restent les cours du cheminement non encore faits ; une variante française ou anglaise compte comme faite. Sont exclus les activités de recherche, les cours retirés pour les cohortes A2025 et suivantes et les blocs déjà remplis. Le cours de préparation 20712 n'entre que si l'admission l'exige.
 3. **Règles de la direction.** Les préalables manquants retirent des cours ; les concomitants deviennent une contrainte de scénario.
+3 bis. **Total du programme.** Les crédits faits (un cours compté une fois, quelle que soit sa langue ; la préparation exigée à l'admission hors total), plus les crédits gardés pour une activité pas encore faite (mémoire, projet supervisé, stage), ne laissent qu'un reste : aucun scénario ne le dépasse. Un étudiant qui a atteint le total ne reçoit aucun cours, avec la raison. Total lu dans les caractéristiques de chaque page de hec.ca (null pour le MBA, qui ne l'affiche pas).
 4. **Contraintes strictes de l'étudiant.** Aucun cours sur une case « indisponible ». Aucun cours dans une langue non cochée. Aucun cours écarté par l'étudiant (ni sa variante linguistique), depuis le formulaire ou d'un clic sur « Écarter » dans les résultats. Si des domaines sont marqués obligatoires, chaque scénario en contient au moins un. Si un nombre de cours obligatoires est fixé, chaque scénario en contient exactement ce nombre.
 5. **Score.** Il ne départage que ce qui reste permis :
 
@@ -211,6 +212,7 @@ Détail et phases : `docs/plan-universite-2026-11-02.md`.
 
 ## Limites connues
 
+- **Version du programme** : les exigences viennent d'une seule version, 2025-2026 pour le classeur des programmes IA, 2026-2027 pour les pages de hec.ca lues le 2 nov. 2026. Un étudiant admis une autre année peut suivre une autre structure : chaque réponse le dit, rien ne la remplace encore.
 - Horaires officiels d'Automne 2026, Hiver 2027 et Été 2027 extraits de HEC en ligne le 2 nov. 2026, avec les vrais numéros de groupe et les crédits. Automne 2027 reste simulé à partir d'Automne 2026. Les places restantes ne sont qu'une photo du 2 nov. : elles ne servent pas au choix. Un import CSV de la direction ne donne pas les numéros de groupe : ils restent provisoires.
 - Cours du programme non offerts en 2026-2027 selon HEC en ligne (60622, 80101A, 80109A, 80621A, 80636A, 80747A) : listés, jamais planifiés. 60700A et 60711A existent dans HEC en ligne mais pas dans la BD. Préalables officiels non convertis (70630 : liste ambiguë ; 20712 : cours de baccalauréat) : affichés à la direction avec la raison.
 - Préalables absents de la BD : 4 préalables officiels relevés sur hec.ca sont saisis (60629 exige 60600 et 60602, 60656 exige 60105, 60105 exige 60600, 60602 ou 60619), à valider par la direction ; les autres restent à saisir dans `/direction` (voir `docs/prealables-officiels-2026-10-28.md`).

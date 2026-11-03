@@ -75,7 +75,10 @@ export function calculer(contexte: ContexteMoteur, preferences: Preferences): Ca
     const combinaisons = enumererCombinaisons(
       construites.options,
       taille,
-      contexte.admissibilite.plafonds,
+      {
+        plafonds: contexte.admissibilite.plafonds,
+        creditsProgramme: contexte.admissibilite.creditsProgramme,
+      },
       estAcceptable,
       requises,
     );

@@ -93,9 +93,10 @@ describe("programmes : vue du catalogue", () => {
     expect(vue.cours.map((c) => c.code)).toContain("60629A");
   });
 
-  it("laisse le catalogue intact pour la M. Sc.", () => {
+  it("laisse les cours de la M. Sc. intacts et pose son total de 45 crédits", () => {
     const catalogue = catalogueProgrammes();
-    expect(catalogueDuProgramme(catalogue, "msc")).toBe(catalogue);
+    const vue = catalogueDuProgramme(catalogue, "msc");
+    expect([vue.cours, vue.credits_programme]).toEqual([catalogue.cours, 45]);
   });
 });
 

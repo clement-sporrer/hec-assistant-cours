@@ -2,6 +2,7 @@
  {
   "url": "https://www.hec.ca/programmes/baccalaureat/baa",
   "titre": "Baccalauréat en administration des affaires (B.A.A.)",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -342,6 +343,7 @@
  {
   "url": "https://www.hec.ca/programmes/baccalaureat/baa-avec-annee-preparatoire",
   "titre": "Baccalauréat en administration des affaires avec année préparatoire (B.A.A.)",
+  "credits_total": 120.0,
   "parcours": [],
   "cours": [
    {
@@ -682,12 +684,14 @@
  {
   "url": "https://www.hec.ca/programmes/baccalaureat/parcours-agir",
   "titre": "Parcours AGIR",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-affaires-internationales",
   "titre": "Certificat en affaires internationales",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -889,6 +893,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-analyse-affaires",
   "titre": "Certificat en analyse d'affaires",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -1715,6 +1720,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-analyse-affaires-cybersecurite",
   "titre": "Certificat en analyse d'affaires – cybersécurité",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -1955,6 +1961,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-comptabilite-professionnelle",
   "titre": "Certificat en comptabilité professionnelle",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -2129,6 +2136,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-developpement-organisationnel",
   "titre": "Certificat en développement organisationnel",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -2326,6 +2334,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-entrepreneuriat-innovation-developpement-pme",
   "titre": "Certificat en entrepreneuriat, innovation et développement des PME",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -2600,6 +2609,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-exploitation-valorisation-donnees",
   "titre": "Certificat en exploitation et valorisation des données",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -2819,6 +2829,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-finance-entreprise",
   "titre": "Certificat en finance d'entreprise",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -3002,6 +3013,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-finance-marche",
   "titre": "Certificat en finance de marché",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -3186,6 +3198,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-chaine-logistique",
   "titre": "Certificat en gestion de la chaîne logistique",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -3407,6 +3420,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-comptable-organisations",
   "titre": "Certificat en gestion comptable des organisations",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -3630,6 +3644,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-entreprise",
   "titre": "Certificat en gestion d’entreprises",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -3834,6 +3849,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-excellence-operationnelle",
   "titre": "Certificat en gestion de l'excellence opérationnelle",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -4041,6 +4057,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-marketing",
   "titre": "Certificat en gestion du marketing",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -4274,6 +4291,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-operations-entreprises-services",
   "titre": "Certificat en gestion des opérations dans les entreprises de services",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -4492,6 +4510,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-projets",
   "titre": "Certificat en gestion de projets",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -4737,6 +4756,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-ressources-humaines",
   "titre": "Certificat en gestion des ressources humaines",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -4939,6 +4959,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-transition-durable",
   "titre": "Certificat en gestion de la transition durable",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -5134,6 +5155,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-leadership-organisationnel",
   "titre": "Certificat en leadership organisationnel",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -5329,6 +5351,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-multidisciplinaire-gestion",
   "titre": "Certificat multidisciplinaire en gestion",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -8032,6 +8055,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-personnalise-comptabilite",
   "titre": "Certificat personnalisé en comptabilité",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -8406,12 +8430,14 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-personnalise-en-administration",
   "titre": "Certificat personnalisé en administration",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-planification-financiere-personnelle",
   "titre": "Certificat en planification financière personnelle",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -8573,6 +8599,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-supervision",
   "titre": "Certificat en supervision",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -8764,6 +8791,7 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/certificat-vente-relationnelle",
   "titre": "Certificat en vente relationnelle",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -8960,18 +8988,21 @@
  {
   "url": "https://www.hec.ca/programmes/certificats/demande-admission",
   "titre": "Demande d'admission en ligne – Certificats",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/dess/demande-admission",
   "titre": "Demande d'admission en ligne – Diplôme d'études supérieures spécialisées (D.E.S.S.)",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/dess/dess-administration-affaires",
   "titre": "D.E.S.S. en administration des affaires",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -9119,6 +9150,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-analyse-affaires-technologies-information",
   "titre": "D.E.S.S. en gestion – analyse d’affaires – technologies de l’information",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -9345,6 +9377,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-comptabilite-professionnelle-cpa",
   "titre": "D.E.S.S. en comptabilité professionnelle – CPA",
+  "credits_total": 24.0,
   "parcours": [],
   "cours": [
    {
@@ -10681,6 +10714,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-fiscalite",
   "titre": "D.E.S.S. en fiscalité",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -10925,6 +10959,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-affaires-internationales",
   "titre": "D.E.S.S. en gestion – affaires internationales",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -11201,6 +11236,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-commerce-electronique",
   "titre": "D.E.S.S. en gestion – commerce électronique",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -11566,6 +11602,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-developpement-durable",
   "titre": "D.E.S.S. en gestion – développement durable",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -11790,6 +11827,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-developpement-organisationnel",
   "titre": "D.E.S.S. en gestion – développement organisationnel",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -11959,6 +11997,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-entrepreneuriat-innovation",
   "titre": "D.E.S.S. en gestion – entrepreneuriat et innovation",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -12104,6 +12143,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-experience-utilisateur",
   "titre": "D.E.S.S. en gestion – expérience utilisateur",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -12600,6 +12640,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-innovation-sociale",
   "titre": "D.E.S.S. en gestion – innovation sociale",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -12923,6 +12964,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-intelligence-affaires",
   "titre": "D.E.S.S. en gestion – intelligence d’affaires",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -13293,6 +13335,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-management",
   "titre": "D.E.S.S. en gestion – management",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -13465,6 +13508,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-management-sport",
   "titre": "D.E.S.S. en gestion – management du sport",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -13688,6 +13732,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-marketing",
   "titre": "D.E.S.S. en gestion – marketing",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -14021,6 +14066,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-operations-et-chaine-approvisionnement",
   "titre": "D.E.S.S. en gestion – opérations et chaîne d'approvisionnement",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -14348,6 +14394,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-option-personnalisee",
   "titre": "D.E.S.S. en gestion – option personnalisée",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -15246,6 +15293,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-organismes-culturels",
   "titre": "D.E.S.S. en gestion – organismes culturels",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -15460,6 +15508,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-projets",
   "titre": "D.E.S.S. en gestion – gestion de projets",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -15711,6 +15760,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-ressources-humaines",
   "titre": "D.E.S.S. en gestion – ressources humaines",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -15905,6 +15955,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-science-donnees-analytique-affaires",
   "titre": "D.E.S.S. en gestion – science des données et analytique d’affaires",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -16143,6 +16194,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-secteurs-prive-et-public",
   "titre": "D.E.S.S. en gestion – secteurs privé et public",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -16246,6 +16298,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-strategie",
   "titre": "D.E.S.S. en gestion – stratégie",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -16736,6 +16789,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-transformation-numerique",
   "titre": "D.E.S.S. en gestion – transformation numérique",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -17035,6 +17089,7 @@
  {
   "url": "https://www.hec.ca/programmes/dess/dess-professions-financieres",
   "titre": "D.E.S.S. en gestion – professions financières",
+  "credits_total": 30.0,
   "parcours": [],
   "cours": [
    {
@@ -17203,12 +17258,14 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/demande-admission",
   "titre": "Demande d'admission en ligne – Maîtrises",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-affaires-internationales",
   "titre": "Maîtrise en gestion (M. Sc.) – affaires internationales",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -18064,6 +18121,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-commerce-electronique",
   "titre": "Maîtrise en gestion (M. Sc.) – commerce électronique",
+  "credits_total": 45.0,
   "parcours": [],
   "cours": [
    {
@@ -18731,6 +18789,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-comptabilite-controle-audit",
   "titre": "Maîtrise en gestion (M. Sc.) – comptabilité-contrôle-audit",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -19986,6 +20045,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-developpement-organisationnel",
   "titre": "Maîtrise en gestion (M. Sc.) – développement organisationnel",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -20912,6 +20972,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-droit-llm-fiscalite",
   "titre": "Maîtrise en droit (LL. M.) – fiscalité",
+  "credits_total": 45.0,
   "parcours": [],
   "cours": [
    {
@@ -21301,6 +21362,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-economie-appliquee",
   "titre": "Maîtrise en gestion (M. Sc.) – économie appliquée",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -21910,6 +21972,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-economie-financiere-appliquee",
   "titre": "Maîtrise en gestion (M. Sc.) – économie financière appliquée",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -22907,6 +22970,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-experience-utilisateur",
   "titre": "Maîtrise en gestion (M. Sc.) – expérience utilisateur",
+  "credits_total": 45.0,
   "parcours": [],
   "cours": [
    {
@@ -23327,6 +23391,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-finance",
   "titre": "Maîtrise en gestion (M. Sc.) – finance",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -24457,6 +24522,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-innovation-sociale",
   "titre": "Maîtrise en gestion (M. Sc.) – gestion de l'innovation sociale",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -25267,6 +25333,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-operations-et-chaine-approvisionnement",
   "titre": "Maîtrise en gestion (M. Sc.) – opérations et chaîne d'approvisionnement",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -25819,6 +25886,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-ressources-humaines",
   "titre": "Maîtrise en gestion (M. Sc.) – gestion des ressources humaines",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -26555,6 +26623,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-ingenierie-financiere",
   "titre": "Maîtrise en gestion (M. Sc.) – ingénierie financière",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -27308,6 +27377,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-innovation-entrepreneuriat",
   "titre": "Maîtrise en gestion (M. Sc.) – innovation-entrepreneuriat",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -27820,6 +27890,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires",
   "titre": "Maîtrise en gestion (M. Sc.) – intelligence d’affaires",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -28614,6 +28685,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-management",
   "titre": "Maîtrise en gestion (M. Sc.) – management",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -29498,6 +29570,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-developpement-durable",
   "titre": "Maîtrise en management et développement durable",
+  "credits_total": 45.0,
   "parcours": [],
   "cours": [
    {
@@ -29771,6 +29844,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-organismes-culturels",
   "titre": "Maîtrise en management des organismes culturels",
+  "credits_total": 45.0,
   "parcours": [],
   "cours": [
    {
@@ -30020,6 +30094,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-sport",
   "titre": "Maîtrise en management du sport",
+  "credits_total": 45.0,
   "parcours": [],
   "cours": [
    {
@@ -30278,6 +30353,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-marketing",
   "titre": "Maîtrise en gestion (M. Sc.) – marketing",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -31102,6 +31178,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-science-donnees-analytique-affaires",
   "titre": "Maîtrise en gestion (M. Sc.) – science des données et analytique d’affaires",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -31901,6 +31978,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-secteurs-prive-public",
   "titre": "Maîtrise en gestion (M. Sc.) – secteurs privé et public",
+  "credits_total": 45.0,
   "parcours": [],
   "cours": [
    {
@@ -32121,6 +32199,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-strategie",
   "titre": "Maîtrise en gestion (M. Sc.) – stratégie",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -32945,6 +33024,7 @@
  {
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-transformation-numerique-organisations",
   "titre": "Maîtrise en gestion (M. Sc.) – transformation numérique des organisations",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -33747,6 +33827,7 @@
  {
   "url": "https://www.hec.ca/programmes/mba",
   "titre": "MBA",
+  "credits_total": null,
   "parcours": [],
   "cours": [
    {
@@ -35605,18 +35686,21 @@
  {
   "url": "https://www.hec.ca/programmes/mba/demande-admission",
   "titre": "Demande d'admission en ligne – MBA",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/demande-admission",
   "titre": "Demande d'admission en ligne – Microprogrammes de 1",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-analyse-affaires",
   "titre": "Microprogramme en analyse d'affaires (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -35844,6 +35928,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-analyse-affaires-cybersecurite",
   "titre": "Microprogramme en analyse d'affaires – cybersécurité (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -35944,6 +36029,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-comportement-organisationnel",
   "titre": "Microprogramme en comportement organisationnel (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -36109,6 +36195,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-creation-entreprise",
   "titre": "Microprogramme en entrepreneuriat et création d’entreprise (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -36333,6 +36420,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-exploitation-donnees",
   "titre": "Microprogramme en exploitation de données (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -36504,6 +36592,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-finance-entreprise",
   "titre": "Microprogramme en finance d’entreprise (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -36642,6 +36731,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-finance-marche",
   "titre": "Microprogramme en finance de marché (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -36725,6 +36815,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-affaires-internationales",
   "titre": "Microprogramme en gestion des affaires internationales (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -36880,6 +36971,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-changement",
   "titre": "Microprogramme en gestion du changement (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -37047,6 +37139,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-comptable-pme",
   "titre": "Microprogramme en gestion comptable des PME (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -37140,6 +37233,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-conflits-milieu-travail",
   "titre": "Microprogramme en gestion des conflits en milieu de travail (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -37381,6 +37475,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-entreprises",
   "titre": "Microprogramme en gestion d’entreprises (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -37460,6 +37555,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-excellence-operationnelle",
   "titre": "Microprogramme en gestion de l'excellence opérationnelle (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -37621,6 +37717,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-operations-entreprises-services",
   "titre": "Microprogramme en gestion des opérations dans les entreprises de services (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -37792,6 +37889,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-performance-employes",
   "titre": "Microprogramme en gestion de la performance des employés (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -37964,6 +38062,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-projets",
   "titre": "Microprogramme en gestion de projets (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -38183,6 +38282,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-transition-durable",
   "titre": "Microprogramme en gestion de la transition durable (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -38348,6 +38448,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-innovation-developpement-pme",
   "titre": "Microprogramme en innovation et développement des PME (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -38572,6 +38673,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-leadership-organisationnel",
   "titre": "Microprogramme en leadership organisationnel (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -38737,6 +38839,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-logistique",
   "titre": "Microprogramme en logistique (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -38911,6 +39014,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-management-leadership-coaching-sportif",
   "titre": "Microprogramme en management et leadership de coaching sportif (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -39067,6 +39171,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-marketing",
   "titre": "Microprogramme en marketing (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -39250,6 +39355,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-marketing-numerique",
   "titre": "Microprogramme en marketing numérique (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -39433,6 +39539,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-mobilisation-personnel",
   "titre": "Microprogramme en mobilisation du personnel (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -39600,6 +39707,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-multidisciplinaire-gestion",
   "titre": "Microprogramme multidisciplinaire en gestion (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -42303,6 +42411,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-planification-financiere-personnelle",
   "titre": "Microprogramme en planification financière personnelle (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -42432,6 +42541,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-progiciel-gestion-integre-sap",
   "titre": "Microprogramme en progiciel de gestion intégré (ERP) SAP (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -42530,6 +42640,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-recrutement-personnel",
   "titre": "Microprogramme en recrutement du personnel (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -42686,6 +42797,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-supervision",
   "titre": "Microprogramme en supervision (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -42847,6 +42959,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-vente-relationnelle",
   "titre": "Microprogramme en vente relationnelle (1",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -43014,12 +43127,14 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/demande-admission",
   "titre": "Demande d'admission en ligne – Microprogrammes de 2",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-administration-affaires",
   "titre": "Microprogramme en administration des affaires (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -43167,6 +43282,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-amelioration-performance-operationnelle",
   "titre": "Microprogramme en amélioration de la performance opérationnelle (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -43286,6 +43402,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-analyse-affaires-technologies-information",
   "titre": "Microprogramme en analyse d’affaires – technologies de l’information (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -43504,6 +43621,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-approvisionnement-strategique",
   "titre": "Microprogramme en approvisionnement stratégique (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -43603,6 +43721,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-commerce-electronique",
   "titre": "Microprogramme en commerce électronique (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -43832,6 +43951,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-decroissance-soutenable",
   "titre": "Microprogramme en décroissance soutenable (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -43912,6 +44032,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-developpement-organisationnel",
   "titre": "Microprogramme en développement organisationnel (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -44041,6 +44162,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-economie-circulaire",
   "titre": "Microprogramme en économie circulaire (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -44094,6 +44216,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-entrepreneuriat-innovation",
   "titre": "Microprogramme en entrepreneuriat et innovation (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -44233,6 +44356,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-experience-utilisateur",
   "titre": "Microprogramme en expérience utilisateur (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -44416,6 +44540,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-faire-affaires-international",
   "titre": "Microprogramme – Faire affaires à l’international (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -44549,6 +44674,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-fiscalite",
   "titre": "Microprogramme en fiscalité (2",
+  "credits_total": 12.0,
   "parcours": [],
   "cours": [
    {
@@ -44648,6 +44774,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-et-developpement-durable",
   "titre": "Microprogramme en gestion et développement durable (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -44799,6 +44926,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-innovation-sociale",
   "titre": "Microprogramme en gestion de l'innovation sociale (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -44962,6 +45090,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-organismes-culturels",
   "titre": "Microprogramme en gestion des organismes culturels (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -45132,6 +45261,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-projets",
   "titre": "Microprogramme en gestion de projets (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -45357,6 +45487,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-ressources-humaines",
   "titre": "Microprogramme en gestion des ressources humaines (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -45524,6 +45655,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-secteurs-prive-et-public",
   "titre": "Microprogramme en gestion – secteurs privé et public (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -45625,6 +45757,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-intelligence-affaires",
   "titre": "Microprogramme en intelligence d'affaires (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -45764,6 +45897,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-intelligence-artificielle-transformation-numerique",
   "titre": "Microprogramme en intelligence artificielle dans la transformation numérique (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -45877,6 +46011,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-management",
   "titre": "Microprogramme en management (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -46043,6 +46178,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-management-sport",
   "titre": "Microprogramme en management du sport (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -46258,6 +46394,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-marketing",
   "titre": "Microprogramme en marketing (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -46459,6 +46596,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-operations-et-chaine-approvisionnement",
   "titre": "Microprogramme en opérations et chaîne d'approvisionnement (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -46737,6 +46875,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-option-personnalisee",
   "titre": "Microprogramme en gestion – option personnalisée (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -47635,6 +47774,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-philanthropie-contemporaine",
   "titre": "Microprogramme en philanthropie contemporaine (2",
+  "credits_total": 9.0,
   "parcours": [],
   "cours": [
    {
@@ -47693,6 +47833,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-professions-financieres",
   "titre": "Microprogramme en professions financières (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -47861,6 +48002,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-science-donnees-analytique-affaires",
   "titre": "Microprogramme en science des données et analytique d’affaires (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -48034,6 +48176,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-strategie",
   "titre": "Microprogramme en stratégie (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -48115,6 +48258,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-transition-energetique",
   "titre": "Microprogramme en transition énergétique (2",
+  "credits_total": 15.0,
   "parcours": [],
   "cours": [
    {
@@ -48164,12 +48308,14 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/demande-admission",
   "titre": "Demande d'admission en ligne – Microprogrammes de 3",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-experience-utilisateur",
   "titre": "Microprogramme en expérience utilisateur (3",
+  "credits_total": 9.0,
   "parcours": [],
   "cours": [
    {
@@ -48233,6 +48379,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-gestion-operations-et-logistique",
   "titre": "Microprogramme en gestion des opérations et de la logistique (3",
+  "credits_total": 9.0,
   "parcours": [],
   "cours": [
    {
@@ -48268,6 +48415,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-science-decision",
   "titre": "Microprogramme en sciences de la décision (3",
+  "credits_total": 9.0,
   "parcours": [],
   "cours": [
    {
@@ -48387,6 +48535,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-science-donnees",
   "titre": "Microprogramme en science des données (3",
+  "credits_total": 9.0,
   "parcours": [],
   "cours": [
    {
@@ -48501,6 +48650,7 @@
  {
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-technologies-information",
   "titre": "Microprogramme en technologies de l'information (3",
+  "credits_total": 9.0,
   "parcours": [],
   "cours": [
    {
@@ -48564,12 +48714,14 @@
  {
   "url": "https://www.hec.ca/programmes/phd/demande-admission",
   "titre": "Demande d'admission en ligne – Doctorat (Ph. D)",
+  "credits_total": null,
   "parcours": [],
   "cours": []
  },
  {
   "url": "https://www.hec.ca/programmes/phd/phd-affaires-internationales",
   "titre": "Doctorat en administration (Ph. D.) – affaires internationales",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -48784,6 +48936,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-comportement-organisationel-et-ressources-humaines",
   "titre": "Doctorat en administration (Ph. D.) – comportement organisationnel et ressources humaines",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -48965,6 +49118,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-economie-appliquee",
   "titre": "Doctorat en administration (Ph. D.) – économie appliquée",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -48989,6 +49143,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-finance",
   "titre": "Doctorat en administration (Ph. D.) – finance",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -49088,6 +49243,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-gestion-operations-et-logistique",
   "titre": "Doctorat en administration (Ph. D.) – gestion des opérations et de la logistique",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -49332,6 +49488,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-ingenierie-financiere",
   "titre": "Doctorat en administration (Ph. D.) – ingénierie financière",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -49476,6 +49633,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-management-strategie-entrepreneuriat",
   "titre": "Doctorat en administration (Ph. D.) – management, stratégie et entrepreneuriat",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -49780,6 +49938,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-marketing",
   "titre": "Doctorat en administration (Ph. D.) – marketing",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -50019,6 +50178,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-science-des-donnees",
   "titre": "Doctorat en administration (Ph. D.) – science des données",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -50157,6 +50317,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-sciences-comptables",
   "titre": "Doctorat en administration (Ph. D.) – sciences comptables",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -50358,6 +50519,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-sciences-de-la-decision",
   "titre": "Doctorat en administration (Ph. D.) – sciences de la décision",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {
@@ -50487,6 +50649,7 @@
  {
   "url": "https://www.hec.ca/programmes/phd/phd-technologies-information",
   "titre": "Doctorat en administration (Ph. D.) – technologies de l’information",
+  "credits_total": 90.0,
   "parcours": [],
   "cours": [
    {

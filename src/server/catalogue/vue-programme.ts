@@ -1,13 +1,19 @@
 import type { Bloc, Catalogue } from "@/domain/catalogue";
 import { estProgrammeIa, type Programme } from "@/domain/profil";
 import { codeDeBase } from "@/data/etiquettes";
-import { CREDITS_PAR_COURS_PROGRAMME, STRUCTURES_PROGRAMME } from "@/data/programmes";
+import {
+  CREDITS_PAR_COURS_PROGRAMME,
+  CREDITS_PROGRAMME_IA,
+  STRUCTURES_PROGRAMME,
+} from "@/data/programmes";
 
 // Le catalogue vu depuis un programme : seulement ses cours, avec la catégorie de leur bloc,
 // sans cheminement ni parcours type. Les horaires et les équivalences restent ceux de la M. Sc.
 export function catalogueDuProgramme(catalogue: Catalogue, programme: Programme): Catalogue {
   // La M. Sc. et les programmes officiels arrivent déjà découpés pour l'étudiant.
-  if (!estProgrammeIa(programme) || programme === "msc") return catalogue;
+  if (!estProgrammeIa(programme)) return catalogue;
+  const credits_programme = CREDITS_PROGRAMME_IA[programme];
+  if (programme === "msc") return { ...catalogue, credits_programme };
   const structure = STRUCTURES_PROGRAMME[programme];
   const blocDuCode = new Map(structure.blocs.flatMap((b) => b.codes.map((code) => [code, b])));
 
@@ -30,6 +36,7 @@ export function catalogueDuProgramme(catalogue: Catalogue, programme: Programme)
 
   return {
     ...catalogue,
+    credits_programme,
     cours,
     blocs,
     groupes: catalogue.groupes.filter((g) => ids.has(g.cours_id)),

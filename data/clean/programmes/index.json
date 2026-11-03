@@ -4,6 +4,7 @@
   "titre": "Baccalauréat en administration des affaires (B.A.A.)",
   "type": "baccalaureat",
   "url": "https://www.hec.ca/programmes/baccalaureat/baa",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 18,
   "nombre_groupes": 422
@@ -13,6 +14,7 @@
   "titre": "Baccalauréat en administration des affaires avec année préparatoire (B.A.A.)",
   "type": "baccalaureat",
   "url": "https://www.hec.ca/programmes/baccalaureat/baa-avec-annee-preparatoire",
+  "credits_total": 120.0,
   "parcours": [],
   "nombre_cours": 18,
   "nombre_groupes": 422
@@ -22,6 +24,7 @@
   "titre": "Certificat en affaires internationales",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-affaires-internationales",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 20
@@ -31,6 +34,7 @@
   "titre": "Certificat en analyse d'affaires",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-analyse-affaires",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 17,
   "nombre_groupes": 78
@@ -40,6 +44,7 @@
   "titre": "Certificat en analyse d'affaires – cybersécurité",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-analyse-affaires-cybersecurite",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 55
@@ -49,6 +54,7 @@
   "titre": "Certificat en comptabilité professionnelle",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-comptabilite-professionnelle",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 45
@@ -58,6 +64,7 @@
   "titre": "Certificat en développement organisationnel",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-developpement-organisationnel",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 46
@@ -67,6 +74,7 @@
   "titre": "Certificat en entrepreneuriat, innovation et développement des PME",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-entrepreneuriat-innovation-developpement-pme",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 16,
   "nombre_groupes": 51
@@ -76,6 +84,7 @@
   "titre": "Certificat en exploitation et valorisation des données",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-exploitation-valorisation-donnees",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 23
@@ -85,6 +94,7 @@
   "titre": "Certificat en finance d'entreprise",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-finance-entreprise",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 42
@@ -94,6 +104,7 @@
   "titre": "Certificat en finance de marché",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-finance-marche",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 44
@@ -103,6 +114,7 @@
   "titre": "Certificat en gestion comptable des organisations",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-comptable-organisations",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 71
@@ -112,6 +124,7 @@
   "titre": "Certificat en gestion de l'excellence opérationnelle",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-excellence-operationnelle",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 31
@@ -121,6 +134,7 @@
   "titre": "Certificat en gestion de la chaîne logistique",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-chaine-logistique",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 35
@@ -130,6 +144,7 @@
   "titre": "Certificat en gestion de la transition durable",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-transition-durable",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 13
@@ -139,6 +154,7 @@
   "titre": "Certificat en gestion de projets",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-projets",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 59
@@ -148,6 +164,7 @@
   "titre": "Certificat en gestion des opérations dans les entreprises de services",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-operations-entreprises-services",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 43
@@ -157,6 +174,7 @@
   "titre": "Certificat en gestion des ressources humaines",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-ressources-humaines",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 51
@@ -166,6 +184,7 @@
   "titre": "Certificat en gestion du marketing",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-marketing",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 48
@@ -175,6 +194,7 @@
   "titre": "Certificat en gestion d’entreprises",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-entreprise",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 115
@@ -184,6 +204,7 @@
   "titre": "Certificat en leadership organisationnel",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-leadership-organisationnel",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 29
@@ -193,6 +214,7 @@
   "titre": "Certificat en planification financière personnelle",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-planification-financiere-personnelle",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 34
@@ -202,6 +224,7 @@
   "titre": "Certificat en supervision",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-supervision",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 35
@@ -211,6 +234,7 @@
   "titre": "Certificat en vente relationnelle",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-vente-relationnelle",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 37
@@ -220,6 +244,7 @@
   "titre": "Certificat multidisciplinaire en gestion",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-multidisciplinaire-gestion",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 166,
   "nombre_groupes": 506
@@ -229,6 +254,7 @@
   "titre": "Certificat personnalisé en comptabilité",
   "type": "certificat",
   "url": "https://www.hec.ca/programmes/certificats/certificat-personnalise-comptabilite",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 21,
   "nombre_groupes": 139
@@ -238,6 +264,7 @@
   "titre": "D.E.S.S. en administration des affaires",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-administration-affaires",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 9,
   "nombre_groupes": 21
@@ -247,6 +274,7 @@
   "titre": "D.E.S.S. en comptabilité professionnelle – CPA",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-comptabilite-professionnelle-cpa",
+  "credits_total": 24.0,
   "parcours": [],
   "nombre_cours": 20,
   "nombre_groupes": 27
@@ -256,6 +284,7 @@
   "titre": "D.E.S.S. en fiscalité",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-fiscalite",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 28
@@ -265,6 +294,7 @@
   "titre": "D.E.S.S. en gestion – affaires internationales",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-affaires-internationales",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 16,
   "nombre_groupes": 29
@@ -274,6 +304,7 @@
   "titre": "D.E.S.S. en gestion – analyse d’affaires – technologies de l’information",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-analyse-affaires-technologies-information",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 32
@@ -283,6 +314,7 @@
   "titre": "D.E.S.S. en gestion – commerce électronique",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-commerce-electronique",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 20,
   "nombre_groupes": 50
@@ -292,6 +324,7 @@
   "titre": "D.E.S.S. en gestion – développement durable",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-developpement-durable",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 25
@@ -301,6 +334,7 @@
   "titre": "D.E.S.S. en gestion – développement organisationnel",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-developpement-organisationnel",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 29
@@ -310,6 +344,7 @@
   "titre": "D.E.S.S. en gestion – entrepreneuriat et innovation",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-entrepreneuriat-innovation",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 9,
   "nombre_groupes": 13
@@ -319,6 +354,7 @@
   "titre": "D.E.S.S. en gestion – expérience utilisateur",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-experience-utilisateur",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 28,
   "nombre_groupes": 52
@@ -328,6 +364,7 @@
   "titre": "D.E.S.S. en gestion – gestion de projets",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-projets",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 50
@@ -337,6 +374,7 @@
   "titre": "D.E.S.S. en gestion – innovation sociale",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-innovation-sociale",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 20,
   "nombre_groupes": 30
@@ -346,6 +384,7 @@
   "titre": "D.E.S.S. en gestion – intelligence d’affaires",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-intelligence-affaires",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 21,
   "nombre_groupes": 60
@@ -355,6 +394,7 @@
   "titre": "D.E.S.S. en gestion – management",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-management",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 39
@@ -364,6 +404,7 @@
   "titre": "D.E.S.S. en gestion – management du sport",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-management-sport",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 17
@@ -373,6 +414,7 @@
   "titre": "D.E.S.S. en gestion – marketing",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-marketing",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 20,
   "nombre_groupes": 32
@@ -382,6 +424,7 @@
   "titre": "D.E.S.S. en gestion – option personnalisée",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-option-personnalisee",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 59,
   "nombre_groupes": 127
@@ -391,6 +434,7 @@
   "titre": "D.E.S.S. en gestion – opérations et chaîne d'approvisionnement",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-operations-et-chaine-approvisionnement",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 18,
   "nombre_groupes": 44
@@ -400,6 +444,7 @@
   "titre": "D.E.S.S. en gestion – organismes culturels",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-organismes-culturels",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 16
@@ -409,6 +454,7 @@
   "titre": "D.E.S.S. en gestion – professions financières",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-professions-financieres",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 10
@@ -418,6 +464,7 @@
   "titre": "D.E.S.S. en gestion – ressources humaines",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-ressources-humaines",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 21
@@ -427,6 +474,7 @@
   "titre": "D.E.S.S. en gestion – science des données et analytique d’affaires",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-science-donnees-analytique-affaires",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 25
@@ -436,6 +484,7 @@
   "titre": "D.E.S.S. en gestion – secteurs privé et public",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-secteurs-prive-et-public",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 6,
   "nombre_groupes": 17
@@ -445,6 +494,7 @@
   "titre": "D.E.S.S. en gestion – stratégie",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-strategie",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 30,
   "nombre_groupes": 58
@@ -454,6 +504,7 @@
   "titre": "D.E.S.S. en gestion – transformation numérique",
   "type": "dess",
   "url": "https://www.hec.ca/programmes/dess/dess-gestion-transformation-numerique",
+  "credits_total": 30.0,
   "parcours": [],
   "nombre_cours": 18,
   "nombre_groupes": 43
@@ -463,6 +514,7 @@
   "titre": "Doctorat en administration (Ph. D.) – affaires internationales",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-affaires-internationales",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 13
@@ -472,6 +524,7 @@
   "titre": "Doctorat en administration (Ph. D.) – comportement organisationnel et ressources humaines",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-comportement-organisationel-et-ressources-humaines",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 9
@@ -481,6 +534,7 @@
   "titre": "Doctorat en administration (Ph. D.) – finance",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-finance",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 6,
   "nombre_groupes": 3
@@ -490,6 +544,7 @@
   "titre": "Doctorat en administration (Ph. D.) – gestion des opérations et de la logistique",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-gestion-operations-et-logistique",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 14
@@ -499,6 +554,7 @@
   "titre": "Doctorat en administration (Ph. D.) – ingénierie financière",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-ingenierie-financiere",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 9,
   "nombre_groupes": 5
@@ -508,6 +564,7 @@
   "titre": "Doctorat en administration (Ph. D.) – management, stratégie et entrepreneuriat",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-management-strategie-entrepreneuriat",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 19,
   "nombre_groupes": 16
@@ -517,6 +574,7 @@
   "titre": "Doctorat en administration (Ph. D.) – marketing",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-marketing",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 15,
   "nombre_groupes": 9
@@ -526,6 +584,7 @@
   "titre": "Doctorat en administration (Ph. D.) – science des données",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-science-des-donnees",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 7
@@ -535,6 +594,7 @@
   "titre": "Doctorat en administration (Ph. D.) – sciences comptables",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-sciences-comptables",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 9
@@ -544,6 +604,7 @@
   "titre": "Doctorat en administration (Ph. D.) – sciences de la décision",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-sciences-de-la-decision",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 4
@@ -553,6 +614,7 @@
   "titre": "Doctorat en administration (Ph. D.) – technologies de l’information",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-technologies-information",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 16,
   "nombre_groupes": 11
@@ -562,6 +624,7 @@
   "titre": "Doctorat en administration (Ph. D.) – économie appliquée",
   "type": "doctorat",
   "url": "https://www.hec.ca/programmes/phd/phd-economie-appliquee",
+  "credits_total": 90.0,
   "parcours": [],
   "nombre_cours": 1,
   "nombre_groupes": 0
@@ -571,6 +634,7 @@
   "titre": "Maîtrise en droit (LL. M.) – fiscalité",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-droit-llm-fiscalite",
+  "credits_total": 45.0,
   "parcours": [],
   "nombre_cours": 21,
   "nombre_groupes": 36
@@ -580,6 +644,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – affaires internationales",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-affaires-internationales",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -592,6 +657,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – commerce électronique",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-commerce-electronique",
+  "credits_total": 45.0,
   "parcours": [],
   "nombre_cours": 35,
   "nombre_groupes": 100
@@ -601,6 +667,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – comptabilité-contrôle-audit",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-comptabilite-controle-audit",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -613,6 +680,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – développement organisationnel",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-developpement-organisationnel",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -625,6 +693,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – expérience utilisateur",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-experience-utilisateur",
+  "credits_total": 45.0,
   "parcours": [],
   "nombre_cours": 23,
   "nombre_groupes": 42
@@ -634,6 +703,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – finance",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-finance",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -646,6 +716,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – gestion de l'innovation sociale",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-innovation-sociale",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -658,6 +729,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – gestion des ressources humaines",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-ressources-humaines",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -670,6 +742,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – ingénierie financière",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-ingenierie-financiere",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -682,6 +755,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – innovation-entrepreneuriat",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-innovation-entrepreneuriat",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -694,6 +768,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – intelligence d’affaires",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -706,6 +781,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – management",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-management",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -718,6 +794,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – marketing",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-marketing",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -730,6 +807,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – opérations et chaîne d'approvisionnement",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-operations-et-chaine-approvisionnement",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -742,6 +820,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – science des données et analytique d’affaires",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-science-donnees-analytique-affaires",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -754,6 +833,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – secteurs privé et public",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-secteurs-prive-public",
+  "credits_total": 45.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 50
@@ -763,6 +843,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – stratégie",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-strategie",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -775,6 +856,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – transformation numérique des organisations",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-transformation-numerique-organisations",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -787,6 +869,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – économie appliquée",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-economie-appliquee",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -799,6 +882,7 @@
   "titre": "Maîtrise en gestion (M. Sc.) – économie financière appliquée",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-economie-financiere-appliquee",
+  "credits_total": 45.0,
   "parcours": [
    "Mémoire",
    "Projet supervisé"
@@ -811,6 +895,7 @@
   "titre": "Maîtrise en management des organismes culturels",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-organismes-culturels",
+  "credits_total": 45.0,
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 17
@@ -820,6 +905,7 @@
   "titre": "Maîtrise en management du sport",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-sport",
+  "credits_total": 45.0,
   "parcours": [],
   "nombre_cours": 15,
   "nombre_groupes": 18
@@ -829,6 +915,7 @@
   "titre": "Maîtrise en management et développement durable",
   "type": "maitrise",
   "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-developpement-durable",
+  "credits_total": 45.0,
   "parcours": [],
   "nombre_cours": 17,
   "nombre_groupes": 32
@@ -838,6 +925,7 @@
   "titre": "MBA",
   "type": "mba",
   "url": "https://www.hec.ca/programmes/mba",
+  "credits_total": null,
   "parcours": [],
   "nombre_cours": 52,
   "nombre_groupes": 171
@@ -847,6 +935,7 @@
   "titre": "Microprogramme en analyse d'affaires (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-analyse-affaires",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 73
@@ -856,6 +945,7 @@
   "titre": "Microprogramme en analyse d'affaires – cybersécurité (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-analyse-affaires-cybersecurite",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 5,
   "nombre_groupes": 15
@@ -865,6 +955,7 @@
   "titre": "Microprogramme en comportement organisationnel (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-comportement-organisationnel",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 29
@@ -874,6 +965,7 @@
   "titre": "Microprogramme en entrepreneuriat et création d’entreprise (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-creation-entreprise",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 51
@@ -883,6 +975,7 @@
   "titre": "Microprogramme en exploitation de données (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-exploitation-donnees",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 9,
   "nombre_groupes": 21
@@ -892,6 +985,7 @@
   "titre": "Microprogramme en finance de marché (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-finance-marche",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 5,
   "nombre_groupes": 29
@@ -901,6 +995,7 @@
   "titre": "Microprogramme en finance d’entreprise (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-finance-entreprise",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 40
@@ -910,6 +1005,7 @@
   "titre": "Microprogramme en gestion comptable des PME (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-comptable-pme",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 5,
   "nombre_groupes": 33
@@ -919,6 +1015,7 @@
   "titre": "Microprogramme en gestion de l'excellence opérationnelle (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-excellence-operationnelle",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 31
@@ -928,6 +1025,7 @@
   "titre": "Microprogramme en gestion de la performance des employés (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-performance-employes",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 51
@@ -937,6 +1035,7 @@
   "titre": "Microprogramme en gestion de la transition durable (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-transition-durable",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 13
@@ -946,6 +1045,7 @@
   "titre": "Microprogramme en gestion des affaires internationales (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-affaires-internationales",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 20
@@ -955,6 +1055,7 @@
   "titre": "Microprogramme en gestion des conflits en milieu de travail (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-conflits-milieu-travail",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 16,
   "nombre_groupes": 59
@@ -964,6 +1065,7 @@
   "titre": "Microprogramme en gestion des opérations dans les entreprises de services (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-operations-entreprises-services",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 43
@@ -973,6 +1075,7 @@
   "titre": "Microprogramme en gestion du changement (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-changement",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 46
@@ -982,6 +1085,7 @@
   "titre": "Microprogramme en gestion d’entreprises (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-entreprises",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 5,
   "nombre_groupes": 56
@@ -991,6 +1095,7 @@
   "titre": "Microprogramme en innovation et développement des PME (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-innovation-developpement-pme",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 51
@@ -1000,6 +1105,7 @@
   "titre": "Microprogramme en leadership organisationnel (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-leadership-organisationnel",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 29
@@ -1009,6 +1115,7 @@
   "titre": "Microprogramme en logistique (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-logistique",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 35
@@ -1018,6 +1125,7 @@
   "titre": "Microprogramme en management et leadership de coaching sportif (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-management-leadership-coaching-sportif",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 33
@@ -1027,6 +1135,7 @@
   "titre": "Microprogramme en marketing numérique (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-marketing-numerique",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 44
@@ -1036,6 +1145,7 @@
   "titre": "Microprogramme en mobilisation du personnel (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-mobilisation-personnel",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 46
@@ -1045,6 +1155,7 @@
   "titre": "Microprogramme en planification financière personnelle (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-planification-financiere-personnelle",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 32
@@ -1054,6 +1165,7 @@
   "titre": "Microprogramme en progiciel de gestion intégré (ERP) SAP (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-progiciel-gestion-integre-sap",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 5,
   "nombre_groupes": 39
@@ -1063,6 +1175,7 @@
   "titre": "Microprogramme en recrutement du personnel (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-recrutement-personnel",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 48
@@ -1072,6 +1185,7 @@
   "titre": "Microprogramme en supervision (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-supervision",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 35
@@ -1081,6 +1195,7 @@
   "titre": "Microprogramme en vente relationnelle (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-vente-relationnelle",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 37
@@ -1090,6 +1205,7 @@
   "titre": "Microprogramme multidisciplinaire en gestion (1",
   "type": "microprogramme_1er_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-multidisciplinaire-gestion",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 166,
   "nombre_groupes": 506
@@ -1099,6 +1215,7 @@
   "titre": "Microprogramme en administration des affaires (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-administration-affaires",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 9,
   "nombre_groupes": 21
@@ -1108,6 +1225,7 @@
   "titre": "Microprogramme en amélioration de la performance opérationnelle (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-amelioration-performance-operationnelle",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 7,
   "nombre_groupes": 18
@@ -1117,6 +1235,7 @@
   "titre": "Microprogramme en analyse d’affaires – technologies de l’information (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-analyse-affaires-technologies-information",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 32
@@ -1126,6 +1245,7 @@
   "titre": "Microprogramme en approvisionnement stratégique (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-approvisionnement-strategique",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 6,
   "nombre_groupes": 20
@@ -1135,6 +1255,7 @@
   "titre": "Microprogramme en commerce électronique (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-commerce-electronique",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 24
@@ -1144,6 +1265,7 @@
   "titre": "Microprogramme en décroissance soutenable (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-decroissance-soutenable",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 5,
   "nombre_groupes": 10
@@ -1153,6 +1275,7 @@
   "titre": "Microprogramme en développement organisationnel (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-developpement-organisationnel",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 21
@@ -1162,6 +1285,7 @@
   "titre": "Microprogramme en entrepreneuriat et innovation (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-entrepreneuriat-innovation",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 9,
   "nombre_groupes": 13
@@ -1171,6 +1295,7 @@
   "titre": "Microprogramme en fiscalité (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-fiscalite",
+  "credits_total": 12.0,
   "parcours": [],
   "nombre_cours": 5,
   "nombre_groupes": 12
@@ -1180,6 +1305,7 @@
   "titre": "Microprogramme en gestion de l'innovation sociale (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-innovation-sociale",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 18
@@ -1189,6 +1315,7 @@
   "titre": "Microprogramme en gestion de projets (1",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-projets",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 59
@@ -1198,6 +1325,7 @@
   "titre": "Microprogramme en gestion de projets (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-projets",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 50
@@ -1207,6 +1335,7 @@
   "titre": "Microprogramme en gestion des organismes culturels (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-organismes-culturels",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 15
@@ -1216,6 +1345,7 @@
   "titre": "Microprogramme en gestion des ressources humaines (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-ressources-humaines",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 21
@@ -1225,6 +1355,7 @@
   "titre": "Microprogramme en gestion et développement durable (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-et-developpement-durable",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 19
@@ -1234,6 +1365,7 @@
   "titre": "Microprogramme en gestion – option personnalisée (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-option-personnalisee",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 59,
   "nombre_groupes": 127
@@ -1243,6 +1375,7 @@
   "titre": "Microprogramme en gestion – secteurs privé et public (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-secteurs-prive-et-public",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 6,
   "nombre_groupes": 17
@@ -1252,6 +1385,7 @@
   "titre": "Microprogramme en intelligence artificielle dans la transformation numérique (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-intelligence-artificielle-transformation-numerique",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 7,
   "nombre_groupes": 24
@@ -1261,6 +1395,7 @@
   "titre": "Microprogramme en intelligence d'affaires (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-intelligence-affaires",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 25
@@ -1270,6 +1405,7 @@
   "titre": "Microprogramme en management (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-management",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 39
@@ -1279,6 +1415,7 @@
   "titre": "Microprogramme en management du sport (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-management-sport",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 17
@@ -1288,6 +1425,7 @@
   "titre": "Microprogramme en marketing (1",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-marketing",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 44
@@ -1297,6 +1435,7 @@
   "titre": "Microprogramme en marketing (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-marketing",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 19
@@ -1306,6 +1445,7 @@
   "titre": "Microprogramme en opérations et chaîne d'approvisionnement (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-operations-et-chaine-approvisionnement",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 16,
   "nombre_groupes": 44
@@ -1315,6 +1455,7 @@
   "titre": "Microprogramme en philanthropie contemporaine (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-philanthropie-contemporaine",
+  "credits_total": 9.0,
   "parcours": [],
   "nombre_cours": 3,
   "nombre_groupes": 4
@@ -1324,6 +1465,7 @@
   "titre": "Microprogramme en professions financières (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-professions-financieres",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 10
@@ -1333,6 +1475,7 @@
   "titre": "Microprogramme en science des données et analytique d’affaires (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-science-donnees-analytique-affaires",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 20
@@ -1342,6 +1485,7 @@
   "titre": "Microprogramme en stratégie (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-strategie",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 5,
   "nombre_groupes": 7
@@ -1351,6 +1495,7 @@
   "titre": "Microprogramme en transition énergétique (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-transition-energetique",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 3,
   "nombre_groupes": 5
@@ -1360,6 +1505,7 @@
   "titre": "Microprogramme en économie circulaire (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-economie-circulaire",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 3,
   "nombre_groupes": 6
@@ -1369,6 +1515,7 @@
   "titre": "Microprogramme – Faire affaires à l’international (2",
   "type": "microprogramme_2e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-faire-affaires-international",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 18
@@ -1378,6 +1525,7 @@
   "titre": "Microprogramme en expérience utilisateur (2",
   "type": "microprogramme_3e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-experience-utilisateur",
+  "credits_total": 15.0,
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 8
@@ -1387,6 +1535,7 @@
   "titre": "Microprogramme en expérience utilisateur (3",
   "type": "microprogramme_3e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-experience-utilisateur",
+  "credits_total": 9.0,
   "parcours": [],
   "nombre_cours": 4,
   "nombre_groupes": 2
@@ -1396,6 +1545,7 @@
   "titre": "Microprogramme en gestion des opérations et de la logistique (3",
   "type": "microprogramme_3e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-gestion-operations-et-logistique",
+  "credits_total": 9.0,
   "parcours": [],
   "nombre_cours": 2,
   "nombre_groupes": 1
@@ -1405,6 +1555,7 @@
   "titre": "Microprogramme en science des données (3",
   "type": "microprogramme_3e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-science-donnees",
+  "credits_total": 9.0,
   "parcours": [],
   "nombre_cours": 7,
   "nombre_groupes": 7
@@ -1414,6 +1565,7 @@
   "titre": "Microprogramme en sciences de la décision (3",
   "type": "microprogramme_3e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-science-decision",
+  "credits_total": 9.0,
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 5
@@ -1423,6 +1575,7 @@
   "titre": "Microprogramme en technologies de l'information (3",
   "type": "microprogramme_3e_cycle",
   "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-technologies-information",
+  "credits_total": 9.0,
   "parcours": [],
   "nombre_cours": 4,
   "nombre_groupes": 2

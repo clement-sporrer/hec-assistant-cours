@@ -58,6 +58,8 @@ export const catalogueSchema = z.object({
   genere_le: z.string(),
   source: z.string(),
   version_programme: z.object({ id: z.string(), annee_reference: z.string() }),
+  // Crédits exigés par le programme : au-delà, un cours ne compte plus. null ou absent = inconnu.
+  credits_programme: z.number().nullable().optional(),
   sessions: z.array(
     z.object({
       id: z.string(),

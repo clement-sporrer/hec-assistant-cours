@@ -1,6 +1,7 @@
 import type { Cours } from "@/domain/catalogue";
 import type { SeanceProposee } from "@/domain/recommandation";
 import { jourLabel, libelleBloc, libelleCategorie } from "@/data/libelles";
+import { CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { groupesSeChevauchent, seancesCompletes } from "@/server/moteur/horaires";
 import type { Option } from "@/server/moteur/recherche";
@@ -70,5 +71,11 @@ export function plafondsAtteints(
       `${bloc ? libelleBloc(bloc) : libelleCategorie(categorie)} : les crédits restants de ce bloc ne permettent que ${plafond} cours de plus`,
     );
   }
+  const credits = contexte.admissibilite.creditsProgramme;
+  const coursPossibles = credits ? Math.floor(credits.restants / CREDITS_PAR_COURS_PRESUMES) : null;
+  if (credits && coursPossibles !== null && coursPossibles < demande)
+    lignes.push(
+      `Total du programme : il vous reste ${credits.restants} crédits de cours sur ${credits.total}, soit environ ${coursPossibles} cours`,
+    );
   return lignes;
 }

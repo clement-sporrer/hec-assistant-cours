@@ -29,6 +29,7 @@ const programmeTest = (extra: Partial<ProgrammeOfficiel> = {}): ProgrammeOfficie
   titre: "D.E.S.S. de test",
   type: "dess",
   url: "https://www.hec.ca/programmes/dess/dess-test",
+  credits_total: 15,
   source: "test",
   extrait_le: "2026-11-02",
   parcours: [
@@ -133,6 +134,51 @@ describe("catalogue d'un programme officiel", () => {
       "2 cours obligatoires (6 crédits)",
       "1 cours à option (3 crédits)",
     ]);
+  });
+
+  it("ne dépasse jamais le total de crédits du programme", () => {
+    // 15 crédits : 6 faits, 6 gardés pour le stage, il reste 3 crédits, donc un seul cours.
+    const programme = programmeTest();
+    const profil = profilTest({
+      programme: "dess-test",
+      cheminement: null,
+      cours_reussis: ["C_11111", "C_22222"],
+    });
+    const reponse = recommander(catalogueDuParcours(programme, parcoursUnique(programme)), [], {
+      ...requeteProgramme(3),
+      profil,
+    });
+    if (reponse.statut !== "scenarios_disponibles") throw new Error(reponse.statut);
+    expect(reponse.scenarios.every((s) => s.cours.length === 1)).toBe(true);
+  });
+
+  it("dit que le programme est complet quand il ne reste aucun crédit de cours", () => {
+    const programme = programmeTest();
+    const profil = profilTest({
+      programme: "dess-test",
+      cheminement: null,
+      cours_reussis: ["C_11111", "C_22222", "C_33333"],
+    });
+    const reponse = recommander(catalogueDuParcours(programme, parcoursUnique(programme)), [], {
+      ...requeteProgramme(3),
+      profil,
+    });
+    if (reponse.statut !== "aucune_solution") throw new Error(reponse.statut);
+    expect(reponse.blocages[0]?.cause).toContain("15 crédits du programme");
+    expect(reponse.blocages[0]?.details).toContain(
+      "6 crédits gardés pour le mémoire, le projet ou le stage",
+    );
+  });
+
+  it("nomme la version du programme dont viennent les exigences", () => {
+    const programme = programmeTest();
+    const reponse = recommander(
+      catalogueDuParcours(programme, parcoursUnique(programme)),
+      [],
+      requeteProgramme(3),
+    );
+    if (reponse.statut !== "scenarios_disponibles") throw new Error(reponse.statut);
+    expect(reponse.avertissements[0]).toContain("version 2026-2027");
   });
 
   it("exige le choix du parcours quand le programme en publie plusieurs", () => {

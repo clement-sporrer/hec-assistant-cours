@@ -72,7 +72,14 @@ export function EtapeDossier({
         />
       </Champ>
 
-      <Champ titre="Votre programme" aide="Tous les programmes publiés par HEC Montréal.">
+      <Champ
+        titre="Votre programme"
+        aide={
+          estReferentielPret
+            ? `Exigences de la version ${referentiel.version_programme}. Admis une autre année ? Votre structure peut différer.`
+            : "Tous les programmes publiés par HEC Montréal."
+        }
+      >
         <ChoixProgramme
           programmes={programmes}
           valeur={brouillon.programme}

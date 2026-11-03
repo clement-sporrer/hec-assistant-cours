@@ -1,4 +1,5 @@
 import type { Cours } from "@/domain/catalogue";
+import { creditsDuCours, estHorsTotal, type CreditsProgramme } from "@/server/moteur/admissibilite";
 import type { SeanceProposee } from "@/domain/recommandation";
 import type { Evaluation } from "@/server/moteur/evaluation";
 import { groupesSeChevauchent } from "@/server/moteur/horaires";
@@ -24,9 +25,26 @@ export const LIMITE_COMBINAISONS = 200_000;
 // Le vrai catalogue reste loin en dessous ; seule une demande construite pour être coûteuse l'atteint.
 export const LIMITE_BRANCHES = 300_000;
 
-function estCompatible(option: Option, choisies: Option[], plafonds: Map<string, number>): boolean {
+// Ce qu'un scénario ne peut pas dépasser : la place restante de chaque bloc, et les crédits restants du programme.
+export interface Limites {
+  plafonds: Map<string, number>;
+  creditsProgramme: CreditsProgramme | null;
+}
+
+function depasseLeProgramme(option: Option, choisies: Option[], limites: Limites): boolean {
+  const credits = limites.creditsProgramme;
+  if (credits === null) return false;
+  const somme = [...choisies, option]
+    .filter((o) => !estHorsTotal(o.cours))
+    .reduce((s, o) => s + creditsDuCours(o.cours), 0);
+  return somme > credits.restants;
+}
+
+function estCompatible(option: Option, choisies: Option[], limites: Limites): boolean {
   if (choisies.some((c) => c.cle === option.cle)) return false;
   if (choisies.some((c) => groupesSeChevauchent(c.seances, option.seances))) return false;
+  if (depasseLeProgramme(option, choisies, limites)) return false;
+  const plafonds = limites.plafonds;
   const plafond = plafonds.get(option.cours.categorie);
   if (plafond === undefined) return true;
   return choisies.filter((c) => c.cours.categorie === option.cours.categorie).length < plafond;
@@ -37,7 +55,7 @@ function estCompatible(option: Option, choisies: Option[], plafonds: Map<string,
 export function enumererCombinaisons(
   options: Option[],
   taille: number,
-  plafonds: Map<string, number>,
+  limites: Limites,
   estAcceptable: (choisies: Option[]) => boolean = () => true,
   clesRequises: ReadonlySet<string> = new Set(),
 ): Combinaison[] {
@@ -64,7 +82,7 @@ export function enumererCombinaisons(
     }
     for (let i = depart; i <= triees.length - (taille - choisies.length); i++) {
       const option = triees[i]!;
-      if (!estCompatible(option, choisies, plafonds)) continue;
+      if (!estCompatible(option, choisies, limites)) continue;
       choisies.push(option);
       explorer(i + 1);
       choisies.pop();

@@ -30,10 +30,22 @@ export const estPlanifiable = (categorie: string) =>
 // Crédits individuels absents de la BD (point qualité Q008) : hypothèse explicite, utilisée seulement pour les plafonds de blocs.
 export const CREDITS_PAR_COURS_PRESUMES = 3;
 
+// Où en est l'étudiant face au total de crédits du programme : au-delà, un cours ne compte plus.
+export interface CreditsProgramme {
+  total: number;
+  faits: number;
+  // Crédits des activités exigées pas encore faites (mémoire, projet supervisé, stage) : gardés pour elles.
+  reserves: number;
+  // Crédits de cours encore permis ; 0 = programme complet côté cours.
+  restants: number;
+}
+
 export interface Admissibilite {
   admissibles: Cours[];
   // Nombre maximal de cours encore permis par catégorie (absent = pas de plafond connu).
   plafonds: Map<string, number>;
+  // null quand le programme ne publie pas son total.
+  creditsProgramme: CreditsProgramme | null;
   cleEquivalence: (coursId: string) => string;
   clesReussies: Set<string>;
   estHypotheseCreditsUtilisee: boolean;
@@ -61,6 +73,43 @@ function creditsDe(cours: Cours): { credits: number; estPresume: boolean } {
     ? { credits: CREDITS_PAR_COURS_PRESUMES, estPresume: true }
     : { credits: cours.credits, estPresume: false };
 }
+
+// Un cours de préparation exigé à l'admission s'ajoute au programme : il ne compte pas dans son total.
+export const estHorsTotal = (cours: Cours) =>
+  natureCategorie(cours.categorie) === CATEGORIE_PREPARATION;
+
+export const creditsDuCours = (cours: Cours) => creditsDe(cours).credits;
+
+function calculerCreditsProgramme(
+  catalogue: Catalogue,
+  profil: Profil,
+  reussis: Cours[],
+): { credits: CreditsProgramme | null; estPresume: boolean } {
+  const total = catalogue.credits_programme ?? null;
+  if (total === null) return { credits: null, estPresume: false };
+  const comptes = reussis.filter((c) => !estHorsTotal(c));
+  const faits = comptes.reduce((s, c) => s + creditsDe(c).credits, 0);
+  let reserves = 0;
+  for (const bloc of catalogue.blocs) {
+    const estActivite =
+      !estPlanifiable(bloc.categorie) && natureCategorie(bloc.categorie) !== CATEGORIE_PREPARATION;
+    if (!estActivite || bloc.credits_min === null) continue;
+    if (bloc.cheminement !== null && bloc.cheminement !== profil.cheminement) continue;
+    const dansLeBloc = comptes.filter((c) => c.categorie === bloc.categorie);
+    reserves += Math.max(
+      0,
+      bloc.credits_min - dansLeBloc.reduce((s, c) => s + creditsDe(c).credits, 0),
+    );
+  }
+  return {
+    credits: { total, faits, reserves, restants: Math.max(0, total - faits - reserves) },
+    estPresume: comptes.some((c) => creditsDe(c).estPresume),
+  };
+}
+
+// Vrai si le cours entre encore dans les crédits du programme (la préparation exigée y échappe).
+export const tientDansLeProgramme = (cours: Cours, credits: CreditsProgramme | null) =>
+  credits === null || estHorsTotal(cours) || creditsDe(cours).credits <= credits.restants;
 
 function calculerPlafonds(catalogue: Catalogue, profil: Profil, reussis: Cours[]) {
   const plafonds = new Map<string, number>();
@@ -93,15 +142,32 @@ function estPlanifiablePour(cours: Cours, profil: Profil): boolean {
 export function analyserAdmissibilite(catalogue: Catalogue, profil: Profil): Admissibilite {
   const cleEquivalence = construireClesEquivalence(catalogue);
   const idsReussis = new Set(profil.cours_reussis);
-  const reussis = catalogue.cours.filter((c) => idsReussis.has(c.id));
-  const clesReussies = new Set(reussis.map((c) => cleEquivalence(c.id)));
-  const { plafonds, estHypotheseCreditsUtilisee } = calculerPlafonds(catalogue, profil, reussis);
+  // Un cours coché dans ses deux langues ne compte qu'une fois.
+  const parCle = new Map(
+    catalogue.cours.filter((c) => idsReussis.has(c.id)).map((c) => [cleEquivalence(c.id), c]),
+  );
+  const reussis = [...parCle.values()];
+  const clesReussies = new Set(parCle.keys());
+  const plafondsBlocs = calculerPlafonds(catalogue, profil, reussis);
+  const { credits: creditsProgramme, estPresume } = calculerCreditsProgramme(
+    catalogue,
+    profil,
+    reussis,
+  );
 
   const admissibles = catalogue.cours.filter(
     (c) =>
       estPlanifiablePour(c, profil) &&
       !clesReussies.has(cleEquivalence(c.id)) &&
-      (plafonds.get(c.categorie) ?? Infinity) > 0,
+      (plafondsBlocs.plafonds.get(c.categorie) ?? Infinity) > 0 &&
+      tientDansLeProgramme(c, creditsProgramme),
   );
-  return { admissibles, plafonds, cleEquivalence, clesReussies, estHypotheseCreditsUtilisee };
+  return {
+    admissibles,
+    plafonds: plafondsBlocs.plafonds,
+    creditsProgramme,
+    cleEquivalence,
+    clesReussies,
+    estHypotheseCreditsUtilisee: plafondsBlocs.estHypotheseCreditsUtilisee || estPresume,
+  };
 }

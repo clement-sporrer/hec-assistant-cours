@@ -49,6 +49,16 @@ describe.skipIf(!chargement.estDisponible)("moteur sur le catalogue réel", () =
       );
   });
 
+  it("ne propose plus rien au mémoire quand les cours couvrent déjà les 45 crédits", () => {
+    // 21 crédits de cours faits + 24 gardés pour le mémoire = 45 ; 20712 (préparation) ne compte pas.
+    const faits = ["60105", "60401", "60600", "60602", "60619", "60701", "20712", "60110"];
+    const profil = profilTest({ cheminement: "THESIS", cours_reussis: faits.map((c) => `C_${c}`) });
+    const reponse = recommander(catalogue, [], requeteTest({}, { profil }));
+    expect(reponse.statut).toBe("aucune_solution");
+    if (reponse.statut !== "aucune_solution") return;
+    expect(reponse.blocages[0]?.cause).toContain("45 crédits du programme");
+  });
+
   it("ne met jamais un cours et sa version anglaise dans le même scénario", () => {
     const soirs = [1, 2, 3, 4, 5].map((jour_iso) => ({
       jour_iso,
@@ -57,7 +67,10 @@ describe.skipIf(!chargement.estDisponible)("moteur sur le catalogue réel", () =
       niveau: "indisponible" as const,
     }));
     const faits = ["60105", "60401", "60600", "60602", "60619", "60701", "20712", "60110"];
-    const profil = profilTest({ cheminement: "THESIS", cours_reussis: faits.map((c) => `C_${c}`) });
+    const profil = profilTest({
+      cheminement: "PROJECT",
+      cours_reussis: faits.map((c) => `C_${c}`),
+    });
     const reponse = recommander(
       catalogue,
       [],

@@ -27,6 +27,10 @@ export const NOMBRE_SCENARIOS = 3;
 const AVERTISSEMENT_GROUPES =
   "Numéros de groupe provisoires : vérifiez-les dans HEC en ligne avant de vous inscrire.";
 const AVERTISSEMENT_CREDITS = `Crédits par cours absents de la base : ${CREDITS_PAR_COURS_PRESUMES} crédits supposés pour calculer ce qui reste à faire dans chaque bloc.`;
+// Les exigences lues (classeur ou pages de hec.ca) sont celles d'une version du programme : un étudiant admis
+// une autre année suit la structure de son année d'admission, qui peut différer.
+export const avertissementVersion = (annee: string) =>
+  `Exigences de la version ${annee} du programme. Admis une autre année ? Votre structure peut différer : vérifiez-la dans HEC en ligne.`;
 const AVERTISSEMENT_PREALABLES =
   "Aucun préalable n'est encore saisi par la direction du programme : vérifiez les préalables de chaque cours dans HEC en ligne.";
 
@@ -103,7 +107,9 @@ function listerAvertissements(
   requete: Requete,
   retenues: Combinaison[],
 ): string[] {
-  const avertissements: string[] = [];
+  const avertissements = [
+    avertissementVersion(contexte.catalogue.version_programme.annee_reference),
+  ];
   if (retenues.some((c) => c.options.some((o) => o.est_groupe_provisoire)))
     avertissements.push(AVERTISSEMENT_GROUPES);
   if (requete.profil.programme === "dess") avertissements.push(AVERTISSEMENT_COURS_AU_CHOIX_DESS);

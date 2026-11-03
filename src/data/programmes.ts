@@ -33,6 +33,13 @@ export const DESCRIPTION_PROGRAMME: Record<ProgrammeIa, string> = {
   microprogramme: "15 crédits : 3 cours obligatoires et 2 à option",
 };
 
+// Total de crédits publié dans les caractéristiques de chaque page (hec.ca, relevé le 2 nov. 2026).
+export const CREDITS_PROGRAMME_IA: Record<ProgrammeIa, number> = {
+  msc: 45,
+  dess: 30,
+  microprogramme: 15,
+};
+
 // Crédits par cours indiqués sur les pages des programmes : sert à convertir les blocs en nombre de cours.
 export const CREDITS_PAR_COURS_PROGRAMME = 3;
 

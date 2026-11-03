@@ -1,4 +1,5 @@
 import type { Blocage } from "@/domain/recommandation";
+import { CREDITS_PAR_COURS_PRESUMES, type CreditsProgramme } from "@/server/moteur/admissibilite";
 import {
   conflitsInevitables,
   coursCandidats,
@@ -25,6 +26,18 @@ const AUCUN_ADMISSIBLE: Blocage = {
   details: [],
   est_decisif: false,
 };
+
+// Le programme est complet côté cours : rien à assouplir, aucun cours de plus ne compterait.
+function programmeComplet(credits: CreditsProgramme): Blocage {
+  const details = [`${credits.faits} crédits faits sur ${credits.total}`];
+  if (credits.reserves > 0)
+    details.push(`${credits.reserves} crédits gardés pour le mémoire, le projet ou le stage`);
+  return {
+    cause: `Vos cours atteignent déjà les ${credits.total} crédits du programme : un cours de plus ne compterait pas.`,
+    details,
+    est_decisif: false,
+  };
+}
 
 // Aucune contrainte de l'étudiant en jeu : ce sont les horaires et les blocs de crédits eux-mêmes.
 function conflitsSeuls(etat: Etat): Blocage {
@@ -60,7 +73,10 @@ const versBlocage = (piste: Piste, estDecisif: boolean): Blocage => ({
 // Explique pourquoi l'horaire demandé n'existe pas : chaque contrainte active est levée seule puis recalculée.
 // Celles dont le retrait suffit sont décisives et passent en tête ; les autres réduisent aussi le choix.
 export function diagnostiquer(etat: Etat): Blocage[] {
-  if (etat.contexte.admissibilite.admissibles.length === 0) return [AUCUN_ADMISSIBLE];
+  const { admissibles, creditsProgramme } = etat.contexte.admissibilite;
+  if (creditsProgramme !== null && creditsProgramme.restants < CREDITS_PAR_COURS_PRESUMES)
+    return [programmeComplet(creditsProgramme)];
+  if (admissibles.length === 0) return [AUCUN_ADMISSIBLE];
   const blocages = PISTES.map((piste) => piste(etat))
     .filter((p): p is Piste => p !== null)
     .map((p) => versBlocage(p, p.estDecisif()));

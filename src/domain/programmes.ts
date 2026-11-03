@@ -32,6 +32,8 @@ export const programmeOfficielSchema = z.object({
   titre: z.string(),
   type: z.string().nullable(),
   url: z.string(),
+  // Total publié dans les caractéristiques du programme ; null si la page ne l'annonce pas.
+  credits_total: z.number().nullable(),
   source: z.string(),
   extrait_le: z.string(),
   parcours: z.array(parcoursOfficielSchema).min(1),
@@ -56,6 +58,7 @@ export const resumeProgrammeSchema = z.object({
   titre: z.string(),
   type: z.string().nullable(),
   url: z.string(),
+  credits_total: z.number().nullable(),
   parcours: z.array(z.string()),
   nombre_cours: z.number().int(),
   nombre_groupes: z.number().int(),
