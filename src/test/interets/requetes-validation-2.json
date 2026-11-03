@@ -1,0 +1,98 @@
+[
+  {
+    "id": "conflits_travail",
+    "requete": "comment gérer des conflits au travail",
+    "langue": "fr",
+    "pertinents": ["56105", "56128", "56129"]
+  },
+  {
+    "id": "investir_bourse",
+    "requete": "investir en bourse",
+    "langue": "fr",
+    "pertinents": ["30210", "20203", "30214", "60202"]
+  },
+  {
+    "id": "retraite",
+    "requete": "préparer ma retraite",
+    "langue": "fr",
+    "pertinents": ["30252", "30250", "30253"]
+  },
+  {
+    "id": "hr_en",
+    "requete": "human resource management and compensation",
+    "langue": "en",
+    "pertinents": ["20303", "30302", "40305", "60305"]
+  },
+  {
+    "id": "business_english",
+    "requete": "improve my business English",
+    "langue": "en",
+    "pertinents": ["91513A", "91514A", "91515A", "91516A"]
+  },
+  {
+    "id": "marketing_service_en",
+    "requete": "service marketing and customer relationships",
+    "langue": "en",
+    "pertinents": ["80131A", "20197", "30117"]
+  },
+  {
+    "id": "online_consumer_en",
+    "requete": "online consumer behavior",
+    "langue": "en",
+    "pertinents": ["80108A", "20107", "30136"]
+  },
+  {
+    "id": "famille_entreprise",
+    "requete": "entreprise familiale",
+    "langue": "fr",
+    "pertinents": ["80468A"]
+  },
+  {
+    "id": "travail_futur",
+    "requete": "l'avenir du travail",
+    "langue": "fr",
+    "pertinents": ["80301A"]
+  },
+  {
+    "id": "gouvernance_comptable",
+    "requete": "gouvernance d'entreprise et comptabilité",
+    "langue": "fr",
+    "pertinents": ["80975A", "60923"]
+  },
+  {
+    "id": "ventes_equipe",
+    "requete": "manager des vendeurs",
+    "langue": "fr",
+    "pertinents": ["30130", "20123", "30111"]
+  },
+  {
+    "id": "etudes_marche",
+    "requete": "étudier le marché et les clients",
+    "langue": "fr",
+    "pertinents": ["40118", "20124", "20107", "20103"]
+  },
+  {
+    "id": "projet_arts_en",
+    "requete": "project management in the arts",
+    "langue": "en",
+    "pertinents": ["46443A"]
+  },
+  {
+    "id": "energie",
+    "requete": "secteur de l'énergie",
+    "langue": "fr",
+    "pertinents": ["40606", "40105"]
+  },
+  {
+    "id": "decroissance",
+    "requete": "décroissance et économie écologique",
+    "langue": "fr",
+    "pertinents": ["50453A", "20441"]
+  },
+  {
+    "id": "langue_chinois",
+    "requete": "apprendre le chinois des affaires",
+    "langue": "fr",
+    "pertinents": ["91531"]
+  }
+]

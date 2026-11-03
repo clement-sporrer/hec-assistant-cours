@@ -1,0 +1,230 @@
+[
+  {
+    "id": "recrutement",
+    "requete": "recrutement et sélection du personnel",
+    "langue": "fr",
+    "pertinents": ["20302", "30303", "60325"]
+  },
+  {
+    "id": "remuneration",
+    "requete": "rémunération",
+    "langue": "fr",
+    "pertinents": ["20303", "30302", "40305", "60305"]
+  },
+  {
+    "id": "relations_travail",
+    "requete": "relations de travail et syndicats",
+    "langue": "fr",
+    "pertinents": ["20332", "30350", "60355", "30353", "40314"]
+  },
+  {
+    "id": "talents",
+    "requete": "gestion des talents et performance des employés",
+    "langue": "fr",
+    "pertinents": ["60330", "40315", "30418", "40300", "30315", "60370"]
+  },
+  {
+    "id": "fusions",
+    "requete": "fusions et acquisitions",
+    "langue": "fr",
+    "pertinents": ["50428", "50451", "60426"]
+  },
+  {
+    "id": "immobilier",
+    "requete": "financement de l'immobilier",
+    "langue": "fr",
+    "pertinents": ["30224"]
+  },
+  {
+    "id": "capital_risque",
+    "requete": "capital de risque",
+    "langue": "fr",
+    "pertinents": ["60209"]
+  },
+  {
+    "id": "vente",
+    "requete": "vente et gestion d'une équipe de vente",
+    "langue": "fr",
+    "pertinents": ["20123", "30111", "30130"]
+  },
+  {
+    "id": "consommateur",
+    "requete": "comportement du consommateur et recherche marketing",
+    "langue": "fr",
+    "pertinents": ["20107", "30136", "40118", "40119", "20124"]
+  },
+  {
+    "id": "communication_marketing",
+    "requete": "communication marketing et publicité",
+    "langue": "fr",
+    "pertinents": ["20102", "30102", "60103"]
+  },
+  {
+    "id": "crm",
+    "requete": "expérience client et gestion de la relation client",
+    "langue": "fr",
+    "pertinents": ["20197", "30117", "30112", "60766"]
+  },
+  {
+    "id": "qualite",
+    "requete": "gestion de la qualité et lean six sigma",
+    "langue": "fr",
+    "pertinents": ["20509", "30516", "30518", "50502", "60521", "30522"]
+  },
+  {
+    "id": "achats",
+    "requete": "approvisionnement et achats",
+    "langue": "fr",
+    "pertinents": ["20503", "20506", "30537", "30538", "60530"]
+  },
+  {
+    "id": "transport",
+    "requete": "transport et distribution",
+    "langue": "fr",
+    "pertinents": ["30502", "60502", "40503"]
+  },
+  {
+    "id": "production",
+    "requete": "planification de la production",
+    "langue": "fr",
+    "pertinents": ["20502", "30506", "40503", "80566A"]
+  },
+  {
+    "id": "audit",
+    "requete": "audit et certification",
+    "langue": "fr",
+    "pertinents": ["20910", "30910", "20911", "30911", "40920", "60927", "60925"]
+  },
+  {
+    "id": "etats_financiers",
+    "requete": "états financiers et comptabilité financière",
+    "langue": "fr",
+    "pertinents": ["30900", "20900", "20905", "10903", "40900"]
+  },
+  {
+    "id": "sport",
+    "requete": "management du sport",
+    "langue": "fr",
+    "pertinents": ["20432", "40436", "40421", "30430", "40430", "40404", "40437"]
+  },
+  {
+    "id": "arts_marketing",
+    "requete": "marketing des arts et de la culture",
+    "langue": "fr",
+    "pertinents": ["20105", "40140", "46430A", "46439A", "80102A"]
+  },
+  {
+    "id": "culture_gestion",
+    "requete": "politiques culturelles et gestion des organisations culturelles",
+    "langue": "fr",
+    "pertinents": ["40139", "40405", "40480", "40842"]
+  },
+  {
+    "id": "interculturel",
+    "requete": "management interculturel",
+    "langue": "fr",
+    "pertinents": ["20401", "30462", "60417", "60015"]
+  },
+  {
+    "id": "macro",
+    "requete": "macroéconomie et politique monétaire",
+    "langue": "fr",
+    "pertinents": ["20852", "20800", "60820", "60801"]
+  },
+  {
+    "id": "micro",
+    "requete": "microéconomie",
+    "langue": "fr",
+    "pertinents": ["20851", "40830", "60804"]
+  },
+  {
+    "id": "philanthropie",
+    "requete": "philanthropie et organismes à but non lucratif",
+    "langue": "fr",
+    "pertinents": ["40443", "40921", "41031"]
+  },
+  {
+    "id": "fiscalite",
+    "requete": "fiscalité",
+    "langue": "fr",
+    "pertinents": ["40903", "40905", "40908", "40925", "30945"]
+  },
+  {
+    "id": "droit_affaires",
+    "requete": "droit des affaires",
+    "langue": "fr",
+    "pertinents": ["30440", "10403", "20408"]
+  },
+  {
+    "id": "gouvernance_sport",
+    "requete": "gouvernance et éthique du sport",
+    "langue": "fr",
+    "pertinents": ["40481", "40406"]
+  },
+  {
+    "id": "venture_en",
+    "requete": "venture capital and innovation financing",
+    "langue": "en",
+    "pertinents": ["60209"]
+  },
+  {
+    "id": "scm_en",
+    "requete": "supply chain management fundamentals",
+    "langue": "en",
+    "pertinents": ["60515"]
+  },
+  {
+    "id": "internationalisation",
+    "requete": "stratégie d'internationalisation",
+    "langue": "fr",
+    "pertinents": ["20009", "50003", "50007", "30012", "10000"]
+  },
+  {
+    "id": "controle_gestion",
+    "requete": "comptabilité de gestion et contrôle de la performance",
+    "langue": "fr",
+    "pertinents": ["10904", "30949", "20930", "30931", "40930", "40937"]
+  },
+  {
+    "id": "finance_entreprise",
+    "requete": "finance d'entreprise",
+    "langue": "fr",
+    "pertinents": ["60222", "60223", "20205", "30290", "40230", "50206", "50208"]
+  },
+  {
+    "id": "risques_assurances",
+    "requete": "gestion des risques et assurances",
+    "langue": "fr",
+    "pertinents": ["30218", "60220", "20202"]
+  },
+  {
+    "id": "social_entrepreneurship",
+    "requete": "entrepreneuriat social",
+    "langue": "fr",
+    "pertinents": ["61001"]
+  },
+  {
+    "id": "innovation_ouverte",
+    "requete": "innovation ouverte et gestion de l'innovation",
+    "langue": "fr",
+    "pertinents": ["61013", "31026", "41032", "61012", "61040"]
+  },
+  {
+    "id": "compta_durable",
+    "requete": "comptabilité et développement durable",
+    "langue": "fr",
+    "pertinents": ["60926", "30901", "40934", "20916", "30916"]
+  },
+  {
+    "id": "changement",
+    "requete": "leadership du changement organisationnel",
+    "langue": "fr",
+    "pertinents": ["30452", "40428", "40460"]
+  },
+  {
+    "id": "equipes_conflits",
+    "requete": "équipes collaboratives et résolution de conflits",
+    "langue": "fr",
+    "pertinents": ["56105", "56128", "56129"]
+  }
+]

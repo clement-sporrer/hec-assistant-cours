@@ -2,6 +2,8 @@
 // Usage : bun run evaluer-interets [dossier de vecteurs denses ...]
 import { readFileSync, statSync } from "node:fs";
 import { mesurer, moyenne } from "@/test/interets/metriques";
+import { mesurerParProgramme } from "./interets/par-programme";
+import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
 import { dense, plusProchesVoisins } from "./interets/dense";
 import {
   avecVoisins,
@@ -27,6 +29,18 @@ const JEUX: Array<[string, string]> = [
   [
     "validation (rédigé après le glossaire, jamais utilisé pour le régler)",
     "requetes-validation.json",
+  ],
+  [
+    "hors IA (RH, finance, marketing, opérations, comptabilité, droit, sport, culture, économie)",
+    "requetes-hors-ia.json",
+  ],
+  [
+    "validation 2 (paraphrases et anglais, rédigé avant la révision du glossaire)",
+    "requetes-validation-2.json",
+  ],
+  [
+    "validation 3 (rédigé après la révision du glossaire : le seul jeu non utilisé pour le régler)",
+    "requetes-validation-3.json",
   ],
 ];
 const DOSSIER_REQUETES = "src/test/interets";
@@ -77,13 +91,13 @@ for (const [nomJeu, fichier] of JEUX) {
   const echecs: Record<string, string[]> = {};
   for (const [nom, systeme] of systemes) {
     const mesures = requetes.map((r) => {
-      requeteCourante = r.id;
+      requeteCourante = `${fichier}:${r.id}`;
       return mesurer(systeme(r.requete), new Set(r.pertinents));
     });
     const debut = performance.now();
     for (let i = 0; i < REPETITIONS_LATENCE; i++)
       for (const r of requetes) {
-        requeteCourante = r.id;
+        requeteCourante = `${fichier}:${r.id}`;
         systeme(r.requete);
       }
     const latence = (performance.now() - debut) / (REPETITIONS_LATENCE * requetes.length);
@@ -101,3 +115,16 @@ for (const [nomJeu, fichier] of JEUX) {
   for (const [nom, ids] of Object.entries(echecs))
     console.log(`- ${nom} : ${ids.join(", ") || "aucune"}`);
 }
+
+const toutesRequetes = JEUX.flatMap(([, fichier]) =>
+  (JSON.parse(readFileSync(`${DOSSIER_REQUETES}/${fichier}`, "utf-8")) as Requete[]).map((r) => ({
+    ...r,
+    id: `${fichier}:${r.id}`,
+  })),
+);
+console.log(
+  `\n### Par programme (recherche retenue, ${toutesRequetes.length} requêtes, classement restreint aux cours du programme)\n`,
+);
+console.log(
+  mesurerParProgramme(construireIndexCours(corpus as Record<string, FicheIndexee>), toutesRequetes),
+);

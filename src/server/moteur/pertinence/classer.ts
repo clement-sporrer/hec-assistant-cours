@@ -1,6 +1,7 @@
 import { scorerBm25 } from "@/server/moteur/pertinence/bm25";
 import { termesDeRequete } from "@/server/moteur/pertinence/expansion";
 import { meilleurExtrait, termesCommuns } from "@/server/moteur/pertinence/explication";
+import { SEUIL_PERTINENCE } from "@/server/moteur/pertinence/lecture";
 import type { IndexCours } from "@/server/moteur/pertinence/index-cours";
 import type { PertinenceCours, PertinenceInterets } from "@/server/moteur/pertinence/types";
 
@@ -16,8 +17,14 @@ export function classerParInteret(index: IndexCours, texte: string): PertinenceI
     for (const [code, score] of scores) {
       const fiche = index.fiches.get(code);
       if (!fiche) continue;
+      const proximite = score / meilleur;
+      // L'explication coûte plus que le score : seuls les cours qui dépasseront le seuil en ont besoin.
+      if (proximite < SEUIL_PERTINENCE) {
+        parCode.set(code, { score: proximite, termes: [], extrait: null });
+        continue;
+      }
       parCode.set(code, {
-        score: score / meilleur,
+        score: proximite,
         termes: termesCommuns(sujet, `${fiche.titre ?? ""} ${fiche.description}`),
         extrait: meilleurExtrait(sujet, fiche.description),
       });

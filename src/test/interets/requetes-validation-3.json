@@ -1,0 +1,98 @@
+[
+  {
+    "id": "coaching_sportif",
+    "requete": "coaching sportif",
+    "langue": "fr",
+    "pertinents": ["30430", "30431", "30433"]
+  },
+  {
+    "id": "planif_fin_perso",
+    "requete": "planification financière personnelle",
+    "langue": "fr",
+    "pertinents": ["30250", "30251", "30252", "30253", "30254"]
+  },
+  {
+    "id": "management_innovation",
+    "requete": "management de l'innovation",
+    "langue": "fr",
+    "pertinents": ["61012", "31026", "41032"]
+  },
+  {
+    "id": "achats_strategiques",
+    "requete": "les achats stratégiques",
+    "langue": "fr",
+    "pertinents": ["30538", "60530", "20503", "30537"]
+  },
+  {
+    "id": "gvc_en",
+    "requete": "global value chains",
+    "langue": "en",
+    "pertinents": ["80001A"]
+  },
+  {
+    "id": "tech_venture_en",
+    "requete": "technology entrepreneurship and growing ventures",
+    "langue": "en",
+    "pertinents": ["51024A", "51025A"]
+  },
+  {
+    "id": "creer_entreprise",
+    "requete": "créer une entreprise",
+    "langue": "fr",
+    "pertinents": ["31005", "41023", "21001", "21002"]
+  },
+  {
+    "id": "stocks_production",
+    "requete": "optimiser les stocks et la production",
+    "langue": "fr",
+    "pertinents": ["20502", "30506"]
+  },
+  {
+    "id": "finances_publiques",
+    "requete": "politiques publiques et finances publiques",
+    "langue": "fr",
+    "pertinents": ["20815"]
+  },
+  {
+    "id": "energie_valeur",
+    "requete": "chaîne de valeur de l'énergie",
+    "langue": "fr",
+    "pertinents": ["40606"]
+  },
+  {
+    "id": "theory_building_en",
+    "requete": "theory building in management research",
+    "langue": "en",
+    "pertinents": ["80744A"]
+  },
+  {
+    "id": "methodes_recherche",
+    "requete": "méthodes de recherche en gestion",
+    "langue": "fr",
+    "pertinents": ["80426A", "80744A", "80746A"]
+  },
+  {
+    "id": "assurance_qualite",
+    "requete": "assurance de la qualité",
+    "langue": "fr",
+    "pertinents": ["30516", "20509"]
+  },
+  {
+    "id": "logistique_ecommerce",
+    "requete": "logistique du commerce électronique",
+    "langue": "fr",
+    "pertinents": ["60551", "30502"]
+  },
+  {
+    "id": "compta_fiscalite",
+    "requete": "comptabilité et fiscalité",
+    "langue": "fr",
+    "pertinents": ["40905", "40903"]
+  },
+  {
+    "id": "meta_analysis_en",
+    "requete": "applied meta-analysis",
+    "langue": "en",
+    "pertinents": ["80101A"]
+  }
+]

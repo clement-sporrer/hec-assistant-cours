@@ -10,14 +10,22 @@ interface Vecteurs {
 
 const lire = (chemin: string): Vecteurs => JSON.parse(readFileSync(chemin, "utf-8")) as Vecteurs;
 
-const FICHIERS_REQUETES = ["requetes.json", "requetes-validation.json"];
+const FICHIERS_REQUETES = [
+  "requetes.json",
+  "requetes-validation.json",
+  "requetes-hors-ia.json",
+  "requetes-validation-2.json",
+  "requetes-validation-3.json",
+];
 
 export function charger(dossier: string) {
   const cours = lire(`${dossier}/cours.json`);
   const parRequete = new Map<string, number[]>();
   for (const fichier of FICHIERS_REQUETES) {
     const requetes = lire(`${dossier}/${fichier}`);
-    requetes.ids.forEach((id, i) => parRequete.set(id, requetes.vecteurs[i] as number[]));
+    requetes.ids.forEach((id, i) =>
+      parRequete.set(`${fichier}:${id}`, requetes.vecteurs[i] as number[]),
+    );
   }
   return { cours, parRequete };
 }

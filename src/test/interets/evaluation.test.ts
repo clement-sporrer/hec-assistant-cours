@@ -16,11 +16,15 @@ interface Requete {
 const lireRequetes = (fichier: string) =>
   JSON.parse(readFileSync(`${DOSSIER}/${fichier}`, "utf-8")) as Requete[];
 
-// Planchers sous les mesures du jour (calibrage 0,631 / 0,914 ; validation 0,563 / 0,636) : une baisse les fait échouer.
-const PLANCHERS = {
-  "requetes.json": { rappel5: 0.6, rr: 0.88 },
-  "requetes-validation.json": { rappel5: 0.52, rr: 0.6 },
+// Planchers un peu sous les mesures du jour (rappel@5 / MRR) : une baisse les fait échouer.
+const PLANCHERS: Record<string, { rappel5: number; rr: number }> = {
+  "requetes.json": { rappel5: 0.62, rr: 0.88 },
+  "requetes-validation.json": { rappel5: 0.59, rr: 0.69 },
+  "requetes-hors-ia.json": { rappel5: 0.71, rr: 0.93 },
+  "requetes-validation-2.json": { rappel5: 0.51, rr: 0.66 },
+  "requetes-validation-3.json": { rappel5: 0.74, rr: 0.85 },
 };
+const FICHIERS = Object.keys(PLANCHERS);
 
 describe.skipIf(!existsSync(CHEMIN_DESCRIPTIONS))(
   "recherche par intérêt : jeu d'évaluation",
@@ -39,21 +43,18 @@ describe.skipIf(!existsSync(CHEMIN_DESCRIPTIONS))(
     });
 
     it("ne cite que des cours qui existent dans les descriptions", () => {
-      for (const r of [
-        ...lireRequetes("requetes.json"),
-        ...lireRequetes("requetes-validation.json"),
-      ])
+      for (const r of [...FICHIERS.flatMap(lireRequetes)])
         for (const code of r.pertinents)
           expect(index.fiches.has(code), `${r.id} : ${code}`).toBe(true);
     });
 
     it("donne le même ordre à chaque appel, requête après requête", () => {
-      for (const r of lireRequetes("requetes.json"))
+      for (const r of FICHIERS.flatMap(lireRequetes))
         expect(classer(r.requete)).toEqual(classer(r.requete));
     });
 
     it("propose au moins un cours pour chaque requête réaliste", () => {
-      for (const r of lireRequetes("requetes.json"))
+      for (const r of FICHIERS.flatMap(lireRequetes))
         expect(classer(r.requete).length, r.id).toBeGreaterThan(0);
     });
   },

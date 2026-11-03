@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-FICHIERS_REQUETES = ["requetes.json", "requetes-validation.json"]
+FICHIERS_REQUETES = ["requetes.json", "requetes-validation.json", "requetes-hors-ia.json", "requetes-validation-2.json", "requetes-validation-3.json"]
 
 
 def prefixes(modele):
