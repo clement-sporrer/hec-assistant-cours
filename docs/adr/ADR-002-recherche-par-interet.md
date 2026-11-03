@@ -68,7 +68,7 @@ Les plus faibles (au moins 3 requêtes) : D.E.S.S. et microprogramme en entrepre
 - Les 153 programmes référencent 841 numéros de cours distincts : 837 ont une description publique. **Quatre n'en ont pas** : 60032 et 60032A (Stratégies concurrentielle et commerciale), 80300 et 80300A (Théories fondamentales en ressources humaines). Un test (`tous-programmes.test.ts`) fixe cette liste : si elle change, il échoue.
 - Sur les 1 018 fiches de hec.ca, 16 n'ont pas de description (56104, 46431A, 68006, 68050 à 68053, 60032, 46433A, 46434A, 46437A, 46440A, 46442A, 87000, 40413, 80300). Un cours sans description reçoit la remarque « Pas de description publique : votre sujet n'a pas pu être comparé à ce cours » ; il n'est pas pénalisé.
 - Les 44 cours du classeur IA sont tous décrits (la version anglaise sans fiche propre lit la fiche française).
-- Le moteur applique le sujet libre à tout programme servi : le test lance une recherche avec sujet sur le premier parcours des 153 programmes et vérifie que le statut est le même que sans sujet. Il ne reste que le planificateur, qui l'ignore (dette n° 22).
+- Le moteur applique le sujet libre à tout programme servi : le test lance une recherche avec sujet sur le premier parcours d'un programme sur trois (51 sur 153) et vérifie que le statut est le même que sans sujet. Il ne reste que le planificateur, qui l'ignore (dette n° 22).
 - Le glossaire de synonymes (70 groupes) est une liste française/anglaise du vocabulaire général de HEC, pas seulement de l'IA.
 
 ## Le dense en production : mesures réelles
@@ -107,7 +107,7 @@ Raisons :
 - `preferences.interets.texte` (120 caractères) : champ « Un sujet précis » dans l'écran des envies.
 - Le score d'un cours est rapporté au meilleur cours du corpus pour ce sujet (0 à 1). Sous 0,3, ni bonus ni raison.
 - Bonus = `BONUS_DOMAINE[priorité] × score` : au plus 25 en priorité « obligatoires », 100 en priorité « intérêts », comme un domaine choisi. Un domaine et un sujet ne se cumulent pas (le plus grand compte).
-- **Jamais un filtre.** Le sujet n'a pas d'option « obligatoire » ; un test lance une recherche avec et sans sujet sur 153 programmes et vérifie que le statut est identique.
+- **Jamais un filtre.** Le sujet n'a pas d'option « obligatoire » ; un test lance une recherche avec et sans sujet sur un programme sur trois (51 sur 153) et vérifie que le statut est identique.
 - Raisons : « Sa description recoupe votre sujet « … » : mots », et « Dans sa description : « phrase » ».
 - Avertissements : sujet non lu (descriptions indisponibles) ; aucun cours proposé ne recoupe le sujet.
 - Le texte du sujet n'est ni stocké ni tracé (`construireTrace` ne le lit pas).

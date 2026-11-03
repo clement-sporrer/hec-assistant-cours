@@ -7,7 +7,11 @@ import type { PertinenceCours, PertinenceInterets } from "@/server/moteur/pertin
 
 // Classe les cours publiés selon un sujet écrit librement. Même sujet, même index : même résultat.
 // Ne filtre rien : le moteur s'en sert pour départager, jamais pour écarter.
-export function classerParInteret(index: IndexCours, texte: string): PertinenceInterets {
+export function classerParInteret(
+  index: IndexCours,
+  texte: string,
+  { avecExplications = true }: { avecExplications?: boolean } = {},
+): PertinenceInterets {
   const sujet = texte.trim();
   const scores =
     sujet === "" ? new Map<string, number>() : scorerBm25(index.bm25, termesDeRequete(sujet));
@@ -18,8 +22,9 @@ export function classerParInteret(index: IndexCours, texte: string): PertinenceI
       const fiche = index.fiches.get(code);
       if (!fiche) continue;
       const proximite = score / meilleur;
-      // L'explication coûte plus que le score : seuls les cours qui dépasseront le seuil en ont besoin.
-      if (proximite < SEUIL_PERTINENCE) {
+      // L'explication coûte plus que le score : seuls les cours qui dépasseront le seuil en ont besoin, et les mesures
+      // d'ordre s'en passent.
+      if (!avecExplications || proximite < SEUIL_PERTINENCE) {
         parCode.set(code, { score: proximite, termes: [], extrait: null });
         continue;
       }
