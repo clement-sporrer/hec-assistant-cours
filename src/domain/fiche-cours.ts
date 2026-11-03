@@ -4,6 +4,7 @@ import { z } from "zod";
 export const CODE_COURS = /^\d{5}[A-Z]?$/;
 
 export const ficheCoursSchema = z.object({
+  titre: z.string().nullable().default(null),
   description: z.string(),
   url: z.string().url().nullable(),
 });

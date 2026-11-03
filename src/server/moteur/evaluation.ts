@@ -4,6 +4,8 @@ import type { SeanceProposee } from "@/domain/recommandation";
 import { jourLabel } from "@/data/libelles";
 import { seChevauchent } from "@/server/moteur/horaires";
 import { interetsSatisfaits } from "@/server/moteur/interets";
+import { lirePertinence, raisonsDePertinence } from "@/server/moteur/pertinence/lecture";
+import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
 import type { Progression } from "@/server/moteur/progression";
 
 // Le score ne départage que ce qui est déjà permis : indisponibilités, langues et règles du programme
@@ -48,6 +50,27 @@ export const touchePlage = (seances: SeanceProposee[], plage: Plage) =>
     seChevauchent(s, { jour_iso: plage.jour_iso, debut: plage.debut, fin: plage.fin }),
   );
 
+// Le sujet libre ne fait que monter un cours dans le classement, au prorata de sa proximité : jamais d'exclusion.
+// Retourne le bonus ; ajoute la raison ou la remarque qui l'explique.
+function appliquerSujetLibre(
+  cours: Cours,
+  preferences: Preferences,
+  pertinences: PertinenceInterets | null,
+  evaluation: Evaluation,
+): number {
+  if (!pertinences || pertinences.texte === "") return 0;
+  const lecture = lirePertinence(pertinences, cours.code);
+  if (lecture.statut === "sans_description") {
+    evaluation.remarques.push(
+      "Pas de description publique : votre sujet n'a pas pu être comparé à ce cours",
+    );
+    return 0;
+  }
+  if (lecture.statut === "hors_sujet") return 0;
+  evaluation.raisons.push(...raisonsDePertinence(pertinences.texte, lecture.pertinence));
+  return Math.round(BONUS_DOMAINE[preferences.priorite] * lecture.pertinence.score);
+}
+
 export function evaluerOption(
   cours: Cours,
   seances: SeanceProposee[],
@@ -55,6 +78,7 @@ export function evaluerOption(
   progression: Progression,
   saisonCible: Saison,
   estImpose: boolean,
+  pertinences: PertinenceInterets | null = null,
 ): Evaluation {
   const evaluation: Evaluation = {
     score:
@@ -74,12 +98,13 @@ export function evaluerOption(
       `Offert seulement ${SAISON_DANS_LA_PHRASE[saisonCible]} : sinon, attendre un an`,
     );
   }
-  // Un seul bonus même si le cours touche plusieurs intérêts : le domaine et ses thèmes ne se cumulent pas.
+  // Un seul bonus même si le cours touche plusieurs intérêts : le domaine, ses thèmes et le sujet libre ne se cumulent pas.
   const interets = interetsSatisfaits(cours, preferences.interets);
-  if (interets.length > 0) {
-    evaluation.score += BONUS_DOMAINE[preferences.priorite];
+  const bonusDomaine = interets.length > 0 ? BONUS_DOMAINE[preferences.priorite] : 0;
+  if (interets.length > 0)
     evaluation.raisons.push(`Correspond à votre intérêt : ${interets.join(", ")}`);
-  }
+  const bonusSujet = appliquerSujetLibre(cours, preferences, pertinences, evaluation);
+  evaluation.score += Math.max(bonusDomaine, bonusSujet);
   if (estImpose) evaluation.raisons.push("Vous avez demandé ce cours");
   return evaluation;
 }

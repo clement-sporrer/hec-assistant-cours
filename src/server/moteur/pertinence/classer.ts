@@ -1,0 +1,32 @@
+import { scorerBm25 } from "@/server/moteur/pertinence/bm25";
+import { termesDeRequete } from "@/server/moteur/pertinence/expansion";
+import { meilleurExtrait, termesCommuns } from "@/server/moteur/pertinence/explication";
+import type { IndexCours } from "@/server/moteur/pertinence/index-cours";
+import type { PertinenceCours, PertinenceInterets } from "@/server/moteur/pertinence/types";
+
+// Classe les cours publiés selon un sujet écrit librement. Même sujet, même index : même résultat.
+// Ne filtre rien : le moteur s'en sert pour départager, jamais pour écarter.
+export function classerParInteret(index: IndexCours, texte: string): PertinenceInterets {
+  const sujet = texte.trim();
+  const scores =
+    sujet === "" ? new Map<string, number>() : scorerBm25(index.bm25, termesDeRequete(sujet));
+  const meilleur = Math.max(0, ...scores.values());
+  const parCode = new Map<string, PertinenceCours>();
+  if (meilleur > 0)
+    for (const [code, score] of scores) {
+      const fiche = index.fiches.get(code);
+      if (!fiche) continue;
+      parCode.set(code, {
+        score: score / meilleur,
+        termes: termesCommuns(sujet, `${fiche.titre ?? ""} ${fiche.description}`),
+        extrait: meilleurExtrait(sujet, fiche.description),
+      });
+    }
+  return { texte: sujet, parCode, codesDecrits: new Set(index.fiches.keys()) };
+}
+
+// Cours dans l'ordre de pertinence (égalités départagées par numéro) : sert aux mesures et aux tests.
+export const ordreDePertinence = (pertinences: PertinenceInterets): string[] =>
+  [...pertinences.parCode.entries()]
+    .sort((a, b) => b[1].score - a[1].score || a[0].localeCompare(b[0]))
+    .map(([code]) => code);

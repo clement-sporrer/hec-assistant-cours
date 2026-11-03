@@ -3,7 +3,7 @@
 Usage : python3 scripts/construire_descriptions.py data/raw/hec-ca/cours.jsonl data/clean/descriptions-cours.json
 
 Entrée : les fiches de cours lues par extraire_hec_ca.py (une par ligne).
-Sortie : { "60701": { "description": "...", "url": "https://..." }, ... }, indexé par le numéro de cours
+Sortie : { "60701": { "titre": "...", "description": "...", "url": "https://..." }, ... }, indexé par le numéro de cours
 (« TECH 60701 » -> « 60701 », « TECH 60701A » -> « 60701A »), comme les codes du moteur.
 Un cours sans description publiée est omis : l'interface dit alors qu'elle n'est pas disponible.
 """
@@ -26,7 +26,7 @@ def descriptions(fiches):
         numero = numero_du_cours(fiche["code"])
         if numero in resultat:
             raise ValueError(f"Numéro de cours en double dans les fiches : {numero} ({fiche['code']})")
-        resultat[numero] = {"description": texte, "url": fiche.get("url")}
+        resultat[numero] = {"titre": (fiche.get("titre") or "").strip() or None, "description": texte, "url": fiche.get("url")}
     return dict(sorted(resultat.items()))
 
 

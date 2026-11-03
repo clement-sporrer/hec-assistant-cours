@@ -10,7 +10,7 @@ export class ErreurDescriptions extends Error {}
 
 let descriptions: Record<string, FicheCours> | null = null;
 
-async function chargerDescriptions(): Promise<Record<string, FicheCours>> {
+export async function chargerDescriptions(): Promise<Record<string, FicheCours>> {
   if (descriptions) return descriptions;
   const lire = fichiers[CHEMIN];
   if (!lire) return (descriptions = {});

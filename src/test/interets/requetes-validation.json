@@ -1,0 +1,98 @@
+[
+  {
+    "id": "entreposage",
+    "requete": "gestion des systèmes d'entreposage et logistique",
+    "langue": "fr",
+    "pertinents": ["60501", "60520", "60551", "20525", "30538", "30551"]
+  },
+  {
+    "id": "marque",
+    "requete": "gestion de marque",
+    "langue": "fr",
+    "pertinents": ["30116", "60104", "20110", "40147"]
+  },
+  {
+    "id": "innovation_sociale",
+    "requete": "innovation sociale",
+    "langue": "fr",
+    "pertinents": ["20414", "20021", "20422", "40418", "60424", "60433", "60044"]
+  },
+  {
+    "id": "retraite_assurance",
+    "requete": "planification de la retraite et assurances",
+    "langue": "fr",
+    "pertinents": ["30252", "60220", "30251", "30250", "30218"]
+  },
+  {
+    "id": "comportement_org",
+    "requete": "organizational behavior",
+    "langue": "en",
+    "pertinents": ["10401", "50413", "50491"]
+  },
+  {
+    "id": "applications",
+    "requete": "développement d'applications mobiles et web",
+    "langue": "fr",
+    "pertinents": ["60765", "40725"]
+  },
+  {
+    "id": "marches_emergents",
+    "requete": "faire des affaires dans les marchés émergents",
+    "langue": "fr",
+    "pertinents": ["20006"]
+  },
+  {
+    "id": "couts",
+    "requete": "gestion des coûts",
+    "langue": "fr",
+    "pertinents": ["20929", "30903", "40907"]
+  },
+  {
+    "id": "entrepot_donnees",
+    "requete": "construire un entrepôt de données",
+    "langue": "fr",
+    "pertinents": ["20700"]
+  },
+  {
+    "id": "sst",
+    "requete": "santé et sécurité au travail",
+    "langue": "fr",
+    "pertinents": ["20333", "30330", "60320"]
+  },
+  {
+    "id": "sc_analytics",
+    "requete": "supply chain analytics",
+    "langue": "en",
+    "pertinents": ["60500", "60520"]
+  },
+  {
+    "id": "coder",
+    "requete": "apprendre à coder",
+    "langue": "fr",
+    "pertinents": ["20704", "30724", "20606"]
+  },
+  {
+    "id": "equipe_diverse",
+    "requete": "gérer une équipe diversifiée",
+    "langue": "fr",
+    "pertinents": ["40424", "56107", "56132"]
+  },
+  {
+    "id": "marketing_rh",
+    "requete": "marketing RH et marque employeur",
+    "langue": "fr",
+    "pertinents": ["20106"]
+  },
+  {
+    "id": "ia_responsable_en",
+    "requete": "ethics and responsible artificial intelligence",
+    "langue": "en",
+    "pertinents": ["70630", "60409", "60714"]
+  },
+  {
+    "id": "analyse_financiere",
+    "requete": "analyse financière et états financiers",
+    "langue": "fr",
+    "pertinents": ["30240", "30900", "50904", "20240", "40209"]
+  }
+]

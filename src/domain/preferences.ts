@@ -9,6 +9,8 @@ export const NOMBRE_COURS_MAX = 6;
 export const COURS_IMPOSES_MAX = NOMBRE_COURS_MAX;
 // Cours que l'étudiant ne veut pas : de quoi écarter tout le catalogue d'un programme.
 export const COURS_EXCLUS_MAX = 60;
+// Sujet libre de l'étudiant (« gouvernance des données ») : classe les cours, ne filtre jamais.
+export const TEXTE_INTERET_MAX = 120;
 export const PRIORITES = ["obligatoires", "interets"] as const;
 
 // indisponible : aucun cours ne peut toucher la plage ; a_eviter : permis, mais moins bien classé et signalé.
@@ -32,12 +34,14 @@ export const preferencesSchema = z
     // Nombre exact de cours obligatoires par scénario ; null = le moteur choisit.
     nombre_obligatoires: z.number().int().min(0).max(NOMBRE_COURS_MAX).nullable(),
     plages_interdites: z.array(plageSchema).max(20),
-    // Domaines du catalogue (subject_area) et thèmes plus fins (src/data/etiquettes.ts), jamais de texte libre :
-    // le moteur ne peut évaluer que ce qui existe. Un cours correspond s'il est dans un domaine OU porte un thème choisi.
-    // Obligatoire = chaque scénario contient au moins un cours correspondant.
+    // Domaines du catalogue (subject_area) et thèmes plus fins (src/data/etiquettes.ts) : un cours correspond s'il est
+    // dans un domaine OU porte un thème choisi. Obligatoire = chaque scénario contient au moins un cours correspondant
+    // (ne vaut que pour les domaines et thèmes, jamais pour le texte libre).
     interets: z.object({
       domaines: z.array(z.string().max(100)).max(10),
       etiquettes: z.array(z.string().max(40)).max(20),
+      // Sujet en texte libre : le moteur le compare aux descriptions publiques des cours. Il ne rend rien obligatoire.
+      texte: z.string().max(TEXTE_INTERET_MAX).optional(),
       imperatif: z.boolean(),
     }),
     // Identifiants de cours à placer dans chaque scénario (une variante linguistique suffit).
@@ -71,7 +75,7 @@ export const preferencesInitiales = (): Preferences => ({
   nombre_cours: { valeur: 3, imperatif: false },
   nombre_obligatoires: null,
   plages_interdites: [],
-  interets: { domaines: [], etiquettes: [], imperatif: false },
+  interets: { domaines: [], etiquettes: [], texte: "", imperatif: false },
   cours_imposes: [],
   cours_exclus: [],
   priorite: "obligatoires",

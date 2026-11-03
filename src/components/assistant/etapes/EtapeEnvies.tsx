@@ -1,5 +1,10 @@
 import { LANGUES, type Langue } from "@/domain/catalogue";
-import { COURS_EXCLUS_MAX, PRIORITES, type Preferences } from "@/domain/preferences";
+import {
+  COURS_EXCLUS_MAX,
+  PRIORITES,
+  TEXTE_INTERET_MAX,
+  type Preferences,
+} from "@/domain/preferences";
 import type { EtiquetteReferentiel } from "@/domain/recommandation";
 import { EST_ETIQUETTES_PROPOSEES, NOTE_ETIQUETTES } from "@/data/etiquettes";
 import { LIBELLE_LANGUE, LIBELLE_PRIORITE } from "@/data/libelles";
@@ -56,6 +61,21 @@ export function EtapeEnvies({
           maximum={COURS_EXCLUS_MAX}
           estExclusion
           onChange={(ids) => setPreferences({ cours_exclus: ids })}
+        />
+      </Champ>
+
+      <Champ
+        titre="Un sujet précis"
+        aide="Facultatif. Écrivez-le comme il vous vient : les cours dont la description s'en rapproche passent en premier, aucun n'est écarté."
+      >
+        <input
+          type="text"
+          className="field max-w-xl"
+          maxLength={TEXTE_INTERET_MAX}
+          aria-label="Sujet qui vous intéresse"
+          placeholder="Par exemple : apprentissage automatique en finance, gouvernance des données"
+          value={interets.texte ?? ""}
+          onChange={(e) => setPreferences({ interets: { ...interets, texte: e.target.value } })}
         />
       </Champ>
 

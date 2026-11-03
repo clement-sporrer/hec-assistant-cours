@@ -77,6 +77,7 @@ export function construireOptions(
           progression,
           session.saison,
           imposees.has(cle),
+          contexte.pertinences,
         ),
       });
     }

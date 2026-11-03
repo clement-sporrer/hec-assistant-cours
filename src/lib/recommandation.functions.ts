@@ -9,6 +9,8 @@ import {
   chargerCatalogueDuProgramme,
   chargerCatalogueEtudiant,
 } from "@/server/catalogue/programmes/catalogue-etudiant.server";
+import { pertinencesDuSujet } from "@/server/catalogue/index-interets.server";
+import { ErreurDescriptions } from "@/server/catalogue/descriptions.server";
 import { construireReferentiel } from "@/server/catalogue/referentiel";
 import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { listerChoixProgrammes } from "@/server/catalogue/programmes/choix-programmes";
@@ -154,6 +156,19 @@ async function tracer(...args: Parameters<typeof construireTrace>) {
   }
 }
 
+// Descriptions illisibles : la recherche continue sans le sujet, et la réponse le dit (avertissement du moteur).
+async function lireSujet(texte: string | undefined) {
+  const sujet = texte?.trim() ?? "";
+  if (sujet === "") return null;
+  try {
+    return await pertinencesDuSujet(sujet);
+  } catch (erreur) {
+    if (!(erreur instanceof ErreurDescriptions)) throw erreur;
+    console.error(erreur.message);
+    return null;
+  }
+}
+
 export const obtenirScenarios = createServerFn({ method: "POST" })
   .validator((d: unknown) => requeteSchema.parse(d))
   .handler(async ({ data }): Promise<Reponse> => {
@@ -164,6 +179,7 @@ export const obtenirScenarios = createServerFn({ method: "POST" })
         lireRegles(),
       ]);
       if (!chargement.estDisponible) return { statut: "erreur", message: chargement.raison };
+      const pertinences = await lireSujet(data.preferences.interets.texte);
       const { reponse, coursRetenusParRegles } = recommanderAvecTrace(
         chargement.catalogue,
         reglesApplicables(
@@ -172,6 +188,7 @@ export const obtenirScenarios = createServerFn({ method: "POST" })
           porteeDuProgramme(data.profil.programme),
         ),
         data,
+        pertinences,
       );
       await tracer(data, reponse, coursRetenusParRegles, new Date());
       return reponse;

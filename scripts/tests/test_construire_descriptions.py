@@ -18,6 +18,10 @@ class Descriptions(unittest.TestCase):
         resultat = descriptions([fiche("TECH 60701", "Bases de données."), fiche("TECH 60701A", "Databases.")])
         self.assertEqual(sorted(resultat), ["60701", "60701A"])
 
+    def test_garde_le_titre_pour_l_index_des_interets(self):
+        resultat = descriptions([{**fiche("TECH 60701", "Bases."), "titre": " Technologies de l'IA "}])
+        self.assertEqual(resultat["60701"]["titre"], "Technologies de l'IA")
+
     def test_omet_les_cours_sans_description(self):
         resultat = descriptions([fiche("ATEL 56104", None), fiche("ATEL 56105", "  ")])
         self.assertEqual(resultat, {})

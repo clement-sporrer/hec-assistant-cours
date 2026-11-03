@@ -1,0 +1,230 @@
+[
+  {
+    "id": "ml_finance",
+    "requete": "apprentissage automatique en finance",
+    "langue": "fr",
+    "pertinents": ["40732", "60610", "20616", "30636", "60629", "20671"]
+  },
+  {
+    "id": "gouvernance_donnees",
+    "requete": "gouvernance des données",
+    "langue": "fr",
+    "pertinents": ["60771", "60712", "60713", "50706", "50761"]
+  },
+  {
+    "id": "cyberattaques",
+    "requete": "protéger mon entreprise contre les cyberattaques",
+    "langue": "fr",
+    "pertinents": ["30725", "30715", "30717", "30718", "60706", "20701", "60712", "50704", "50707"]
+  },
+  {
+    "id": "ethique_ia",
+    "requete": "éthique de l'intelligence artificielle",
+    "langue": "fr",
+    "pertinents": ["70630", "60409", "60714"]
+  },
+  {
+    "id": "llm_texte",
+    "requete": "grands modèles de langage et traitement du texte",
+    "langue": "fr",
+    "pertinents": ["30601", "60621"]
+  },
+  {
+    "id": "tableaux_bord",
+    "requete": "tableaux de bord et visualisation de données",
+    "langue": "fr",
+    "pertinents": ["20700", "30606", "60771", "20605", "60701"]
+  },
+  {
+    "id": "optimisation",
+    "requete": "optimisation et recherche opérationnelle",
+    "langue": "fr",
+    "pertinents": ["20604", "30604", "60606", "60607", "60617", "80655A", "80680A"]
+  },
+  {
+    "id": "previsions",
+    "requete": "prévision des ventes et séries temporelles",
+    "langue": "fr",
+    "pertinents": ["60638", "60837"]
+  },
+  {
+    "id": "marketing_numerique",
+    "requete": "marketing numérique et analytique web",
+    "langue": "fr",
+    "pertinents": ["20104", "20118", "30170", "20695", "30607", "60110"]
+  },
+  {
+    "id": "chaine_durable",
+    "requete": "chaîne d'approvisionnement durable",
+    "langue": "fr",
+    "pertinents": ["50501", "50508", "30515", "20536", "60503"]
+  },
+  {
+    "id": "finance_durable",
+    "requete": "investissement responsable et finance durable",
+    "langue": "fr",
+    "pertinents": ["20204", "40200", "50205", "50209", "60215", "40934"]
+  },
+  {
+    "id": "portefeuille",
+    "requete": "gestion de portefeuille d'actifs",
+    "langue": "fr",
+    "pertinents": ["20203", "30214", "40206", "60202", "60212", "40215"]
+  },
+  {
+    "id": "derives_risques",
+    "requete": "gestion des risques financiers et produits dérivés",
+    "langue": "fr",
+    "pertinents": ["20202", "30222", "40202", "40207", "40208", "60218"]
+  },
+  {
+    "id": "startup_techno",
+    "requete": "démarrer une entreprise technologique",
+    "langue": "fr",
+    "pertinents": ["20734", "51024A", "21001", "21002", "31005", "41023"]
+  },
+  {
+    "id": "ux",
+    "requete": "design d'expérience utilisateur",
+    "langue": "fr",
+    "pertinents": ["20703", "30726", "60704", "60751", "60707", "60730", "60750", "60753", "60709"]
+  },
+  {
+    "id": "erp",
+    "requete": "progiciel de gestion intégré ERP",
+    "langue": "fr",
+    "pertinents": ["20715", "30704", "30795", "60767", "40718"]
+  },
+  {
+    "id": "agile",
+    "requete": "gestion de projet agile",
+    "langue": "fr",
+    "pertinents": ["20732", "30713", "40703"]
+  },
+  {
+    "id": "negociation",
+    "requete": "négocier une convention collective ou un contrat",
+    "langue": "fr",
+    "pertinents": ["30353", "30356", "40343", "50381", "50383", "20304"]
+  },
+  {
+    "id": "leadership",
+    "requete": "leadership d'équipe",
+    "langue": "fr",
+    "pertinents": ["20403", "30410", "30413", "40409", "60400", "60422"]
+  },
+  {
+    "id": "climat_strategie",
+    "requete": "changements climatiques et stratégie d'entreprise",
+    "langue": "fr",
+    "pertinents": ["20413", "50417", "50429", "40484", "20840"]
+  },
+  {
+    "id": "economie_circulaire",
+    "requete": "économie circulaire",
+    "langue": "fr",
+    "pertinents": ["20441", "30402", "40419"]
+  },
+  {
+    "id": "ingenierie_financiere",
+    "requete": "ingénierie financière et calcul stochastique",
+    "langue": "fr",
+    "pertinents": ["60646", "60699", "60609", "80614A", "80637A"]
+  },
+  {
+    "id": "data_mining",
+    "requete": "exploration de données et data mining",
+    "langue": "fr",
+    "pertinents": ["60600", "70611", "60629", "60603"]
+  },
+  {
+    "id": "bases_donnees",
+    "requete": "bases de données relationnelles",
+    "langue": "fr",
+    "pertinents": ["20712", "30773", "20700"]
+  },
+  {
+    "id": "transformation_numerique",
+    "requete": "transformation numérique des organisations",
+    "langue": "fr",
+    "pertinents": ["60700", "60702", "60705", "20790", "50704", "50707", "20709"]
+  },
+  {
+    "id": "causalite",
+    "requete": "inférence causale et économétrie",
+    "langue": "fr",
+    "pertinents": ["60816", "80816", "60604", "60619"]
+  },
+  {
+    "id": "theorie_jeux",
+    "requete": "game theory and strategic behavior",
+    "langue": "en",
+    "pertinents": ["80685A", "60804"]
+  },
+  {
+    "id": "deep_learning",
+    "requete": "deep learning and neural networks",
+    "langue": "en",
+    "pertinents": ["80648", "60623"]
+  },
+  {
+    "id": "reseaux",
+    "requete": "network analysis of social and business networks",
+    "langue": "en",
+    "pertinents": ["80627A", "80005A"]
+  },
+  {
+    "id": "droit_travail",
+    "requete": "droit du travail et relations de travail",
+    "langue": "fr",
+    "pertinents": ["20351", "30352", "60301", "30350", "20332", "30353"]
+  },
+  {
+    "id": "survie",
+    "requete": "survival analysis and longitudinal data",
+    "langue": "en",
+    "pertinents": ["80621A"]
+  },
+  {
+    "id": "sport",
+    "requete": "analytique du sport",
+    "langue": "fr",
+    "pertinents": ["40603"]
+  },
+  {
+    "id": "pricing",
+    "requete": "pricing strategy",
+    "langue": "en",
+    "pertinents": ["60114"]
+  },
+  {
+    "id": "sante",
+    "requete": "gestion de la santé et amélioration des soins",
+    "langue": "fr",
+    "pertinents": ["40425", "40427", "40431", "40527", "40529", "40727", "50435", "40528"]
+  },
+  {
+    "id": "fraude_audit",
+    "requete": "détecter la fraude et audit",
+    "langue": "fr",
+    "pertinents": ["60923", "60927", "60925"]
+  },
+  {
+    "id": "edi",
+    "requete": "diversité, équité et inclusion",
+    "langue": "fr",
+    "pertinents": ["40424", "56107", "56132"]
+  },
+  {
+    "id": "design_thinking",
+    "requete": "design thinking and innovation",
+    "langue": "en",
+    "pertinents": ["31001", "51022", "51041", "21006"]
+  },
+  {
+    "id": "python",
+    "requete": "programmation Python pour analyser des données",
+    "langue": "fr",
+    "pertinents": ["30724", "20704", "20606", "60613"]
+  }
+]

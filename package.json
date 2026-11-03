@@ -15,6 +15,7 @@
     "format": "prettier --write .",
     "test": "vitest run && python3 -m unittest discover -s scripts/tests",
     "test:watch": "vitest",
+    "evaluer-interets": "bun scripts/evaluer_interets.ts",
     "descriptions": "python3 scripts/construire_descriptions.py data/raw/hec-ca/cours.jsonl data/clean/descriptions-cours.json"
   },
   "overrides": {

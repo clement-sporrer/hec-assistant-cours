@@ -21,6 +21,8 @@ import { diagnostiquer } from "@/server/moteur/diagnostic/diagnostiquer";
 import { interetInconnu } from "@/server/moteur/interets";
 import { construireProgression } from "@/server/moteur/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
+import { lirePertinence } from "@/server/moteur/pertinence/lecture";
+import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
 import { appliquerRegles, retirerBloques, type ApplicationRegles } from "@/server/moteur/regles";
 import { ECOLE } from "@/data/ecole";
 import { groupesDuCours } from "@/server/moteur/groupes-du-cours";
@@ -135,7 +137,31 @@ function listerAvertissements(
     avertissements.push(AVERTISSEMENT_CREDITS);
   if (!regles.some((r) => r.est_active && r.type === "prealable"))
     avertissements.push(AVERTISSEMENT_PREALABLES);
+  avertissements.push(...avertissementsSujet(contexte, requete, retenues));
   return avertissements;
+}
+
+// Le sujet libre ne doit jamais être ignoré en silence : on dit s'il n'a pas pu être lu ou s'il ne recoupe aucun cours proposé.
+function avertissementsSujet(
+  contexte: ContexteMoteur,
+  requete: Requete,
+  retenues: Combinaison[],
+): string[] {
+  const sujet = requete.preferences.interets.texte?.trim() ?? "";
+  if (sujet === "") return [];
+  if (!contexte.pertinences)
+    return [
+      `Votre sujet « ${sujet} » n'a pas pu être comparé aux descriptions des cours (descriptions indisponibles) : il n'influence pas le classement.`,
+    ];
+  const pertinences = contexte.pertinences;
+  const estProche = retenues.some((c) =>
+    c.options.some((o) => lirePertinence(pertinences, o.cours.code).statut === "proche"),
+  );
+  return estProche
+    ? []
+    : [
+        `Aucun cours proposé ne recoupe votre sujet « ${sujet} » dans sa description publique : il n'a pas changé le classement.`,
+      ];
 }
 
 // Moins de cours que demandé : on diagnostique la demande comme si le nombre était obligatoire.
@@ -169,8 +195,12 @@ export interface RecommandationTracee {
   coursRetenusParRegles: string[];
 }
 
-export const recommander = (catalogue: Catalogue, regles: Regle[], requete: Requete): Reponse =>
-  recommanderAvecTrace(catalogue, regles, requete).reponse;
+export const recommander = (
+  catalogue: Catalogue,
+  regles: Regle[],
+  requete: Requete,
+  pertinences: PertinenceInterets | null = null,
+): Reponse => recommanderAvecTrace(catalogue, regles, requete, pertinences).reponse;
 
 export interface ContextePrepare {
   catalogue: Catalogue;
@@ -186,6 +216,7 @@ export function preparerContexte(
   catalogueComplet: Catalogue,
   regles: Regle[],
   requete: Requete,
+  pertinences: PertinenceInterets | null = null,
 ): ContextePrepare | { message: string } {
   const catalogue = catalogueDuProgramme(catalogueComplet, requete.profil.programme);
   const session = resoudreSession(catalogue, requete.session_cible);
@@ -199,6 +230,7 @@ export function preparerContexte(
     session,
     admissibilite,
     regles: application,
+    pertinences,
     progression: construireProgression(catalogue, profil, admissibilite, session.saison),
   };
   return {
@@ -218,12 +250,13 @@ export function recommanderAvecTrace(
   catalogueComplet: Catalogue,
   regles: Regle[],
   requete: Requete,
+  pertinences: PertinenceInterets | null = null,
 ): RecommandationTracee {
   const sansTrace = (reponse: Reponse) => ({ reponse, coursRetenusParRegles: [] });
   const inconnu = interetInconnu(catalogueComplet, requete.preferences.interets);
   if (inconnu)
     return sansTrace({ statut: "erreur", message: `Intérêt inconnu du catalogue : ${inconnu}.` });
-  const prepare = preparerContexte(catalogueComplet, regles, requete);
+  const prepare = preparerContexte(catalogueComplet, regles, requete, pertinences);
   if ("message" in prepare) return sansTrace({ statut: "erreur", message: prepare.message });
   const { catalogue, session, contexte, contexteSansRegles, application } = prepare;
   const { profil, preferences } = requete;

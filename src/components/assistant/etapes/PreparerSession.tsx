@@ -40,6 +40,7 @@ const aDesEnvies = (p: Preferences) =>
   p.cours_exclus.length > 0 ||
   p.interets.domaines.length > 0 ||
   p.interets.etiquettes.length > 0 ||
+  (p.interets.texte ?? "").trim() !== "" ||
   p.priorite !== "obligatoires" ||
   p.langues.length < 2;
 
