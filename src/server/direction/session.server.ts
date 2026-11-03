@@ -1,4 +1,5 @@
 import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
+import { echecsConnexion } from "@/server/direction/echecs-connexion.server";
 
 // Accès direction : un code partagé (DIRECTION_CODE) ouvre une session signée (DIRECTION_SECRET) dans un cookie httpOnly.
 // Suffisant pour le prototype ; un déploiement réel passera par l'authentification de l'établissement.
@@ -16,7 +17,8 @@ const optionsCookie = {
 } as const;
 
 const encodeur = new TextEncoder();
-let echecsRecents: number[] = [];
+const MESSAGE_INDISPONIBLE = "Connexion momentanément impossible : réessayez dans un instant.";
+const MESSAGE_TROP_D_ESSAIS = "Trop d'essais : réessayez dans 15 minutes.";
 
 export type EtatConfiguration = { estConfigure: true } | { estConfigure: false; raison: string };
 
@@ -61,18 +63,28 @@ async function sontEgaux(a: string, b: string): Promise<boolean> {
 
 export type ResultatConnexion = { estConnecte: true } | { estConnecte: false; message: string };
 
+// Sans compteur d'échecs joignable, on refuse plutôt que d'ouvrir la porte à des essais illimités.
 export async function ouvrirSession(code: string): Promise<ResultatConnexion> {
   const configuration = verifierConfiguration();
   if (!configuration.estConfigure) return { estConnecte: false, message: configuration.raison };
-  const maintenant = Date.now();
-  echecsRecents = echecsRecents.filter((t) => maintenant - t < FENETRE_ESSAIS_MS);
-  if (echecsRecents.length >= ESSAIS_MAX)
-    return { estConnecte: false, message: "Trop d'essais : réessayez dans 15 minutes." };
+  try {
+    return await verifierCode(code);
+  } catch (erreur) {
+    console.error(`Connexion direction : compteur d'échecs injoignable : ${String(erreur)}`);
+    return { estConnecte: false, message: MESSAGE_INDISPONIBLE };
+  }
+}
+
+async function verifierCode(code: string): Promise<ResultatConnexion> {
+  const maintenant = new Date();
+  const debutFenetre = new Date(maintenant.getTime() - FENETRE_ESSAIS_MS);
+  if ((await echecsConnexion.compterDepuis(debutFenetre)) >= ESSAIS_MAX)
+    return { estConnecte: false, message: MESSAGE_TROP_D_ESSAIS };
   if (!(await sontEgaux(code, process.env["DIRECTION_CODE"]!))) {
-    echecsRecents.push(maintenant);
+    await echecsConnexion.enregistrer(maintenant, debutFenetre);
     return { estConnecte: false, message: "Code incorrect." };
   }
-  const expiration = String(maintenant + DUREE_SESSION_S * 1000);
+  const expiration = String(maintenant.getTime() + DUREE_SESSION_S * 1000);
   setCookie(NOM_COOKIE, `${expiration}.${await signer(expiration)}`, {
     ...optionsCookie,
     maxAge: DUREE_SESSION_S,

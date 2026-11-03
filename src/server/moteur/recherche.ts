@@ -7,6 +7,8 @@ export interface Option {
   cours: Cours;
   cle: string;
   groupe: string | null;
+  // Numéro de groupe repris d'un ancien horaire : à confirmer dans HEC en ligne.
+  est_groupe_provisoire: boolean;
   seances: SeanceProposee[];
   evaluation: Evaluation;
 }
@@ -18,6 +20,9 @@ export interface Combinaison {
 
 // Garde-fou : au-delà, la recherche s'arrête ; les options sont triées par score, les premières trouvées sont les meilleures candidates.
 export const LIMITE_COMBINAISONS = 200_000;
+// Garde-fou de coût : au-delà de ce nombre de branches explorées, la recherche s'arrête avec ce qu'elle a trouvé.
+// Le vrai catalogue reste loin en dessous ; seule une demande construite pour être coûteuse l'atteint.
+export const LIMITE_BRANCHES = 300_000;
 
 function estCompatible(option: Option, choisies: Option[], plafonds: Map<string, number>): boolean {
   if (choisies.some((c) => c.cle === option.cle)) return false;
@@ -28,19 +33,27 @@ function estCompatible(option: Option, choisies: Option[], plafonds: Map<string,
 }
 
 // Énumère toutes les combinaisons de `taille` options sans conflit d'horaire, sans doublon d'équivalence, dans les plafonds de blocs,
-// puis ne garde que celles qui passent `estAcceptable` (contraintes portant sur le scénario entier).
+// qui contiennent toutes les `clesRequises`, puis ne garde que celles qui passent `estAcceptable` (contraintes sur le scénario entier).
 export function enumererCombinaisons(
   options: Option[],
   taille: number,
   plafonds: Map<string, number>,
   estAcceptable: (choisies: Option[]) => boolean = () => true,
+  clesRequises: ReadonlySet<string> = new Set(),
 ): Combinaison[] {
   const triees = [...options].sort((a, b) => b.evaluation.score - a.evaluation.score);
   const resultats: Combinaison[] = [];
   const choisies: Option[] = [];
 
+  // Élague tôt : sans place pour les cours requis manquants, inutile de continuer cette branche.
+  const manqueRequis = () =>
+    [...clesRequises].filter((cle) => !choisies.some((o) => o.cle === cle)).length;
+
+  let branches = 0;
   const explorer = (depart: number) => {
-    if (resultats.length >= LIMITE_COMBINAISONS) return;
+    branches++;
+    if (resultats.length >= LIMITE_COMBINAISONS || branches > LIMITE_BRANCHES) return;
+    if (manqueRequis() > taille - choisies.length) return;
     if (choisies.length === taille) {
       if (!estAcceptable(choisies)) return;
       resultats.push({

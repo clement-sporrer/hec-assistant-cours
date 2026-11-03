@@ -14,7 +14,7 @@ function Message({ etat }: { etat: EtatImport }) {
       <p role="status" className="flex items-center gap-2 text-sm text-accent-strong">
         <CheckCircle2 className="h-4 w-4" aria-hidden />
         {etat.nombreCours === 0
-          ? "Aucun cours du programme reconnu dans ce relevé. Cochez-les ci-dessous."
+          ? "Aucun cours du programme reconnu dans ce relevé. Cochez-les avec l’option ci-dessous."
           : `${etat.nombreCours} cours reconnus et cochés. Vérifiez la liste ci-dessous.`}
       </p>
     );
@@ -28,10 +28,16 @@ function Message({ etat }: { etat: EtatImport }) {
 }
 
 // Raccourci d'accueil : le relevé coche les cours à la place de l'étudiant, qui garde la main sur la liste.
-export function ImportReleve({ onCoursReconnus }: { onCoursReconnus: (ids: string[]) => void }) {
+export function ImportReleve({
+  programme,
+  onCoursReconnus,
+}: {
+  programme: string;
+  onCoursReconnus: (ids: string[]) => void;
+}) {
   const champ = useRef<HTMLInputElement>(null);
   const [estSurvole, setEstSurvole] = useState(false);
-  const { etat, importer } = useImportReleve(onCoursReconnus);
+  const { etat, importer } = useImportReleve(programme, onCoursReconnus);
   const choisir = (fichier: File | undefined) => fichier && void importer(fichier);
 
   return (

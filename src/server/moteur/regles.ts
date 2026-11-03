@@ -1,29 +1,39 @@
 import type { Catalogue, Cours } from "@/domain/catalogue";
 import type { Profil } from "@/domain/profil";
-import type { Regle } from "@/domain/regles";
+import { coursSatisfaisant, type Regle } from "@/domain/regles";
 import type { Admissibilite } from "@/server/moteur/admissibilite";
 
 // Cours retiré par une règle : sert à expliquer une absence de solution, pas affiché à l'étudiant.
 export interface CoursBloque {
   code: string;
   titre: string;
-  raison: string;
+  // Une raison par préalable manquant : un cours peut en exiger plusieurs.
+  raisons: string[];
 }
 
 export interface ApplicationRegles {
   // Cours retirés des options parce qu'un préalable manque.
   bloques: CoursBloque[];
-  // Clé d'un cours -> clés des cours à suivre la même session s'ils ne sont pas encore réussis.
-  concomitants: Map<string, string[]>;
+  // Clé d'un cours -> exigences à remplir la même session ; chaque exigence liste les clés qui la satisfont (l'une suffit).
+  concomitants: Map<string, string[][]>;
 }
 
 const estApplicable = (regle: Regle, profil: Profil) =>
   regle.est_active && (regle.condition === "toujours" || profil.est_preparation_exigee);
 
-function raisonBlocage(regle: Regle, requis: Cours | undefined) {
-  const libelle = requis ? `${requis.code} ${requis.titre}` : regle.requis;
+// « 60600 Titre », « 60600 Titre ou 60602 Titre », « 60600 Titre, 60602 Titre ou 60619 Titre ».
+function listerAlternatives(libelles: string[]) {
+  if (libelles.length === 1) return libelles[0];
+  return `${libelles.slice(0, -1).join(", ")} ou ${libelles.at(-1)}`;
+}
+
+function raisonBlocage(regle: Regle, coursParCode: Map<string, Cours>) {
+  const libelles = coursSatisfaisant(regle).map((code) => {
+    const requis = coursParCode.get(code);
+    return requis ? `${requis.code} ${requis.titre}` : code;
+  });
   const note = regle.note ? ` (${regle.note})` : "";
-  return `Préalable du programme : réussir ${libelle} avant${note}`;
+  return `Préalable du programme : réussir ${listerAlternatives(libelles)} avant${note}`;
 }
 
 // Applique les règles de la direction aux cours admissibles. Une règle vise un code et vaut aussi pour sa variante linguistique.
@@ -40,23 +50,21 @@ export function appliquerRegles(
     admissibilite.admissibles.map((c) => [admissibilite.cleEquivalence(c.id), c]),
   );
   const bloques = new Map<string, CoursBloque>();
-  const concomitants = new Map<string, string[]>();
+  const concomitants = new Map<string, string[][]>();
 
   for (const regle of regles.filter((r) => estApplicable(r, profil))) {
     const cle = cleDuCode(regle.cours);
-    const cleRequis = cleDuCode(regle.requis);
+    const clesSatisfaisantes = coursSatisfaisant(regle).map(cleDuCode);
     const cours = admissiblesParCle.get(cle);
-    if (!cours || admissibilite.clesReussies.has(cleRequis)) continue;
+    if (!cours || clesSatisfaisantes.some((c) => admissibilite.clesReussies.has(c))) continue;
     if (regle.type === "concomitant") {
-      concomitants.set(cle, [...(concomitants.get(cle) ?? []), cleRequis]);
+      concomitants.set(cle, [...(concomitants.get(cle) ?? []), clesSatisfaisantes]);
       continue;
     }
-    if (!bloques.has(cle))
-      bloques.set(cle, {
-        code: cours.code,
-        titre: cours.titre,
-        raison: raisonBlocage(regle, coursParCode.get(regle.requis)),
-      });
+    const raison = raisonBlocage(regle, coursParCode);
+    const bloque = bloques.get(cle);
+    if (bloque) bloque.raisons.push(raison);
+    else bloques.set(cle, { code: cours.code, titre: cours.titre, raisons: [raison] });
   }
   return { bloques: [...bloques.values()], concomitants };
 }

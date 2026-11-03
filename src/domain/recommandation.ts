@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Cheminement, Langue, Saison } from "@/domain/catalogue";
 import { preferencesSchema, type Preferences } from "@/domain/preferences";
-import { profilSchema } from "@/domain/profil";
+import { profilSchema, type Programme } from "@/domain/profil";
 
 export const requeteSchema = z.object({
   session_cible: z.string().regex(/^[AHE]\d{4}$/),
@@ -47,6 +47,27 @@ export interface Scenario {
   cours: CoursPropose[];
   // null si au moins un cours a des crédits inconnus dans la BD.
   credits_total: number | null;
+  // Crédits que ce scénario ajoute à chaque bloc (clé : id du bloc de ContexteEtudiant.blocs).
+  credits_par_bloc: Record<string, number>;
+}
+
+// Un bloc de crédits du programme et ce que l'étudiant y a déjà fait.
+export interface BlocProgression {
+  id: string;
+  nom: string;
+  credits_min: number;
+  // null quand le programme ne publie pas de maximum.
+  credits_max: number | null;
+  credits_faits: number;
+}
+
+// Une contrainte qui empêche l'horaire demandé, avec les cours qu'elle retient.
+export interface Blocage {
+  cause: string;
+  // Une ligne par cours ou paire de cours en cause, avec ce qui les retient.
+  details: string[];
+  // Vrai quand lever cette seule contrainte suffit à obtenir l'horaire demandé.
+  est_decisif: boolean;
 }
 
 export interface Ajustement {
@@ -64,22 +85,30 @@ export interface EtapeParcours {
 // Ce que l'étudiant doit savoir en plus des scénarios.
 export interface ContexteEtudiant {
   parcours_conseille: EtapeParcours[] | null;
+  blocs: BlocProgression[];
+  // Vrai quand des crédits inconnus de la BD sont supposés dans le bilan des blocs.
+  est_credits_presumes: boolean;
 }
 
 export type Reponse =
   | {
       statut: "scenarios_disponibles";
       session: SessionResolue;
-      cheminement: Cheminement;
+      programme: Programme;
+      cheminement: Cheminement | null;
       scenarios: Scenario[];
+      // Pourquoi les scénarios ont moins de cours que demandé ; vide quand le nombre est atteint.
+      limites: Blocage[];
       avertissements: string[];
       contexte: ContexteEtudiant;
     }
   | {
       statut: "aucune_solution";
       session: SessionResolue;
-      cheminement: Cheminement;
-      blocages: string[];
+      programme: Programme;
+      cheminement: Cheminement | null;
+      // Contraintes décisives d'abord.
+      blocages: Blocage[];
       ajustements: Ajustement[];
       contexte: ContexteEtudiant;
     }
@@ -89,12 +118,31 @@ export interface CoursReferentiel {
   id: string;
   code: string;
   titre: string;
-  categorie: string;
+  // Catégorie du cours dans chaque programme où il figure ; absent = hors du programme.
+  categories: Record<Programme, string>;
   cheminement: Cheminement | null;
+}
+
+export interface EtiquetteReferentiel {
+  id: string;
+  libelle: string;
+}
+
+// Session proposée à l'étudiant, et d'où vient son horaire.
+export interface SessionReferentiel {
+  id: string;
+  libelle: string;
+  // Faux quand l'horaire est repris d'une session antérieure de même saison.
+  est_horaire_officiel: boolean;
+  // Session dont l'horaire est repris ; null si aucun horaire n'existe pour cette saison.
+  source_libelle: string | null;
 }
 
 export interface Referentiel {
   version_programme: string;
+  sessions: SessionReferentiel[];
   domaines: string[];
+  // Thèmes portés par au moins un cours du catalogue.
+  etiquettes: EtiquetteReferentiel[];
   cours: CoursReferentiel[];
 }

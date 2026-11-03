@@ -1,16 +1,41 @@
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import type { Preferences } from "@/domain/preferences";
+import { natureCategorie } from "@/domain/catalogue";
+import type { ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/recommandation";
 import { champsManquants, type Brouillon } from "@/components/assistant/etapes/brouillon";
 import { EtapeDossier } from "@/components/assistant/etapes/EtapeDossier";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
-import { ETAPES, Progression } from "@/components/assistant/etapes/Progression";
+import { Progression } from "@/components/assistant/etapes/Progression";
+import { DERNIERE_ETAPE as DERNIERE, ETAPES } from "@/data/etapes";
+import { etiquettesDuCode } from "@/data/etiquettes";
+import { coursDuProgramme, uneLigneParCours, varianteAnglaise } from "@/lib/cours-du-programme";
 
-const DERNIERE = ETAPES.length - 1;
+const CATEGORIE_PREPARATION = "preparation";
+const MANQUE_COURS_DU_PROGRAMME = "la liste des cours du programme (chargement)";
+
+// Cours qu'on peut encore demander : du programme, pas déjà faits (ni leur variante), hors préparation.
+function coursProposables(referentiel: Referentiel, brouillon: Brouillon) {
+  const duProgramme = coursDuProgramme(
+    referentiel.cours,
+    brouillon.programme,
+    brouillon.cheminement,
+  );
+  const estFait = (id: string | undefined) => !!id && brouillon.cours_reussis.includes(id);
+  return uneLigneParCours(duProgramme).filter(
+    (c) =>
+      natureCategorie(c.categorie) !== CATEGORIE_PREPARATION &&
+      !estFait(c.id) &&
+      !estFait(varianteAnglaise(c, duProgramme)),
+  );
+}
 
 interface Props {
+  programmes: ChoixProgramme[];
   referentiel: Referentiel;
+  // Faux pendant le chargement des cours d'un autre programme : la liste affichée serait fausse.
+  estReferentielPret: boolean;
   brouillon: Brouillon;
   onBrouillon: React.Dispatch<React.SetStateAction<Brouillon>>;
   etape: number;
@@ -20,7 +45,9 @@ interface Props {
 }
 
 export function AssistantEtapes({
+  programmes,
   referentiel,
+  estReferentielPret,
   brouillon,
   onBrouillon,
   etape,
@@ -37,12 +64,37 @@ export function AssistantEtapes({
       ...precedent,
       cours_reussis: [...new Set([...precedent.cours_reussis, ...ids])],
     }));
-  const manque = etape === 0 ? champsManquants(brouillon) : [];
-  const avancer = () => (etape === DERNIERE ? onSoumettre() : onEtape(etape + 1));
+  const parcoursProposes = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];
+  const manqueDossier = [
+    ...champsManquants(brouillon, parcoursProposes),
+    ...(estReferentielPret ? [] : [MANQUE_COURS_DU_PROGRAMME]),
+  ];
+  const manque = etape === 0 ? manqueDossier : [];
+  const proposables = coursProposables(referentiel, brouillon);
+  // Un thème sans cours dans le programme choisi n'est pas proposé.
+  const etiquettesDisponibles = referentiel.etiquettes.filter((e) =>
+    proposables.some((c) => etiquettesDuCode(c.code).some((x) => x.id === e.id)),
+  );
+  // Un cours imposé devenu fait ou hors programme (dossier modifié) est retiré avant la suite.
+  const retirerImposesCaducs = () =>
+    setPreferences({
+      cours_imposes: brouillon.preferences.cours_imposes.filter((id) =>
+        proposables.some((c) => c.id === id),
+      ),
+    });
+  const aller = (cible: number) => {
+    if (etape === 0) retirerImposesCaducs();
+    onEtape(cible);
+  };
+  const avancer = () => (etape === DERNIERE ? onSoumettre() : aller(etape + 1));
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <Progression courante={etape} onAller={onEtape} />
+      <Progression
+        courante={etape}
+        estDossierComplet={manqueDossier.length === 0}
+        onAller={aller}
+      />
 
       <form
         className="surface space-y-9 p-6 sm:p-9"
@@ -51,9 +103,15 @@ export function AssistantEtapes({
           if (manque.length === 0) avancer();
         }}
       >
+        <header className="space-y-1">
+          <h2 className="text-xl font-semibold text-primary">{ETAPES[etape]?.nom}</h2>
+          <p className="text-sm text-muted-foreground">{ETAPES[etape]?.but}</p>
+        </header>
         {etape === 0 && (
           <EtapeDossier
+            programmes={programmes}
             referentiel={referentiel}
+            estReferentielPret={estReferentielPret}
             brouillon={brouillon}
             set={set}
             ajouterCoursFaits={ajouterCoursFaits}
@@ -65,6 +123,8 @@ export function AssistantEtapes({
         {etape === 2 && (
           <EtapeEnvies
             domainesDisponibles={referentiel.domaines}
+            etiquettesDisponibles={etiquettesDisponibles}
+            coursProposables={proposables}
             preferences={brouillon.preferences}
             setPreferences={setPreferences}
           />

@@ -1,4 +1,9 @@
-import type { Cheminement, Langue } from "@/domain/catalogue";
+import {
+  natureCategorie,
+  SEPARATEUR_CATEGORIE,
+  type Cheminement,
+  type Langue,
+} from "@/domain/catalogue";
 import type { Priorite } from "@/domain/preferences";
 import type { SaisonEntree } from "@/domain/profil";
 import type { ConditionRegle, TypeRegle } from "@/domain/regles";
@@ -32,9 +37,21 @@ export const LIBELLE_CATEGORIE: Record<string, string> = {
   au_choix: "Cours au choix",
   activite_recherche: "Activité de recherche",
   preparation: "Cours de préparation",
+  option_bloc_1: "Cours à option, bloc 1",
+  option_bloc_2: "Cours à option, bloc 2",
 };
 
-export const libelleCategorie = (categorie: string) => LIBELLE_CATEGORIE[categorie] ?? categorie;
+export const libelleCategorie = (categorie: string) =>
+  LIBELLE_CATEGORIE[categorie] ?? LIBELLE_CATEGORIE[natureCategorie(categorie)] ?? categorie;
+
+// Un bloc officiel garde le titre publié par HEC ; un bloc du classeur, le libellé de sa catégorie.
+export const libelleBloc = (bloc: { categorie: string; nom: string }) =>
+  bloc.categorie.includes(SEPARATEUR_CATEGORIE) ? bloc.nom : libelleCategorie(bloc.categorie);
+
+export const libelleCategorieCourt = (categorie: string) =>
+  LIBELLE_CATEGORIE_COURT[categorie] ??
+  LIBELLE_CATEGORIE_COURT[natureCategorie(categorie)] ??
+  categorie;
 
 // Version courte pour les badges de l'écran de résultats.
 export const LIBELLE_CATEGORIE_COURT: Record<string, string> = {
@@ -44,10 +61,12 @@ export const LIBELLE_CATEGORIE_COURT: Record<string, string> = {
   avance: "Avancé",
   au_choix: "Au choix",
   preparation: "Préparation exigée",
+  option_bloc_1: "Option bloc 1",
+  option_bloc_2: "Option bloc 2",
 };
 
 export const estCategorieObligatoire = (categorie: string) =>
-  categorie.startsWith("obligatoire") || categorie === "preparation";
+  categorie.startsWith("obligatoire") || natureCategorie(categorie) === "preparation";
 
 export const LIBELLE_TYPE_REGLE: Record<TypeRegle, string> = {
   prealable: "Préalable (réussi avant)",
@@ -58,3 +77,6 @@ export const LIBELLE_CONDITION_REGLE: Record<ConditionRegle, string> = {
   toujours: "Tous les étudiants",
   preparation_exigee: "Seulement si 20712 est exigé à l'admission",
 };
+
+export const CREDITS_PRESUMES_AFFICHES =
+  "Crédits par cours absents de la base : 3 crédits supposés. Mémoire et projet supervisé ne sont pas comptés.";

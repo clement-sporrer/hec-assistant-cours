@@ -1,7 +1,15 @@
+import { natureCategorie } from "@/domain/catalogue";
 import { useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import type { Cheminement } from "@/domain/catalogue";
+import type { Programme } from "@/domain/profil";
 import type { CoursReferentiel } from "@/domain/recommandation";
+import {
+  coursDuProgramme,
+  uneLigneParCours,
+  varianteAnglaise,
+  type CoursAffiche,
+} from "@/lib/cours-du-programme";
 import { pluriel } from "@/lib/scenario-affichage";
 
 // Les obligatoires restent visibles ; le reste se déplie : on coche vite ce que presque tout le monde a fait.
@@ -40,28 +48,28 @@ function CaseCours({
 
 export function ListeCoursFaits({
   cours,
+  programme,
   cheminement,
   coursFaits,
   onChange,
 }: {
   cours: CoursReferentiel[];
+  programme: Programme;
   cheminement: Cheminement | null;
   coursFaits: string[];
   onChange: (ids: string[]) => void;
 }) {
   const [estDeplie, setEstDeplie] = useState(false);
-  const duCheminement = cours.filter(
-    (c) => c.cheminement === null || c.cheminement === cheminement,
+  const duProgramme = coursDuProgramme(cours, programme, cheminement);
+  const visibles = uneLigneParCours(duProgramme);
+  const obligatoires = visibles.filter((c) =>
+    CATEGORIES_VISIBLES.includes(natureCategorie(c.categorie)),
   );
-  // Une seule ligne par cours : la version anglaise (code en A) disparaît quand la française existe.
-  const codes = new Set(duCheminement.map((c) => c.code));
-  const visibles = duCheminement.filter(
-    (c) => !(c.code.endsWith("A") && codes.has(c.code.slice(0, -1))),
+  const autres = visibles.filter(
+    (c) => !CATEGORIES_VISIBLES.includes(natureCategorie(c.categorie)),
   );
-  const obligatoires = visibles.filter((c) => CATEGORIES_VISIBLES.includes(c.categorie));
-  const autres = visibles.filter((c) => !CATEGORIES_VISIBLES.includes(c.categorie));
   // Une ligne vaut pour le cours et sa version anglaise : cochée si l'une des deux l'est, décochée ensemble.
-  const variante = (c: CoursReferentiel) => duCheminement.find((v) => v.code === `${c.code}A`)?.id;
+  const variante = (c: CoursReferentiel) => varianteAnglaise(c, duProgramme);
   const estFait = (c: CoursReferentiel) =>
     coursFaits.includes(c.id) || coursFaits.includes(variante(c) ?? "");
   const autresCoches = autres.filter(estFait).length;
@@ -69,7 +77,7 @@ export function ListeCoursFaits({
     if (!estFait(c)) return onChange([...coursFaits, c.id]);
     onChange(coursFaits.filter((x) => x !== c.id && x !== variante(c)));
   };
-  const grille = (liste: CoursReferentiel[]) => (
+  const grille = (liste: CoursAffiche[]) => (
     <div className="grid gap-2 sm:grid-cols-2">
       {liste.map((c) => (
         <CaseCours key={c.id} cours={c} estCoche={estFait(c)} onBasculer={() => basculer(c)} />

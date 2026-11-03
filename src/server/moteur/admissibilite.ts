@@ -1,4 +1,4 @@
-import type { Catalogue, Cours } from "@/domain/catalogue";
+import { natureCategorie, type Catalogue, type Cours } from "@/domain/catalogue";
 import type { Profil } from "@/domain/profil";
 
 // Seules ces catégories se planifient comme des cours ; les activités de recherche en sont exclues,
@@ -10,6 +10,9 @@ export const CATEGORIES_PLANIFIABLES = [
   "option_specialisation",
   "avance",
   "au_choix",
+  // Blocs à option du microprogramme (un cours chacun).
+  "option_bloc_1",
+  "option_bloc_2",
 ] as const;
 
 // Ce que l'étudiant appelle « cours obligatoires » quand il en fixe le nombre.
@@ -17,6 +20,12 @@ export const CATEGORIES_OBLIGATOIRES: readonly string[] = [
   "obligatoire_specialisation",
   "obligatoire_programme",
 ];
+
+// Une catégorie de bloc officiel (« obligatoire_programme:tronc-commun ») se lit par sa nature.
+export const estObligatoire = (categorie: string) =>
+  CATEGORIES_OBLIGATOIRES.includes(natureCategorie(categorie));
+export const estPlanifiable = (categorie: string) =>
+  (CATEGORIES_PLANIFIABLES as readonly string[]).includes(natureCategorie(categorie));
 
 // Crédits individuels absents de la BD (point qualité Q008) : hypothèse explicite, utilisée seulement pour les plafonds de blocs.
 export const CREDITS_PAR_COURS_PRESUMES = 3;
@@ -73,8 +82,9 @@ function calculerPlafonds(catalogue: Catalogue, profil: Profil, reussis: Cours[]
 
 function estPlanifiablePour(cours: Cours, profil: Profil): boolean {
   if (cours.type !== "cours") return false;
-  if (cours.categorie === CATEGORIE_PREPARATION) return profil.est_preparation_exigee;
-  if (!(CATEGORIES_PLANIFIABLES as readonly string[]).includes(cours.categorie)) return false;
+  if (natureCategorie(cours.categorie) === CATEGORIE_PREPARATION)
+    return profil.est_preparation_exigee;
+  if (!estPlanifiable(cours.categorie)) return false;
   if (cours.cheminement !== null && cours.cheminement !== profil.cheminement) return false;
   // Retraits de cohorte (A2025 et suivantes) : appliqués, car toute session ciblée concerne ces cohortes.
   return cours.exclu_des_cohortes_des === null;

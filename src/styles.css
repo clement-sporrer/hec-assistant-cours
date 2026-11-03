@@ -69,47 +69,114 @@
 }
 
 @utility btn-primary {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: var(--radius); padding: 0.75rem 1.5rem; font-weight: 600;
-  background: var(--primary); color: var(--primary-foreground); transition: background 0.15s;
-  &:hover:not(:disabled) { background: color-mix(in oklab, var(--primary) 88%, var(--accent)); }
-  &:disabled { opacity: 0.55; cursor: not-allowed; }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition: background 0.15s;
+  &:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--primary) 88%, var(--accent));
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 }
 @utility btn-secondary {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: var(--radius); padding: 0.5rem 1rem; font-weight: 500; font-size: 0.875rem;
-  border: 1px solid var(--border); background: var(--background); color: var(--primary);
-  &:hover:not(:disabled) { background: var(--muted); border-color: var(--accent); }
-  &:disabled { opacity: 0.55; cursor: not-allowed; }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--primary);
+  &:hover:not(:disabled) {
+    background: var(--muted);
+    border-color: var(--accent);
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 }
 @utility surface {
-  background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
   box-shadow: var(--shadow-soft);
 }
 @utility field {
-  width: 100%; border-radius: calc(var(--radius) - 2px); border: 1px solid var(--input);
-  background: var(--background); padding: 0.5rem 0.75rem; font-size: 0.9375rem;
+  width: 100%;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--input);
+  background: var(--background);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
 }
 @utility segment {
-  display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: calc(var(--radius) + 2px);
-  background: var(--muted); border: 1px solid var(--border);
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--muted);
+  border: 1px solid var(--border);
   & > button {
-    border-radius: calc(var(--radius) - 2px); padding: 0.5rem 0.9rem; font-size: 0.875rem; font-weight: 500;
-    color: var(--muted-foreground); transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    border-radius: calc(var(--radius) - 2px);
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    transition:
+      background 0.15s,
+      color 0.15s,
+      box-shadow 0.15s;
   }
-  & > button:hover { color: var(--foreground); }
-  & > button[aria-checked="true"] { background: var(--card); color: var(--primary); font-weight: 600; box-shadow: var(--shadow-soft); }
+  & > button:hover {
+    color: var(--foreground);
+  }
+  & > button[aria-checked="true"],
+  & > button[aria-current="page"] {
+    background: var(--card);
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: var(--shadow-soft);
+  }
 }
 @utility tuile {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; text-align: left;
-  border-radius: var(--radius); border: 1.5px solid var(--border); background: var(--card); padding: 1rem 1.1rem;
-  transition: border-color 0.15s, background 0.15s;
-  &:hover { border-color: color-mix(in oklab, var(--accent) 60%, var(--border)); }
-  &[aria-checked="true"], &[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  text-align: left;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  padding: 1rem 1.1rem;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+  &:hover {
+    border-color: color-mix(in oklab, var(--accent) 60%, var(--border));
+  }
+  &[aria-checked="true"],
+  &[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 @utility bloc-cours {
   --teinte: var(--cours-1);
-  background: oklch(0.94 0.045 var(--teinte)); color: oklch(0.3 0.09 var(--teinte));
+  background: oklch(0.94 0.045 var(--teinte));
+  color: oklch(0.3 0.09 var(--teinte));
   border: 1px solid oklch(0.82 0.08 var(--teinte));
 }
 @utility pastille-cours {
@@ -118,13 +185,29 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  body {
-    background-color: var(--color-background); color: var(--color-foreground);
-    font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+  * {
+    border-color: var(--color-border);
   }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-  ::selection { background: var(--accent-soft); color: var(--primary); }
-  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-strong); }
-  time, .chiffres { font-variant-numeric: tabular-nums; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--primary);
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent-strong);
+  }
+  time,
+  .chiffres {
+    font-variant-numeric: tabular-nums;
+  }
 }

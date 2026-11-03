@@ -1,9 +1,9 @@
-import { Clock } from "lucide-react";
+import { Ban, Clock, Pin } from "lucide-react";
 import type { CoursPropose } from "@/domain/recommandation";
 import {
   estCategorieObligatoire,
   jourLabel,
-  LIBELLE_CATEGORIE_COURT,
+  libelleCategorieCourt,
   LIBELLE_LANGUE,
 } from "@/data/libelles";
 import { teinteCours } from "@/lib/scenario-affichage";
@@ -16,17 +16,61 @@ function Badge({ categorie }: { categorie: string }) {
         estObligatoire ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
       }`}
     >
-      {LIBELLE_CATEGORIE_COURT[categorie] ?? categorie}
+      {libelleCategorieCourt(categorie)}
     </span>
   );
 }
 
+// Gestes sur un cours proposé : le garder dans chaque scénario, ou ne plus jamais le voir.
+export interface ActionsCours {
+  estGarde: (id: string) => boolean;
+  peutGarder: boolean;
+  estOccupe: boolean;
+  onGarder: (id: string) => void;
+  onEcarter: (id: string) => void;
+}
+
+function BoutonsCours({ id, code, actions }: { id: string; code: string; actions: ActionsCours }) {
+  const estGarde = actions.estGarde(id);
+  return (
+    <div className="flex w-full shrink-0 gap-1.5 self-start pl-5.5 sm:w-auto sm:pl-0">
+      <button
+        type="button"
+        aria-pressed={estGarde}
+        disabled={actions.estOccupe || (!estGarde && !actions.peutGarder)}
+        onClick={() => actions.onGarder(id)}
+        title={estGarde ? "Ne plus garder ce cours" : "Garder ce cours dans chaque scénario"}
+        aria-label={estGarde ? `Ne plus garder ${code}` : `Garder ${code}`}
+        className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong disabled:opacity-50"
+      >
+        <Pin className="h-3.5 w-3.5" aria-hidden /> {estGarde ? "Gardé" : "Garder"}
+      </button>
+      <button
+        type="button"
+        disabled={actions.estOccupe}
+        onClick={() => actions.onEcarter(id)}
+        title="Ne plus me proposer ce cours"
+        aria-label={`Écarter ${code}`}
+        className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted disabled:opacity-50"
+      >
+        <Ban className="h-3.5 w-3.5" aria-hidden /> Écarter
+      </button>
+    </div>
+  );
+}
+
 // La liste dit ce que le calendrier ne montre pas : titre complet, groupe, langue, raisons.
-export function ListeCours({ cours }: { cours: CoursPropose[] }) {
+export function ListeCours({
+  cours,
+  actions,
+}: {
+  cours: CoursPropose[];
+  actions?: ActionsCours | undefined;
+}) {
   return (
     <ul className="divide-y divide-border">
       {cours.map((c, index) => (
-        <li key={c.id} className="flex gap-3 py-4 first:pt-0 last:pb-0">
+        <li key={c.id} className="flex flex-wrap gap-3 py-4 first:pt-0 last:pb-0 sm:flex-nowrap">
           <span
             aria-hidden
             className="pastille-cours mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
@@ -61,6 +105,7 @@ export function ListeCours({ cours }: { cours: CoursPropose[] }) {
               </p>
             ))}
           </div>
+          {actions && <BoutonsCours id={c.id} code={c.code} actions={actions} />}
         </li>
       ))}
     </ul>

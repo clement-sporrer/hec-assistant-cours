@@ -1,3 +1,4 @@
+import { seancesCompletes } from "@/server/moteur/horaires";
 import type { Catalogue, Saison } from "@/domain/catalogue";
 import type { Profil } from "@/domain/profil";
 import type { EtapeParcours } from "@/domain/recommandation";
@@ -10,13 +11,14 @@ export interface Progression {
   parcoursConseille: EtapeParcours[] | null;
 }
 
-// Saisons où chaque cours (clé d'équivalence) a au moins un groupe dans les horaires connus.
+// Saisons où chaque cours (clé d'équivalence) a au moins un groupe à horaire complet.
+// Un groupe archivé sans heure de fin ne prouve pas que le cours est vraiment donné cette saison-là.
 function saisonsOffertes(catalogue: Catalogue, admissibilite: Admissibilite) {
   const saisonDe = new Map(catalogue.sessions.map((s) => [s.id, s.saison]));
   const saisons = new Map<string, Set<Saison>>();
   for (const groupe of catalogue.groupes) {
     const saison = saisonDe.get(groupe.session_id);
-    if (!saison) continue;
+    if (!saison || seancesCompletes(groupe) === null) continue;
     const cle = admissibilite.cleEquivalence(groupe.cours_id);
     saisons.set(cle, (saisons.get(cle) ?? new Set()).add(saison));
   }

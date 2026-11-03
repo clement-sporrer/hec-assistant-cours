@@ -1,25 +1,26 @@
 import { Check } from "lucide-react";
+import { ETAPES } from "@/data/etapes";
 
-export const ETAPES = ["Votre dossier", "Votre semaine", "Vos envies"] as const;
-
-// Indique où l'on en est ; une étape déjà franchie reste cliquable pour y revenir.
+// Indique où l'on en est. Une étape franchie reste cliquable ; une fois le dossier complet, toutes le sont.
 export function Progression({
   courante,
+  estDossierComplet,
   onAller,
 }: {
   courante: number;
+  estDossierComplet: boolean;
   onAller: (i: number) => void;
 }) {
   return (
     <ol className="flex items-center gap-2 text-sm" aria-label="Étapes">
-      {ETAPES.map((nom, i) => {
+      {ETAPES.map(({ nom }, i) => {
         const estFaite = i < courante;
         const estCourante = i === courante;
         return (
           <li key={nom} className="flex flex-1 items-center gap-2">
             <button
               type="button"
-              disabled={!estFaite}
+              disabled={estCourante || (!estFaite && !estDossierComplet)}
               onClick={() => onAller(i)}
               aria-current={estCourante ? "step" : undefined}
               className="flex items-center gap-2 disabled:cursor-default"

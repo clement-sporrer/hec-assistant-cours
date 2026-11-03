@@ -5,6 +5,10 @@ const HEURE = z.string().regex(/^\d{2}:\d{2}$/);
 
 export const NOMBRE_COURS_MIN = 1;
 export const NOMBRE_COURS_MAX = 6;
+// Cours que l'étudiant veut absolument cette session : jamais plus que le nombre de cours demandé.
+export const COURS_IMPOSES_MAX = NOMBRE_COURS_MAX;
+// Cours que l'étudiant ne veut pas : de quoi écarter tout le catalogue d'un programme.
+export const COURS_EXCLUS_MAX = 60;
 export const PRIORITES = ["obligatoires", "interets"] as const;
 
 // indisponible : aucun cours ne peut toucher la plage ; a_eviter : permis, mais moins bien classé et signalé.
@@ -28,9 +32,18 @@ export const preferencesSchema = z
     // Nombre exact de cours obligatoires par scénario ; null = le moteur choisit.
     nombre_obligatoires: z.number().int().min(0).max(NOMBRE_COURS_MAX).nullable(),
     plages_interdites: z.array(plageSchema).max(20),
-    // Domaines du catalogue (subject_area), pas de thèmes libres : le moteur ne peut évaluer que ce qui existe.
-    // Obligatoire = chaque scénario contient au moins un cours d'un de ces domaines.
-    interets: z.object({ domaines: z.array(z.string().max(100)).max(10), imperatif: z.boolean() }),
+    // Domaines du catalogue (subject_area) et thèmes plus fins (src/data/etiquettes.ts), jamais de texte libre :
+    // le moteur ne peut évaluer que ce qui existe. Un cours correspond s'il est dans un domaine OU porte un thème choisi.
+    // Obligatoire = chaque scénario contient au moins un cours correspondant.
+    interets: z.object({
+      domaines: z.array(z.string().max(100)).max(10),
+      etiquettes: z.array(z.string().max(40)).max(20),
+      imperatif: z.boolean(),
+    }),
+    // Identifiants de cours à placer dans chaque scénario (une variante linguistique suffit).
+    cours_imposes: z.array(z.string().max(20)).max(COURS_IMPOSES_MAX),
+    // Cours que l'étudiant ne veut pas suivre : jamais proposés (ni leur variante linguistique).
+    cours_exclus: z.array(z.string().max(20)).max(COURS_EXCLUS_MAX),
     // Avancer les obligatoires du parcours, ou laisser les intérêts passer devant.
     priorite: z.enum(PRIORITES),
     // Langues acceptées : un cours dans une langue non cochée n'est jamais proposé.
@@ -39,6 +52,14 @@ export const preferencesSchema = z
   .refine(
     (p) => p.nombre_obligatoires === null || p.nombre_obligatoires <= p.nombre_cours.valeur,
     "Le nombre d'obligatoires dépasse le nombre de cours",
+  )
+  .refine(
+    (p) => p.cours_imposes.length <= p.nombre_cours.valeur,
+    "Plus de cours imposés que de cours demandés",
+  )
+  .refine(
+    (p) => !p.cours_imposes.some((id) => p.cours_exclus.includes(id)),
+    "Un même cours ne peut pas être à la fois voulu et écarté",
   );
 
 export type Plage = z.infer<typeof plageSchema>;
@@ -50,7 +71,9 @@ export const preferencesInitiales = (): Preferences => ({
   nombre_cours: { valeur: 3, imperatif: false },
   nombre_obligatoires: null,
   plages_interdites: [],
-  interets: { domaines: [], imperatif: false },
+  interets: { domaines: [], etiquettes: [], imperatif: false },
+  cours_imposes: [],
+  cours_exclus: [],
   priorite: "obligatoires",
   langues: [...LANGUES],
 });

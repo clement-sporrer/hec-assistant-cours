@@ -1,34 +1,68 @@
 import { catalogueSchema, type Catalogue } from "@/domain/catalogue";
+import { officielIaSchema, type HorairesHec, type PrealableOfficiel } from "@/domain/horaires";
+import { appliquerOfficielIa } from "@/server/catalogue/officiel-ia";
 
-// Le catalogue est généré localement (scripts/importer_catalogue.py) et ignoré par git.
-// import.meta.glob renvoie {} si le fichier est absent : le build passe, l'app répond « non configuré ».
-const fichiers = import.meta.glob<unknown>("/data/clean/catalogue.json", {
-  eager: true,
-  import: "default",
-});
+// Le catalogue est généré localement (scripts/importer_catalogue.py), les données officielles des programmes IA par
+// scripts/construire_officiel_ia.py. import.meta.glob renvoie {} si un fichier est absent : le build passe,
+// l'app répond « non configuré » sans catalogue, et garde le seul classeur sans données officielles.
+const fichiers = import.meta.glob<unknown>(
+  ["/data/clean/catalogue.json", "/data/clean/officiel-ia.json"],
+  { eager: true, import: "default" },
+);
 const CHEMIN_CATALOGUE = "/data/clean/catalogue.json";
+const CHEMIN_OFFICIEL = "/data/clean/officiel-ia.json";
 
 export type ChargementCatalogue =
   { estDisponible: true; catalogue: Catalogue } | { estDisponible: false; raison: string };
 
 let cache: ChargementCatalogue | null = null;
 
-export function chargerCatalogue(): ChargementCatalogue {
-  if (cache) return cache;
+const raisonInvalide = (quoi: string, message: string | undefined) =>
+  `${quoi} invalide : ${message ?? "format inattendu"}`;
+
+function lire(): ChargementCatalogue {
   const brut = fichiers[CHEMIN_CATALOGUE];
-  if (brut === undefined) {
-    cache = {
+  if (brut === undefined)
+    return {
       estDisponible: false,
       raison: `Catalogue introuvable (${CHEMIN_CATALOGUE}) : lancez bun run catalogue.`,
     };
-    return cache;
-  }
   const valide = catalogueSchema.safeParse(brut);
-  cache = valide.success
-    ? { estDisponible: true, catalogue: valide.data }
-    : {
-        estDisponible: false,
-        raison: `Catalogue invalide : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
-      };
+  if (!valide.success)
+    return {
+      estDisponible: false,
+      raison: raisonInvalide("Catalogue", valide.error.issues[0]?.message),
+    };
+  const officiel = lireOfficiel();
+  if (officiel === null) return { estDisponible: true, catalogue: valide.data };
+  if (!officiel.success)
+    return {
+      estDisponible: false,
+      raison: raisonInvalide("Données officielles HEC", officiel.error.issues[0]?.message),
+    };
+  return { estDisponible: true, catalogue: appliquerOfficielIa(valide.data, officiel.data) };
+}
+
+function lireOfficiel() {
+  const brut = fichiers[CHEMIN_OFFICIEL];
+  return brut === undefined ? null : officielIaSchema.safeParse(brut);
+}
+
+// Préalables officiels lus sur hec.ca, proposés à la direction ; vide sans données officielles valides.
+export function prealablesOfficiels(): PrealableOfficiel[] {
+  const officiel = lireOfficiel();
+  return officiel?.success ? officiel.data.prealables : [];
+}
+
+// Groupes officiels avec leurs places, et la date de la photo ; null sans données officielles valides.
+export function groupesOfficiels(): { groupes: HorairesHec["groupes"]; extrait_le: string } | null {
+  const officiel = lireOfficiel();
+  return officiel?.success
+    ? { groupes: officiel.data.groupes, extrait_le: officiel.data.extrait_le }
+    : null;
+}
+
+export function chargerCatalogue(): ChargementCatalogue {
+  cache ??= lire();
   return cache;
 }

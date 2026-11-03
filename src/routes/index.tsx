@@ -1,24 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import type { Preferences } from "@/domain/preferences";
 import type { Referentiel } from "@/domain/recommandation";
-import { obtenirReferentiel } from "@/lib/recommandation.functions";
+import type { ChoixProgramme } from "@/domain/programmes";
+import { listerProgrammes, obtenirReferentiel } from "@/lib/recommandation.functions";
+import { useReferentiel } from "@/hooks/use-referentiel";
 import { useRecherche } from "@/hooks/use-recherche";
 import { EnTete } from "@/components/assistant/EnTete";
 import { Attente } from "@/components/assistant/etat/Attente";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AssistantEtapes } from "@/components/assistant/etapes/AssistantEtapes";
-import {
-  brouillonDepuis,
-  brouillonInitial,
-  versRequete,
-  type Brouillon,
-} from "@/components/assistant/etapes/brouillon";
+import { DERNIERE_ETAPE } from "@/data/etapes";
+import { brouillonDepuis, versRequete } from "@/components/assistant/etapes/brouillon";
+import { useBrouillonOnglet } from "@/hooks/use-brouillon-onglet";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
 
-const TITRE = "Choix de cours : M. Sc. en intelligence d'affaires";
+const TITRE = "Choix de cours à HEC Montréal";
 const DESCRIPTION =
   "Trois questions, puis jusqu'à trois horaires sans conflit, avec la raison de chaque cours.";
-const SOUS_TITRE = "M. Sc. en intelligence d'affaires";
+const SOUS_TITRE = "Tous les programmes publiés par HEC Montréal";
+const CONFIRMATION_RECOMMENCER = "Effacer toutes vos réponses et recommencer ?";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,12 +32,15 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: () => obtenirReferentiel(),
+  loader: async () => {
+    const [referentiel, programmes] = await Promise.all([obtenirReferentiel(), listerProgrammes()]);
+    return { referentiel, programmes };
+  },
   component: Index,
 });
 
 function Index() {
-  const resultat = Route.useLoaderData();
+  const { referentiel: resultat, programmes } = Route.useLoaderData();
   if (!resultat.estDisponible) {
     return (
       <div className="min-h-screen bg-muted">
@@ -47,32 +51,56 @@ function Index() {
       </div>
     );
   }
-  return <Assistant referentiel={resultat.referentiel} />;
+  return <Assistant referentielIa={resultat.referentiel} programmes={programmes} />;
 }
 
-function Assistant({ referentiel }: { referentiel: Referentiel }) {
+function Assistant({
+  referentielIa,
+  programmes,
+}: {
+  referentielIa: Referentiel;
+  programmes: ChoixProgramme[];
+}) {
   const recherche = useRecherche();
-  const [brouillon, setBrouillon] = useState<Brouillon>(brouillonInitial);
-  const [etape, setEtape] = useState(0);
+  const { brouillon, setBrouillon, etape, setEtape, effacer } = useBrouillonOnglet();
+  const charge = useReferentiel(referentielIa, brouillon.programme);
+  // Pendant un chargement, le référentiel IA ne sert qu'aux sessions ; la liste des cours attend le bon.
+  const referentiel = charge.referentiel ?? referentielIa;
+  const parcoursProposes = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];
   const [estEnSaisie, setEstEnSaisie] = useState(true);
 
   const soumettre = () => {
-    const requete = versRequete(brouillon);
+    const requete = versRequete(brouillon, parcoursProposes);
     if (!requete) return setEtape(0);
     setEstEnSaisie(false);
+    // Une nouvelle demande du formulaire ne réaffiche pas l'ancienne réponse pendant le calcul.
+    recherche.reinitialiser();
+    void recherche.lancer(requete);
+  };
+  // Change la demande depuis les résultats : le formulaire garde la même version, rien n'est perdu.
+  const changer = (preferences: Preferences) => {
+    if (!recherche.requete) return;
+    const requete = { ...recherche.requete, preferences };
+    setBrouillon(brouillonDepuis(requete));
     void recherche.lancer(requete);
   };
   const modifier = () => {
     if (recherche.requete) setBrouillon(brouillonDepuis(recherche.requete));
-    setEtape(0);
+    // Le dossier change rarement : on rouvre la dernière étape, les autres restent à un clic.
+    setEtape(DERNIERE_ETAPE);
     setEstEnSaisie(true);
   };
   const recommencer = () => {
+    if (!window.confirm(CONFIRMATION_RECOMMENCER)) return;
     recherche.reinitialiser();
-    setBrouillon(brouillonInitial());
-    setEtape(0);
+    effacer();
     setEstEnSaisie(true);
   };
+  // Changer d'écran ou d'étape ramène en haut : on lit une nouvelle page depuis son début.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [etape, estEnSaisie]);
+
   const aCommence = recherche.requete !== null || brouillon.session_cible !== null;
 
   return (
@@ -89,8 +117,15 @@ function Assistant({ referentiel }: { referentiel: Referentiel }) {
                 <p className="mt-2 text-lg text-muted-foreground">{DESCRIPTION}</p>
               </div>
             )}
+            {charge.erreur && (
+              <BanniereEchec
+                echec={{ titre: "Cours du programme indisponibles", detail: charge.erreur }}
+              />
+            )}
             <AssistantEtapes
+              programmes={programmes}
               referentiel={referentiel}
+              estReferentielPret={charge.referentiel !== null}
               brouillon={brouillon}
               onBrouillon={setBrouillon}
               etape={etape}
@@ -109,15 +144,14 @@ function Assistant({ referentiel }: { referentiel: Referentiel }) {
                 onReessayer={() => void recherche.lancer(recherche.requete!)}
               />
             )}
-            {recherche.estOccupe && <Attente />}
-            {!recherche.estOccupe && recherche.reponse && recherche.requete && (
+            {recherche.estOccupe && !recherche.reponse && <Attente />}
+            {recherche.reponse && recherche.requete && (
               <Resultats
                 requete={recherche.requete}
                 reponse={recherche.reponse}
+                cours={referentiel.cours}
                 estOccupe={recherche.estOccupe}
-                onAjuster={(a) =>
-                  void recherche.lancer({ ...recherche.requete!, preferences: a.preferences })
-                }
+                onChanger={changer}
                 onModifier={modifier}
               />
             )}

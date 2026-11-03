@@ -1,6 +1,6 @@
 import { Trash2 } from "lucide-react";
 import type { CoursReferentiel } from "@/domain/recommandation";
-import type { Regle } from "@/domain/regles";
+import { coursSatisfaisant, type Regle } from "@/domain/regles";
 import { LIBELLE_CONDITION_REGLE, LIBELLE_TYPE_REGLE } from "@/data/libelles";
 
 const COLONNES = ["Cours", "Exige", "Type", "S'applique à", "Note", "Active", ""];
@@ -45,8 +45,13 @@ export function TableRegles({ regles, cours, estOccupe, onBasculer, onSupprimer 
                 {titre.get(r.cours)}
               </td>
               <td className="px-4 py-3">
-                <span className="font-mono font-medium text-primary">{r.requis}</span>{" "}
-                {titre.get(r.requis)}
+                {coursSatisfaisant(r).map((code, i) => (
+                  <span key={code} className="block">
+                    {i > 0 && <span className="text-muted-foreground">ou </span>}
+                    <span className="font-mono font-medium text-primary">{code}</span>{" "}
+                    {titre.get(code)}
+                  </span>
+                ))}
               </td>
               <td className="px-4 py-3">{LIBELLE_TYPE_REGLE[r.type]}</td>
               <td className="px-4 py-3">{LIBELLE_CONDITION_REGLE[r.condition]}</td>

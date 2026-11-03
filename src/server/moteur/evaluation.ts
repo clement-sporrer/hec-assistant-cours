@@ -1,8 +1,9 @@
-import type { Cours, Saison } from "@/domain/catalogue";
+import { natureCategorie, type Cours, type Saison } from "@/domain/catalogue";
 import type { Plage, Preferences, Priorite } from "@/domain/preferences";
 import type { SeanceProposee } from "@/domain/recommandation";
 import { jourLabel } from "@/data/libelles";
 import { seChevauchent } from "@/server/moteur/horaires";
+import { interetsSatisfaits } from "@/server/moteur/interets";
 import type { Progression } from "@/server/moteur/progression";
 
 // Le score ne départage que ce qui est déjà permis : indisponibilités, langues et règles du programme
@@ -17,6 +18,8 @@ export const POIDS_CATEGORIE: Record<string, number> = {
   option_specialisation: 40,
   avance: 30,
   au_choix: 20,
+  option_bloc_1: 40,
+  option_bloc_2: 40,
 };
 // En priorité « intérêts », un cours à option d'un domaine choisi dépasse un obligatoire (40 + 100 > 100).
 export const BONUS_DOMAINE: Record<Priorite, number> = { obligatoires: 25, interets: 100 };
@@ -51,9 +54,11 @@ export function evaluerOption(
   preferences: Preferences,
   progression: Progression,
   saisonCible: Saison,
+  estImpose: boolean,
 ): Evaluation {
   const evaluation: Evaluation = {
-    score: POIDS_CATEGORIE[cours.categorie] ?? 0,
+    score:
+      POIDS_CATEGORIE[cours.categorie] ?? POIDS_CATEGORIE[natureCategorie(cours.categorie)] ?? 0,
     // La catégorie s'affiche à part (badge) : les raisons ne disent que ce qui distingue ce cours.
     raisons: [],
     remarques: [],
@@ -69,9 +74,12 @@ export function evaluerOption(
       `Offert seulement ${SAISON_DANS_LA_PHRASE[saisonCible]} : sinon, attendre un an`,
     );
   }
-  if (cours.domaine && preferences.interets.domaines.includes(cours.domaine)) {
+  // Un seul bonus même si le cours touche plusieurs intérêts : le domaine et ses thèmes ne se cumulent pas.
+  const interets = interetsSatisfaits(cours, preferences.interets);
+  if (interets.length > 0) {
     evaluation.score += BONUS_DOMAINE[preferences.priorite];
-    evaluation.raisons.push(`Correspond à votre intérêt : ${cours.domaine}`);
+    evaluation.raisons.push(`Correspond à votre intérêt : ${interets.join(", ")}`);
   }
+  if (estImpose) evaluation.raisons.push("Vous avez demandé ce cours");
   return evaluation;
 }

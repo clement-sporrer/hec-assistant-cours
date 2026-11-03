@@ -1,0 +1,34 @@
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import type { RapportSession } from "@/domain/statistiques";
+import { obtenirRapportSession } from "@/lib/direction.functions";
+import { SESSIONS_CIBLES } from "@/data/sessions";
+import { ERREUR_RESEAU } from "@/hooks/use-action-direction";
+
+// Rapport de la session choisie, rechargé à chaque changement de session.
+export function useRapportSession() {
+  const obtenir = useServerFn(obtenirRapportSession);
+  const [session, setSession] = useState<string>(SESSIONS_CIBLES[0]?.id ?? "");
+  const [rapport, setRapport] = useState<RapportSession | null>(null);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const [estOccupe, setEstOccupe] = useState(true);
+
+  useEffect(() => {
+    let estActuel = true;
+    setEstOccupe(true);
+    setErreur(null);
+    obtenir({ data: { session_id: session } })
+      .then((resultat) => {
+        if (!estActuel) return;
+        if (resultat.estReussi) setRapport(resultat.donnees);
+        else setErreur(resultat.message);
+      })
+      .catch(() => estActuel && setErreur(ERREUR_RESEAU))
+      .finally(() => estActuel && setEstOccupe(false));
+    return () => {
+      estActuel = false;
+    };
+  }, [obtenir, session]);
+
+  return { session, setSession, rapport, erreur, estOccupe };
+}

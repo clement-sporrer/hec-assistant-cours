@@ -1,0 +1,3162 @@
+{
+  "genere_le": "2026-10-29T05:28:25+00:00",
+  "source": "BD_cours_MSc_IA.xlsx",
+  "version_programme": {
+    "id": "2025-2026",
+    "annee_reference": "2025-2026"
+  },
+  "sessions": [
+    {
+      "id": "A2024",
+      "annee": 2024,
+      "saison": "automne",
+      "libelle": "Automne 2024"
+    },
+    {
+      "id": "A2025",
+      "annee": 2025,
+      "saison": "automne",
+      "libelle": "Automne 2025"
+    },
+    {
+      "id": "E2025",
+      "annee": 2025,
+      "saison": "ete",
+      "libelle": "Été 2025"
+    },
+    {
+      "id": "E2026",
+      "annee": 2026,
+      "saison": "ete",
+      "libelle": "Été 2026"
+    },
+    {
+      "id": "H2025",
+      "annee": 2025,
+      "saison": "hiver",
+      "libelle": "Hiver 2025"
+    },
+    {
+      "id": "H2026",
+      "annee": 2026,
+      "saison": "hiver",
+      "libelle": "Hiver 2026"
+    }
+  ],
+  "cours": [
+    {
+      "id": "C_66200",
+      "code": "66200",
+      "titre": "La conduite responsable de la recherche : des normes à la pratique",
+      "type": "activite_recherche",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "activite_recherche",
+      "cheminement": "PROJECT",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_66201",
+      "code": "66201",
+      "titre": "La conduite responsable de la recherche : des normes à la pratique",
+      "type": "activite_recherche",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "activite_recherche",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_66202",
+      "code": "66202",
+      "titre": "Projet supervisé",
+      "type": "projet_supervise",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "activite_recherche",
+      "cheminement": "PROJECT",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_66218",
+      "code": "66218",
+      "titre": "Mémoire",
+      "type": "memoire",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "activite_recherche",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_66248",
+      "code": "66248",
+      "titre": "Atelier de recherche",
+      "type": "activite_recherche",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "activite_recherche",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_70630",
+      "code": "70630",
+      "titre": "IA responsable",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "avance",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_70630A",
+      "code": "70630A",
+      "titre": "Responsible AI",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "avance",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_80101A",
+      "code": "80101A",
+      "titre": "Applied Meta-Analysis",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "avance",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_80109A",
+      "code": "80109A",
+      "titre": "Textual & Bio Measures",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "avance",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_80621A",
+      "code": "80621A",
+      "titre": "Survival and Longitudinal Data Analysis",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "avance",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": "A2025",
+      "note": "Retiré des cours à option pour les cohortes A2025 et suivantes."
+    },
+    {
+      "id": "C_80627A",
+      "code": "80627A",
+      "titre": "Complex Networks Analysis",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "avance",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": "A2025",
+      "note": "Retiré des cours à option pour les cohortes A2025 et suivantes."
+    },
+    {
+      "id": "C_80724A",
+      "code": "80724A",
+      "titre": "Research Methods in IT",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "avance",
+      "cheminement": "THESIS",
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60401",
+      "code": "60401",
+      "titre": "Regard croisés sur l'entreprise",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "obligatoire_programme",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60401A",
+      "code": "60401A",
+      "titre": "Comparative perspectives on business organisations",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "obligatoire_programme",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60105",
+      "code": "60105",
+      "titre": "Analyse des bases de données en marketing",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "obligatoire_specialisation",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60600",
+      "code": "60600",
+      "titre": "Techniques d'exploitation de données (data mining)",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "obligatoire_specialisation",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60602",
+      "code": "60602",
+      "titre": "Analyse multidimensionnelle appliquée",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "obligatoire_specialisation",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60619",
+      "code": "60619",
+      "titre": "Analyse et inférence statistique",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "obligatoire_specialisation",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60701",
+      "code": "60701",
+      "titre": "Technologies de l'intelligence d'affaires",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "obligatoire_specialisation",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60110",
+      "code": "60110",
+      "titre": "Web analytique",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Marketing",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60151",
+      "code": "60151",
+      "titre": "Analyse de la demande",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Marketing",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60607",
+      "code": "60607",
+      "titre": "Algorithmes pour l'optimisation et l'analyse des mégadonnées",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60607A",
+      "code": "60607A",
+      "titre": "Algorithms for Optimization and Big Data Analysis",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60613",
+      "code": "60613",
+      "titre": "Logiciels statistiques pour l'analyse de données",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60615",
+      "code": "60615",
+      "titre": "Analyse de décision",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60615A",
+      "code": "60615A",
+      "titre": "Decision Analysis",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60621",
+      "code": "60621",
+      "titre": "Traitement automatique du langage naturel",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60621A",
+      "code": "60621A",
+      "titre": "Natural language processing",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60622",
+      "code": "60622",
+      "titre": "Modèles de décision en marketing",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Marketing",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60629",
+      "code": "60629",
+      "titre": "Apprentissage automatique I : analyse de données massives et prise de décision",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60629A",
+      "code": "60629A",
+      "titre": "Machine Learning I: Large-Scale Data Analysis and Decision Making",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60656",
+      "code": "60656",
+      "titre": "Réalisation de projets en analyse de données",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60700",
+      "code": "60700",
+      "titre": "Transformation numérique : perspectives et enjeux",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Technologie de l'information",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60702",
+      "code": "60702",
+      "titre": "Mise en oeuvre du changement technologique",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Technologie de l'information",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60711",
+      "code": "60711",
+      "titre": "Réalisation d'application d'intelligence artificielle",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Technologie de l'information",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60712",
+      "code": "60712",
+      "titre": "Protéger les données dans l'univers numérique",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Technologie de l'information",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60720",
+      "code": "60720",
+      "titre": "Analyse et conception de solutions numériques",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Technologie de l'information",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_60766",
+      "code": "60766",
+      "titre": "Progiciels de gestion de la relation client (CRM): enjeux technologiques et méthodologiques",
+      "type": "cours",
+      "credits": 1.5,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Technologie de l'information",
+      "exclu_des_cohortes_des": "A2025",
+      "note": "Retiré des cours à option pour les cohortes A2025 et suivantes."
+    },
+    {
+      "id": "C_60767",
+      "code": "60767",
+      "titre": "Progiciels de gestion intégrés (ERP): enjeux technologiques et méthodologiques",
+      "type": "cours",
+      "credits": 1.5,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Technologie de l'information",
+      "exclu_des_cohortes_des": "A2025",
+      "note": "Retiré des cours à option pour les cohortes A2025 et suivantes."
+    },
+    {
+      "id": "C_60771",
+      "code": "60771",
+      "titre": "Tableaux de bord et gouvernance des données",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Technologie de l'information",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_70611",
+      "code": "70611",
+      "titre": "Méthodes avancées en exploitation de données",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_70611A",
+      "code": "70611A",
+      "titre": "Advanced Data Analytics",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "option_specialisation",
+      "cheminement": null,
+      "domaine": "Sciences de la décision",
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_20712",
+      "code": "20712",
+      "titre": "Créer et exploiter des bases de données",
+      "type": "cours",
+      "credits": null,
+      "langue": "fr",
+      "categorie": "preparation",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    },
+    {
+      "id": "C_20712A",
+      "code": "20712A",
+      "titre": "Database creation and operation",
+      "type": "cours",
+      "credits": null,
+      "langue": "en",
+      "categorie": "preparation",
+      "cheminement": null,
+      "domaine": null,
+      "exclu_des_cohortes_des": null,
+      "note": null
+    }
+  ],
+  "equivalences": [
+    [
+      "C_70630",
+      "C_70630A"
+    ],
+    [
+      "C_60401",
+      "C_60401A"
+    ],
+    [
+      "C_60607",
+      "C_60607A"
+    ],
+    [
+      "C_60615",
+      "C_60615A"
+    ],
+    [
+      "C_60621",
+      "C_60621A"
+    ],
+    [
+      "C_60629",
+      "C_60629A"
+    ],
+    [
+      "C_70611",
+      "C_70611A"
+    ],
+    [
+      "C_20712",
+      "C_20712A"
+    ]
+  ],
+  "groupes": [
+    {
+      "id": "A2024_20712_G1",
+      "cours_id": "C_20712",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_20712_G2",
+      "cours_id": "C_20712",
+      "session_id": "A2024",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_20712A_G1",
+      "cours_id": "C_20712A",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60110_G1",
+      "cours_id": "C_60110",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60110_G2",
+      "cours_id": "C_60110",
+      "session_id": "A2024",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60110_G3",
+      "cours_id": "C_60110",
+      "session_id": "A2024",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60600_G1",
+      "cours_id": "C_60600",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60602_G1",
+      "cours_id": "C_60602",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60602_G2",
+      "cours_id": "C_60602",
+      "session_id": "A2024",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60607_G1",
+      "cours_id": "C_60607",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60613_G1",
+      "cours_id": "C_60613",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60615_G1",
+      "cours_id": "C_60615",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60615A_G1",
+      "cours_id": "C_60615A",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60619_G1",
+      "cours_id": "C_60619",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60619_G2",
+      "cours_id": "C_60619",
+      "session_id": "A2024",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60622_G1",
+      "cours_id": "C_60622",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60629_G1",
+      "cours_id": "C_60629",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60629A_G1",
+      "cours_id": "C_60629A",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60656_G1",
+      "cours_id": "C_60656",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60700_G1",
+      "cours_id": "C_60700",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60700_G2",
+      "cours_id": "C_60700",
+      "session_id": "A2024",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60700_G3",
+      "cours_id": "C_60700",
+      "session_id": "A2024",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60701_G1",
+      "cours_id": "C_60701",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60701_G2",
+      "cours_id": "C_60701",
+      "session_id": "A2024",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60702_G1",
+      "cours_id": "C_60702",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60711_G1",
+      "cours_id": "C_60711",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60712_G1",
+      "cours_id": "C_60712",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60766_G1",
+      "cours_id": "C_60766",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60767_G1",
+      "cours_id": "C_60767",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2024_60771_G1",
+      "cours_id": "C_60771",
+      "session_id": "A2024",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_20712_G1",
+      "cours_id": "C_20712",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_20712_G2",
+      "cours_id": "C_20712",
+      "session_id": "H2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60105_G1",
+      "cours_id": "C_60105",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60105_G2",
+      "cours_id": "C_60105",
+      "session_id": "H2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60105_G3",
+      "cours_id": "C_60105",
+      "session_id": "H2025",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60110_G1",
+      "cours_id": "C_60110",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60110_G2",
+      "cours_id": "C_60110",
+      "session_id": "H2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60151_G1",
+      "cours_id": "C_60151",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60600_G1",
+      "cours_id": "C_60600",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60600_G2",
+      "cours_id": "C_60600",
+      "session_id": "H2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60602_G1",
+      "cours_id": "C_60602",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60613_G1",
+      "cours_id": "C_60613",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60619_G1",
+      "cours_id": "C_60619",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60621_G1",
+      "cours_id": "C_60621",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60621A_G1",
+      "cours_id": "C_60621A",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60629A_G1",
+      "cours_id": "C_60629A",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60700_G1",
+      "cours_id": "C_60700",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60700_G2",
+      "cours_id": "C_60700",
+      "session_id": "H2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60701_G1",
+      "cours_id": "C_60701",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60711_G1",
+      "cours_id": "C_60711",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60711_G2",
+      "cours_id": "C_60711",
+      "session_id": "H2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60720_G1",
+      "cours_id": "C_60720",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_60771_G1",
+      "cours_id": "C_60771",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_80621A_G1",
+      "cours_id": "C_80621A",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "H2025_80627A_G1",
+      "cours_id": "C_80627A",
+      "session_id": "H2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "08:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "E2025_60607A_G1",
+      "cours_id": "C_60607A",
+      "session_id": "E2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": null
+        },
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "E2025_60700_G1",
+      "cours_id": "C_60700",
+      "session_id": "E2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "12:00",
+          "fin": null
+        },
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "E2025_60701_G1",
+      "cours_id": "C_60701",
+      "session_id": "E2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": null
+        },
+        {
+          "jour_iso": 4,
+          "debut": "18:45",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "E2025_60771_G1",
+      "cours_id": "C_60771",
+      "session_id": "E2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": null
+        },
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": null
+        }
+      ]
+    },
+    {
+      "id": "A2025_20712_G1",
+      "cours_id": "C_20712",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_20712_G2",
+      "cours_id": "C_20712",
+      "session_id": "A2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_20712A_G1",
+      "cours_id": "C_20712A",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60110_G1",
+      "cours_id": "C_60110",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60110_G2",
+      "cours_id": "C_60110",
+      "session_id": "A2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60110_G3",
+      "cours_id": "C_60110",
+      "session_id": "A2025",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60401_G1",
+      "cours_id": "C_60401",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60401_G2",
+      "cours_id": "C_60401",
+      "session_id": "A2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60401_G3",
+      "cours_id": "C_60401",
+      "session_id": "A2025",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60401_G4",
+      "cours_id": "C_60401",
+      "session_id": "A2025",
+      "numero": "4",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60401_G5",
+      "cours_id": "C_60401",
+      "session_id": "A2025",
+      "numero": "5",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60401A_G1",
+      "cours_id": "C_60401A",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60401A_G2",
+      "cours_id": "C_60401A",
+      "session_id": "A2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60600_G1",
+      "cours_id": "C_60600",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60602_G1",
+      "cours_id": "C_60602",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60602_G2",
+      "cours_id": "C_60602",
+      "session_id": "A2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60607_G1",
+      "cours_id": "C_60607",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60613_G1",
+      "cours_id": "C_60613",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60615_G1",
+      "cours_id": "C_60615",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60615A_G1",
+      "cours_id": "C_60615A",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60619_G1",
+      "cours_id": "C_60619",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60619_G2",
+      "cours_id": "C_60619",
+      "session_id": "A2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60621A_G1",
+      "cours_id": "C_60621A",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60622_G1",
+      "cours_id": "C_60622",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60629_G1",
+      "cours_id": "C_60629",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60629A_G1",
+      "cours_id": "C_60629A",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60700_G1",
+      "cours_id": "C_60700",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60700_G2",
+      "cours_id": "C_60700",
+      "session_id": "A2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:00",
+          "fin": "21:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60700_G3",
+      "cours_id": "C_60700",
+      "session_id": "A2025",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60700_G4",
+      "cours_id": "C_60700",
+      "session_id": "A2025",
+      "numero": "4",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60701_G1",
+      "cours_id": "C_60701",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60702_G1",
+      "cours_id": "C_60702",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60711_G1",
+      "cours_id": "C_60711",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60711_G2",
+      "cours_id": "C_60711",
+      "session_id": "A2025",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60712_G1",
+      "cours_id": "C_60712",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60720_G1",
+      "cours_id": "C_60720",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60766_G1",
+      "cours_id": "C_60766",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60767_G1",
+      "cours_id": "C_60767",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_60771_G1",
+      "cours_id": "C_60771",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_80109A_G1",
+      "cours_id": "C_80109A",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_80627A_G1",
+      "cours_id": "C_80627A",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "A2025_80724A_G1",
+      "cours_id": "C_80724A",
+      "session_id": "A2025",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_20712_G1",
+      "cours_id": "C_20712",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "H2026_20712_G2",
+      "cours_id": "C_20712",
+      "session_id": "H2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60105_G1",
+      "cours_id": "C_60105",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60105_G2",
+      "cours_id": "C_60105",
+      "session_id": "H2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60105_G3",
+      "cours_id": "C_60105",
+      "session_id": "H2026",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60110_G1",
+      "cours_id": "C_60110",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60110_G2",
+      "cours_id": "C_60110",
+      "session_id": "H2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60151_G1",
+      "cours_id": "C_60151",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60401_G1",
+      "cours_id": "C_60401",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60401_G2",
+      "cours_id": "C_60401",
+      "session_id": "H2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60401_G3",
+      "cours_id": "C_60401",
+      "session_id": "H2026",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60401A_G1",
+      "cours_id": "C_60401A",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60401A_G2",
+      "cours_id": "C_60401A",
+      "session_id": "H2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60600_G1",
+      "cours_id": "C_60600",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60600_G2",
+      "cours_id": "C_60600",
+      "session_id": "H2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60602_G1",
+      "cours_id": "C_60602",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60613_G1",
+      "cours_id": "C_60613",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60619_G1",
+      "cours_id": "C_60619",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60621_G1",
+      "cours_id": "C_60621",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60629A_G1",
+      "cours_id": "C_60629A",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60700_G1",
+      "cours_id": "C_60700",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60700_G2",
+      "cours_id": "C_60700",
+      "session_id": "H2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60701_G1",
+      "cours_id": "C_60701",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60702_G1",
+      "cours_id": "C_60702",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60711_G1",
+      "cours_id": "C_60711",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60712_G1",
+      "cours_id": "C_60712",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "H2026_60771_G1",
+      "cours_id": "C_60771",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "H2026_70611_G1",
+      "cours_id": "C_70611",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_70611A_G1",
+      "cours_id": "C_70611A",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_70630_G1",
+      "cours_id": "C_70630",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_70630A_G1",
+      "cours_id": "C_70630A",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 3,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "H2026_80621A_G1",
+      "cours_id": "C_80621A",
+      "session_id": "H2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 5,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60401_G1",
+      "cours_id": "C_60401",
+      "session_id": "E2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:00",
+          "fin": "11:00"
+        },
+        {
+          "jour_iso": 4,
+          "debut": "08:00",
+          "fin": "11:00"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60401_G2",
+      "cours_id": "C_60401",
+      "session_id": "E2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": "11:30"
+        },
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60401_G3",
+      "cours_id": "C_60401",
+      "session_id": "E2026",
+      "numero": "3",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": "18:30"
+        },
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60401_G4",
+      "cours_id": "C_60401",
+      "session_id": "E2026",
+      "numero": "4",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "18:45",
+          "fin": "21:45"
+        },
+        {
+          "jour_iso": 5,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60401A_G1",
+      "cours_id": "C_60401A",
+      "session_id": "E2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": "11:30"
+        },
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60401A_G2",
+      "cours_id": "C_60401A",
+      "session_id": "E2026",
+      "numero": "2",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "15:30",
+          "fin": "18:30"
+        },
+        {
+          "jour_iso": 5,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60607A_G1",
+      "cours_id": "C_60607A",
+      "session_id": "E2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "12:00",
+          "fin": "15:00"
+        },
+        {
+          "jour_iso": 4,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60700_G1",
+      "cours_id": "C_60700",
+      "session_id": "E2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 2,
+          "debut": "12:00",
+          "fin": "15:00"
+        },
+        {
+          "jour_iso": 5,
+          "debut": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60701_G1",
+      "cours_id": "C_60701",
+      "session_id": "E2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "18:45",
+          "fin": "21:45"
+        },
+        {
+          "jour_iso": 4,
+          "debut": "18:45",
+          "fin": "21:45"
+        }
+      ]
+    },
+    {
+      "id": "E2026_60771_G1",
+      "cours_id": "C_60771",
+      "session_id": "E2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "15:30",
+          "fin": "18:30"
+        },
+        {
+          "jour_iso": 4,
+          "debut": "15:30",
+          "fin": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "E2026_80101A_G1",
+      "cours_id": "C_80101A",
+      "session_id": "E2026",
+      "numero": "1",
+      "est_provisoire": true,
+      "seances": [
+        {
+          "jour_iso": 1,
+          "debut": "08:30",
+          "fin": "11:30"
+        },
+        {
+          "jour_iso": 4,
+          "debut": "08:30",
+          "fin": "11:30"
+        }
+      ]
+    }
+  ],
+  "blocs": [
+    {
+      "id": "obligatoire_specialisation_tous",
+      "categorie": "obligatoire_specialisation",
+      "cheminement": null,
+      "nom": "COURS OBLIGATOIRE DE LA SPÉCIALISATION (15 crédits)",
+      "credits_min": 15.0,
+      "credits_max": 15.0
+    },
+    {
+      "id": "option_specialisation_memoire",
+      "categorie": "option_specialisation",
+      "cheminement": "THESIS",
+      "nom": "COURS À OPTION DE LA SPÉCIALISATION (Mémoire : 3 crédits ; Projet supervisé : Minimum 15 crédits - maximum 18 crédits)",
+      "credits_min": 3.0,
+      "credits_max": 3.0
+    },
+    {
+      "id": "option_specialisation_projet",
+      "categorie": "option_specialisation",
+      "cheminement": "PROJECT",
+      "nom": "COURS À OPTION DE LA SPÉCIALISATION (Mémoire : 3 crédits ; Projet supervisé : Minimum 15 crédits - maximum 18 crédits)",
+      "credits_min": 15.0,
+      "credits_max": 18.0
+    },
+    {
+      "id": "obligatoire_programme_tous",
+      "categorie": "obligatoire_programme",
+      "cheminement": null,
+      "nom": "COURS OBLIGATOIRE DU PROGRAMME (3 crédits)",
+      "credits_min": 3.0,
+      "credits_max": 3.0
+    },
+    {
+      "id": "activite_recherche_memoire",
+      "categorie": "activite_recherche",
+      "cheminement": "THESIS",
+      "nom": "Cheminement avec mémoire (24 crédits)",
+      "credits_min": 24.0,
+      "credits_max": 24.0
+    },
+    {
+      "id": "activite_recherche_projet",
+      "categorie": "activite_recherche",
+      "cheminement": "PROJECT",
+      "nom": "Cheminement avec projet supervisé (9 crédits)",
+      "credits_min": 9.0,
+      "credits_max": 9.0
+    },
+    {
+      "id": "au_choix_projet",
+      "categorie": "au_choix",
+      "cheminement": "PROJECT",
+      "nom": "COURS AU CHOIX - Projet supervisé (Minimum 0 crédit - maximum 3 crédits)",
+      "credits_min": 0.0,
+      "credits_max": 3.0
+    },
+    {
+      "id": "preparation_tous",
+      "categorie": "preparation",
+      "cheminement": null,
+      "nom": "COURS DE PRÉPARATION À LA SPÉCIALISATION (si exigé à l'admission- voir votre lettre d’admission)",
+      "credits_min": null,
+      "credits_max": null
+    },
+    {
+      "id": "avance_tous",
+      "categorie": "avance",
+      "cheminement": null,
+      "nom": "COURS AVANCÉS MAÎTRISE / DOCTORAT (maîtrise avec mémoire A2025 +, ou ancienne structure pour 80621 et 80627)",
+      "credits_min": null,
+      "credits_max": null
+    }
+  ],
+  "parcours_types": [
+    {
+      "cheminement": "PROJECT",
+      "saison_entree": "automne",
+      "etapes": [
+        {
+          "ordre": 1,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60619"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60602"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_20712"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60600"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60105"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_66202"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_60401"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 4,
+          "libelle": "Automne 2",
+          "cours_ids": [
+            "C_60401"
+          ]
+        }
+      ]
+    },
+    {
+      "cheminement": "THESIS",
+      "saison_entree": "automne",
+      "etapes": [
+        {
+          "ordre": 1,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60619"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60602"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_20712"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60600"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60105"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60401"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_66218"
+          ]
+        },
+        {
+          "ordre": 4,
+          "libelle": "Automne 2",
+          "cours_ids": [
+            "C_66218"
+          ]
+        }
+      ]
+    },
+    {
+      "cheminement": "PROJECT",
+      "saison_entree": "hiver",
+      "etapes": [
+        {
+          "ordre": 1,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60619"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60602"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_20712"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_66202"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_60401"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60600"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 4,
+          "libelle": "Hiver 2",
+          "cours_ids": [
+            "C_60105"
+          ]
+        },
+        {
+          "ordre": 4,
+          "libelle": "Hiver 2",
+          "cours_ids": [
+            "C_60401"
+          ]
+        },
+        {
+          "ordre": 5,
+          "libelle": "Été 2",
+          "cours_ids": [
+            "C_66202"
+          ]
+        }
+      ]
+    },
+    {
+      "cheminement": "THESIS",
+      "saison_entree": "hiver",
+      "etapes": [
+        {
+          "ordre": 1,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60619"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60602"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_20712"
+          ]
+        },
+        {
+          "ordre": 1,
+          "libelle": "Hiver 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_66218"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_60401"
+          ]
+        },
+        {
+          "ordre": 2,
+          "libelle": "Été 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60600"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_60701"
+          ]
+        },
+        {
+          "ordre": 3,
+          "libelle": "Automne 1",
+          "cours_ids": [
+            "C_66218"
+          ]
+        },
+        {
+          "ordre": 4,
+          "libelle": "Hiver 2",
+          "cours_ids": [
+            "C_60105"
+          ]
+        },
+        {
+          "ordre": 4,
+          "libelle": "Hiver 2",
+          "cours_ids": [
+            "C_66218"
+          ]
+        }
+      ]
+    }
+  ]
+}

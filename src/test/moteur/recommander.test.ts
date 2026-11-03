@@ -46,6 +46,16 @@ describe("recommander : horaire et choix", () => {
     expect(scenarios(reponse)[0]!.cours).toHaveLength(5);
   });
 
+  it("refuse un intérêt que le catalogue ne connaît pas, sans lancer la recherche", () => {
+    const reponse = executer({
+      interets: { domaines: ["Astronomie"], etiquettes: [], imperatif: true },
+    });
+    expect(reponse).toEqual({
+      statut: "erreur",
+      message: "Intérêt inconnu du catalogue : Astronomie.",
+    });
+  });
+
   it("renvoie une erreur sans horaire de même saison", () => {
     expect(executer({}, { session_cible: "E2027" }).statut).toBe("erreur");
   });
@@ -86,6 +96,27 @@ describe("recommander : contraintes strictes de l'étudiant", () => {
 });
 
 describe("recommander : préférences de l'étudiant", () => {
+  it("ne propose jamais un cours écarté, ni sa version dans l'autre langue", () => {
+    const reponse = executer({
+      nombre_cours: { valeur: 6, imperatif: false },
+      cours_exclus: ["C_10002A", "C_20001"],
+    });
+    const ids = idsProposes(reponse);
+    for (const id of ["C_10002", "C_10002A", "C_20001"]) expect(ids).not.toContain(id);
+  });
+
+  it("propose de remettre les cours écartés quand ce sont eux qui bloquent", () => {
+    const reponse = executer({
+      nombre_cours: { valeur: 5, imperatif: true },
+      cours_exclus: ["C_20001"],
+    });
+    expect(reponse.statut).toBe("aucune_solution");
+    if (reponse.statut !== "aucune_solution") return;
+    const decisives = reponse.blocages.filter((b) => b.est_decisif).map((b) => b.cause);
+    expect(decisives).toContain("Vous avez écarté ces cours.");
+    expect(reponse.ajustements.map((a) => a.libelle)).toContain("Remettre les cours écartés");
+  });
+
   it("évite un créneau à éviter quand une autre option existe", () => {
     const reponse = executer({
       plages_interdites: [{ jour_iso: 2, debut: "08:00", fin: "12:00", niveau: "a_eviter" }],
@@ -105,7 +136,7 @@ describe("recommander : préférences de l'étudiant", () => {
 
   it("favorise un domaine d'intérêt et l'explique", () => {
     const marketing = scenarios(
-      executer({ interets: { domaines: ["Marketing"], imperatif: false } }),
+      executer({ interets: { domaines: ["Marketing"], etiquettes: [], imperatif: false } }),
     )
       .flatMap((s) => s.cours)
       .find((c) => c.id === "C_20001");
@@ -114,7 +145,7 @@ describe("recommander : préférences de l'étudiant", () => {
 
   it("impose un cours d'un domaine obligatoire dans chaque scénario", () => {
     const reponse = executer({
-      interets: { domaines: ["Sciences de la décision"], imperatif: true },
+      interets: { domaines: ["Sciences de la décision"], etiquettes: [], imperatif: true },
     });
     for (const scenario of scenarios(reponse))
       expect(scenario.cours.some((c) => c.domaine === "Sciences de la décision")).toBe(true);
@@ -123,7 +154,7 @@ describe("recommander : préférences de l'étudiant", () => {
   it("fait passer un intérêt devant les obligatoires quand la priorité est aux intérêts", () => {
     const preferences = {
       nombre_cours: { valeur: 2, imperatif: true },
-      interets: { domaines: ["Marketing"], imperatif: false },
+      interets: { domaines: ["Marketing"], etiquettes: [], imperatif: false },
     };
     expect(idsProposes(executer(preferences))).not.toContain("C_20001");
     const interets = scenarios(executer({ ...preferences, priorite: "interets" }))[0]!;
@@ -154,6 +185,24 @@ describe("recommander : préférences de l'étudiant", () => {
     );
     const [rare] = scenarios(reponse)[0]!.cours;
     expect(rare?.id).toBe("C_20004");
+    expect(rare?.raisons.join(" ")).toContain("Offert seulement à l'hiver");
+  });
+
+  it("ne compte pas une saison où le cours n'a qu'un horaire incomplet", () => {
+    const catalogue = catalogueTest();
+    catalogue.groupes.push({
+      id: "A2025_C_20004_9",
+      cours_id: "C_20004",
+      session_id: "A2025",
+      numero: "9",
+      est_provisoire: true,
+      seances: [{ jour_iso: 2, debut: "12:00", fin: null }],
+    });
+    const requete = requeteTest(
+      { nombre_cours: { valeur: 1, imperatif: true } },
+      { profil: profilTest({ cours_reussis: ["C_10001", "C_10002", "C_60701"] }) },
+    );
+    const [rare] = scenarios(recommander(catalogue, [], requete))[0]!.cours;
     expect(rare?.raisons.join(" ")).toContain("Offert seulement à l'hiver");
   });
 
@@ -191,6 +240,16 @@ describe("recommander : règles du programme", () => {
     expect(idsProposes(executer({}, { profil }, [prealable]))).toContain("C_60701");
   });
 
+  it("prévient l'étudiant tant qu'aucun préalable actif n'est saisi", () => {
+    const avertissements = (reponse: Reponse) =>
+      reponse.statut === "scenarios_disponibles" ? reponse.avertissements.join(" ") : "";
+    const profil = profilTest({ cours_reussis: ["C_20712", "C_10001"] });
+    expect(avertissements(executer({}, { profil }))).toContain("Aucun préalable");
+    const inactive = { ...prealable, est_active: false };
+    expect(avertissements(executer({}, { profil }, [inactive]))).toContain("Aucun préalable");
+    expect(avertissements(executer({}, { profil }, [prealable]))).not.toContain("Aucun préalable");
+  });
+
   it("ignore une règle désactivée par la direction", () => {
     const profil = profilTest({ cours_reussis: ["C_10001"] });
     const reponse = executer({}, { profil }, [{ ...prealable, est_active: false }]);
@@ -205,6 +264,42 @@ describe("recommander : règles du programme", () => {
       conditionnelle,
     ]);
     expect(idsProposes(exigee)).not.toContain("C_60701");
+  });
+
+  it("ouvre le cours quand l'une des alternatives du préalable est réussie", () => {
+    const ouAutre = { ...prealable, alternatives: ["20004"] };
+    const sansAucun = profilTest({ cours_reussis: ["C_10001"] });
+    expect(idsProposes(executer({}, { profil: sansAucun }, [ouAutre]))).not.toContain("C_60701");
+    const avecAlternative = profilTest({ cours_reussis: ["C_20004", "C_10001"] });
+    expect(idsProposes(executer({}, { profil: avecAlternative }, [ouAutre]))).toContain("C_60701");
+  });
+
+  it("nomme toutes les alternatives quand le préalable manque", () => {
+    const ouAutre = { ...prealable, alternatives: ["20004"] };
+    const reponse = executer(
+      { cours_imposes: ["C_60701"], nombre_cours: { valeur: 2, imperatif: false } },
+      { profil: profilTest({ cours_reussis: ["C_10001"] }) },
+      [ouAutre],
+    );
+    if (reponse.statut !== "aucune_solution") throw new Error(`Statut : ${reponse.statut}`);
+    const details = reponse.blocages.flatMap((b) => b.details).join(" ");
+    expect(details).toMatch(/20712 .* ou 20004/);
+  });
+
+  it("accepte un cours concomitant avec l'une de ses alternatives la même session", () => {
+    const concomitant = regleTest({
+      type: "concomitant",
+      cours: "20001",
+      requis: "20002",
+      alternatives: ["20004"],
+    });
+    const reponse = executer({ nombre_cours: { valeur: 4, imperatif: false } }, {}, [concomitant]);
+    for (const scenario of scenarios(reponse)) {
+      const ids = scenario.cours.map((c) => c.id);
+      if (ids.includes("C_20001"))
+        expect(ids.some((id) => id === "C_20002" || id === "C_20004")).toBe(true);
+    }
+    expect(idsProposes(reponse)).toContain("C_20001");
   });
 
   it("n'accepte un cours concomitant qu'avec son cours requis la même session", () => {

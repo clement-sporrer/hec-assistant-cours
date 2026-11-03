@@ -104,7 +104,28 @@ def lire_parcours(classeur):
 
 
 
+# Un code suivi de A est la version anglaise du même cours : sans lien déclaré, le moteur proposerait les deux.
+SUFFIXE_VARIANTE_ANGLAISE = "A"
+
+
+def verifier_variantes(classeur):
+    lignes = classeur["Cours"]
+    codes = {l["code"] for l in lignes}
+    liees = {frozenset((l["code"], l["variante_de"])) for l in lignes if l["variante_de"]}
+    for n, l in enumerate(lignes, start=2):
+        code = l["code"]
+        original = code[: -len(SUFFIXE_VARIANTE_ANGLAISE)]
+        if not code.endswith(SUFFIXE_VARIANTE_ANGLAISE) or original not in codes:
+            continue
+        if frozenset((code, original)) not in liees:
+            raise ErreurClasseur(
+                f"Cours, ligne {n} : {code} semble être la version anglaise de {original}, "
+                f"mais sa colonne variante_de est vide : indiquez-y {original}"
+            )
+
+
 def construire_catalogue(classeur, nom_source):
+    verifier_variantes(classeur)
     infos = {l["rubrique"]: l["contenu"] for l in classeur["Lisez-moi"]}
     cours = lire_cours(classeur)
     groupes = lire_groupes(classeur, {c["code"] for c in cours})
