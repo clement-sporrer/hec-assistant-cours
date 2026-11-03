@@ -29,8 +29,13 @@ const AVERTISSEMENT_GROUPES =
 const AVERTISSEMENT_CREDITS = `Crédits par cours absents de la base : ${CREDITS_PAR_COURS_PRESUMES} crédits supposés pour calculer ce qui reste à faire dans chaque bloc.`;
 // Les exigences lues (classeur ou pages de hec.ca) sont celles d'une version du programme : un étudiant admis
 // une autre année suit la structure de son année d'admission, qui peut différer.
-export const avertissementVersion = (annee: string) =>
-  `Exigences de la version ${annee} du programme. Admis une autre année ? Votre structure peut différer : vérifiez-la dans HEC en ligne.`;
+export function avertissementVersion(version: string, anneeAdmission: number | null): string {
+  if (anneeAdmission === null)
+    return `Exigences de la version ${version} du programme. Admis une autre année ? Votre structure peut différer : vérifiez-la dans HEC en ligne.`;
+  if (version.startsWith(String(anneeAdmission)))
+    return `Exigences de la version ${version} du programme, celle de votre année d'admission.`;
+  return `Admis en ${anneeAdmission}, vous suivez la structure de votre année d'admission ; seule la version ${version} est connue ici. Vérifiez votre structure dans HEC en ligne.`;
+}
 const AVERTISSEMENT_PREALABLES =
   "Aucun préalable n'est encore saisi par la direction du programme : vérifiez les préalables de chaque cours dans HEC en ligne.";
 
@@ -108,7 +113,10 @@ function listerAvertissements(
   retenues: Combinaison[],
 ): string[] {
   const avertissements = [
-    avertissementVersion(contexte.catalogue.version_programme.annee_reference),
+    avertissementVersion(
+      contexte.catalogue.version_programme.annee_reference,
+      requete.profil.annee_admission,
+    ),
   ];
   if (retenues.some((c) => c.options.some((o) => o.est_groupe_provisoire)))
     avertissements.push(AVERTISSEMENT_GROUPES);

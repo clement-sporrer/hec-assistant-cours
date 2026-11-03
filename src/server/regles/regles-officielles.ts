@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { ProgrammeOfficiel } from "@/domain/programmes";
 import type { Regle } from "@/domain/regles";
+export { NOTE_DESACTIVATION } from "@/domain/regles";
 
 // Préalables et concomitants publiés par HEC, appliqués d'office quand la phrase est sans ambiguïté
 // (décision du 2 nov. 2026). Une phrase dont une partie n'a pas pu être convertie (liste ambiguë, cours hors
@@ -8,7 +9,7 @@ import type { Regle } from "@/domain/regles";
 // stricte que ce que HEC publie.
 export const NOTE_REGLE_OFFICIELLE = "publié sur hec.ca";
 
-// Clé stable d'une règle officielle : sert à la désactiver pour un programme.
+// Clé stable d'une règle dans son programme : une règle de la direction de même clé remplace l'officielle.
 export const cleRegleOfficielle = (
   programme: string,
   regle: Pick<Regle, "cours" | "type" | "requis">,
@@ -20,10 +21,7 @@ function idDeCle(cle: string): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
-export function reglesOfficielles(
-  programme: ProgrammeOfficiel,
-  desactivees: ReadonlySet<string> = new Set(),
-): Regle[] {
+export function reglesOfficielles(programme: ProgrammeOfficiel): Regle[] {
   return programme.prealables
     .filter((p) => p.raison === null)
     .flatMap((p) => p.regles)
@@ -31,14 +29,30 @@ export function reglesOfficielles(
       const cle = cleRegleOfficielle(programme.id, r);
       return {
         id: idDeCle(cle),
+        programme: programme.id,
         type: r.type,
         cours: r.cours,
         requis: r.requis,
         alternatives: r.alternatives,
         condition: "toujours" as const,
         note: NOTE_REGLE_OFFICIELLE,
-        est_active: !desactivees.has(cle),
+        est_active: true,
         mis_a_jour_le: programme.extrait_le,
       };
     });
+}
+
+// Règles appliquées à un programme : celles de sa direction, plus les officielles qu'elle n'a pas remplacées.
+// Désactiver une officielle, c'est enregistrer une règle de la direction inactive sur le même lien.
+export function reglesApplicables(
+  direction: Regle[],
+  officielles: Regle[],
+  portee: string,
+): Regle[] {
+  const dePortee = direction.filter((r) => r.programme === portee);
+  const remplacees = new Set(dePortee.map((r) => cleRegleOfficielle(portee, r)));
+  return [
+    ...officielles.filter((r) => !remplacees.has(cleRegleOfficielle(portee, r))),
+    ...dePortee,
+  ];
 }

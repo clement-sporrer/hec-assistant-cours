@@ -63,7 +63,7 @@ function Assistant({
 }) {
   const recherche = useRecherche();
   const { brouillon, setBrouillon, etape, setEtape, effacer } = useBrouillonOnglet();
-  const charge = useReferentiel(referentielIa, brouillon.programme);
+  const charge = useReferentiel(referentielIa, brouillon.programme, brouillon.annee_admission);
   // Pendant un chargement, le référentiel IA ne sert qu'aux sessions ; la liste des cours attend le bon.
   const referentiel = charge.referentiel ?? referentielIa;
   const parcoursProposes = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];

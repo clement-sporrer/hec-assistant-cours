@@ -3,6 +3,7 @@ import { SAISONS_ENTREE } from "@/domain/profil";
 import type { ChoixProgramme as Programme } from "@/domain/programmes";
 import type { Referentiel, SessionReferentiel } from "@/domain/recommandation";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
+import { ANNEES_ADMISSION_PROPOSEES } from "@/data/programmes";
 import type { Brouillon } from "@/components/assistant/etapes/brouillon";
 import { Champ } from "@/components/assistant/etapes/Champ";
 import { ChoixProgramme } from "@/components/assistant/champs/ChoixProgramme";
@@ -89,6 +90,29 @@ export function EtapeDossier({
         />
       </Champ>
 
+      <Champ
+        titre="Votre année d'admission"
+        aide="Elle fixe la version du programme dont vous suivez la structure."
+      >
+        <label className="block max-w-xs text-sm">
+          <span className="sr-only">Année d'admission</span>
+          <select
+            className="field"
+            value={brouillon.annee_admission ?? ""}
+            onChange={(e) =>
+              set({ annee_admission: e.target.value === "" ? null : Number(e.target.value) })
+            }
+          >
+            <option value="">Choisir une année</option>
+            {ANNEES_ADMISSION_PROPOSEES.map((annee) => (
+              <option key={annee} value={annee}>
+                {annee}
+              </option>
+            ))}
+          </select>
+        </label>
+      </Champ>
+
       {parcours.length > 1 && (
         <Champ titre="Votre parcours">
           <Segmente
@@ -125,7 +149,11 @@ export function EtapeDossier({
         aide="Ils ne vous seront pas proposés. La version française ou anglaise compte."
       >
         {!brouillon.est_sans_releve && (
-          <ImportReleve programme={brouillon.programme} onCoursReconnus={ajouterCoursFaits} />
+          <ImportReleve
+            programme={brouillon.programme}
+            anneeAdmission={brouillon.annee_admission}
+            onCoursReconnus={ajouterCoursFaits}
+          />
         )}
         <Interrupteur
           libelle="Cocher mes cours moi-même, sans relevé"

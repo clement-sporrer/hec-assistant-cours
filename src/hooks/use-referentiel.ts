@@ -2,33 +2,41 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import type { Referentiel } from "@/domain/recommandation";
 import { estProgrammeIa } from "@/domain/profil";
+import { estVersionOfficielle } from "@/data/programmes";
 import { obtenirReferentiel } from "@/lib/recommandation.functions";
 import { ERREUR_RESEAU } from "@/hooks/use-action-direction";
 
-// Référentiel du programme choisi : celui des programmes IA vient avec la page, un autre est demandé une fois.
-export function useReferentiel(referentielIa: Referentiel, programme: string) {
+// Référentiel du programme choisi, dans la version de l'année d'admission : celui du classeur IA vient avec la page,
+// un autre est demandé une fois.
+export function useReferentiel(
+  referentielIa: Referentiel,
+  programme: string,
+  annee_admission: number | null,
+) {
   const obtenir = useServerFn(obtenirReferentiel);
   const [charges, setCharges] = useState<Record<string, Referentiel>>({});
   const [erreur, setErreur] = useState<string | null>(null);
   const estIa = estProgrammeIa(programme);
-  const referentiel = estIa ? referentielIa : (charges[programme] ?? null);
+  const estClasseur = estIa && !estVersionOfficielle(annee_admission);
+  // Hors IA, une seule version existe : l'année ne change pas les cours.
+  const cle = estIa ? `${programme}:officielle` : programme;
+  const referentiel = estClasseur ? referentielIa : (charges[cle] ?? null);
 
   useEffect(() => {
-    if (estIa || charges[programme]) return;
+    if (estClasseur || charges[cle]) return;
     let estActuel = true;
     setErreur(null);
-    obtenir({ data: { programme } })
+    obtenir({ data: { programme, annee_admission } })
       .then((resultat) => {
         if (!estActuel) return;
-        if (resultat.estDisponible)
-          setCharges((c) => ({ ...c, [programme]: resultat.referentiel }));
+        if (resultat.estDisponible) setCharges((c) => ({ ...c, [cle]: resultat.referentiel }));
         else setErreur(resultat.raison);
       })
       .catch(() => estActuel && setErreur(ERREUR_RESEAU));
     return () => {
       estActuel = false;
     };
-  }, [obtenir, programme, estIa, charges]);
+  }, [obtenir, programme, annee_admission, estClasseur, cle, charges]);
 
   return { referentiel, erreur };
 }

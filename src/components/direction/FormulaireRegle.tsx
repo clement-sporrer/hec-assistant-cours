@@ -10,7 +10,9 @@ import {
 } from "@/domain/regles";
 import { LIBELLE_CONDITION_REGLE, LIBELLE_TYPE_REGLE } from "@/data/libelles";
 
-const SAISIE_VIDE: RegleSaisie = {
+type Saisie = Omit<RegleSaisie, "programme">;
+
+const SAISIE_VIDE: Saisie = {
   type: "prealable",
   cours: "",
   requis: "",
@@ -100,20 +102,23 @@ function ChoixAlternatives({
 }
 
 export function FormulaireRegle({
+  programme,
   cours,
   estOccupe,
   onAjouter,
 }: {
+  // Portée de la règle saisie : le programme choisi en haut de la section.
+  programme: string;
   cours: CoursReferentiel[];
   estOccupe: boolean;
   onAjouter: (regle: RegleSaisie) => Promise<boolean>;
 }) {
-  const [saisie, setSaisie] = useState<RegleSaisie>(SAISIE_VIDE);
+  const [saisie, setSaisie] = useState<Saisie>(SAISIE_VIDE);
   const [erreur, setErreur] = useState<string | null>(null);
-  const set = (s: Partial<RegleSaisie>) => setSaisie({ ...saisie, ...s });
+  const set = (s: Partial<Saisie>) => setSaisie({ ...saisie, ...s });
 
   async function soumettre() {
-    const valide = regleSaisieSchema.safeParse(saisie);
+    const valide = regleSaisieSchema.safeParse({ ...saisie, programme });
     if (!valide.success) return setErreur(valide.error.issues[0]?.message ?? "Règle incomplète.");
     setErreur(null);
     if (await onAjouter(valide.data)) setSaisie(SAISIE_VIDE);

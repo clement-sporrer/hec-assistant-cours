@@ -7,8 +7,8 @@ import {
 import { catalogueDuParcours, trouverParcours } from "@/server/catalogue/programmes/vers-catalogue";
 import { groupesSeChevauchent } from "@/server/moteur/horaires";
 import { recommander } from "@/server/moteur/recommander";
-import { cleRegleOfficielle, reglesOfficielles } from "@/server/regles/regles-officielles";
-import { profilTest, requeteTest } from "@/test/moteur/fixture";
+import { reglesApplicables, reglesOfficielles } from "@/server/regles/regles-officielles";
+import { profilTest, regleTest, requeteTest } from "@/test/moteur/fixture";
 
 const groupe = (cours: string, jour: number) => ({
   id: `H2027_${cours}_A01`,
@@ -216,14 +216,22 @@ describe("préalables officiels", () => {
     expect(regles).toEqual([]);
   });
 
-  it("restent listées mais inactives quand la direction les désactive", () => {
+  it("cèdent la place à une règle de la direction sur le même lien", () => {
     const programme = programmeTest({ prealables: [prealable(null)] });
-    const cle = cleRegleOfficielle(programme.id, {
-      cours: "22222",
-      type: "prealable",
-      requis: "11111",
-    });
-    expect(reglesOfficielles(programme, new Set([cle]))[0]?.est_active).toBe(false);
+    const [officielle] = reglesOfficielles(programme);
+    const desactivee = {
+      ...officielle!,
+      id: "00000000-0000-4000-8000-000000000009",
+      est_active: false,
+    };
+    const appliquees = reglesApplicables([desactivee], reglesOfficielles(programme), programme.id);
+    expect(appliquees.map((r) => [r.id, r.est_active])).toEqual([[desactivee.id, false]]);
+  });
+
+  it("n'appliquent que les règles de la direction du programme visé", () => {
+    const programme = programmeTest();
+    const autre = regleTest({ programme: "autre-programme" });
+    expect(reglesApplicables([autre], [], programme.id)).toEqual([]);
   });
 
   it("gardent le même identifiant d'une collecte à l'autre", () => {

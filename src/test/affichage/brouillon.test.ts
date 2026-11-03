@@ -24,7 +24,14 @@ describe("dossier d'un programme officiel", () => {
     ...brouillonInitial(),
     session_cible: "H2027",
     programme: "maitrise-finance",
+    annee_admission: 2026,
   };
+
+  it("demande l'année d'admission, qui fixe la version du programme", () => {
+    expect(champsManquants({ ...brouillon, annee_admission: null })).toEqual([
+      "votre année d'admission",
+    ]);
+  });
 
   it("demande le parcours quand le programme en publie plusieurs", () => {
     expect(champsManquants(brouillon, ["Mémoire", "Projet supervisé"])).toEqual(["votre parcours"]);
