@@ -1,8 +1,9 @@
-// Sections de l'espace direction, dans l'ordre d'une session : publier l'horaire, tenir les règles, suivre la
-// demande, transmettre le rapport.
+// Sections de l'espace direction, dans l'ordre d'une session : publier l'horaire, tenir les règles, parler aux
+// étudiants, suivre la demande, transmettre le rapport.
 export const SECTIONS_DIRECTION = [
   { id: "horaires", libelle: "Horaires de la session" },
   { id: "regles", libelle: "Règles du programme" },
+  { id: "conseils", libelle: "Recommandations aux étudiants" },
   { id: "tableau", libelle: "Suivi" },
   { id: "rapport", libelle: "Rapport de session" },
 ] as const;

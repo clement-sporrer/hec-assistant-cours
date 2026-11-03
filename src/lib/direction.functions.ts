@@ -42,6 +42,10 @@ import {
   reglesOfficielles,
 } from "@/server/regles/regles-officielles";
 import {
+  executerPourDirection as executerGardee,
+  type Resultat,
+} from "@/server/direction/executer-direction.server";
+import {
   estSessionValide,
   fermerSession,
   ouvrirSession,
@@ -76,7 +80,7 @@ import { construireRapportSession, placesParCours } from "@/server/statistiques/
 
 // Chaque fonction réservée vérifie la session elle-même : protéger la page ne protège pas ces points d'accès.
 
-export type Resultat<T> = { estReussi: true; donnees: T } | { estReussi: false; message: string };
+export type { Resultat };
 
 export interface EspaceDirection {
   // Toutes les règles de la direction, toutes portées : l'interface montre celles du programme choisi.
@@ -93,26 +97,15 @@ class ErreurStatistiques extends Error {}
 
 const MS_PAR_JOUR = 86_400_000;
 
-const REFUS: Resultat<never> = {
-  estReussi: false,
-  message: "Session direction absente ou expirée : reconnectez-vous.",
-};
+const ERREURS_ATTENDUES = [
+  ErreurDepotRegles,
+  ErreurRegle,
+  ErreurStatistiques,
+  ErreurDepotHoraires,
+] as const;
 
-async function executerPourDirection<T>(action: () => Promise<T>): Promise<Resultat<T>> {
-  if (!(await estSessionValide())) return REFUS;
-  try {
-    return { estReussi: true, donnees: await action() };
-  } catch (erreur) {
-    if (
-      erreur instanceof ErreurDepotRegles ||
-      erreur instanceof ErreurRegle ||
-      erreur instanceof ErreurStatistiques ||
-      erreur instanceof ErreurDepotHoraires
-    )
-      return { estReussi: false, message: erreur.message };
-    throw erreur;
-  }
-}
+const executerPourDirection = <T>(action: () => Promise<T>) =>
+  executerGardee(action, ERREURS_ATTENDUES);
 
 function coursDuCatalogue(): CoursReferentiel[] {
   const chargement = chargerCatalogue();

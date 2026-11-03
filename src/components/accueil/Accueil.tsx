@@ -5,11 +5,13 @@ import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { ProgressionBlocs } from "@/components/assistant/resultats/ProgressionBlocs";
 import { BilanCredits } from "@/components/accueil/BilanCredits";
 import { ListeCoursBilan } from "@/components/accueil/ListeCoursBilan";
+import { ConseilsDirection } from "@/components/accueil/ConseilsDirection";
 import { Squelette } from "@/components/mise-en-page/Squelette";
 
 // « Où j'en suis » : une phrase d'état, une action, puis les crédits faits face aux crédits requis.
 // Rien n'y estime les sessions à venir. Tout vient du moteur ; cette page met en forme.
 export function Accueil({
+  programme,
   titreProgramme,
   parcours,
   bilan,
@@ -18,6 +20,8 @@ export function Accueil({
   onPreparer,
   onModifierDossier,
 }: {
+  // Identifiant du programme : les recommandations de sa direction en dépendent.
+  programme: string;
   titreProgramme: string;
   parcours: string | null;
   bilan: BilanProgramme | null;
@@ -61,6 +65,8 @@ export function Accueil({
           </p>
         </div>
       </header>
+
+      <ConseilsDirection programme={programme} />
 
       <BilanCredits blocs={bilan.blocs} credits={bilan.credits} parcours={parcours} />
 

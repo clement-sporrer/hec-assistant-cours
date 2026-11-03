@@ -3,6 +3,7 @@ import { LogOut } from "lucide-react";
 import type { EspaceDirection as Espace } from "@/lib/direction.functions";
 import { SECTIONS_DIRECTION, type SectionDirection } from "@/data/direction";
 import { RapportSession } from "@/components/direction/RapportSession";
+import { SectionConseils } from "@/components/direction/SectionConseils";
 import { SectionHoraires } from "@/components/direction/SectionHoraires";
 import { SectionRegles } from "@/components/direction/SectionRegles";
 import { TableauBord } from "@/components/direction/TableauBord";
@@ -37,6 +38,7 @@ export function EspaceDirection({
         ))}
       </nav>
       {section === "regles" && <SectionRegles espace={espace} />}
+      {section === "conseils" && <SectionConseils programmes={espace.programmes} />}
       {section === "tableau" && <TableauBord />}
       {section === "rapport" && <RapportSession />}
       {section === "horaires" && <SectionHoraires />}

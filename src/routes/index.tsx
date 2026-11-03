@@ -181,6 +181,7 @@ function Assistant({
 
         {ecran === "accueil" && profil && (
           <Accueil
+            programme={brouillon.programme}
             titreProgramme={choisi?.titre ?? brouillon.programme}
             parcours={parcoursAffiche(brouillon)}
             bilan={bilan.bilan}
