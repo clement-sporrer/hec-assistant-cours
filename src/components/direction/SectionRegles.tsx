@@ -7,6 +7,7 @@ import { ChoixProgramme } from "@/components/assistant/champs/ChoixProgramme";
 import { FormulaireRegle } from "@/components/direction/FormulaireRegle";
 import { PrealablesOfficiels } from "@/components/direction/PrealablesOfficiels";
 import { ReglesOfficielles } from "@/components/direction/ReglesOfficielles";
+import { StructureProgramme } from "@/components/direction/StructureProgramme";
 import { TableRegles } from "@/components/direction/TableRegles";
 
 const memeLien = (a: Regle, b: Regle) =>
@@ -14,7 +15,7 @@ const memeLien = (a: Regle, b: Regle) =>
 
 export function SectionRegles({ espace }: { espace: Espace }) {
   const gestion = useEspaceDirection(espace.regles);
-  const choix = usePorteeDirection({ cours: espace.cours, reglesOfficielles: [] });
+  const choix = usePorteeDirection({ cours: espace.cours, parcours: [], reglesOfficielles: [] });
   const reglesDuProgramme = gestion.regles.filter((r) => r.programme === choix.portee);
   const officielles = choix.donnees?.reglesOfficielles ?? [];
   // Une désactivation d'officielle se lit dans la liste des officielles, pas parmi les règles saisies.
@@ -67,6 +68,7 @@ export function SectionRegles({ espace }: { espace: Espace }) {
             onBasculer={(id) => void gestion.basculer(id)}
             onSupprimer={(id) => void gestion.supprimer(id)}
           />
+          <StructureProgramme parcours={choix.donnees.parcours} />
           <ReglesOfficielles
             officielles={officielles}
             reglesDuProgramme={reglesDuProgramme}

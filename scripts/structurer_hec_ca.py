@@ -21,9 +21,11 @@ FIN_COURS = "Voir la page web du cours"
 REMARQUES = "Remarques importantes"
 DEBUT_MENU = "sélectionner..."
 FIN_MENU = "Afficher"
-# Encadré « Caractéristiques du programme » : « 2ᵉ cycle », puis « 45 crédits », le total du programme.
-DEBUT_CARACTERISTIQUES = "Caractéristiques"
+# Le total du programme est le « 45 crédits » suivi de l'infobulle qui définit le crédit, dans l'encadré
+# des caractéristiques (ou en tête de page quand l'encadré n'a pas de titre, comme au MBA).
 TOTAL_CREDITS = re.compile(r"^(\d+)\s*crédits$")
+DEBUT_INFOBULLE_CREDIT = "Le crédit est une unité"
+DEBUT_CARACTERISTIQUES = "Caractéristiques"
 # L'encadré tient en quelques lignes : plus loin, un « 30 crédits » appartient à un bloc.
 PORTEE_CARACTERISTIQUES = 8
 # Niveau d'un titre : un titre ferme tous ceux de niveau égal ou plus profond ouverts avant lui.
@@ -82,17 +84,33 @@ def bloc_du_chemin(chemin):
     return bloc, sous_bloc
 
 
-def credits_du_programme(segments):
-    """Total publié dans l'encadré des caractéristiques ; null si la page ne l'annonce pas."""
-    textes = [texte for _, texte in segments]
+def total_de_l_encadre(textes):
     if DEBUT_CARACTERISTIQUES not in textes:
         return None
     debut = textes.index(DEBUT_CARACTERISTIQUES)
     for texte in textes[debut:debut + PORTEE_CARACTERISTIQUES]:
-        trouve = TOTAL_CREDITS.match(texte or "")
+        trouve = TOTAL_CREDITS.match(texte)
         if trouve:
             return float(trouve[1])
     return None
+
+
+def total_avant_l_infobulle(textes):
+    for rang, texte in enumerate(textes[1:], start=1):
+        if not texte.startswith(DEBUT_INFOBULLE_CREDIT):
+            continue
+        for precedent in reversed(textes[max(0, rang - 2):rang]):
+            trouve = TOTAL_CREDITS.match(precedent)
+            if trouve:
+                return float(trouve[1])
+    return None
+
+
+def credits_du_programme(segments):
+    """Total de l'encadré des caractéristiques, sinon celui qui précède l'infobulle du crédit ; null sinon."""
+    textes = [texte or "" for _, texte in segments]
+    total = total_de_l_encadre(textes)
+    return total if total is not None else total_avant_l_infobulle(textes)
 
 
 def structurer(page):

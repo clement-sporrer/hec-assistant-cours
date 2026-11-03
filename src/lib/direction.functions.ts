@@ -9,7 +9,7 @@ import {
   type Regle,
 } from "@/domain/regles";
 import { programmeSchema } from "@/domain/profil";
-import type { ChoixProgramme } from "@/domain/programmes";
+import type { ChoixProgramme, ParcoursOfficiel } from "@/domain/programmes";
 import type { PrealableOfficiel } from "@/domain/horaires";
 import {
   periodeSchema,
@@ -156,6 +156,8 @@ async function coursDeLaPortee(portee: string): Promise<CoursReferentiel[]> {
 
 export interface PorteeDirection {
   cours: CoursReferentiel[];
+  // Structure officielle du programme, pour relire la nature déduite de chaque bloc ; vide pour les programmes IA.
+  parcours: ParcoursOfficiel[];
   // Préalables publiés par HEC appliqués d'office à ce programme (vide pour les programmes IA, qui les valident un par un).
   reglesOfficielles: Regle[];
 }
@@ -165,11 +167,13 @@ export const obtenirPorteeDirection = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<Resultat<PorteeDirection>> =>
     executerPourDirection(async () => {
       const cours = await coursDeLaPortee(data.programme);
-      if (data.programme === PORTEE_IA) return { cours, reglesOfficielles: [] };
+      if (data.programme === PORTEE_IA) return { cours, parcours: [], reglesOfficielles: [] };
       try {
+        const officiel = await chargerProgrammeOfficiel(data.programme);
         return {
           cours,
-          reglesOfficielles: reglesOfficielles(await chargerProgrammeOfficiel(data.programme)),
+          parcours: officiel.parcours,
+          reglesOfficielles: reglesOfficielles(officiel),
         };
       } catch (erreur) {
         if (erreur instanceof ErreurProgramme) throw new ErreurRegle(erreur.message);

@@ -26,7 +26,7 @@ export function useHorairesDirection() {
 
   useEffect(() => {
     void executer(() => obtenirEtat(), setEtat);
-  }, [obtenirEtat]);
+  }, [obtenirEtat, executer]);
 
   async function choisirFichier(fichier: File) {
     setApercu(null);

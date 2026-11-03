@@ -4,7 +4,7 @@ import type { Referentiel } from "@/domain/recommandation";
 import { estProgrammeIa } from "@/domain/profil";
 import { estVersionOfficielle } from "@/data/programmes";
 import { obtenirReferentiel } from "@/lib/recommandation.functions";
-import { ERREUR_RESEAU } from "@/hooks/use-action-direction";
+import { ERREUR_RESEAU } from "@/lib/erreurs";
 
 // Référentiel du programme choisi, dans la version de l'année d'admission : celui du classeur IA vient avec la page,
 // un autre est demandé une fois.

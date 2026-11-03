@@ -15,3 +15,11 @@ export const OPTIONS_PERIODE = [
 ] as const;
 
 export const PERIODE_PAR_DEFAUT = "30";
+
+// D'où vient la nature d'un bloc officiel, dit à la direction qui la relit.
+export const LIBELLE_SOURCE_NATURE: Record<string, string> = {
+  correction: "corrigée",
+  titre: "lue dans le titre",
+  calcul: "déduite des crédits, à relire",
+  defaut: "supposée à option, à relire",
+};

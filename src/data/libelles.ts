@@ -36,6 +36,7 @@ export const LIBELLE_CATEGORIE: Record<string, string> = {
   avance: "Cours avancé maîtrise / doctorat",
   au_choix: "Cours au choix",
   activite_recherche: "Activité de recherche",
+  activite: "Activité (mémoire, projet, stage)",
   preparation: "Cours de préparation",
   option_bloc_1: "Cours à option, bloc 1",
   option_bloc_2: "Cours à option, bloc 2",

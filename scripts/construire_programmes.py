@@ -35,6 +35,14 @@ MOTS_NATURE = (
 )
 # Quand un cours tombe dans deux blocs d'un même parcours, le plus contraignant l'emporte.
 RANG_NATURE = {NATURE_PREPARATION: 0, NATURE_OBLIGATOIRE: 1, NATURE_OPTION: 2, NATURE_ACTIVITE: 3}
+# D'où vient la nature d'un bloc ; les deux dernières sont à relire par la direction du programme.
+SOURCE_CORRECTION = "correction"
+SOURCE_TITRE = "titre"
+SOURCE_CALCUL = "calcul"
+SOURCE_DEFAUT = "defaut"
+SOURCES_A_RELIRE = (SOURCE_CALCUL, SOURCE_DEFAUT)
+NATURES = (NATURE_OBLIGATOIRE, NATURE_OPTION, NATURE_PREPARATION, NATURE_ACTIVITE)
+CORRECTIONS = "natures-blocs.json"
 SUFFIXE_ANGLAIS = "A"
 SOURCE = "HEC en ligne (recherche de cours) et hec.ca (pages des programmes), lus le 2 nov. 2026"
 EXTRAIT_LE = "2026-11-02"
@@ -72,14 +80,15 @@ def nature_du_titre(titre):
 
 
 def nature_du_bloc(titre, entrees):
+    """Nature du bloc et d'où elle vient : le titre (sûr), le calcul des crédits, ou le défaut (à relire)."""
     nature = nature_du_titre(titre)
     if nature:
-        return nature
+        return nature, SOURCE_TITRE
     credits_max = entrees[0]["bloc_credits_max"]
     credits = {entree["code"]: entree["credits"] for entree in entrees}
     if credits_max is not None and None not in credits.values() and sum(credits.values()) == credits_max:
-        return NATURE_OBLIGATOIRE
-    return NATURE_OPTION
+        return NATURE_OBLIGATOIRE, SOURCE_CALCUL
+    return NATURE_OPTION, SOURCE_DEFAUT
 
 
 def numero(code_complet):
@@ -93,10 +102,12 @@ def blocs_du_parcours(entrees):
         par_titre.setdefault(entree["bloc"], []).append(entree)
     blocs = []
     for titre, liste in par_titre.items():
+        nature, source = nature_du_bloc(titre, liste)
         blocs.append({
             "id": slug(titre) or "bloc",
             "nom": titre,
-            "nature": nature_du_bloc(titre, liste),
+            "nature": nature,
+            "nature_source": source,
             "credits_min": liste[0]["bloc_credits_min"],
             "credits_max": liste[0]["bloc_credits_max"],
             "codes": list(dict.fromkeys(numero(entree["code"]) for entree in liste)),
@@ -186,8 +197,24 @@ def exigences_du_programme(page, connus):
     return exigences
 
 
-def construire(page, id_programme, offerts, type_programme):
+def appliquer_corrections(id_programme, parcours, corrections):
+    """Natures relues par une personne (data/corrections/natures-blocs.json) ; un bloc inconnu arrête tout."""
+    a_corriger = dict(corrections.get(id_programme, {}))
+    for membre in parcours:
+        for bloc in membre["blocs"]:
+            correction = a_corriger.pop(bloc["id"], None)
+            if correction is None:
+                continue
+            if correction["nature"] not in NATURES:
+                sys.exit(f"{id_programme}/{bloc['id']} : nature inconnue {correction['nature']!r}")
+            bloc["nature"], bloc["nature_source"] = correction["nature"], SOURCE_CORRECTION
+    if a_corriger:
+        sys.exit(f"{id_programme} : blocs à corriger introuvables : {', '.join(sorted(a_corriger))}")
+
+
+def construire(page, id_programme, offerts, type_programme, corrections):
     parcours, doublons = parcours_du_programme(page)
+    appliquer_corrections(id_programme, parcours, corrections)
     cours, equivalences = cours_du_programme(page, offerts)
     codes = {c["code"] for c in cours}
     groupes = groupes_du_programme(codes, offerts)
@@ -219,6 +246,8 @@ def entree_index(programme):
         "parcours": [p["nom"] for p in programme["parcours"] if p["nom"]],
         "nombre_cours": len({c["code"].removesuffix(SUFFIXE_ANGLAIS) for c in programme["cours"]}),
         "nombre_groupes": len(programme["groupes"]),
+        "blocs_a_relire": len({b["id"] for p in programme["parcours"] for b in p["blocs"]
+                               if b["nature_source"] in SOURCES_A_RELIRE}),
     }
 
 
@@ -229,6 +258,8 @@ def main():
     pages = [page for page in lire(dossier / "programmes-hec.json") if page["cours"]]
     offerts = {cours["code"]: cours for cours in lire(dossier / "hec-enligne-complet.json")["cours"]}
     types = {p["id"]: p["type"] for p in lire(dossier / "referentiel-hec.json")["programmes"]}
+    fichier_corrections = dossier.parent / "corrections" / CORRECTIONS
+    corrections = lire(fichier_corrections) if fichier_corrections.exists() else {}
     sortie.mkdir(parents=True, exist_ok=True)
     # Le dossier est entièrement généré : un programme retiré de hec.ca ne doit pas y rester.
     for ancien in sortie.glob("*.json"):
@@ -236,14 +267,15 @@ def main():
     ids = identifiants_uniques(pages)
     index = []
     for page in pages:
-        programme = construire(page, ids[page["url"]], offerts, types.get(identifiant(page["url"])))
+        programme = construire(page, ids[page["url"]], offerts, types.get(identifiant(page["url"])), corrections)
         (sortie / f"{programme['id']}.json").write_text(
             json.dumps(programme, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         index.append(entree_index(programme))
     index.sort(key=lambda p: (p["type"] or "", p["titre"]))
     (sortie / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sans_groupe = sum(1 for p in index if p["nombre_groupes"] == 0)
-    print(f"{len(index)} programmes ({sans_groupe} sans groupe publié) -> {sortie}")
+    a_relire = sum(p["blocs_a_relire"] for p in index)
+    print(f"{len(index)} programmes ({sans_groupe} sans groupe publié, {a_relire} blocs à relire) -> {sortie}")
 
 
 if __name__ == "__main__":

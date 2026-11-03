@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import type { RapportSession } from "@/domain/statistiques";
 import { obtenirRapportSession } from "@/lib/direction.functions";
 import { SESSIONS_CIBLES } from "@/data/sessions";
-import { ERREUR_RESEAU } from "@/hooks/use-action-direction";
+import { ERREUR_RESEAU } from "@/lib/erreurs";
 
 // Rapport de la session choisie, rechargé à chaque changement de session.
 export function useRapportSession() {
