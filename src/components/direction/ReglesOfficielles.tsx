@@ -45,7 +45,7 @@ export function ReglesOfficielles({
           return (
             <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <span className={estDesactivee ? "text-muted-foreground line-through" : ""}>
-                <span className="font-medium">{nommer(r.cours)}</span> exige{" "}
+                <span className="font-semibold">{nommer(r.cours)}</span> exige{" "}
                 {coursSatisfaisant(r).map(nommer).join(" ou ")}{" "}
                 <span className="text-muted-foreground">({LIBELLE_TYPE_REGLE[r.type]})</span>
               </span>

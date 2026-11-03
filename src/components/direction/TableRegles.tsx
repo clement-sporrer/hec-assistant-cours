@@ -41,14 +41,14 @@ export function TableRegles({ regles, cours, estOccupe, onBasculer, onSupprimer 
               className={`border-b border-border last:border-0 ${r.est_active ? "" : "opacity-50"}`}
             >
               <td className="px-4 py-3">
-                <span className="font-mono font-medium text-primary">{r.cours}</span>{" "}
+                <span className="chiffres font-semibold text-primary">{r.cours}</span>{" "}
                 {titre.get(r.cours)}
               </td>
               <td className="px-4 py-3">
                 {coursSatisfaisant(r).map((code, i) => (
                   <span key={code} className="block">
                     {i > 0 && <span className="text-muted-foreground">ou </span>}
-                    <span className="font-mono font-medium text-primary">{code}</span>{" "}
+                    <span className="chiffres font-semibold text-primary">{code}</span>{" "}
                     {titre.get(code)}
                   </span>
                 ))}

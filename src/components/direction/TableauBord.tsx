@@ -5,7 +5,7 @@ import { useStatistiques } from "@/hooks/use-statistiques";
 import { pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Segmente } from "@/components/assistant/champs/Segmente";
-import { Classement, Indicateur } from "@/components/direction/Indicateurs";
+import { BandeauIndicateurs, Classement, Indicateur } from "@/components/direction/Indicateurs";
 import { part } from "@/lib/proportions";
 
 function Contenu({ s }: { s: StatistiquesRecherches }) {
@@ -17,8 +17,8 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
     );
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        <Indicateur libelle="Recherches" valeur={String(s.total)} />
+      <BandeauIndicateurs>
+        <Indicateur estPrincipal libelle="Recherches" valeur={String(s.total)} />
         <Indicateur
           libelle="Scénario gardé"
           valeur={`${part(s.scenarios_gardes, s.total)} %`}
@@ -39,7 +39,7 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
           valeur={`${part(s.incompletes, s.total)} %`}
           detail="Moins de cours que demandé"
         />
-      </div>
+      </BandeauIndicateurs>
       <div className="grid gap-6 lg:grid-cols-2">
         <Classement
           titre="Cours les plus proposés"
@@ -49,12 +49,14 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
         />
         <Classement
           titre="Cours retenus par une règle"
+          ton="alerte"
           aide="Part des recherches où une règle du programme retire ce cours : une règle trop stricte s'y voit."
           comptes={s.cours_retenus_par_regles}
           total={s.total}
         />
         <Classement
           titre="Ce qui bloque le plus"
+          ton="alerte"
           aide="Contraintes décisives quand l'horaire demandé est impossible ou incomplet."
           comptes={s.causes_decisives}
           total={s.total}

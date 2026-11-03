@@ -1,4 +1,4 @@
-import { ArrowRight, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import type { BilanProgramme, CoursRare } from "@/domain/bilan";
 import { SAISON_DANS_LA_PHRASE } from "@/data/libelles";
 import { pluriel } from "@/lib/scenario-affichage";
@@ -6,6 +6,7 @@ import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { ProgressionBlocs } from "@/components/assistant/resultats/ProgressionBlocs";
 import { CarteCredits } from "@/components/accueil/CarteCredits";
 import { ListeCoursBilan } from "@/components/accueil/ListeCoursBilan";
+import { Squelette } from "@/components/mise-en-page/Squelette";
 
 // Une option rare n'est qu'un choix parmi d'autres : repliée, pour ne pas noyer les obligatoires.
 function OptionsRares({ options }: { options: CoursRare[] }) {
@@ -66,17 +67,13 @@ export function Accueil({
             <Pencil className="h-4 w-4" aria-hidden /> Modifier mon dossier
           </button>
           <button type="button" className="btn-primary" onClick={onPreparer}>
-            Préparer ma prochaine session <ArrowRight className="h-4 w-4" aria-hidden />
+            Préparer ma prochaine session
           </button>
         </div>
       </div>
 
       {erreur && <BanniereEchec echec={{ titre: "Bilan indisponible", detail: erreur }} />}
-      {!bilan && !erreur && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Calcul de votre bilan…
-        </p>
-      )}
+      {!bilan && !erreur && <Squelette message="Calcul de votre bilan…" lignes={5} />}
       {bilan && (
         <div
           className="grid gap-6 transition-opacity aria-busy:opacity-60 lg:grid-cols-2"
@@ -84,12 +81,7 @@ export function Accueil({
         >
           <div className="space-y-6">
             <CarteCredits credits={bilan.credits} />
-            <section className="surface p-5">
-              <ProgressionBlocs
-                blocs={bilan.blocs}
-                estCreditsPresumes={bilan.est_credits_presumes}
-              />
-            </section>
+            <ProgressionBlocs blocs={bilan.blocs} estCreditsPresumes={bilan.est_credits_presumes} />
           </div>
           <div className="space-y-6">
             <ListeCoursBilan

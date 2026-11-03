@@ -9,6 +9,7 @@ import { PrealablesOfficiels } from "@/components/direction/PrealablesOfficiels"
 import { ReglesOfficielles } from "@/components/direction/ReglesOfficielles";
 import { StructureProgramme } from "@/components/direction/StructureProgramme";
 import { TableRegles } from "@/components/direction/TableRegles";
+import { Squelette } from "@/components/mise-en-page/Squelette";
 
 const memeLien = (a: Regle, b: Regle) =>
   a.cours === b.cours && a.type === b.type && a.requis === b.requis;
@@ -55,9 +56,7 @@ export function SectionRegles({ espace }: { espace: Espace }) {
         />
       )}
       {!choix.donnees && !choix.erreur && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Chargement du programme…
-        </p>
+        <Squelette message="Chargement du programme…" lignes={4} />
       )}
       {choix.donnees && (
         <>

@@ -30,7 +30,7 @@ export function RecommandationProgramme({ etapes }: { etapes: EtapeParcours[] | 
                     <Circle className="mt-0.5 h-4 w-4 shrink-0 text-input" aria-label="À faire" />
                   )}
                   <span className={c.est_fait ? "text-muted-foreground" : "text-foreground"}>
-                    <span className="chiffres font-medium">{c.code}</span> {c.titre}
+                    <span className="chiffres font-semibold">{c.code}</span> {c.titre}
                   </span>
                 </li>
               ))}

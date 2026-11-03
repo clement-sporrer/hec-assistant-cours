@@ -1,8 +1,8 @@
-import { CalendarClock } from "lucide-react";
 import type { Plan, ReportCours } from "@/domain/plan";
 import { pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
+import { Squelette } from "@/components/mise-en-page/Squelette";
 
 const prixDuReport = (r: ReportCours) => {
   if (r.sessions_de_plus === null) return "le reporter empêche de finir dans l'horizon du plan";
@@ -29,7 +29,7 @@ export function PlanDiplome({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 id="plan-diplome" className="flex items-center gap-2 font-semibold text-primary">
-            <CalendarClock className="h-4 w-4" aria-hidden /> Jusqu'à la fin des cours
+            Jusqu'à la fin des cours
           </h2>
           {plan && (
             <p className="mt-1 text-sm text-foreground">
@@ -51,11 +51,7 @@ export function PlanDiplome({
       </div>
 
       {erreur && <BanniereEchec echec={{ titre: "Plan indisponible", detail: erreur }} />}
-      {!plan && !erreur && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Calcul du plan…
-        </p>
-      )}
+      {!plan && !erreur && <Squelette message="Calcul du plan…" lignes={4} />}
       {plan && (
         <div className="space-y-4 transition-opacity aria-busy:opacity-60" aria-busy={estOccupe}>
           {plan.credits_sans_cours_connus > 0 && (
@@ -66,7 +62,7 @@ export function PlanDiplome({
           )}
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {plan.sessions.map((s) => (
-              <li key={s.id} className="rounded-xl border border-border p-4">
+              <li key={s.id} className="border-t-2 border-primary/15 pt-3">
                 <p className="text-sm font-semibold text-primary">
                   {s.libelle}
                   {s.est_horaire_simule && (
@@ -95,7 +91,7 @@ export function PlanDiplome({
               <ul className="space-y-0.5 text-muted-foreground">
                 {plan.reports.map((r) => (
                   <li key={r.code}>
-                    <span className="chiffres font-medium text-foreground">{r.code}</span>{" "}
+                    <span className="chiffres font-semibold text-foreground">{r.code}</span>{" "}
                     {prixDuReport(r)}
                   </li>
                 ))}

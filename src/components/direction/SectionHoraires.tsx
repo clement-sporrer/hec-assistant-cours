@@ -34,7 +34,7 @@ export function SectionHoraires() {
           {h.etat?.publiees.map((s) => (
             <li key={s.session_id} className="flex items-center justify-between gap-3 py-2">
               <span>
-                <span className="font-medium">{libelleSession(s.session_id)}</span>{" "}
+                <span className="font-semibold">{libelleSession(s.session_id)}</span>{" "}
                 <span className="text-muted-foreground">
                   · {pluriel(s.nombre_groupes, "groupe")} · publiée le {dateCourte(s.importe_le)}
                 </span>
@@ -76,7 +76,7 @@ export function SectionHoraires() {
               <p className="text-muted-foreground">Aucune session avec des horaires lisibles.</p>
             ) : (
               <fieldset className="space-y-2">
-                <legend className="font-medium">Sessions à publier</legend>
+                <legend className="font-semibold">Sessions à publier</legend>
                 {h.apercu.sessions.map((s) => (
                   <label key={s.session_id} className="flex items-start gap-2">
                     <input
@@ -86,7 +86,7 @@ export function SectionHoraires() {
                       onChange={() => h.basculer(s.session_id)}
                     />
                     <span>
-                      <span className="font-medium">{s.libelle}</span> :{" "}
+                      <span className="font-semibold">{s.libelle}</span> :{" "}
                       {pluriel(s.nombre_cours, "cours", "cours")},{" "}
                       {pluriel(s.nombre_groupes, "groupe")}
                       {s.remplace && (

@@ -33,7 +33,7 @@ export function OngletsScenarios({
             onClick={() => onSelection(i)}
             className={`rounded-xl border px-3 py-2.5 text-left transition-colors sm:px-4 sm:py-3 ${
               estChoisi
-                ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-soft)]"
+                ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-actif)]"
                 : "border-border bg-card hover:border-accent"
             }`}
           >

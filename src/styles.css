@@ -36,7 +36,7 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.24 0.05 257);
   --card: oklch(1 0 0);
@@ -58,7 +58,8 @@
   --border: oklch(0.91 0.012 250);
   --input: oklch(0.88 0.015 250);
   --ring: oklch(0.66 0.11 192);
-  --shadow-soft: 0 1px 2px oklch(0.3 0.08 257 / 6%), 0 8px 24px -12px oklch(0.3 0.08 257 / 18%);
+  /* Une seule ombre, réservée à l'élément actif (onglet ou segment choisi) : le reste est à plat. */
+  --shadow-actif: 0 1px 2px oklch(0.3 0.08 257 / 8%), 0 4px 12px -6px oklch(0.3 0.08 257 / 22%);
   /* Une teinte par cours dans le calendrier : fond clair, bord et texte foncés de la même teinte. */
   --cours-1: 192;
   --cours-2: 265;
@@ -94,7 +95,7 @@
   gap: 0.5rem;
   border-radius: var(--radius);
   padding: 0.5rem 1rem;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.875rem;
   border: 1px solid var(--border);
   background: var(--background);
@@ -108,11 +109,11 @@
     cursor: not-allowed;
   }
 }
+/* Réservée à un élément autonome (un horaire, une fiche, un formulaire) : jamais une surface dans une surface. */
 @utility surface {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 4px);
-  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius);
 }
 @utility field {
   width: 100%;
@@ -133,7 +134,7 @@
     border-radius: calc(var(--radius) - 2px);
     padding: 0.5rem 0.9rem;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--muted-foreground);
     transition:
       background 0.15s,
@@ -148,7 +149,7 @@
     background: var(--card);
     color: var(--primary);
     font-weight: 600;
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-actif);
   }
 }
 @utility tuile {
@@ -201,6 +202,19 @@
   ::selection {
     background: var(--accent-soft);
     color: var(--primary);
+  }
+  /* Les parties que le navigateur dessine portent aussi la palette. */
+  html {
+    scrollbar-color: var(--input) transparent;
+    caret-color: var(--accent-strong);
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
   input[type="checkbox"],
   input[type="radio"] {

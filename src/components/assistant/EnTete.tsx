@@ -22,7 +22,7 @@ export function EnTete({
           {onAccueil && (
             <button
               type="button"
-              className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary"
+              className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-primary"
               onClick={onAccueil}
               aria-label="Où j'en suis"
             >
@@ -33,7 +33,7 @@ export function EnTete({
           {onRecommencer && (
             <button
               type="button"
-              className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary"
+              className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-primary"
               onClick={onRecommencer}
               aria-label="Recommencer"
             >

@@ -92,7 +92,7 @@ export function ListeCoursFaits({
         type="button"
         aria-expanded={estDeplie}
         onClick={() => setEstDeplie((e) => !e)}
-        className="flex items-center gap-1.5 text-sm font-medium text-accent-strong hover:underline"
+        className="flex items-center gap-1.5 text-sm font-semibold text-accent-strong hover:underline"
       >
         <ChevronDown
           className={`h-4 w-4 transition-transform ${estDeplie ? "rotate-180" : ""}`}

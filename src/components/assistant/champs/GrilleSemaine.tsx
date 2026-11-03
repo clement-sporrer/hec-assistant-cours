@@ -80,7 +80,7 @@ export function GrilleSemaine({
                   onClick={() =>
                     onChange(definirCase(plages, jour.iso, creneau, ETAT_SUIVANT[etat]))
                   }
-                  className={`grid h-12 place-items-center rounded-lg border text-xs font-medium transition-colors sm:h-14 ${STYLE_CASE[etat]}`}
+                  className={`grid h-12 place-items-center rounded-lg border text-xs font-semibold transition-colors sm:h-14 ${STYLE_CASE[etat]}`}
                 >
                   <IconeCase etat={etat} />
                 </button>

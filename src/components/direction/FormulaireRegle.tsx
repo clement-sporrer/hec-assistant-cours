@@ -89,7 +89,7 @@ function ChoixAlternatives({
               key={code}
               type="button"
               aria-label={`Retirer ${code}`}
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono hover:bg-muted"
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 chiffres hover:bg-muted"
               onClick={() => onChange(valeur.filter((c) => c !== code))}
             >
               {code} <X className="h-3 w-3 text-muted-foreground" aria-hidden />

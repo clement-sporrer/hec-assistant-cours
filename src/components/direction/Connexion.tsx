@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { KeyRound } from "lucide-react";
 import { connecterDirection } from "@/lib/direction.functions";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 
@@ -33,7 +32,7 @@ export function Connexion({ onConnecte }: { onConnecte: () => void }) {
       }}
     >
       <h1 className="flex items-center gap-2 text-xl font-semibold text-primary">
-        <KeyRound className="h-5 w-5" aria-hidden /> Espace direction de programme
+        Espace direction de programme
       </h1>
       <label className="block text-sm">
         Code d'accès

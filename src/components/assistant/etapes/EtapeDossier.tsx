@@ -12,6 +12,7 @@ import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
 import { ListeCoursFaits } from "@/components/assistant/champs/ListeCoursFaits";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { ECOLE } from "@/data/ecole";
+import { Squelette } from "@/components/mise-en-page/Squelette";
 
 const DESCRIPTION_CHEMINEMENT = {
   THESIS: "Recherche encadrée, peu de cours à option",
@@ -143,9 +144,7 @@ export function EtapeDossier({
           onChange={(est_sans_releve) => set({ est_sans_releve })}
         />
         {estListeVisible && !estReferentielPret && (
-          <p role="status" className="text-sm text-muted-foreground">
-            Chargement des cours du programme…
-          </p>
+          <Squelette message="Chargement des cours du programme…" lignes={5} />
         )}
         {estListeVisible && estReferentielPret && (
           <ListeCoursFaits

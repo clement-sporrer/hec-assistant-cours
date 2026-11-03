@@ -18,7 +18,7 @@ export function Interrupteur({
       className="flex w-full items-start justify-between gap-4 text-left"
     >
       <span>
-        <span className="block text-sm font-medium text-foreground">{libelle}</span>
+        <span className="block text-sm font-semibold text-foreground">{libelle}</span>
         {aide && <span className="block text-sm text-muted-foreground">{aide}</span>}
       </span>
       <span

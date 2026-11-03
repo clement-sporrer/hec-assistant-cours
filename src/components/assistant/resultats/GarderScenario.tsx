@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, ThumbsUp } from "lucide-react";
+import { Check } from "lucide-react";
 import { noterScenarioGarde } from "@/lib/recommandation.functions";
 import { ECOLE } from "@/data/ecole";
 
@@ -48,7 +48,7 @@ export function GarderScenario({
       disabled={etat === "envoi"}
       onClick={() => void garder()}
     >
-      <ThumbsUp className="h-4 w-4" aria-hidden /> Je garde le scénario {lettre}
+      Je garde le scénario {lettre}
     </button>
   );
 }

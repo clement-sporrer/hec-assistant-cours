@@ -76,13 +76,13 @@ export function EtapeEnvies({
               }
               className="tuile justify-center! py-4!"
             >
-              <span className="font-medium text-primary">{d}</span>
+              <span className="font-semibold text-primary">{d}</span>
             </button>
           ))}
         </div>
         {etiquettesDisponibles.length > 0 && (
           <div className="space-y-2 pt-1">
-            <p className="text-sm font-medium text-foreground">Préciser par thème</p>
+            <p className="text-sm font-semibold text-foreground">Préciser par thème</p>
             <div className="flex flex-wrap gap-2">
               {etiquettesDisponibles.map((e) => (
                 <button
@@ -145,7 +145,7 @@ export function EtapeEnvies({
                 onClick={() => !estSeule && setPreferences({ langues: basculer(langues, langue) })}
                 className="tuile min-w-36 flex-row! items-center! justify-center! py-3! aria-disabled:cursor-not-allowed"
               >
-                <span className="font-medium text-primary">{LIBELLE_LANGUE[langue]}</span>
+                <span className="font-semibold text-primary">{LIBELLE_LANGUE[langue]}</span>
               </button>
             );
           })}

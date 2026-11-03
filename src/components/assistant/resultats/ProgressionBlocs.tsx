@@ -31,7 +31,7 @@ function Bloc({ bloc, prevus }: { bloc: BlocProgression; prevus: number }) {
   return (
     <li>
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="font-medium text-foreground">{bloc.nom}</span>
+        <span className="font-semibold text-foreground">{bloc.nom}</span>
         <span className="chiffres shrink-0 text-muted-foreground">
           {total} / {echelle} cr.
         </span>

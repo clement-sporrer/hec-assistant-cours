@@ -17,7 +17,7 @@ export function CarteCredits({ credits }: { credits: CreditsBilan | null }) {
         </h2>
         <p className="chiffres text-2xl font-bold text-primary">
           {credits.faits}{" "}
-          <span className="text-base font-medium text-muted-foreground">/ {credits.total}</span>
+          <span className="text-base font-normal text-muted-foreground">/ {credits.total}</span>
         </p>
       </div>
       <div className="flex h-2.5 overflow-hidden rounded-full bg-muted" aria-hidden>

@@ -52,13 +52,13 @@ function Prealable({
   return (
     <li className="space-y-2 py-3">
       <p>
-        <span className="font-mono font-medium text-primary">{prealable.cours}</span>{" "}
+        <span className="chiffres font-semibold text-primary">{prealable.cours}</span>{" "}
         <span className="text-muted-foreground">« {prealable.texte} »</span>
       </p>
       {prealable.regles.map((r) => (
         <div key={r.requis} className="flex flex-wrap items-center gap-3">
           <span>
-            exige <span className="font-mono">{[r.requis, ...r.alternatives].join(" ou ")}</span>{" "}
+            exige <span className="chiffres">{[r.requis, ...r.alternatives].join(" ou ")}</span>{" "}
             <span className="text-muted-foreground">{NATURE[r.type]}</span>
           </span>
           {estSaisie(r, regles) ? (

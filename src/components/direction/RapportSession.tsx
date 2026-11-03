@@ -6,7 +6,7 @@ import { dateCourte } from "@/lib/dates";
 import { pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Segmente } from "@/components/assistant/champs/Segmente";
-import { Classement, Indicateur } from "@/components/direction/Indicateurs";
+import { BandeauIndicateurs, Classement, Indicateur } from "@/components/direction/Indicateurs";
 import { part } from "@/lib/proportions";
 import { ECOLE } from "@/data/ecole";
 
@@ -76,8 +76,8 @@ function Contenu({ r }: { r: Rapport }) {
         {pluriel(r.total, "recherche")} visant {libelleSession(r.session_id)}, {periode}. Rapport
         produit le {dateCourte(r.genere_le)}.
       </p>
-      <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        <Indicateur libelle="Recherches servies" valeur={String(r.total)} />
+      <BandeauIndicateurs>
+        <Indicateur estPrincipal libelle="Recherches servies" valeur={String(r.total)} />
         <Indicateur
           libelle="Scénario gardé"
           valeur={`${part(r.scenarios_gardes, r.total)} %`}
@@ -98,23 +98,25 @@ function Contenu({ r }: { r: Rapport }) {
           valeur={`${part(r.incompletes, r.total)} %`}
           detail="Moins de cours que demandé"
         />
-      </div>
+      </BandeauIndicateurs>
       <TableDemande demande={r.demande} relevees={r.places_relevees_le} />
       <div className="grid gap-6 lg:grid-cols-2">
         <Classement
           titre="Cours retenus par une règle"
+          ton="alerte"
           aide="Part des recherches où une règle du programme retire ce cours."
           comptes={r.cours_retenus_par_regles}
           total={r.total}
         />
         <Classement
           titre="Ce qui bloque le plus"
+          ton="alerte"
           aide="Contraintes décisives quand l'horaire demandé est impossible ou incomplet."
           comptes={r.causes_decisives}
           total={r.total}
         />
       </div>
-      <section className="surface p-5 text-sm">
+      <section className="border-t border-border pt-5 text-sm">
         <h3 className="font-semibold text-primary">Coût et données</h3>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
           <li>Aucun coût par recherche : le moteur ne fait appel à aucun modèle de langage.</li>

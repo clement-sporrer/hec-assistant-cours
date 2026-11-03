@@ -1,24 +1,12 @@
 import { Ban, Clock, Pin } from "lucide-react";
 import type { CoursPropose } from "@/domain/recommandation";
-import {
-  estCategorieObligatoire,
-  jourLabel,
-  libelleCategorieCourt,
-  LIBELLE_LANGUE,
-} from "@/data/libelles";
+import { estCategorieObligatoire, jourLabel, LIBELLE_LANGUE } from "@/data/libelles";
 import { teinteCours } from "@/lib/scenario-affichage";
 
-function Badge({ categorie }: { categorie: string }) {
-  const estObligatoire = estCategorieObligatoire(categorie);
-  return (
-    <span
-      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-        estObligatoire ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
-      }`}
-    >
-      {libelleCategorieCourt(categorie)}
-    </span>
-  );
+// Un seul repère par cours, et seulement s'il est obligatoire : la catégorie d'une option n'aide pas à choisir.
+function RepereObligatoire({ categorie }: { categorie: string }) {
+  if (!estCategorieObligatoire(categorie)) return null;
+  return <span className="text-xs font-semibold text-accent-strong">Obligatoire</span>;
 }
 
 // Gestes sur un cours proposé : le garder dans chaque scénario, ou ne plus jamais le voir.
@@ -79,8 +67,8 @@ export function ListeCours({
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="chiffres font-semibold text-primary">{c.code}</span>
-              <span className="font-medium text-foreground">{c.titre}</span>
-              <Badge categorie={c.categorie} />
+              <span className="font-semibold text-foreground">{c.titre}</span>
+              <RepereObligatoire categorie={c.categorie} />
             </div>
             <p className="chiffres text-sm text-muted-foreground">
               {c.seances.map((s) => `${jourLabel(s.jour_iso)} ${s.debut} à ${s.fin}`).join(", ")}

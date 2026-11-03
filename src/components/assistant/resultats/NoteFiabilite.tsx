@@ -18,7 +18,7 @@ export function NoteFiabilite({
       aria-label="À vérifier avant de vous inscrire"
       className="space-y-2 rounded-lg bg-warning-soft px-4 py-3 text-sm text-warning-foreground"
     >
-      <p className="flex items-start gap-2 font-medium">
+      <p className="flex items-start gap-2 font-semibold">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
         {principal}
       </p>
