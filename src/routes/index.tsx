@@ -10,8 +10,7 @@ import { EnTete } from "@/components/assistant/EnTete";
 import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
 import { Attente } from "@/components/assistant/etat/Attente";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
-import { AssistantEtapes } from "@/components/assistant/etapes/AssistantEtapes";
-import { DERNIERE_ETAPE } from "@/data/etapes";
+import { PreparerSession } from "@/components/assistant/etapes/PreparerSession";
 import {
   brouillonDepuis,
   parcoursAffiche,
@@ -84,7 +83,7 @@ function Assistant({
   programmes: ChoixProgramme[];
 }) {
   const recherche = useRecherche();
-  const { brouillon, setBrouillon, etape, setEtape, effacer, estRelu } = useDossierAppareil();
+  const { brouillon, setBrouillon, effacer, estRelu } = useDossierAppareil();
   const charge = useReferentiel(referentielIa, brouillon.programme, brouillon.annee_admission);
   // Pendant un chargement, le référentiel IA ne sert qu'aux sessions ; la liste des cours attend le bon.
   const referentiel = charge.referentiel ?? referentielIa;
@@ -113,7 +112,7 @@ function Assistant({
 
   const soumettre = () => {
     const requete = versRequete(brouillon, parcoursProposes);
-    if (!requete) return setEtape(0);
+    if (!requete) return setEcran("dossier");
     setEcran("resultats");
     // Une nouvelle demande du formulaire ne réaffiche pas l'ancienne réponse pendant le calcul.
     recherche.reinitialiser();
@@ -128,14 +127,9 @@ function Assistant({
   };
   const modifier = () => {
     if (recherche.requete) setBrouillon(brouillonDepuis(recherche.requete));
-    // Le dossier change rarement : on rouvre la dernière étape, les autres restent à un clic.
-    setEtape(DERNIERE_ETAPE);
     setEcran("saisie");
   };
-  const ouvrirSaisie = (etapeVoulue: number) => {
-    setEtape(etapeVoulue);
-    setEcran("saisie");
-  };
+  const ouvrirSaisie = () => setEcran("saisie");
   const recommencer = () => {
     if (!window.confirm(CONFIRMATION_RECOMMENCER)) return;
     recherche.reinitialiser();
@@ -165,7 +159,7 @@ function Assistant({
   // Changer d'écran ou d'étape ramène en haut : on lit une nouvelle page depuis son début.
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [etape, ecran]);
+  }, [ecran]);
 
   const aCommence = recherche.requete !== null || profil !== null;
 
@@ -194,7 +188,7 @@ function Assistant({
             onPreparer={() => {
               // Le bouton nomme la session : elle arrive déjà choisie.
               if (!brouillon.session_cible) set({ session_cible: SESSION_DEPART_PAR_DEFAUT });
-              ouvrirSaisie(0);
+              ouvrirSaisie();
             }}
             onModifierDossier={() => setEcran("dossier")}
             planification={
@@ -245,12 +239,10 @@ function Assistant({
               <Attente message="Chargement des cours du programme…" />
             )}
             {charge.referentiel !== null && (
-              <AssistantEtapes
+              <PreparerSession
                 referentiel={referentiel}
                 brouillon={brouillon}
                 onBrouillon={setBrouillon}
-                etape={etape}
-                onEtape={setEtape}
                 onSoumettre={soumettre}
                 estOccupe={recherche.estOccupe}
               />

@@ -20,7 +20,7 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
       <BandeauIndicateurs>
         <Indicateur estPrincipal libelle="Recherches" valeur={String(s.total)} />
         <Indicateur
-          libelle="Scénario gardé"
+          libelle="Horaire gardé"
           valeur={`${part(s.scenarios_gardes, s.total)} %`}
           detail={pluriel(s.scenarios_gardes, "clic")}
         />
@@ -43,7 +43,7 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
       <div className="grid gap-6 lg:grid-cols-2">
         <Classement
           titre="Cours les plus proposés"
-          aide="Part des recherches où le cours figure dans au moins un scénario : la demande probable."
+          aide="Part des recherches où le cours figure dans au moins un horaire proposé : la demande probable."
           comptes={s.cours_proposes}
           total={s.total}
         />

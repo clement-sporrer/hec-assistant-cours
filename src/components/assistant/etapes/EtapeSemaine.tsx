@@ -91,7 +91,7 @@ export function EtapeSemaine({
         <div className="max-w-md pt-1">
           <Interrupteur
             libelle="Exactement ce nombre, pas moins"
-            aide="Sinon, l'assistant peut en proposer moins si votre semaine ne permet pas plus, et dit pourquoi."
+            aide="Sinon, Credo peut en proposer moins si votre semaine ne permet pas plus, et vous dit pourquoi."
             valeur={nombre_cours.imperatif}
             onChange={(imperatif) =>
               setPreferences({ nombre_cours: { ...nombre_cours, imperatif } })
@@ -102,7 +102,7 @@ export function EtapeSemaine({
 
       <Champ
         titre="Quand êtes-vous libre ?"
-        aide="Chaque case est un créneau de cours. Un clic : à éviter (possible si nécessaire). Deux clics : indisponible (jamais de cours). Trois clics : de nouveau libre."
+        aide="Touchez un créneau pour le passer à « à éviter » (possible si nécessaire), puis à « indisponible » (jamais de cours)."
       >
         <GrilleSemaine
           plages={preferences.plages_interdites}

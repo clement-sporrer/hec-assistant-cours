@@ -33,22 +33,24 @@ export function GarderScenario({
 
   if (etat === "note")
     return (
-      <p
-        role="status"
-        className="flex items-center gap-1.5 text-sm text-accent-strong print:hidden"
-      >
-        <Check className="h-4 w-4" aria-hidden /> Noté, merci. Confirmez vos groupes dans{" "}
-        {ECOLE.portail}.
+      <p role="status" className="flex items-start gap-1.5 text-sm text-accent-strong print:hidden">
+        <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> Noté. Copiez la liste pour vous
+        inscrire dans {ECOLE.portail}.
       </p>
     );
   return (
-    <button
-      type="button"
-      className="btn-secondary print:hidden"
-      disabled={etat === "envoi"}
-      onClick={() => void garder()}
-    >
-      Je garde le scénario {lettre}
-    </button>
+    <div className="space-y-1 print:hidden">
+      <button
+        type="button"
+        className="btn-primary"
+        disabled={etat === "envoi"}
+        onClick={() => void garder()}
+      >
+        C'est mon choix : l'horaire {lettre}
+      </button>
+      <p className="text-xs text-muted-foreground">
+        Compté de façon anonyme, pour améliorer Credo. Rien n'est réservé.
+      </p>
+    </div>
   );
 }

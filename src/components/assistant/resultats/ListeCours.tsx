@@ -27,7 +27,7 @@ function BoutonsCours({ id, code, actions }: { id: string; code: string; actions
         aria-pressed={estGarde}
         disabled={actions.estOccupe || (!estGarde && !actions.peutGarder)}
         onClick={() => actions.onGarder(id)}
-        title={estGarde ? "Ne plus garder ce cours" : "Garder ce cours dans chaque scénario"}
+        title={estGarde ? "Ne plus garder ce cours" : "Garder ce cours dans chaque horaire"}
         aria-label={estGarde ? `Ne plus garder ${code}` : `Garder ${code}`}
         className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong disabled:opacity-50"
       >
@@ -43,6 +43,29 @@ function BoutonsCours({ id, code, actions }: { id: string; code: string; actions
       >
         <Ban className="h-3.5 w-3.5" aria-hidden /> Écarter
       </button>
+    </div>
+  );
+}
+
+// Une raison principale, lisible d'un coup d'œil ; les autres au clic.
+function Raisons({ raisons }: { raisons: string[] }) {
+  const [principale, ...autres] = raisons;
+  if (!principale) return null;
+  return (
+    <div className="text-sm text-accent-strong">
+      <p>{principale}</p>
+      {autres.length > 0 && (
+        <details className="mt-1 text-muted-foreground">
+          <summary className="cursor-pointer text-xs">
+            {autres.length === 1 ? "Une autre raison" : `${autres.length} autres raisons`}
+          </summary>
+          <ul className="mt-1 space-y-0.5 text-xs">
+            {autres.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
@@ -75,18 +98,7 @@ export function ListeCours({
               {c.groupe && ` · groupe ${c.groupe}`}
               {c.langue && ` · ${LIBELLE_LANGUE[c.langue]}`}
             </p>
-            {c.raisons.length > 0 && (
-              <ul className="flex flex-wrap gap-1.5">
-                {c.raisons.map((r) => (
-                  <li
-                    key={r}
-                    className="rounded-md bg-accent-soft px-2 py-0.5 text-xs text-accent-strong"
-                  >
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <Raisons raisons={c.raisons} />
             {c.remarques.map((r) => (
               <p key={r} className="flex items-center gap-1.5 text-xs text-warning-foreground">
                 <Clock className="h-3.5 w-3.5" aria-hidden /> {r}

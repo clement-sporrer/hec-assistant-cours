@@ -6,7 +6,8 @@ import {
   resumerScenario,
 } from "@/lib/scenario-affichage";
 
-// Chaque onglet résume ce qui distingue le scénario : jours de présence, soirs, et cours qui changent par rapport à A.
+// Chaque onglet résume ce qui distingue l'horaire : jours de présence, soirs, et cours qui changent par rapport à A.
+// Empilés sur mobile, côte à côte ailleurs.
 export function OngletsScenarios({
   scenarios,
   selection,
@@ -17,7 +18,7 @@ export function OngletsScenarios({
   onSelection: (i: number) => void;
 }) {
   return (
-    <div role="tablist" aria-label="Scénarios" className="grid grid-cols-3 gap-2">
+    <div role="tablist" aria-label="Horaires" className="grid gap-2 sm:grid-cols-3">
       {scenarios.map((scenario, i) => {
         const resume = resumerScenario(scenario);
         const difference = differenceAvecPremier(scenarios, i);
@@ -31,30 +32,26 @@ export function OngletsScenarios({
             aria-selected={estChoisi}
             aria-controls="scenario-courant"
             onClick={() => onSelection(i)}
-            className={`rounded-xl border px-3 py-2.5 text-left transition-colors sm:px-4 sm:py-3 ${
+            className={`rounded-lg border px-4 py-3 text-left transition-colors ${
               estChoisi
                 ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-actif)]"
                 : "border-border bg-card hover:border-accent"
             }`}
           >
             <span className="flex items-baseline justify-between gap-2">
-              <span className="font-semibold">
-                <span className="hidden sm:inline">Scénario </span>
-                {LETTRES[i]}
-              </span>
+              <span className="font-semibold">Horaire {LETTRES[i]}</span>
               {i === 0 && (
                 <span
-                  className={`hidden text-xs md:inline ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
+                  className={`text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
                 >
                   Le plus adapté
                 </span>
               )}
             </span>
             <span
-              className={`mt-1 block text-xs sm:text-sm ${estChoisi ? "text-primary-foreground/80" : "text-muted-foreground"}`}
+              className={`mt-1 block text-sm ${estChoisi ? "text-primary-foreground/80" : "text-muted-foreground"}`}
             >
-              {resume.joursCourts}
-              <span className="hidden sm:inline"> · {decrireSoirs(resume.nombreSoirs)}</span>
+              {resume.joursCourts} · {decrireSoirs(resume.nombreSoirs)}
             </span>
             {difference && (
               <span

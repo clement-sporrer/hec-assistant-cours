@@ -19,7 +19,7 @@ export function scenarioEnTexte(
     return `- ${c.code} ${c.titre}${groupe} : ${seances}`;
   });
   return [
-    `Scénario ${lettre}, ${session.libelle}${origine}`,
+    `Horaire ${lettre}, ${session.libelle}${origine}`,
     ...lignes,
     `À vérifier dans ${ECOLE.portail} avant l'inscription : groupes, horaires et préalables.`,
   ].join("\n");

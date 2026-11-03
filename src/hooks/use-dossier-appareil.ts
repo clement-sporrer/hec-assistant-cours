@@ -4,7 +4,6 @@ import {
   brouillonSchema,
   type Brouillon,
 } from "@/components/assistant/etapes/brouillon";
-import { DERNIERE_ETAPE } from "@/data/etapes";
 
 // Le dossier vit sur l'appareil de l'étudiant (localStorage) : il survit à la fermeture du navigateur, ne quitte
 // jamais l'appareil et s'efface d'un clic. On n'y garde que des codes de cours et des préférences, jamais le relevé.
@@ -14,17 +13,14 @@ const CLE_ONGLET = "hec-assistant-cours:brouillon";
 
 interface Sauvegarde {
   brouillon: Brouillon;
-  etape: number;
 }
 
 function lireSauvegarde(brut: string | null): Sauvegarde | null {
   if (!brut) return null;
   try {
-    const contenu = JSON.parse(brut) as { brouillon?: unknown; etape?: unknown };
+    const contenu = JSON.parse(brut) as { brouillon?: unknown };
     const brouillon = brouillonSchema.safeParse(contenu.brouillon);
-    const etape = typeof contenu.etape === "number" ? contenu.etape : 0;
-    if (!brouillon.success) return null;
-    return { brouillon: brouillon.data, etape: Math.min(Math.max(0, etape), DERNIERE_ETAPE) };
+    return brouillon.success ? { brouillon: brouillon.data } : null;
   } catch {
     // JSON illisible : on repart d'un dossier vide.
     return null;
@@ -53,10 +49,9 @@ function ecrire(sauvegarde: Sauvegarde | null) {
   }
 }
 
-// Dossier et étape du formulaire, repris à chaque visite sur cet appareil.
+// Dossier repris à chaque visite sur cet appareil.
 export function useDossierAppareil() {
   const [brouillon, setBrouillon] = useState<Brouillon>(brouillonInitial);
-  const [etape, setEtape] = useState(0);
   const [estRelu, setEstRelu] = useState(false);
 
   // Lu après le montage : le rendu serveur n'a pas accès au stockage du navigateur.
@@ -64,20 +59,18 @@ export function useDossierAppareil() {
     const sauvegarde = relire();
     if (sauvegarde) {
       setBrouillon(sauvegarde.brouillon);
-      setEtape(sauvegarde.etape);
     }
     setEstRelu(true);
   }, []);
 
   useEffect(() => {
-    if (estRelu) ecrire({ brouillon, etape });
-  }, [brouillon, etape, estRelu]);
+    if (estRelu) ecrire({ brouillon });
+  }, [brouillon, estRelu]);
 
   function effacer() {
     ecrire(null);
     setBrouillon(brouillonInitial());
-    setEtape(0);
   }
 
-  return { brouillon, setBrouillon, etape, setEtape, effacer, estRelu };
+  return { brouillon, setBrouillon, effacer, estRelu };
 }

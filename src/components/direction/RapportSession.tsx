@@ -19,8 +19,8 @@ function TableDemande({ demande, relevees }: { demande: DemandeCours[]; relevees
     <section className="surface p-5">
       <h3 className="font-semibold text-primary">Demande et places publiées</h3>
       <p className="mt-1 text-xs text-muted-foreground">
-        Recherches où le cours figure dans au moins un scénario, à côté de la capacité totale de ses
-        groupes
+        Recherches où le cours figure dans au moins un horaire proposé, à côté de la capacité totale
+        de ses groupes
         {relevees ? `, relevée dans ${ECOLE.portail} le ${dateCourte(relevees)}` : ""}. Une
         recherche n'est pas un étudiant : un même étudiant peut chercher plusieurs fois. Le chiffre
         signale une tendance, pas un effectif.
@@ -79,7 +79,7 @@ function Contenu({ r }: { r: Rapport }) {
       <BandeauIndicateurs>
         <Indicateur estPrincipal libelle="Recherches servies" valeur={String(r.total)} />
         <Indicateur
-          libelle="Scénario gardé"
+          libelle="Horaire gardé"
           valeur={`${part(r.scenarios_gardes, r.total)} %`}
           detail={pluriel(r.scenarios_gardes, "clic")}
         />

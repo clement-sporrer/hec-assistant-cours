@@ -25,7 +25,7 @@ export function BarreRecherche({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-primary">Vos scénarios</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-primary">Vos horaires</h1>
         <p className="mt-1 text-sm text-muted-foreground">{morceaux.join(" · ")}</p>
       </div>
       <button type="button" className="btn-secondary" onClick={onModifier}>

@@ -43,7 +43,7 @@ describe("scenarioEnTexte", () => {
 
   it("signale un horaire estimé d'après une session antérieure", () => {
     const texte = scenarioEnTexte(scenario([cours()]), "B", session(true));
-    expect(texte.split("\n")[0]).toBe("Scénario B, Hiver 2027 (horaire estimé d'après Hiver 2026)");
+    expect(texte.split("\n")[0]).toBe("Horaire B, Hiver 2027 (horaire estimé d'après Hiver 2026)");
   });
 
   it("omet le groupe quand il est inconnu", () => {

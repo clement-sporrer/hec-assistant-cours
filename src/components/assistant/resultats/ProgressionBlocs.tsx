@@ -66,7 +66,7 @@ export function ProgressionBlocs({ blocs, prevus = {}, lettre, estCreditsPresume
         </span>
         {lettre && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-3 rounded-sm bg-accent" aria-hidden /> Scénario {lettre}
+            <span className="h-2 w-3 rounded-sm bg-accent" aria-hidden /> Horaire {lettre}
           </span>
         )}
       </p>

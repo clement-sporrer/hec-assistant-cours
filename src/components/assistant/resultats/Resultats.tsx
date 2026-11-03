@@ -137,7 +137,7 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
           aria-labelledby={`onglet-${selection}`}
           className="surface space-y-8 p-4 sm:p-6"
         >
-          <h2 className="sr-only">Scénario {LETTRES[selection]}</h2>
+          <h2 className="sr-only">Horaire {LETTRES[selection]}</h2>
           <CalendrierSemaine cours={scenario.cours} />
           <ListeCours
             cours={scenario.cours}

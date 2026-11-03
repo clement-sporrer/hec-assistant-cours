@@ -158,7 +158,7 @@ export function pisteNombreObligatoires(etat: Etat): Piste | null {
     cause:
       obligatoires.length < voulu
         ? `Vous voulez exactement ${voulu} cours obligatoires, mais seulement ${obligatoires.length} sont possibles à la session ${libelleSource(etat)}.`
-        : `Vous voulez exactement ${voulu} cours obligatoires dans chaque scénario.`,
+        : `Vous voulez exactement ${voulu} cours obligatoires dans chaque horaire.`,
     details: resumer([
       ...(noms.length > 0 ? [`Obligatoires possibles : ${noms.join(", ")}`] : []),
       ...conflitsInevitables(obligatoires),
@@ -189,7 +189,7 @@ export function pisteInterets(etat: Etat): Piste | null {
     cause:
       correspondants.length === 0
         ? "Vous exigez un cours de vos intérêts, mais aucun cours qu'il vous reste n'y correspond."
-        : "Vous exigez un cours de vos intérêts dans chaque scénario.",
+        : "Vous exigez un cours de vos intérêts dans chaque horaire.",
     details: resumer(correspondants.map((c) => sortCoursInteressant(etat, c))),
     estDecisif: () =>
       aUneSolution(etat.contexte, {

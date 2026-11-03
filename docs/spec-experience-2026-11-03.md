@@ -201,8 +201,8 @@ Chaque étape se termine par les tests, le build, des captures avant/après et u
 | 2 (**fait le 3 nov.**) | Fondations visuelles :<br>• rayons, ombre unique, usage de `.surface` ;<br>• hiérarchie typographique ;<br>• politique d'icônes et de badges ;<br>• squelettes de chargement | P0-7 | M |
 | 3 (**fait le 3 nov.**) | Onboarding en 3 écrans, parcours unifié, réglages facultatifs dans « Mon dossier » | P0-3 | M |
 | 4 (**fait le 3 nov.**) | Tableau de bord narratif, « Mon dossier » unique | P0-4 | M |
-| 5 | Préparer une session en 1 écran ; résultats mobiles ; « C'est mon choix » | P0-5, P0-6 | M |
+| 5 (**fait le 3 nov.**) | Préparer une session en 1 écran ; résultats mobiles ; « C'est mon choix » | P0-5, P0-6 | M |
 | 6 | Direction :<br>• programme mémorisé, ordre des tâches ;<br>• bandeau IA et légende des statuts ;<br>• confirmations ;<br>• impression neutre ;<br>• exemple CSV | P0-8, P1 en partie | M |
-| 7 | Contrôle final :<br>• relecture complète des textes (skill humanizer) ;<br>• accessibilité (skill design:accessibility-review) ;<br>• 375 px et impression ;<br>• test chronométré avec 5 étudiants | Objectifs § 3 | M |
+| 7 | Contrôle final :<br>• relecture complète des textes (skill humanizer), dont les libellés d'exigences encore tirés du classeur (« Cours obligatoire de la spécialisation ») ;<br>• accessibilité (skill design:accessibility-review) ;<br>• 375 px et impression ;<br>• test chronométré avec 5 étudiants | Objectifs § 3 | M |
 
 Ordre : les étapes 1 et 2 d'abord, parce qu'elles touchent tout. Puis 3 à 5 dans l'ordre du parcours étudiant. L'étape 6 peut avancer en parallèle de 3 à 5 : elle ne touche pas les mêmes fichiers. Le test chronométré clôt la refonte et donne le chiffre de l'argumentaire.
