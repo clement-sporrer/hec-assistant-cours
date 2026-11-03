@@ -8,6 +8,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
 
 const POLICE =
@@ -81,6 +82,8 @@ function Document({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        {/* Pages vues anonymes de Vercel Web Analytics : sans cookie, sans donnée du dossier. */}
+        <Analytics />
         <Scripts />
       </body>
     </html>

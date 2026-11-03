@@ -208,6 +208,7 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 | Données du programme | `data/` versionné dans le repo privé (export brut, classeur, catalogue, règles) ; le catalogue est intégré au bundle serveur | Phase MVP : n'importe quel membre de l'équipe ou Vercel construit l'app sans fichier à se passer. Aucune donnée d'étudiant : les tables étudiantes de l'export sont vides et les PDF sont ignorés par git | Données hors git (bloquait le déploiement) |
 | Tests | Vitest, environnement node | Les tests portent sur la logique ; aucun DOM à simuler | jsdom et Testing Library (retirés) |
 | Paquets | bun, versions de `bun.lock` | Seul gestionnaire qui installe correctement ce projet | npm |
+| Mesure d'audience | Vercel Web Analytics, `@vercel/analytics` 2.0.1 (import `/react`, composant dans `src/routes/__root.tsx`), ajouté le 3 nov. 2026 | Pages vues anonymes, sans cookie, déjà incluses dans l'hébergement Vercel ; aucune donnée du dossier n'est envoyée | Google Analytics (cookies, bannière de consentement) ; mesure maison (les traces anonymes Supabase couvrent déjà les recherches) |
 
 ### Décisions du 2 nov. 2026
 
