@@ -18,7 +18,7 @@ export interface ApplicationRegles {
   concomitants: Map<string, string[][]>;
 }
 
-const estApplicable = (regle: Regle, profil: Profil) =>
+export const estApplicable = (regle: Regle, profil: Profil) =>
   regle.est_active && (regle.condition === "toujours" || profil.est_preparation_exigee);
 
 // « 60600 Titre », « 60600 Titre ou 60602 Titre », « 60600 Titre, 60602 Titre ou 60619 Titre ».

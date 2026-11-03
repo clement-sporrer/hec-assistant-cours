@@ -75,8 +75,18 @@ function Contenu({ r }: { r: Rapport }) {
         {pluriel(r.total, "recherche")} visant {libelleSession(r.session_id)}, {periode}. Rapport
         produit le {dateCourte(r.genere_le)}.
       </p>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
         <Indicateur libelle="Recherches servies" valeur={String(r.total)} />
+        <Indicateur
+          libelle="Scénario gardé"
+          valeur={`${part(r.scenarios_gardes, r.total)} %`}
+          detail={pluriel(r.scenarios_gardes, "clic")}
+        />
+        <Indicateur
+          libelle="Préalable évité"
+          valeur={`${part(r.prealables_evites, r.total)} %`}
+          detail="Cours retenu faute de préalable"
+        />
         <Indicateur
           libelle="Sans solution"
           valeur={`${part(r.sans_solution, r.total)} %`}

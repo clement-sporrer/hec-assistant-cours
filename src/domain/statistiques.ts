@@ -25,6 +25,16 @@ export const traceRechercheSchema = z.object({
 
 export type TraceRecherche = z.infer<typeof traceRechercheSchema>;
 
+// Clic anonyme « J'ai gardé ce scénario » : la mesure d'adoption. Ni dossier, ni cours, ni identifiant.
+export const RANG_SCENARIO_MAX = 3;
+export const scenarioGardeSaisieSchema = z.object({
+  programme: programmeSchema,
+  session_cible: SESSION_ID,
+  rang: z.number().int().min(1).max(RANG_SCENARIO_MAX),
+});
+export const scenarioGardeSchema = scenarioGardeSaisieSchema.extend({ survenue_le: z.string() });
+export type ScenarioGarde = z.infer<typeof scenarioGardeSchema>;
+
 // Périodes proposées dans le tableau de bord, en jours.
 export const PERIODES_STATISTIQUES = [7, 30, 365] as const;
 export const periodeSchema = z.object({
@@ -42,6 +52,10 @@ export interface StatistiquesRecherches {
   sans_solution: number;
   // Scénarios avec moins de cours que demandé.
   incompletes: number;
+  // Clics « J'ai gardé ce scénario » sur la période.
+  scenarios_gardes: number;
+  // Recherches où une règle a retenu un cours dont le préalable manquait : une erreur d'inscription évitée.
+  prealables_evites: number;
   par_programme: Compte[];
   par_session: Compte[];
   cours_proposes: Compte[];
@@ -71,6 +85,8 @@ export interface RapportSession {
   total: number;
   sans_solution: number;
   incompletes: number;
+  scenarios_gardes: number;
+  prealables_evites: number;
   demande: DemandeCours[];
   cours_retenus_par_regles: Compte[];
   causes_decisives: Compte[];

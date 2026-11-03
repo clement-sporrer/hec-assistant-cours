@@ -1,7 +1,17 @@
 import type { HorairesHec } from "@/domain/horaires";
-import type { DemandeCours, RapportSession, TraceRecherche } from "@/domain/statistiques";
+import type {
+  DemandeCours,
+  RapportSession,
+  ScenarioGarde,
+  TraceRecherche,
+} from "@/domain/statistiques";
 import { codeDeBase } from "@/data/etiquettes";
-import { classer, estIncomplete, nommerCours } from "@/server/statistiques/agreger";
+import {
+  aEviteUnPrealable,
+  classer,
+  estIncomplete,
+  nommerCours,
+} from "@/server/statistiques/agreger";
 
 export interface PlacesCours {
   places: number | null;
@@ -58,6 +68,7 @@ export function construireRapportSession(
   titres: Map<string, string>,
   placesReleveesLe: string | null,
   maintenant: Date,
+  gardes: ScenarioGarde[] = [],
 ): RapportSession {
   const visees = traces.filter((t) => t.session_cible === sessionId);
   const dates = visees.map((t) => t.survenue_le).sort();
@@ -70,6 +81,8 @@ export function construireRapportSession(
     total: visees.length,
     sans_solution: visees.filter((t) => t.statut === "aucune_solution").length,
     incompletes: visees.filter(estIncomplete).length,
+    scenarios_gardes: gardes.filter((g) => g.session_cible === sessionId).length,
+    prealables_evites: visees.filter(aEviteUnPrealable).length,
     demande: demandeParCours(visees, places, titres),
     cours_retenus_par_regles: classer(
       visees.flatMap((t) => t.cours_retenus_par_regles.map(nommer)),

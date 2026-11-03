@@ -8,6 +8,7 @@ import { AucuneSolution } from "@/components/assistant/resultats/AucuneSolution"
 import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche";
 import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
 import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
+import { GarderScenario } from "@/components/assistant/resultats/GarderScenario";
 import { ListeBlocages } from "@/components/assistant/resultats/ListeBlocages";
 import { ListeCours, type ActionsCours } from "@/components/assistant/resultats/ListeCours";
 import { NoteFiabilite } from "@/components/assistant/resultats/NoteFiabilite";
@@ -142,7 +143,16 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
             cours={scenario.cours}
             actions={actionsCours(requete.preferences, estOccupe, onChanger)}
           />
-          <ExportScenario scenario={scenario} lettre={lettre} session={reponse.session} />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <ExportScenario scenario={scenario} lettre={lettre} session={reponse.session} />
+            <GarderScenario
+              key={JSON.stringify(requete)}
+              programme={requete.profil.programme}
+              sessionCible={requete.session_cible}
+              rang={scenario.rang}
+              lettre={lettre}
+            />
+          </div>
         </section>
         {encart(scenario.credits_par_bloc, lettre)}
       </div>

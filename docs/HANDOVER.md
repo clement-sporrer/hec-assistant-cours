@@ -7,7 +7,10 @@ Où en est le projet et ce qui reste à faire. Le fonctionnement détaillé et l
 - **Production** : https://hec-assistant-cours.vercel.app, déployée depuis la branche `clement`. Règles, traces anonymes, échecs de connexion et horaires importés dans Supabase (région Canada).
 - **Interface étudiant** (`/`) :
   - tous les programmes publiés par HEC (153), choisis par recherche, avec leur parcours ; les trois programmes IA restent servis par le classeur ;
-  - 3 étapes (dossier, semaine, envies), relevé PDF ou cases à cocher, brouillon gardé dans l'onglet ;
+  - dossier gardé sur l'appareil (programme, année d'admission, cours faits), exportable dans un fichier ;
+  - page « Où j'en suis » : crédits du programme, blocs, obligatoires rares, cours qui débloquent la suite, obligatoires restants ;
+  - préparation d'une session en 2 étapes (session et semaine, envies), relevé PDF ou cases à cocher ;
+  - bouton « Je garde ce scénario », compté de façon anonyme dans le tableau de bord et le rapport de session ;
   - jusqu'à 3 scénarios sans conflit, chaque cours avec sa raison, progression par bloc de crédits ;
   - ajustements depuis les résultats (garder, écarter, nombre de cours) ;
   - un horaire impossible nomme la contrainte qui bloque et les cours en cause.

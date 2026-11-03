@@ -34,6 +34,7 @@ Tenu à jour à chaque décision qui en crée ou en retire. Une ligne par dette,
 | 3 nov. 2026 | n° 4, en partie : nature des blocs invisible et non corrigeable | Source notée par bloc (titre, calcul, défaut, correction), affichée dans `/direction`, fichier de corrections vérifié à la génération |
 | 3 nov. 2026 | n° 10 : avertissement lint dans `use-horaires-direction.ts` | `executer` stable (`useCallback`) et ajouté aux dépendances |
 | 3 nov. 2026 | n° 13 : `ERREUR_RESEAU` dans un hook de la direction | Déplacé dans `src/lib/erreurs.ts` |
+| 3 nov. 2026 | n° 14 : dossier visible du suivant sur un ordinateur partagé | Consigne « effacez-le avant de partir » sous le dossier ; seulement des codes de cours, jamais de notes |
 
 ## Plan de remboursement, avec le travail produit
 

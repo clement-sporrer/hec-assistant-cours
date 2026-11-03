@@ -11,8 +11,16 @@ import { Attente } from "@/components/assistant/etat/Attente";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AssistantEtapes } from "@/components/assistant/etapes/AssistantEtapes";
 import { DERNIERE_ETAPE } from "@/data/etapes";
-import { brouillonDepuis, versRequete } from "@/components/assistant/etapes/brouillon";
-import { useBrouillonOnglet } from "@/hooks/use-brouillon-onglet";
+import {
+  brouillonDepuis,
+  versProfil,
+  versRequete,
+  type Brouillon,
+} from "@/components/assistant/etapes/brouillon";
+import { useDossierAppareil } from "@/hooks/use-dossier-appareil";
+import { useBilan } from "@/hooks/use-bilan";
+import { Accueil } from "@/components/accueil/Accueil";
+import { ActionsDossier } from "@/components/accueil/ActionsDossier";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
 
 const TITRE = "Choix de cours à HEC Montréal";
@@ -54,6 +62,8 @@ function Index() {
   return <Assistant referentielIa={resultat.referentiel} programmes={programmes} />;
 }
 
+type Ecran = "accueil" | "saisie" | "resultats";
+
 function Assistant({
   referentielIa,
   programmes,
@@ -62,17 +72,25 @@ function Assistant({
   programmes: ChoixProgramme[];
 }) {
   const recherche = useRecherche();
-  const { brouillon, setBrouillon, etape, setEtape, effacer } = useBrouillonOnglet();
+  const { brouillon, setBrouillon, etape, setEtape, effacer, estRelu } = useDossierAppareil();
   const charge = useReferentiel(referentielIa, brouillon.programme, brouillon.annee_admission);
   // Pendant un chargement, le référentiel IA ne sert qu'aux sessions ; la liste des cours attend le bon.
   const referentiel = charge.referentiel ?? referentielIa;
-  const parcoursProposes = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];
-  const [estEnSaisie, setEstEnSaisie] = useState(true);
+  const choisi = programmes.find((p) => p.id === brouillon.programme);
+  const parcoursProposes = choisi?.parcours ?? [];
+  const profil = versProfil(brouillon, parcoursProposes);
+  const bilan = useBilan(profil);
+  const [ecran, setEcran] = useState<Ecran | null>(null);
+
+  // Dossier relu sur l'appareil : complet, on ouvre le bilan ; sinon, le formulaire.
+  useEffect(() => {
+    if (estRelu && ecran === null) setEcran(profil ? "accueil" : "saisie");
+  }, [estRelu, ecran, profil]);
 
   const soumettre = () => {
     const requete = versRequete(brouillon, parcoursProposes);
     if (!requete) return setEtape(0);
-    setEstEnSaisie(false);
+    setEcran("resultats");
     // Une nouvelle demande du formulaire ne réaffiche pas l'ancienne réponse pendant le calcul.
     recherche.reinitialiser();
     void recherche.lancer(requete);
@@ -88,33 +106,69 @@ function Assistant({
     if (recherche.requete) setBrouillon(brouillonDepuis(recherche.requete));
     // Le dossier change rarement : on rouvre la dernière étape, les autres restent à un clic.
     setEtape(DERNIERE_ETAPE);
-    setEstEnSaisie(true);
+    setEcran("saisie");
+  };
+  const ouvrirSaisie = (etapeVoulue: number) => {
+    setEtape(etapeVoulue);
+    setEcran("saisie");
   };
   const recommencer = () => {
     if (!window.confirm(CONFIRMATION_RECOMMENCER)) return;
     recherche.reinitialiser();
     effacer();
-    setEstEnSaisie(true);
+    setEcran("saisie");
+  };
+  const importer = (dossier: Brouillon) => {
+    recherche.reinitialiser();
+    setBrouillon(dossier);
+    setEcran("accueil");
   };
   // Changer d'écran ou d'étape ramène en haut : on lit une nouvelle page depuis son début.
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [etape, estEnSaisie]);
+  }, [etape, ecran]);
 
-  const aCommence = recherche.requete !== null || brouillon.session_cible !== null;
+  const aCommence = recherche.requete !== null || profil !== null;
 
   return (
     <div className="min-h-screen bg-muted">
-      <EnTete sousTitre={SOUS_TITRE} onRecommencer={aCommence ? recommencer : undefined} />
+      <EnTete
+        sousTitre={SOUS_TITRE}
+        onRecommencer={aCommence ? recommencer : undefined}
+        onAccueil={profil && ecran !== "accueil" ? () => setEcran("accueil") : undefined}
+      />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-        {estEnSaisie && (
+        {ecran === null && <Attente />}
+
+        {ecran === "accueil" && profil && (
+          <Accueil
+            titreProgramme={choisi?.titre ?? brouillon.programme}
+            bilan={bilan.bilan}
+            erreur={bilan.erreur}
+            estOccupe={bilan.estOccupe}
+            onPreparer={() => ouvrirSaisie(1)}
+            onModifierDossier={() => ouvrirSaisie(0)}
+            actions={
+              <ActionsDossier brouillon={brouillon} onImporter={importer} onEffacer={recommencer} />
+            }
+          />
+        )}
+
+        {ecran === "saisie" && (
           <div className="space-y-8">
-            {etape === 0 && recherche.requete === null && (
+            {etape === 0 && !profil && (
               <div className="mx-auto max-w-3xl">
                 <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
                   Votre horaire de la prochaine session
                 </h1>
                 <p className="mt-2 text-lg text-muted-foreground">{DESCRIPTION}</p>
+                <div className="mt-4">
+                  <ActionsDossier
+                    brouillon={brouillon}
+                    onImporter={importer}
+                    onEffacer={recommencer}
+                  />
+                </div>
               </div>
             )}
             {charge.erreur && (
@@ -136,7 +190,7 @@ function Assistant({
           </div>
         )}
 
-        {!estEnSaisie && (
+        {ecran === "resultats" && (
           <div className="space-y-6">
             {recherche.echec && (
               <BanniereEchec

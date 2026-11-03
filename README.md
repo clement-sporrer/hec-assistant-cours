@@ -37,7 +37,8 @@ Sans les variables Supabase, les règles sont écrites dans `data/regles/` en lo
 | Horaires importés | Direction, via `/direction` (CSV HEC) | Table Supabase `horaires_importes`, mémoire en local | Groupes d'une session, qui remplacent ceux du catalogue pour cette session |
 | Règles du programme | Direction, via `/direction` | Supabase en production, `data/regles/regles-programme.json` en local | Préalables, concomitants, actifs ou non |
 | Traces anonymes | Écrites par le serveur à chaque recherche | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
-| Profil et préférences | Étudiant, via `/` | Rien n'est stocké | Cheminement, cours faits, contraintes, intérêts |
+| Dossier de l'étudiant | Étudiant, via `/` | Son appareil seulement (`localStorage`), exportable dans un fichier ; rien sur le serveur | Programme, année d'admission, parcours, cours faits, semaine type, préférences |
+| Scénarios gardés | Clic anonyme de l'étudiant | Table Supabase `scenarios_gardes`, mémoire en local, 12 mois | Programme, session visée, rang du scénario |
 
 Le catalogue décrit ce qui existe. Les règles disent ce que le programme impose en plus, et changent sans toucher au catalogue. L'étudiant ne voit les règles qu'à travers leur effet : un cours « pas encore accessible », avec la raison.
 
@@ -235,7 +236,7 @@ Le MVP sert à la démonstration en cours. Avant de l'ouvrir à de vrais étudia
 | Accès direction | Code partagé, session signée de 8 h | Comptes individuels via l'authentification HEC, rôle par programme, révocation possible |
 | Relevés de notes | Lus en mémoire, jamais stockés ni journalisés | Inchangé, plus une taille maximale et un contrôle du type réel du fichier, déjà en place, à garder sous test |
 | Traces de recherche | Une ligne anonyme par recherche : programme, session, cours proposés et retenus, blocages. Ni relevé, ni cours réussis, ni IP. Supprimée après 12 mois | Inchangé, durée de conservation à confirmer avec HEC |
-| Réponses du formulaire | Gardées dans le `sessionStorage` de l'onglet pour survivre à un rechargement : codes de cours et préférences, jamais le relevé ni des notes ; effacées à la fermeture de l'onglet ou par « Recommencer » | Inchangé |
+| Dossier de l'étudiant | Gardé dans le `localStorage` de l'appareil (décision du 2 nov. 2026) : codes de cours et préférences, jamais le relevé ni des notes. Exportable dans un fichier, effacé par « Effacer mon dossier » ou « Recommencer » | Inchangé ; avertir sur un ordinateur partagé |
 | Secrets | Variables d'environnement Vercel | Inchangé, avec rotation de `DIRECTION_SECRET` et un code distinct par environnement |
 | Hébergement | Vercel, région par défaut | Région au Canada, conforme à la Loi 25 du Québec pour toute donnée personnelle |
 | Abus | 5 essais de connexion par 15 min | Limite de requêtes sur la recherche et l'import de relevé, journal d'accès sans donnée personnelle |

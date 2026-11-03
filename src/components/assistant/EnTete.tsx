@@ -1,11 +1,14 @@
-import { RotateCcw } from "lucide-react";
+import { LayoutDashboard, RotateCcw } from "lucide-react";
 
 export function EnTete({
   sousTitre,
   onRecommencer,
+  onAccueil,
 }: {
   sousTitre: string;
   onRecommencer?: (() => void) | undefined;
+  // Retour au bilan « Où j'en suis », quand le dossier est complet.
+  onAccueil?: (() => void) | undefined;
 }) {
   return (
     <header className="border-b border-border bg-card">
@@ -17,17 +20,30 @@ export function EnTete({
             <p className="text-xs text-muted-foreground">{sousTitre}</p>
           </div>
         </div>
-        {onRecommencer && (
-          <button
-            type="button"
-            className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary"
-            onClick={onRecommencer}
-            aria-label="Recommencer"
-          >
-            <RotateCcw className="h-4 w-4" aria-hidden />
-            <span className="hidden sm:inline">Recommencer</span>
-          </button>
-        )}
+        <div className="flex items-center gap-1">
+          {onAccueil && (
+            <button
+              type="button"
+              className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary"
+              onClick={onAccueil}
+              aria-label="Où j'en suis"
+            >
+              <LayoutDashboard className="h-4 w-4" aria-hidden />
+              <span className="hidden sm:inline">Où j'en suis</span>
+            </button>
+          )}
+          {onRecommencer && (
+            <button
+              type="button"
+              className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary"
+              onClick={onRecommencer}
+              aria-label="Recommencer"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden />
+              <span className="hidden sm:inline">Recommencer</span>
+            </button>
+          )}
+        </div>
       </div>
     </header>
   );

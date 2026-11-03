@@ -2,11 +2,11 @@
 export const ETAPES = [
   {
     nom: "Votre dossier",
-    but: "Où vous en êtes : session visée, programme et cours déjà faits.",
+    but: "Votre programme, votre année d'admission et vos cours déjà faits, gardés sur cet appareil.",
   },
   {
-    nom: "Votre semaine",
-    but: "Combien de cours vous voulez, et quand vous êtes libre.",
+    nom: "Votre session",
+    but: "La session visée, combien de cours vous voulez, et quand vous êtes libre.",
   },
   {
     nom: "Vos envies",

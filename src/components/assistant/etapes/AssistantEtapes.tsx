@@ -3,7 +3,11 @@ import type { Preferences } from "@/domain/preferences";
 import { natureCategorie } from "@/domain/catalogue";
 import type { ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/recommandation";
-import { champsManquants, type Brouillon } from "@/components/assistant/etapes/brouillon";
+import {
+  champsManquants,
+  champsManquantsSession,
+  type Brouillon,
+} from "@/components/assistant/etapes/brouillon";
 import { EtapeDossier } from "@/components/assistant/etapes/EtapeDossier";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
@@ -69,7 +73,7 @@ export function AssistantEtapes({
     ...champsManquants(brouillon, parcoursProposes),
     ...(estReferentielPret ? [] : [MANQUE_COURS_DU_PROGRAMME]),
   ];
-  const manque = etape === 0 ? manqueDossier : [];
+  const manque = etape === 0 ? manqueDossier : etape === 1 ? champsManquantsSession(brouillon) : [];
   const proposables = coursProposables(referentiel, brouillon);
   // Un thème sans cours dans le programme choisi n'est pas proposé.
   const etiquettesDisponibles = referentiel.etiquettes.filter((e) =>
@@ -118,7 +122,13 @@ export function AssistantEtapes({
           />
         )}
         {etape === 1 && (
-          <EtapeSemaine preferences={brouillon.preferences} setPreferences={setPreferences} />
+          <EtapeSemaine
+            sessions={referentiel.sessions}
+            sessionCible={brouillon.session_cible}
+            setSessionCible={(session_cible) => set({ session_cible })}
+            preferences={brouillon.preferences}
+            setPreferences={setPreferences}
+          />
         )}
         {etape === 2 && (
           <EtapeEnvies
@@ -131,11 +141,12 @@ export function AssistantEtapes({
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-          {etape > 0 ? (
+          {etape > 0 && (
             <button type="button" className="btn-secondary" onClick={() => onEtape(etape - 1)}>
               <ArrowLeft className="h-4 w-4" /> Retour
             </button>
-          ) : (
+          )}
+          {(etape === 0 || manque.length > 0) && (
             <span className="text-sm text-muted-foreground">
               {manque.length > 0
                 ? `Choisissez ${manque.join(" et ")}.`

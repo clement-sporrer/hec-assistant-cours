@@ -33,7 +33,7 @@ Le profil limite aussi ce que le moteur charge : seulement le programme de l'ét
 | --- | --- | --- |
 | 0 | Entrevue avec la direction M. Sc. IA (5 questions de la recherche client) ; test chronométré avec 5 étudiants sur l'outil actuel | Rien, en parallèle du code |
 | 1 | Données : référentiel officiel comme source pour tous les programmes, chargé par programme ; classeur réduit aux corrections ; préalables officiels non ambigus appliqués, désactivables par programme. **Livré le 3 nov.**, règles par programme et désactivation des préalables officiels comprises. Reste une décision : le passage des trois programmes IA sur le référentiel change leur comportement (structure officielle différente du classeur), il n'est pas fait | Rien |
-| 2 | Profil sur l'appareil, page « Où j'en suis », génération depuis le profil, pour n'importe quel programme ; mesures du gain | 1 |
+| 2 | Profil sur l'appareil, page « Où j'en suis », génération depuis le profil, pour n'importe quel programme ; mesures du gain. **Livré le 3 nov.** : dossier dans le `localStorage` avec export et import, bilan du programme, session hors du dossier, clic « Je garde ce scénario » et préalables évités dans le tableau de bord et le rapport. Reste le test chronométré avec 5 étudiants | 1 |
 | 3 | Plan jusqu'au diplôme et prix d'un choix (« repousse le diplôme de 4 mois ») | 1, 2 |
 | 4 | Intérêts : taxonomie et rattachement des cours | Décision de méthode |
 | Plus tard | Photos datées des places pendant l'inscription, pour la vraie demande | Accord de HEC sur la collecte |
