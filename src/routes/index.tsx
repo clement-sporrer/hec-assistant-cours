@@ -14,6 +14,7 @@ import { AssistantEtapes } from "@/components/assistant/etapes/AssistantEtapes";
 import { DERNIERE_ETAPE } from "@/data/etapes";
 import {
   brouillonDepuis,
+  parcoursAffiche,
   versProfil,
   versRequete,
   type Brouillon,
@@ -185,10 +186,16 @@ function Assistant({
         {ecran === "accueil" && profil && (
           <Accueil
             titreProgramme={choisi?.titre ?? brouillon.programme}
+            parcours={parcoursAffiche(brouillon)}
             bilan={bilan.bilan}
             erreur={bilan.erreur}
-            estOccupe={bilan.estOccupe}
-            onPreparer={() => ouvrirSaisie(0)}
+            plan={plan.plan}
+            sessionAPreparer={brouillon.session_cible ?? SESSION_DEPART_PAR_DEFAUT}
+            onPreparer={() => {
+              // Le bouton nomme la session : elle arrive déjà choisie.
+              if (!brouillon.session_cible) set({ session_cible: SESSION_DEPART_PAR_DEFAUT });
+              ouvrirSaisie(0);
+            }}
             onModifierDossier={() => setEcran("dossier")}
             planification={
               <PlanDiplome
@@ -199,7 +206,6 @@ function Assistant({
                 onEteInclus={setEstEteInclus}
               />
             }
-            actions={null}
           />
         )}
 

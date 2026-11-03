@@ -200,7 +200,7 @@ Chaque étape se termine par les tests, le build, des captures avant/après et u
 | 1 (**fait le 3 nov.**) | Débrandage et correctifs rapides :<br>• logo, titres, mentions ;<br>• Sparkles et médaillon retirés ;<br>• message d'attente exact ;<br>• verbes unifiés ;<br>• tests anti-marque et glossaire | P0-1, P0-2 | S |
 | 2 (**fait le 3 nov.**) | Fondations visuelles :<br>• rayons, ombre unique, usage de `.surface` ;<br>• hiérarchie typographique ;<br>• politique d'icônes et de badges ;<br>• squelettes de chargement | P0-7 | M |
 | 3 (**fait le 3 nov.**) | Onboarding en 3 écrans, parcours unifié, réglages facultatifs dans « Mon dossier » | P0-3 | M |
-| 4 | Tableau de bord narratif, « Mon dossier » unique | P0-4 | M |
+| 4 (**fait le 3 nov.**) | Tableau de bord narratif, « Mon dossier » unique | P0-4 | M |
 | 5 | Préparer une session en 1 écran ; résultats mobiles ; « C'est mon choix » | P0-5, P0-6 | M |
 | 6 | Direction :<br>• programme mémorisé, ordre des tâches ;<br>• bandeau IA et légende des statuts ;<br>• confirmations ;<br>• impression neutre ;<br>• exemple CSV | P0-8, P1 en partie | M |
 | 7 | Contrôle final :<br>• relecture complète des textes (skill humanizer) ;<br>• accessibilité (skill design:accessibility-review) ;<br>• 375 px et impression ;<br>• test chronométré avec 5 étudiants | Objectifs § 3 | M |

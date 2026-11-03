@@ -25,21 +25,12 @@ export function PlanDiplome({
   onEteInclus: (valeur: boolean) => void;
 }) {
   return (
-    <section className="surface space-y-5 p-5" aria-labelledby="plan-diplome">
+    <section className="space-y-5" aria-labelledby="plan-diplome">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 id="plan-diplome" className="flex items-center gap-2 font-semibold text-primary">
-            Jusqu'à la fin des cours
+          <h2 id="plan-diplome" className="text-lg font-semibold text-primary">
+            Session par session
           </h2>
-          {plan && (
-            <p className="mt-1 text-sm text-foreground">
-              {plan.fin_des_cours
-                ? `Fin des cours estimée : ${plan.fin_des_cours.libelle}`
-                : "Le plan ne finit pas avec les cours connus de l'outil."}
-              {plan.credits_activite_restants > 0 &&
-                `, puis ${plan.credits_activite_restants} crédits de mémoire, projet ou stage.`}
-            </p>
-          )}
         </div>
         <div className="max-w-xs">
           <Interrupteur

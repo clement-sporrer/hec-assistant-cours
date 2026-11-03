@@ -4,13 +4,13 @@ import type { CreditsBilan } from "@/domain/bilan";
 export function CarteCredits({ credits }: { credits: CreditsBilan | null }) {
   if (!credits)
     return (
-      <section className="surface p-5 text-sm text-muted-foreground">
+      <section className="text-sm text-muted-foreground">
         Ce programme ne publie pas son total de crédits.
       </section>
     );
   const part = (n: number) => `${credits.total === 0 ? 0 : (n / credits.total) * 100}%`;
   return (
-    <section className="surface space-y-3 p-5" aria-labelledby="credits-programme">
+    <section className="space-y-3" aria-labelledby="credits-programme">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="credits-programme" className="font-semibold text-primary">
           Crédits du programme

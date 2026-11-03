@@ -18,9 +18,9 @@ export function ListeCoursBilan<T extends CoursBilan>({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="surface space-y-3 p-5">
+    <section className="space-y-3">
       <div>
-        <h2 className="font-semibold text-primary">{titre}</h2>
+        <h2 className="text-lg font-semibold text-primary">{titre}</h2>
         <p className="mt-0.5 text-sm text-muted-foreground">{aide}</p>
       </div>
       {cours.length === 0 ? (
