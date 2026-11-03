@@ -8,6 +8,7 @@ import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { Classement, Indicateur } from "@/components/direction/Indicateurs";
 import { part } from "@/lib/proportions";
+import { ECOLE } from "@/data/ecole";
 
 const OPTIONS_SESSION = SESSIONS_CIBLES.map((s) => ({ valeur: s.id, libelle: s.libelle }));
 
@@ -20,9 +21,9 @@ function TableDemande({ demande, relevees }: { demande: DemandeCours[]; relevees
       <p className="mt-1 text-xs text-muted-foreground">
         Recherches où le cours figure dans au moins un scénario, à côté de la capacité totale de ses
         groupes
-        {relevees ? `, relevée dans HEC en ligne le ${dateCourte(relevees)}` : ""}. Une recherche
-        n'est pas un étudiant : un même étudiant peut chercher plusieurs fois. Le chiffre signale
-        une tendance, pas un effectif.
+        {relevees ? `, relevée dans ${ECOLE.portail} le ${dateCourte(relevees)}` : ""}. Une
+        recherche n'est pas un étudiant : un même étudiant peut chercher plusieurs fois. Le chiffre
+        signale une tendance, pas un effectif.
       </p>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-sm">

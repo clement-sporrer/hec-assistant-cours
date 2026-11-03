@@ -33,11 +33,11 @@ export function EtapeEnvies({
   return (
     <div className="space-y-9">
       <Champ
-        titre="Cours que vous voulez absolument"
-        aide="Facultatif. Ils seront dans chaque scénario, sinon l'assistant explique pourquoi c'est impossible."
+        titre="Cours à garder"
+        aide="Facultatif. Ils seront dans chaque horaire ; si c'est impossible, on vous dit pourquoi."
       >
         <ChoixCours
-          libelle="Ajouter un cours voulu"
+          libelle="Garder un cours"
           coursProposables={coursProposables.filter((c) => !cours_exclus.includes(c.id))}
           choisis={cours_imposes}
           maximum={preferences.nombre_cours.valeur}
@@ -46,7 +46,7 @@ export function EtapeEnvies({
       </Champ>
 
       <Champ
-        titre="Cours qui ne vous intéressent pas"
+        titre="Cours à écarter"
         aide="Facultatif. Ils ne vous seront jamais proposés, ni dans une langue ni dans l'autre."
       >
         <ChoixCours

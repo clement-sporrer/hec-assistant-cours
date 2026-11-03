@@ -197,7 +197,7 @@ Chaque étape se termine par les tests, le build, des captures avant/après et u
 | Étape | Contenu | Exigences | Taille |
 | --- | --- | --- | --- |
 | 0 | Décisions D1 à D3 (faites) ; glossaire et voix figés dans `docs/` | | S |
-| 1 | Débrandage et correctifs rapides :<br>• logo, titres, mentions ;<br>• Sparkles et médaillon retirés ;<br>• message d'attente exact ;<br>• verbes unifiés ;<br>• tests anti-marque et glossaire | P0-1, P0-2 | S |
+| 1 (**fait le 3 nov.**) | Débrandage et correctifs rapides :<br>• logo, titres, mentions ;<br>• Sparkles et médaillon retirés ;<br>• message d'attente exact ;<br>• verbes unifiés ;<br>• tests anti-marque et glossaire | P0-1, P0-2 | S |
 | 2 | Fondations visuelles :<br>• rayons, ombre unique, usage de `.surface` ;<br>• hiérarchie typographique ;<br>• politique d'icônes et de badges ;<br>• squelettes de chargement | P0-7 | M |
 | 3 | Onboarding en 3 écrans, parcours unifié, réglages facultatifs dans « Mon dossier » | P0-3 | M |
 | 4 | Tableau de bord narratif, « Mon dossier » unique | P0-4 | M |

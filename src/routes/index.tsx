@@ -7,6 +7,7 @@ import { listerProgrammes, obtenirReferentiel } from "@/lib/recommandation.funct
 import { useReferentiel } from "@/hooks/use-referentiel";
 import { useRecherche } from "@/hooks/use-recherche";
 import { EnTete } from "@/components/assistant/EnTete";
+import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
 import { Attente } from "@/components/assistant/etat/Attente";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AssistantEtapes } from "@/components/assistant/etapes/AssistantEtapes";
@@ -25,11 +26,13 @@ import { SESSIONS_CIBLES } from "@/data/sessions";
 import { Accueil } from "@/components/accueil/Accueil";
 import { ActionsDossier } from "@/components/accueil/ActionsDossier";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
+import { ECOLE } from "@/data/ecole";
+import { ACCROCHE, NOM_PRODUIT } from "@/data/produit";
 
-const TITRE = "Choix de cours à HEC Montréal";
+const TITRE = `${NOM_PRODUIT} : ${ACCROCHE.toLowerCase()}`;
 const DESCRIPTION =
   "Trois questions, puis jusqu'à trois horaires sans conflit, avec la raison de chaque cours.";
-const SOUS_TITRE = "Tous les programmes publiés par HEC Montréal";
+const SOUS_TITRE = `Programmes de ${ECOLE.nom}`;
 const CONFIRMATION_RECOMMENCER = "Effacer toutes vos réponses et recommencer ?";
 
 export const Route = createFileRoute("/")({
@@ -59,6 +62,7 @@ function Index() {
         <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
           <BanniereEchec echec={{ titre: "Service non configuré", detail: resultat.raison }} />
         </main>
+        <PiedDePage />
       </div>
     );
   }
@@ -154,7 +158,7 @@ function Assistant({
         onAccueil={profil && ecran !== "accueil" ? () => setEcran("accueil") : undefined}
       />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-        {ecran === null && <Attente />}
+        {ecran === null && <Attente message="Lecture de votre dossier…" />}
 
         {ecran === "accueil" && profil && (
           <Accueil
@@ -237,6 +241,7 @@ function Assistant({
           </div>
         )}
       </main>
+      <PiedDePage />
     </div>
   );
 }

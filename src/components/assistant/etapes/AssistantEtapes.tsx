@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Preferences } from "@/domain/preferences";
 import { natureCategorie } from "@/domain/catalogue";
 import type { ChoixProgramme } from "@/domain/programmes";
@@ -156,7 +156,7 @@ export function AssistantEtapes({
           <button type="submit" className="btn-primary" disabled={manque.length > 0 || estOccupe}>
             {etape === DERNIERE ? (
               <>
-                <Sparkles className="h-4 w-4" /> Voir mes scénarios
+                Voir mes horaires <ArrowRight className="h-4 w-4" />
               </>
             ) : (
               <>

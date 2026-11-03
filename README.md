@@ -1,4 +1,6 @@
-# Assistant de choix de cours (HEC Montréal, TECH60711)
+# Credo : vos cours, dans le bon ordre
+
+Outil indépendant de choix de cours (projet TECH60711), non affilié à l'école dont il lit les données publiques. Le nom de l'école, de son portail et de sa source vit dans `src/data/ecole.ts` ; aujourd'hui, HEC Montréal. Refonte de l'expérience : `docs/spec-experience-2026-11-03.md`.
 
 Deux interfaces sur un même moteur déterministe :
 - **Étudiant** (`/`) : session visée, cheminement, cours déjà faits, indisponibilités, langues, intérêts. Le moteur renvoie jusqu'à 3 scénarios sans conflit d'horaire, chaque cours avec la raison de son choix.

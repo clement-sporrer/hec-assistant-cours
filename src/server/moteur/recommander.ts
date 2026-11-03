@@ -22,23 +22,22 @@ import { interetInconnu } from "@/server/moteur/interets";
 import { construireProgression } from "@/server/moteur/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
 import { appliquerRegles, retirerBloques, type ApplicationRegles } from "@/server/moteur/regles";
+import { ECOLE } from "@/data/ecole";
 
 export const NOMBRE_SCENARIOS = 3;
 
-const AVERTISSEMENT_GROUPES =
-  "Numéros de groupe provisoires : vérifiez-les dans HEC en ligne avant de vous inscrire.";
+const AVERTISSEMENT_GROUPES = `Numéros de groupe provisoires : vérifiez-les dans ${ECOLE.portail} avant de vous inscrire.`;
 const AVERTISSEMENT_CREDITS = `Crédits par cours absents de la base : ${CREDITS_PAR_COURS_PRESUMES} crédits supposés pour calculer ce qui reste à faire dans chaque bloc.`;
 // Les exigences lues (classeur ou pages de hec.ca) sont celles d'une version du programme : un étudiant admis
 // une autre année suit la structure de son année d'admission, qui peut différer.
 export function avertissementVersion(version: string, anneeAdmission: number | null): string {
   if (anneeAdmission === null)
-    return `Exigences de la version ${version} du programme. Admis une autre année ? Votre structure peut différer : vérifiez-la dans HEC en ligne.`;
+    return `Exigences de la version ${version} du programme. Admis une autre année ? Votre structure peut différer : vérifiez-la dans ${ECOLE.portail}.`;
   if (version.startsWith(String(anneeAdmission)))
     return `Exigences de la version ${version} du programme, celle de votre année d'admission.`;
-  return `Admis en ${anneeAdmission}, vous suivez la structure de votre année d'admission ; seule la version ${version} est connue ici. Vérifiez votre structure dans HEC en ligne.`;
+  return `Admis en ${anneeAdmission}, vous suivez la structure de votre année d'admission ; seule la version ${version} est connue ici. Vérifiez votre structure dans ${ECOLE.portail}.`;
 }
-const AVERTISSEMENT_PREALABLES =
-  "Aucun préalable n'est encore saisi par la direction du programme : vérifiez les préalables de chaque cours dans HEC en ligne.";
+const AVERTISSEMENT_PREALABLES = `Aucun préalable n'est encore saisi par la direction du programme : vérifiez les préalables de chaque cours dans ${ECOLE.portail}.`;
 
 function versScenario(combinaison: Combinaison, rang: number, bilan: BilanBlocs): Scenario {
   const cours = combinaison.options.map((o) => ({

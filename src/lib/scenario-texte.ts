@@ -1,5 +1,6 @@
 import type { Scenario, SessionResolue } from "@/domain/recommandation";
 import { jourLabel } from "@/data/libelles";
+import { ECOLE } from "@/data/ecole";
 
 // Texte brut d'un scénario, à copier dans HEC en ligne ou à envoyer à un conseiller. Mise en forme seulement.
 export function scenarioEnTexte(
@@ -20,6 +21,6 @@ export function scenarioEnTexte(
   return [
     `Scénario ${lettre}, ${session.libelle}${origine}`,
     ...lignes,
-    "À vérifier dans HEC en ligne avant l'inscription : groupes, horaires et préalables.",
+    `À vérifier dans ${ECOLE.portail} avant l'inscription : groupes, horaires et préalables.`,
   ].join("\n");
 }

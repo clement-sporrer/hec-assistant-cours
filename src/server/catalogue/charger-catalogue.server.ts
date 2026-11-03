@@ -38,7 +38,7 @@ function lire(): ChargementCatalogue {
   if (!officiel.success)
     return {
       estDisponible: false,
-      raison: raisonInvalide("Données officielles HEC", officiel.error.issues[0]?.message),
+      raison: raisonInvalide("Données officielles de l'école", officiel.error.issues[0]?.message),
     };
   return { estDisponible: true, catalogue: appliquerOfficielIa(valide.data, officiel.data) };
 }

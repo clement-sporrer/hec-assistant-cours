@@ -5,6 +5,7 @@ import { Segmente } from "@/components/assistant/champs/Segmente";
 import { Compteur } from "@/components/assistant/champs/Compteur";
 import { GrilleSemaine } from "@/components/assistant/champs/GrilleSemaine";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
+import { ECOLE } from "@/data/ecole";
 
 // « Hiver 2027 et Été 2027 : horaire officiel… » : l'étudiant sait avant de choisir si l'horaire est sûr.
 function provenanceDesHoraires(sessions: SessionReferentiel[]): string {
@@ -14,7 +15,7 @@ function provenanceDesHoraires(sessions: SessionReferentiel[]): string {
     .map((s) => `${s.libelle} : estimé d'après ${s.source_libelle}`);
   const parties = [];
   if (officielles.length > 0)
-    parties.push(`${officielles.join(" et ")} : horaire officiel de HEC en ligne`);
+    parties.push(`${officielles.join(" et ")} : horaire officiel de ${ECOLE.portail}`);
   return [...parties, ...estimees].join(". ") + ".";
 }
 
@@ -101,7 +102,7 @@ export function EtapeSemaine({
 
       <Champ
         titre="Quand êtes-vous libre ?"
-        aide="Chaque case est un créneau de cours HEC. Un clic : à éviter (possible si nécessaire). Deux clics : indisponible (jamais de cours). Trois clics : de nouveau libre."
+        aide="Chaque case est un créneau de cours. Un clic : à éviter (possible si nécessaire). Deux clics : indisponible (jamais de cours). Trois clics : de nouveau libre."
       >
         <GrilleSemaine
           plages={preferences.plages_interdites}

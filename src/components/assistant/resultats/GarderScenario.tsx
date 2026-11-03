@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, ThumbsUp } from "lucide-react";
 import { noterScenarioGarde } from "@/lib/recommandation.functions";
+import { ECOLE } from "@/data/ecole";
 
 type Etat = "attente" | "envoi" | "note";
 
@@ -36,8 +37,8 @@ export function GarderScenario({
         role="status"
         className="flex items-center gap-1.5 text-sm text-accent-strong print:hidden"
       >
-        <Check className="h-4 w-4" aria-hidden /> Noté, merci. Confirmez vos groupes dans HEC en
-        ligne.
+        <Check className="h-4 w-4" aria-hidden /> Noté, merci. Confirmez vos groupes dans{" "}
+        {ECOLE.portail}.
       </p>
     );
   return (

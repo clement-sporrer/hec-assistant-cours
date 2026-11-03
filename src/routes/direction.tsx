@@ -1,4 +1,5 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { NOM_PRODUIT } from "@/data/produit";
 import { useServerFn } from "@tanstack/react-start";
 import {
   deconnecterDirection,
@@ -6,6 +7,7 @@ import {
   obtenirEtatDirection,
 } from "@/lib/direction.functions";
 import { EnTete } from "@/components/assistant/EnTete";
+import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Connexion } from "@/components/direction/Connexion";
 import { EspaceDirection } from "@/components/direction/EspaceDirection";
@@ -13,7 +15,7 @@ import { EspaceDirection } from "@/components/direction/EspaceDirection";
 export const Route = createFileRoute("/direction")({
   head: () => ({
     meta: [
-      { title: "Espace direction : règles du programme" },
+      { title: `${NOM_PRODUIT} : espace direction de programme` },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -53,6 +55,7 @@ function PageDirection() {
           />
         )}
       </main>
+      <PiedDePage />
     </div>
   );
 }

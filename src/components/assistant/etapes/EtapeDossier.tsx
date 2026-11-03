@@ -11,6 +11,7 @@ import { ImportReleve } from "@/components/assistant/champs/ImportReleve";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
 import { ListeCoursFaits } from "@/components/assistant/champs/ListeCoursFaits";
 import { Segmente } from "@/components/assistant/champs/Segmente";
+import { ECOLE } from "@/data/ecole";
 
 const DESCRIPTION_CHEMINEMENT = {
   THESIS: "Recherche encadrée, peu de cours à option",
@@ -58,7 +59,7 @@ export function EtapeDossier({
         aide={
           estReferentielPret
             ? `Exigences de la version ${referentiel.version_programme}. Admis une autre année ? Votre structure peut différer.`
-            : "Tous les programmes publiés par HEC Montréal."
+            : `Tous les programmes publiés par ${ECOLE.nom}.`
         }
       >
         <ChoixProgramme

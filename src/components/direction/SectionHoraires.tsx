@@ -4,6 +4,7 @@ import { dateCourte } from "@/lib/dates";
 import { pluriel } from "@/lib/scenario-affichage";
 import { useHorairesDirection } from "@/hooks/use-horaires-direction";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
+import { ECOLE } from "@/data/ecole";
 
 // La direction publie les horaires d'une nouvelle session sans passer par un développeur.
 export function SectionHoraires() {
@@ -11,8 +12,8 @@ export function SectionHoraires() {
   return (
     <div className="space-y-6">
       <p className="max-w-2xl text-sm text-muted-foreground">
-        Déposez l'horaire publié par HEC au format CSV (une colonne par session, par exemple «
-        H-2027 »). Vous vérifiez l'aperçu, puis vous publiez : les recherches des étudiants
+        Déposez l'horaire publié par {ECOLE.nom} au format CSV (une colonne par session, par exemple
+        « H-2027 »). Vous vérifiez l'aperçu, puis vous publiez : les recherches des étudiants
         utilisent tout de suite ces horaires au lieu de reprendre ceux de l'an passé.
       </p>
       {h.etat?.estEnMemoire && (

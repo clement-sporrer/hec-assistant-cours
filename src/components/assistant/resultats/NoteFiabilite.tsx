@@ -1,5 +1,6 @@
 import { AlertTriangle } from "lucide-react";
 import type { SessionResolue } from "@/domain/recommandation";
+import { ECOLE } from "@/data/ecole";
 
 // Ce qui reste à confirmer avant de s'inscrire, toujours visible : les hypothèses du moteur ne se cachent pas.
 export function NoteFiabilite({
@@ -10,8 +11,8 @@ export function NoteFiabilite({
   avertissements: string[];
 }) {
   const principal = session.est_horaire_simule
-    ? `Horaire estimé : les horaires de cette session ne sont pas publiés, ceux de ${session.session_source.libelle} sont repris. Confirmez dans HEC en ligne avant de vous inscrire.`
-    : "Confirmez les groupes dans HEC en ligne avant de vous inscrire.";
+    ? `Horaire estimé : les horaires de cette session ne sont pas publiés, ceux de ${session.session_source.libelle} sont repris. Confirmez dans ${ECOLE.portail} avant de vous inscrire.`
+    : `Confirmez les groupes dans ${ECOLE.portail} avant de vous inscrire.`;
   return (
     <section
       aria-label="À vérifier avant de vous inscrire"

@@ -1,4 +1,5 @@
 import { LayoutDashboard, RotateCcw } from "lucide-react";
+import { NOM_PRODUIT } from "@/data/produit";
 
 export function EnTete({
   sousTitre,
@@ -11,14 +12,11 @@ export function EnTete({
   onAccueil?: (() => void) | undefined;
 }) {
   return (
-    <header className="border-b border-border bg-card">
+    <header className="border-b border-border bg-card print:hidden">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
-          <img src="/hec-logo.svg" alt="HEC Montréal" className="h-9 w-auto" />
-          <div className="border-l border-border pl-3">
-            <p className="font-semibold leading-tight text-primary">Choix de cours</p>
-            <p className="text-xs text-muted-foreground">{sousTitre}</p>
-          </div>
+        <div className="flex items-baseline gap-3">
+          <p className="text-xl font-bold tracking-tight text-primary">{NOM_PRODUIT}</p>
+          <p className="text-xs text-muted-foreground">{sousTitre}</p>
         </div>
         <div className="flex items-center gap-1">
           {onAccueil && (

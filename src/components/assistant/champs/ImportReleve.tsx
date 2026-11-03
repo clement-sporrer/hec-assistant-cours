@@ -73,9 +73,7 @@ export function ImportReleve({
           estSurvole ? "border-accent bg-accent-soft" : "border-input bg-card hover:border-accent"
         }`}
       >
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong">
-          <FileUp className="h-5 w-5" aria-hidden />
-        </span>
+        <FileUp className="h-5 w-5 shrink-0 text-accent-strong" aria-hidden />
         <span>
           <span className="block font-semibold text-primary">Importer mon relevé de notes</span>
           <span className="block text-sm text-muted-foreground">

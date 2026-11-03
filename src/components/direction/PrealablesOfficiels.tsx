@@ -2,13 +2,13 @@ import { Check, Plus } from "lucide-react";
 import type { PrealableOfficiel } from "@/domain/horaires";
 import { PORTEE_IA, type Regle, type RegleSaisie } from "@/domain/regles";
 import type { TypeRegle } from "@/domain/regles";
+import { ECOLE } from "@/data/ecole";
 
 const NOTE_MAX = 300;
 const NATURE: Record<TypeRegle, string> = {
   prealable: "réussi avant",
   concomitant: "avant ou la même session",
 };
-const DATE_LECTURE = "2 nov. 2026";
 
 interface Props {
   prealables: PrealableOfficiel[];
@@ -37,7 +37,10 @@ const versSaisie = (proposee: Proposee, prealable: PrealableOfficiel): RegleSais
   requis: proposee.requis,
   alternatives: proposee.alternatives,
   condition: "toujours",
-  note: `Fiche officielle (hec.ca, lue le ${DATE_LECTURE}) : ${prealable.texte}`.slice(0, NOTE_MAX),
+  note: `Fiche officielle (${ECOLE.source}, lue le ${ECOLE.date_releve}) : ${prealable.texte}`.slice(
+    0,
+    NOTE_MAX,
+  ),
 });
 
 function Prealable({
@@ -94,11 +97,11 @@ export function PrealablesOfficiels({ prealables, regles, estOccupe, onAjouter }
     <section className="surface space-y-4 p-5" aria-labelledby="prealables-officiels">
       <div>
         <h2 id="prealables-officiels" className="font-semibold text-primary">
-          Préalables publiés par HEC
+          Préalables publiés par {ECOLE.nom}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Relevés sur les pages officielles des programmes le {DATE_LECTURE}. Ils ne s'appliquent
-          qu'une fois ajoutés ici.
+          Relevés sur les pages officielles des programmes le {ECOLE.date_releve}. Ils ne
+          s'appliquent qu'une fois ajoutés ici.
         </p>
       </div>
       {aTraiter.length === 0 ? (

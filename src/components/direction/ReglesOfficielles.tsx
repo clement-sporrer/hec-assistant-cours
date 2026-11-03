@@ -2,6 +2,7 @@ import { RotateCcw, Ban } from "lucide-react";
 import type { CoursReferentiel } from "@/domain/recommandation";
 import { coursSatisfaisant, type Regle } from "@/domain/regles";
 import { LIBELLE_TYPE_REGLE } from "@/data/libelles";
+import { ECOLE } from "@/data/ecole";
 
 interface Props {
   officielles: Regle[];
@@ -30,7 +31,7 @@ export function ReglesOfficielles({
     <section className="surface space-y-4 p-5" aria-labelledby="regles-officielles">
       <div>
         <h2 id="regles-officielles" className="font-semibold text-primary">
-          Préalables publiés par HEC, appliqués d'office
+          Préalables publiés par {ECOLE.nom}, appliqués d'office
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Seuls ceux dont la phrase publiée est sans ambiguïté. Désactiver un préalable le garde ici
