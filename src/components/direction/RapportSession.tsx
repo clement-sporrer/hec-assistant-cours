@@ -18,7 +18,7 @@ const depassePlaces = (d: DemandeCours) => d.places !== null && d.recherches > d
 function TableDemande({ demande, relevees }: { demande: DemandeCours[]; relevees: string | null }) {
   return (
     <section className="surface p-5">
-      <h3 className="font-semibold text-primary">Demande et places publiées</h3>
+      <h2 className="font-semibold text-primary">Demande et places publiées</h2>
       <p className="mt-1 text-xs text-muted-foreground">
         Recherches où le cours figure dans au moins un horaire proposé, à côté de la capacité totale
         de ses groupes
@@ -118,7 +118,7 @@ function Contenu({ r }: { r: Rapport }) {
         />
       </div>
       <section className="border-t border-border pt-5 text-sm">
-        <h3 className="font-semibold text-primary">Coût et données</h3>
+        <h2 className="font-semibold text-primary">Coût et données</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
           <li>Aucun coût par recherche : le moteur ne fait appel à aucun modèle de langage.</li>
           <li>

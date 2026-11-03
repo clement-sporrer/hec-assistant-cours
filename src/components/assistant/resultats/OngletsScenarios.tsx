@@ -1,4 +1,5 @@
 import type { Scenario } from "@/domain/recommandation";
+import { surToucheGroupe, tabIndexItinerant } from "@/lib/navigation-fleches";
 import {
   decrireSoirs,
   differenceAvecPremier,
@@ -18,7 +19,12 @@ export function OngletsScenarios({
   onSelection: (i: number) => void;
 }) {
   return (
-    <div role="tablist" aria-label="Horaires" className="grid gap-2 sm:grid-cols-3">
+    <div
+      role="tablist"
+      aria-label="Horaires"
+      onKeyDown={surToucheGroupe}
+      className="grid gap-2 sm:grid-cols-3 print:hidden"
+    >
       {scenarios.map((scenario, i) => {
         const resume = resumerScenario(scenario);
         const difference = differenceAvecPremier(scenarios, i);
@@ -30,6 +36,7 @@ export function OngletsScenarios({
             role="tab"
             id={`onglet-${i}`}
             aria-selected={estChoisi}
+            tabIndex={tabIndexItinerant(i, selection)}
             aria-controls="scenario-courant"
             onClick={() => onSelection(i)}
             className={`rounded-lg border px-4 py-3 text-left transition-colors ${

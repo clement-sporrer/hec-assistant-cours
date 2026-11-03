@@ -19,6 +19,7 @@ import {
   type Brouillon,
 } from "@/components/assistant/etapes/brouillon";
 import { useDossierAppareil } from "@/hooks/use-dossier-appareil";
+import { useFocusTitre } from "@/hooks/use-focus-titre";
 import { useBilan } from "@/hooks/use-bilan";
 import { usePlan } from "@/hooks/use-plan";
 import { PlanDiplome } from "@/components/accueil/PlanDiplome";
@@ -160,6 +161,7 @@ function Assistant({
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [ecran]);
+  const principal = useFocusTitre<HTMLElement>(ecran);
 
   const aCommence = recherche.requete !== null || profil !== null;
 
@@ -174,7 +176,7 @@ function Assistant({
             : undefined
         }
       />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      <main ref={principal} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         {ecran === null && <Attente message="Lecture de votre dossier…" />}
 
         {ecran === "accueil" && profil && (

@@ -7,6 +7,7 @@ import { champsManquants, type Brouillon } from "@/components/assistant/etapes/b
 import { ChampAdmission } from "@/components/dossier/ChampAdmission";
 import { ChampCoursFaits } from "@/components/dossier/ChampCoursFaits";
 import { ChampProgramme } from "@/components/dossier/ChampProgramme";
+import { useFocusTitre } from "@/hooks/use-focus-titre";
 
 const QUESTIONS = [
   "Quel est votre programme ?",
@@ -45,11 +46,12 @@ export function Bienvenue({
       : question === 1
         ? champsManquants(brouillon, parcours)
         : [];
+  const conteneur = useFocusTitre<HTMLDivElement>(question);
   const estDerniere = question === DERNIERE;
   const avancer = () => (estDerniere ? onTerminer() : setQuestion(question + 1));
 
   return (
-    <div className="mx-auto max-w-2xl space-y-8">
+    <div ref={conteneur} className="mx-auto max-w-2xl space-y-8">
       {question === 0 && (
         <div className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">{ACCROCHE}</h1>

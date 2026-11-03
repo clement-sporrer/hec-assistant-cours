@@ -62,7 +62,7 @@ export function CalendrierSemaine({ cours }: { cours: CoursPropose[] }) {
                   <span className="chiffres block font-semibold">{c.code}</span>
                   <span className="hidden leading-tight sm:line-clamp-2">{c.titre}</span>
                   <span className="chiffres mt-0.5 hidden opacity-80 md:block">
-                    {s.debut}–{s.fin}
+                    {s.debut} à {s.fin}
                   </span>
                 </div>
               )),

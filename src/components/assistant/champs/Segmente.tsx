@@ -1,3 +1,5 @@
+import { surToucheGroupe, tabIndexItinerant } from "@/lib/navigation-fleches";
+
 interface Option<T extends string> {
   valeur: T;
   libelle: string;
@@ -15,14 +17,21 @@ export function Segmente<T extends string>({
   valeur: T | null;
   onChange: (v: T) => void;
 }) {
+  const indexChoisi = options.findIndex((o) => o.valeur === valeur);
   return (
-    <div role="radiogroup" aria-label={label} className="segment flex-wrap">
-      {options.map((o) => (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={surToucheGroupe}
+      className="segment flex-wrap"
+    >
+      {options.map((o, i) => (
         <button
           key={o.valeur}
           type="button"
           role="radio"
           aria-checked={valeur === o.valeur}
+          tabIndex={tabIndexItinerant(i, indexChoisi)}
           onClick={() => onChange(o.valeur)}
         >
           {o.libelle}

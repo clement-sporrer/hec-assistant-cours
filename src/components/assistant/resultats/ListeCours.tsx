@@ -21,7 +21,7 @@ export interface ActionsCours {
 function BoutonsCours({ id, code, actions }: { id: string; code: string; actions: ActionsCours }) {
   const estGarde = actions.estGarde(id);
   return (
-    <div className="flex w-full shrink-0 gap-1.5 self-start pl-5.5 sm:w-auto sm:pl-0">
+    <div className="flex w-full shrink-0 gap-1.5 self-start pl-5.5 sm:w-auto sm:pl-0 print:hidden">
       <button
         type="button"
         aria-pressed={estGarde}

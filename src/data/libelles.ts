@@ -31,16 +31,16 @@ export const LIBELLE_PRIORITE: Record<Priorite, string> = {
 };
 
 export const LIBELLE_CATEGORIE: Record<string, string> = {
-  obligatoire_specialisation: "Cours obligatoire de la spécialisation",
-  obligatoire_programme: "Cours obligatoire du programme",
-  option_specialisation: "Cours à option de la spécialisation",
-  avance: "Cours avancé maîtrise / doctorat",
+  obligatoire_specialisation: "Obligatoire de la spécialisation",
+  obligatoire_programme: "Obligatoire du programme",
+  option_specialisation: "Option de la spécialisation",
+  avance: "Cours avancé (maîtrise ou doctorat)",
   au_choix: "Cours au choix",
   activite_recherche: "Activité de recherche",
-  activite: "Activité (mémoire, projet, stage)",
+  activite: "Activité (mémoire, projet ou stage)",
   preparation: "Cours de préparation",
-  option_bloc_1: "Cours à option, bloc 1",
-  option_bloc_2: "Cours à option, bloc 2",
+  option_bloc_1: "Option, bloc 1",
+  option_bloc_2: "Option, bloc 2",
 };
 
 export const libelleCategorie = (categorie: string) =>

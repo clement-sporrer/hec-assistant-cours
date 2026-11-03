@@ -138,6 +138,9 @@ export function Resultats({ requete, reponse, cours, estOccupe, onChanger, onMod
           className="surface space-y-8 p-4 sm:p-6"
         >
           <h2 className="sr-only">Horaire {LETTRES[selection]}</h2>
+          <p aria-hidden className="hidden text-xl font-bold text-primary print:block">
+            Horaire {LETTRES[selection]}
+          </p>
           <CalendrierSemaine cours={scenario.cours} />
           <ListeCours
             cours={scenario.cours}

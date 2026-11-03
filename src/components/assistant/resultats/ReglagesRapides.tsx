@@ -64,7 +64,7 @@ export function ReglagesRapides({ preferences, cours, estOccupe, onChanger }: Pr
   return (
     <section
       aria-label="Ajuster sans tout recommencer"
-      className="surface flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3"
+      className="surface flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 print:hidden"
     >
       <div className="flex items-center gap-3 text-sm">
         <span className="text-muted-foreground">Nombre de cours</span>

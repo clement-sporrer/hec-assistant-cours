@@ -57,7 +57,8 @@
   --eviter-bord: oklch(0.78 0.12 78);
   --destructive: oklch(0.55 0.2 27);
   --border: oklch(0.91 0.012 250);
-  --input: oklch(0.88 0.015 250);
+  /* Bord des champs et des choix : 3:1 sur blanc (WCAG 1.4.11), le seul repère d'un champ sur fond identique. */
+  --input: oklch(0.66 0.02 250);
   --ring: oklch(0.66 0.11 192);
   /* Une seule ombre, réservée à l'élément actif (onglet ou segment choisi) : le reste est à plat. */
   --shadow-actif: 0 1px 2px oklch(0.3 0.08 257 / 8%), 0 4px 12px -6px oklch(0.3 0.08 257 / 22%);
@@ -160,14 +161,14 @@
   gap: 0.25rem;
   text-align: left;
   border-radius: var(--radius);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--input);
   background: var(--card);
   padding: 1rem 1.1rem;
   transition:
     border-color 0.15s,
     background 0.15s;
   &:hover {
-    border-color: color-mix(in oklab, var(--accent) 60%, var(--border));
+    border-color: color-mix(in oklab, var(--accent) 60%, var(--input));
   }
   &[aria-checked="true"],
   &[aria-pressed="true"] {

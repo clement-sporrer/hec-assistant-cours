@@ -4,6 +4,7 @@ import type { Brouillon } from "@/components/assistant/etapes/brouillon";
 import { ImportReleve } from "@/components/assistant/champs/ImportReleve";
 import { ListeCoursFaits } from "@/components/assistant/champs/ListeCoursFaits";
 import { Squelette } from "@/components/mise-en-page/Squelette";
+import { surToucheGroupe, tabIndexItinerant } from "@/lib/navigation-fleches";
 
 type Maniere = "releve" | "cocher" | "debut";
 
@@ -50,14 +51,19 @@ export function ChampCoursFaits({
       <div
         role="radiogroup"
         aria-label="Vos cours déjà faits"
+        onKeyDown={surToucheGroupe}
         className="grid gap-3 sm:grid-cols-3"
       >
-        {MANIERES.map(([valeur, titre, aide]) => (
+        {MANIERES.map(([valeur, titre, aide], i) => (
           <button
             key={valeur}
             type="button"
             role="radio"
             aria-checked={maniere === valeur}
+            tabIndex={tabIndexItinerant(
+              i,
+              MANIERES.findIndex(([v]) => v === maniere),
+            )}
             onClick={() => choisir(valeur)}
             className="tuile"
           >

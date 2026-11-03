@@ -28,7 +28,7 @@ export function BarreRecherche({
         <h1 className="text-2xl font-bold tracking-tight text-primary">Vos horaires</h1>
         <p className="mt-1 text-sm text-muted-foreground">{morceaux.join(" · ")}</p>
       </div>
-      <button type="button" className="btn-secondary" onClick={onModifier}>
+      <button type="button" className="btn-secondary print:hidden" onClick={onModifier}>
         <Pencil className="h-4 w-4" /> Modifier mes réponses
       </button>
     </div>

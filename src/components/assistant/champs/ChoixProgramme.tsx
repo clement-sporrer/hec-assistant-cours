@@ -62,19 +62,25 @@ export function ChoixProgramme({
           placeholder="Ex. : maîtrise finance, D.E.S.S. marketing"
           value={recherche}
           autoFocus={choisi !== null}
+          aria-controls="programmes-trouves"
           onChange={(e) => setRecherche(e.target.value)}
         />
       </label>
-      {resultats.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Aucun programme ne correspond.</p>
-      ) : (
-        <ul role="listbox" aria-label="Programmes" className="space-y-2">
+      <p
+        role="status"
+        className={resultats.length === 0 ? "text-sm text-muted-foreground" : "sr-only"}
+      >
+        {resultats.length === 0
+          ? "Aucun programme ne correspond."
+          : pluriel(resultats.length, "programme affiché", "programmes affichés")}
+      </p>
+      {resultats.length > 0 && (
+        <ul id="programmes-trouves" aria-label="Programmes" className="space-y-2">
           {resultats.map((p) => (
             <li key={p.id}>
               <button
                 type="button"
-                role="option"
-                aria-selected={p.id === valeur}
+                aria-pressed={p.id === valeur}
                 onClick={() => choisir(p.id)}
                 className="tuile w-full text-left"
               >
