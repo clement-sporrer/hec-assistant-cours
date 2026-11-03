@@ -60,7 +60,8 @@ export interface StatistiquesRecherches {
   // Clics « J'ai gardé ce scénario » sur la période.
   scenarios_gardes: number;
   // Profils créés sur un appareil pendant la période : le nombre d'utilisateurs, sans les identifier.
-  profils_crees: number;
+  // null quand le compte n'a pas pu être lu.
+  profils_crees: number | null;
   // Recherches où une règle a retenu un cours dont le préalable manquait : une erreur d'inscription évitée.
   prealables_evites: number;
   par_programme: Compte[];

@@ -271,6 +271,17 @@ export const supprimerRegle = createServerFn({ method: "POST" })
     executerPourDirection(() => modifierRegles((regles) => regles.filter((r) => r.id !== data.id))),
   );
 
+// Le compte des profils ne doit pas priver la direction du reste du tableau de bord (table pas encore créée,
+// stockage indisponible) : null, que l'écran affiche comme indisponible.
+async function lireProfilsCrees(depuis: Date) {
+  try {
+    return await depotProfilsCrees.lireDepuis(depuis);
+  } catch (erreur) {
+    console.error(`Lecture des profils créés impossible : ${String(erreur)}`);
+    return null;
+  }
+}
+
 export const obtenirStatistiques = createServerFn({ method: "GET" })
   .validator((d: unknown) => periodeSchema.parse(d))
   .handler(async ({ data }): Promise<Resultat<StatistiquesRecherches>> =>
@@ -282,7 +293,7 @@ export const obtenirStatistiques = createServerFn({ method: "GET" })
         const [traces, gardes, profils] = await Promise.all([
           depotTraces.lireDepuis(depuis),
           depotScenariosGardes.lireDepuis(depuis),
-          depotProfilsCrees.lireDepuis(depuis),
+          lireProfilsCrees(depuis),
         ]);
         return agregerTraces(traces, data.jours, titres, programmes, gardes, profils);
       } catch (erreur) {

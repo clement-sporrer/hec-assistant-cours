@@ -129,4 +129,9 @@ describe("adoption et erreurs évitées", () => {
       2, 1, 1,
     ]);
   });
+
+  it("dit le compte des profils indisponible au lieu de compter zéro", () => {
+    const stats = agregerTraces([trace({})], 30, new Map(), new Map(), [], null);
+    expect(stats.profils_crees).toBeNull();
+  });
 });

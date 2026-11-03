@@ -21,7 +21,7 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
         <Indicateur estPrincipal libelle="Recherches" valeur={String(s.total)} />
         <Indicateur
           libelle="Profils créés"
-          valeur={String(s.profils_crees)}
+          valeur={s.profils_crees === null ? "Indisponible" : String(s.profils_crees)}
           detail="Un par appareil, sans dossier gardé"
         />
         <Indicateur
