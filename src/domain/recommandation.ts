@@ -119,7 +119,7 @@ export interface CoursReferentiel {
   code: string;
   titre: string;
   // Catégorie du cours dans chaque programme où il figure ; absent = hors du programme.
-  categories: Partial<Record<Programme, string>>;
+  categories: Record<Programme, string>;
   cheminement: Cheminement | null;
 }
 

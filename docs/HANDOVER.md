@@ -6,7 +6,7 @@ Où en est le projet et ce qui reste à faire. Le fonctionnement détaillé et l
 
 - **Production** : https://hec-assistant-cours.vercel.app, déployée depuis la branche `clement`. Règles, traces anonymes, échecs de connexion et horaires importés dans Supabase (région Canada).
 - **Interface étudiant** (`/`) :
-  - M. Sc., D.E.S.S. et microprogramme en intelligence d'affaires ;
+  - tous les programmes publiés par HEC (153), choisis par recherche, avec leur parcours ; les trois programmes IA restent servis par le classeur ;
   - 3 étapes (dossier, semaine, envies), relevé PDF ou cases à cocher, brouillon gardé dans l'onglet ;
   - jusqu'à 3 scénarios sans conflit, chaque cours avec sa raison, progression par bloc de crédits ;
   - ajustements depuis les résultats (garder, écarter, nombre de cours) ;
@@ -26,6 +26,8 @@ Où en est le projet et ce qui reste à faire. Le fonctionnement détaillé et l
 - Valider les thèmes d'intérêt attribués par l'équipe (`src/data/etiquettes.ts`).
 
 ## Prochaines étapes, dans l'ordre
+
+Plan d'extension à toute l'université, décisions et phases : `docs/plan-universite-2026-11-02.md`. Il remplace l'ordre ci-dessous à partir de l'étape 2.
 
 1. **Expérience et clarté de chaque page**, avant d'élargir : relire chaque écran du point de vue d'un étudiant et de la direction.
 2. **Étendre à d'autres programmes** : le référentiel relie déjà 153 programmes à leurs cours et groupes. Il faut généraliser la vue par programme (aujourd'hui codée en dur pour le D.E.S.S. et le microprogramme dans `src/data/programmes.ts`) à partir de `programmes-hec.json`.

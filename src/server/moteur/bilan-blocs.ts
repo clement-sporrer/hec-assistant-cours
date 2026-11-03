@@ -1,8 +1,8 @@
 import type { Catalogue, Cours } from "@/domain/catalogue";
 import type { BlocProgression } from "@/domain/recommandation";
 import type { Profil } from "@/domain/profil";
-import { libelleCategorie } from "@/data/libelles";
-import { CATEGORIES_PLANIFIABLES, CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
+import { libelleBloc } from "@/data/libelles";
+import { CREDITS_PAR_COURS_PRESUMES, estPlanifiable } from "@/server/moteur/admissibilite";
 
 export interface BilanBlocs {
   blocs: BlocProgression[];
@@ -21,7 +21,7 @@ function blocsSuivis(catalogue: Catalogue, profil: Profil) {
     (b) =>
       b.credits_min !== null &&
       (b.cheminement === null || b.cheminement === profil.cheminement) &&
-      (CATEGORIES_PLANIFIABLES as readonly string[]).includes(b.categorie),
+      estPlanifiable(b.categorie),
   );
 }
 
@@ -45,7 +45,7 @@ export function construireBilanBlocs(catalogue: Catalogue, profil: Profil): Bila
   return {
     blocs: suivis.map((b) => ({
       id: b.id,
-      nom: libelleCategorie(b.categorie),
+      nom: libelleBloc(b),
       credits_min: b.credits_min!,
       credits_max: b.credits_max,
       credits_faits: faits[b.id] ?? 0,

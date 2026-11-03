@@ -201,6 +201,14 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 | Tests | Vitest, environnement node | Les tests portent sur la logique ; aucun DOM à simuler | jsdom et Testing Library (retirés) |
 | Paquets | bun, versions de `bun.lock` | Seul gestionnaire qui installe correctement ce projet | npm |
 
+### Décisions du 2 nov. 2026
+
+Détail et phases : `docs/plan-universite-2026-11-02.md`.
+
+- **Tous les programmes (livré, phase 1)** : `scripts/construire_programmes.py` écrit un catalogue par programme publié sur hec.ca (`data/clean/programmes/`, 153 programmes). Le serveur ne charge que celui de l'étudiant, découpé à son parcours. Un bloc devient une catégorie propre (« obligatoire_programme:tronc-commun ») : sa nature donne le poids et la planification, ses crédits se comptent à part. Nature d'un bloc : son titre, sinon l'arithmétique (il exige tous les crédits de ses cours), sinon à option. Les trois programmes IA restent servis par le classeur, qui fait foi pour eux.
+- **Préalables officiels (livré pour les programmes officiels)** : appliqués d'office quand toute la phrase publiée est convertie (441 règles). Une phrase en partie non convertie n'est pas appliquée : en retirer une alternative rendrait la règle plus stricte que HEC. La désactivation par la direction de chaque programme reste à construire (`cleRegleOfficielle` est prête). Pour les programmes IA, la règle d'avant reste : proposés dans `/direction`.
+- **Profil étudiant** : gardé sur l'appareil (export et import d'un fichier), jamais sur nos serveurs. Un compte ne viendra que si un test montre un gain net.
+
 ## Limites connues
 
 - Horaires officiels d'Automne 2026, Hiver 2027 et Été 2027 extraits de HEC en ligne le 2 nov. 2026, avec les vrais numéros de groupe et les crédits. Automne 2027 reste simulé à partir d'Automne 2026. Les places restantes ne sont qu'une photo du 2 nov. : elles ne servent pas au choix. Un import CSV de la direction ne donne pas les numéros de groupe : ils restent provisoires.

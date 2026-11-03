@@ -1,0 +1,1430 @@
+[
+ {
+  "id": "baa",
+  "titre": "Baccalauréat en administration des affaires (B.A.A.)",
+  "type": "baccalaureat",
+  "url": "https://www.hec.ca/programmes/baccalaureat/baa",
+  "parcours": [],
+  "nombre_cours": 18,
+  "nombre_groupes": 422
+ },
+ {
+  "id": "baa-avec-annee-preparatoire",
+  "titre": "Baccalauréat en administration des affaires avec année préparatoire (B.A.A.)",
+  "type": "baccalaureat",
+  "url": "https://www.hec.ca/programmes/baccalaureat/baa-avec-annee-preparatoire",
+  "parcours": [],
+  "nombre_cours": 18,
+  "nombre_groupes": 422
+ },
+ {
+  "id": "certificat-affaires-internationales",
+  "titre": "Certificat en affaires internationales",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-affaires-internationales",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 20
+ },
+ {
+  "id": "certificat-analyse-affaires",
+  "titre": "Certificat en analyse d'affaires",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-analyse-affaires",
+  "parcours": [],
+  "nombre_cours": 17,
+  "nombre_groupes": 78
+ },
+ {
+  "id": "certificat-analyse-affaires-cybersecurite",
+  "titre": "Certificat en analyse d'affaires – cybersécurité",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-analyse-affaires-cybersecurite",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 55
+ },
+ {
+  "id": "certificat-comptabilite-professionnelle",
+  "titre": "Certificat en comptabilité professionnelle",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-comptabilite-professionnelle",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 45
+ },
+ {
+  "id": "certificat-developpement-organisationnel",
+  "titre": "Certificat en développement organisationnel",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-developpement-organisationnel",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 46
+ },
+ {
+  "id": "certificat-entrepreneuriat-innovation-developpement-pme",
+  "titre": "Certificat en entrepreneuriat, innovation et développement des PME",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-entrepreneuriat-innovation-developpement-pme",
+  "parcours": [],
+  "nombre_cours": 16,
+  "nombre_groupes": 51
+ },
+ {
+  "id": "certificat-exploitation-valorisation-donnees",
+  "titre": "Certificat en exploitation et valorisation des données",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-exploitation-valorisation-donnees",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 23
+ },
+ {
+  "id": "certificat-finance-entreprise",
+  "titre": "Certificat en finance d'entreprise",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-finance-entreprise",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 42
+ },
+ {
+  "id": "certificat-finance-marche",
+  "titre": "Certificat en finance de marché",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-finance-marche",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 44
+ },
+ {
+  "id": "certificat-gestion-comptable-organisations",
+  "titre": "Certificat en gestion comptable des organisations",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-comptable-organisations",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 71
+ },
+ {
+  "id": "certificat-gestion-excellence-operationnelle",
+  "titre": "Certificat en gestion de l'excellence opérationnelle",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-excellence-operationnelle",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 31
+ },
+ {
+  "id": "certificat-gestion-chaine-logistique",
+  "titre": "Certificat en gestion de la chaîne logistique",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-chaine-logistique",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 35
+ },
+ {
+  "id": "certificat-gestion-transition-durable",
+  "titre": "Certificat en gestion de la transition durable",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-transition-durable",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 13
+ },
+ {
+  "id": "certificat-gestion-projets",
+  "titre": "Certificat en gestion de projets",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-projets",
+  "parcours": [],
+  "nombre_cours": 14,
+  "nombre_groupes": 59
+ },
+ {
+  "id": "certificat-gestion-operations-entreprises-services",
+  "titre": "Certificat en gestion des opérations dans les entreprises de services",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-operations-entreprises-services",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 43
+ },
+ {
+  "id": "certificat-gestion-ressources-humaines",
+  "titre": "Certificat en gestion des ressources humaines",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-ressources-humaines",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 51
+ },
+ {
+  "id": "certificat-gestion-marketing",
+  "titre": "Certificat en gestion du marketing",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-marketing",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 48
+ },
+ {
+  "id": "certificat-gestion-entreprise",
+  "titre": "Certificat en gestion d’entreprises",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-gestion-entreprise",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 115
+ },
+ {
+  "id": "certificat-leadership-organisationnel",
+  "titre": "Certificat en leadership organisationnel",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-leadership-organisationnel",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 29
+ },
+ {
+  "id": "certificat-planification-financiere-personnelle",
+  "titre": "Certificat en planification financière personnelle",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-planification-financiere-personnelle",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 34
+ },
+ {
+  "id": "certificat-supervision",
+  "titre": "Certificat en supervision",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-supervision",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 35
+ },
+ {
+  "id": "certificat-vente-relationnelle",
+  "titre": "Certificat en vente relationnelle",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-vente-relationnelle",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 37
+ },
+ {
+  "id": "certificat-multidisciplinaire-gestion",
+  "titre": "Certificat multidisciplinaire en gestion",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-multidisciplinaire-gestion",
+  "parcours": [],
+  "nombre_cours": 166,
+  "nombre_groupes": 506
+ },
+ {
+  "id": "certificat-personnalise-comptabilite",
+  "titre": "Certificat personnalisé en comptabilité",
+  "type": "certificat",
+  "url": "https://www.hec.ca/programmes/certificats/certificat-personnalise-comptabilite",
+  "parcours": [],
+  "nombre_cours": 21,
+  "nombre_groupes": 139
+ },
+ {
+  "id": "dess-administration-affaires",
+  "titre": "D.E.S.S. en administration des affaires",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-administration-affaires",
+  "parcours": [],
+  "nombre_cours": 9,
+  "nombre_groupes": 21
+ },
+ {
+  "id": "dess-comptabilite-professionnelle-cpa",
+  "titre": "D.E.S.S. en comptabilité professionnelle – CPA",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-comptabilite-professionnelle-cpa",
+  "parcours": [],
+  "nombre_cours": 20,
+  "nombre_groupes": 27
+ },
+ {
+  "id": "dess-fiscalite",
+  "titre": "D.E.S.S. en fiscalité",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-fiscalite",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 28
+ },
+ {
+  "id": "dess-gestion-affaires-internationales",
+  "titre": "D.E.S.S. en gestion – affaires internationales",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-affaires-internationales",
+  "parcours": [],
+  "nombre_cours": 16,
+  "nombre_groupes": 29
+ },
+ {
+  "id": "dess-analyse-affaires-technologies-information",
+  "titre": "D.E.S.S. en gestion – analyse d’affaires – technologies de l’information",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-analyse-affaires-technologies-information",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 32
+ },
+ {
+  "id": "dess-gestion-commerce-electronique",
+  "titre": "D.E.S.S. en gestion – commerce électronique",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-commerce-electronique",
+  "parcours": [],
+  "nombre_cours": 20,
+  "nombre_groupes": 50
+ },
+ {
+  "id": "dess-gestion-developpement-durable",
+  "titre": "D.E.S.S. en gestion – développement durable",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-developpement-durable",
+  "parcours": [],
+  "nombre_cours": 14,
+  "nombre_groupes": 25
+ },
+ {
+  "id": "dess-gestion-developpement-organisationnel",
+  "titre": "D.E.S.S. en gestion – développement organisationnel",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-developpement-organisationnel",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 29
+ },
+ {
+  "id": "dess-gestion-entrepreneuriat-innovation",
+  "titre": "D.E.S.S. en gestion – entrepreneuriat et innovation",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-entrepreneuriat-innovation",
+  "parcours": [],
+  "nombre_cours": 9,
+  "nombre_groupes": 13
+ },
+ {
+  "id": "dess-gestion-experience-utilisateur",
+  "titre": "D.E.S.S. en gestion – expérience utilisateur",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-experience-utilisateur",
+  "parcours": [],
+  "nombre_cours": 28,
+  "nombre_groupes": 52
+ },
+ {
+  "id": "dess-gestion-projets",
+  "titre": "D.E.S.S. en gestion – gestion de projets",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-projets",
+  "parcours": [],
+  "nombre_cours": 14,
+  "nombre_groupes": 50
+ },
+ {
+  "id": "dess-gestion-innovation-sociale",
+  "titre": "D.E.S.S. en gestion – innovation sociale",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-innovation-sociale",
+  "parcours": [],
+  "nombre_cours": 20,
+  "nombre_groupes": 30
+ },
+ {
+  "id": "dess-gestion-intelligence-affaires",
+  "titre": "D.E.S.S. en gestion – intelligence d’affaires",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-intelligence-affaires",
+  "parcours": [],
+  "nombre_cours": 21,
+  "nombre_groupes": 60
+ },
+ {
+  "id": "dess-gestion-management",
+  "titre": "D.E.S.S. en gestion – management",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-management",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 39
+ },
+ {
+  "id": "dess-gestion-management-sport",
+  "titre": "D.E.S.S. en gestion – management du sport",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-management-sport",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 17
+ },
+ {
+  "id": "dess-gestion-marketing",
+  "titre": "D.E.S.S. en gestion – marketing",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-marketing",
+  "parcours": [],
+  "nombre_cours": 20,
+  "nombre_groupes": 32
+ },
+ {
+  "id": "dess-gestion-option-personnalisee",
+  "titre": "D.E.S.S. en gestion – option personnalisée",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-option-personnalisee",
+  "parcours": [],
+  "nombre_cours": 59,
+  "nombre_groupes": 127
+ },
+ {
+  "id": "dess-gestion-operations-et-chaine-approvisionnement",
+  "titre": "D.E.S.S. en gestion – opérations et chaîne d'approvisionnement",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-operations-et-chaine-approvisionnement",
+  "parcours": [],
+  "nombre_cours": 18,
+  "nombre_groupes": 44
+ },
+ {
+  "id": "dess-gestion-organismes-culturels",
+  "titre": "D.E.S.S. en gestion – organismes culturels",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-organismes-culturels",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 16
+ },
+ {
+  "id": "dess-professions-financieres",
+  "titre": "D.E.S.S. en gestion – professions financières",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-professions-financieres",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 10
+ },
+ {
+  "id": "dess-gestion-ressources-humaines",
+  "titre": "D.E.S.S. en gestion – ressources humaines",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-ressources-humaines",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 21
+ },
+ {
+  "id": "dess-gestion-science-donnees-analytique-affaires",
+  "titre": "D.E.S.S. en gestion – science des données et analytique d’affaires",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-science-donnees-analytique-affaires",
+  "parcours": [],
+  "nombre_cours": 14,
+  "nombre_groupes": 25
+ },
+ {
+  "id": "dess-gestion-secteurs-prive-et-public",
+  "titre": "D.E.S.S. en gestion – secteurs privé et public",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-secteurs-prive-et-public",
+  "parcours": [],
+  "nombre_cours": 6,
+  "nombre_groupes": 17
+ },
+ {
+  "id": "dess-gestion-strategie",
+  "titre": "D.E.S.S. en gestion – stratégie",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-strategie",
+  "parcours": [],
+  "nombre_cours": 30,
+  "nombre_groupes": 58
+ },
+ {
+  "id": "dess-gestion-transformation-numerique",
+  "titre": "D.E.S.S. en gestion – transformation numérique",
+  "type": "dess",
+  "url": "https://www.hec.ca/programmes/dess/dess-gestion-transformation-numerique",
+  "parcours": [],
+  "nombre_cours": 18,
+  "nombre_groupes": 43
+ },
+ {
+  "id": "phd-affaires-internationales",
+  "titre": "Doctorat en administration (Ph. D.) – affaires internationales",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-affaires-internationales",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 13
+ },
+ {
+  "id": "phd-comportement-organisationel-et-ressources-humaines",
+  "titre": "Doctorat en administration (Ph. D.) – comportement organisationnel et ressources humaines",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-comportement-organisationel-et-ressources-humaines",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 9
+ },
+ {
+  "id": "phd-finance",
+  "titre": "Doctorat en administration (Ph. D.) – finance",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-finance",
+  "parcours": [],
+  "nombre_cours": 6,
+  "nombre_groupes": 3
+ },
+ {
+  "id": "phd-gestion-operations-et-logistique",
+  "titre": "Doctorat en administration (Ph. D.) – gestion des opérations et de la logistique",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-gestion-operations-et-logistique",
+  "parcours": [],
+  "nombre_cours": 14,
+  "nombre_groupes": 14
+ },
+ {
+  "id": "phd-ingenierie-financiere",
+  "titre": "Doctorat en administration (Ph. D.) – ingénierie financière",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-ingenierie-financiere",
+  "parcours": [],
+  "nombre_cours": 9,
+  "nombre_groupes": 5
+ },
+ {
+  "id": "phd-management-strategie-entrepreneuriat",
+  "titre": "Doctorat en administration (Ph. D.) – management, stratégie et entrepreneuriat",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-management-strategie-entrepreneuriat",
+  "parcours": [],
+  "nombre_cours": 19,
+  "nombre_groupes": 16
+ },
+ {
+  "id": "phd-marketing",
+  "titre": "Doctorat en administration (Ph. D.) – marketing",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-marketing",
+  "parcours": [],
+  "nombre_cours": 15,
+  "nombre_groupes": 9
+ },
+ {
+  "id": "phd-science-des-donnees",
+  "titre": "Doctorat en administration (Ph. D.) – science des données",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-science-des-donnees",
+  "parcours": [],
+  "nombre_cours": 8,
+  "nombre_groupes": 7
+ },
+ {
+  "id": "phd-sciences-comptables",
+  "titre": "Doctorat en administration (Ph. D.) – sciences comptables",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-sciences-comptables",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 9
+ },
+ {
+  "id": "phd-sciences-de-la-decision",
+  "titre": "Doctorat en administration (Ph. D.) – sciences de la décision",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-sciences-de-la-decision",
+  "parcours": [],
+  "nombre_cours": 8,
+  "nombre_groupes": 4
+ },
+ {
+  "id": "phd-technologies-information",
+  "titre": "Doctorat en administration (Ph. D.) – technologies de l’information",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-technologies-information",
+  "parcours": [],
+  "nombre_cours": 16,
+  "nombre_groupes": 11
+ },
+ {
+  "id": "phd-economie-appliquee",
+  "titre": "Doctorat en administration (Ph. D.) – économie appliquée",
+  "type": "doctorat",
+  "url": "https://www.hec.ca/programmes/phd/phd-economie-appliquee",
+  "parcours": [],
+  "nombre_cours": 1,
+  "nombre_groupes": 0
+ },
+ {
+  "id": "maitrise-droit-llm-fiscalite",
+  "titre": "Maîtrise en droit (LL. M.) – fiscalité",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-droit-llm-fiscalite",
+  "parcours": [],
+  "nombre_cours": 21,
+  "nombre_groupes": 36
+ },
+ {
+  "id": "maitrise-affaires-internationales",
+  "titre": "Maîtrise en gestion (M. Sc.) – affaires internationales",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-affaires-internationales",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 30,
+  "nombre_groupes": 62
+ },
+ {
+  "id": "maitrise-commerce-electronique",
+  "titre": "Maîtrise en gestion (M. Sc.) – commerce électronique",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-commerce-electronique",
+  "parcours": [],
+  "nombre_cours": 35,
+  "nombre_groupes": 100
+ },
+ {
+  "id": "maitrise-comptabilite-controle-audit",
+  "titre": "Maîtrise en gestion (M. Sc.) – comptabilité-contrôle-audit",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-comptabilite-controle-audit",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 32,
+  "nombre_groupes": 130
+ },
+ {
+  "id": "maitrise-developpement-organisationnel",
+  "titre": "Maîtrise en gestion (M. Sc.) – développement organisationnel",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-developpement-organisationnel",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 31,
+  "nombre_groupes": 74
+ },
+ {
+  "id": "maitrise-experience-utilisateur",
+  "titre": "Maîtrise en gestion (M. Sc.) – expérience utilisateur",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-experience-utilisateur",
+  "parcours": [],
+  "nombre_cours": 23,
+  "nombre_groupes": 42
+ },
+ {
+  "id": "maitrise-finance",
+  "titre": "Maîtrise en gestion (M. Sc.) – finance",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-finance",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 33,
+  "nombre_groupes": 109
+ },
+ {
+  "id": "maitrise-gestion-innovation-sociale",
+  "titre": "Maîtrise en gestion (M. Sc.) – gestion de l'innovation sociale",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-innovation-sociale",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 27,
+  "nombre_groupes": 57
+ },
+ {
+  "id": "maitrise-gestion-ressources-humaines",
+  "titre": "Maîtrise en gestion (M. Sc.) – gestion des ressources humaines",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-ressources-humaines",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 25,
+  "nombre_groupes": 49
+ },
+ {
+  "id": "maitrise-ingenierie-financiere",
+  "titre": "Maîtrise en gestion (M. Sc.) – ingénierie financière",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-ingenierie-financiere",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 34,
+  "nombre_groupes": 91
+ },
+ {
+  "id": "maitrise-innovation-entrepreneuriat",
+  "titre": "Maîtrise en gestion (M. Sc.) – innovation-entrepreneuriat",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-innovation-entrepreneuriat",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 18,
+  "nombre_groupes": 38
+ },
+ {
+  "id": "maitrise-intelligence-affaires",
+  "titre": "Maîtrise en gestion (M. Sc.) – intelligence d’affaires",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-intelligence-affaires",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 38,
+  "nombre_groupes": 93
+ },
+ {
+  "id": "maitrise-management",
+  "titre": "Maîtrise en gestion (M. Sc.) – management",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-management",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 39,
+  "nombre_groupes": 74
+ },
+ {
+  "id": "maitrise-marketing",
+  "titre": "Maîtrise en gestion (M. Sc.) – marketing",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-marketing",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 28,
+  "nombre_groupes": 56
+ },
+ {
+  "id": "maitrise-gestion-operations-et-chaine-approvisionnement",
+  "titre": "Maîtrise en gestion (M. Sc.) – opérations et chaîne d'approvisionnement",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-gestion-operations-et-chaine-approvisionnement",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 25,
+  "nombre_groupes": 73
+ },
+ {
+  "id": "maitrise-science-donnees-analytique-affaires",
+  "titre": "Maîtrise en gestion (M. Sc.) – science des données et analytique d’affaires",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-science-donnees-analytique-affaires",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 30,
+  "nombre_groupes": 56
+ },
+ {
+  "id": "maitrise-secteurs-prive-public",
+  "titre": "Maîtrise en gestion (M. Sc.) – secteurs privé et public",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-secteurs-prive-public",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 50
+ },
+ {
+  "id": "maitrise-strategie",
+  "titre": "Maîtrise en gestion (M. Sc.) – stratégie",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-strategie",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 39,
+  "nombre_groupes": 104
+ },
+ {
+  "id": "maitrise-transformation-numerique-organisations",
+  "titre": "Maîtrise en gestion (M. Sc.) – transformation numérique des organisations",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-transformation-numerique-organisations",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 34,
+  "nombre_groupes": 80
+ },
+ {
+  "id": "maitrise-economie-appliquee",
+  "titre": "Maîtrise en gestion (M. Sc.) – économie appliquée",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-economie-appliquee",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 21,
+  "nombre_groupes": 53
+ },
+ {
+  "id": "maitrise-economie-financiere-appliquee",
+  "titre": "Maîtrise en gestion (M. Sc.) – économie financière appliquée",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-economie-financiere-appliquee",
+  "parcours": [
+   "Mémoire",
+   "Projet supervisé"
+  ],
+  "nombre_cours": 31,
+  "nombre_groupes": 93
+ },
+ {
+  "id": "maitrise-management-organismes-culturels",
+  "titre": "Maîtrise en management des organismes culturels",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-organismes-culturels",
+  "parcours": [],
+  "nombre_cours": 14,
+  "nombre_groupes": 17
+ },
+ {
+  "id": "maitrise-management-sport",
+  "titre": "Maîtrise en management du sport",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-sport",
+  "parcours": [],
+  "nombre_cours": 15,
+  "nombre_groupes": 18
+ },
+ {
+  "id": "maitrise-management-developpement-durable",
+  "titre": "Maîtrise en management et développement durable",
+  "type": "maitrise",
+  "url": "https://www.hec.ca/programmes/maitrises/maitrise-management-developpement-durable",
+  "parcours": [],
+  "nombre_cours": 17,
+  "nombre_groupes": 32
+ },
+ {
+  "id": "mba",
+  "titre": "MBA",
+  "type": "mba",
+  "url": "https://www.hec.ca/programmes/mba",
+  "parcours": [],
+  "nombre_cours": 52,
+  "nombre_groupes": 171
+ },
+ {
+  "id": "microprogramme-analyse-affaires",
+  "titre": "Microprogramme en analyse d'affaires (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-analyse-affaires",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 73
+ },
+ {
+  "id": "microprogramme-analyse-affaires-cybersecurite",
+  "titre": "Microprogramme en analyse d'affaires – cybersécurité (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-analyse-affaires-cybersecurite",
+  "parcours": [],
+  "nombre_cours": 5,
+  "nombre_groupes": 15
+ },
+ {
+  "id": "microprogramme-comportement-organisationnel",
+  "titre": "Microprogramme en comportement organisationnel (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-comportement-organisationnel",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 29
+ },
+ {
+  "id": "microprogramme-creation-entreprise",
+  "titre": "Microprogramme en entrepreneuriat et création d’entreprise (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-creation-entreprise",
+  "parcours": [],
+  "nombre_cours": 14,
+  "nombre_groupes": 51
+ },
+ {
+  "id": "microprogramme-exploitation-donnees",
+  "titre": "Microprogramme en exploitation de données (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-exploitation-donnees",
+  "parcours": [],
+  "nombre_cours": 9,
+  "nombre_groupes": 21
+ },
+ {
+  "id": "microprogramme-finance-marche",
+  "titre": "Microprogramme en finance de marché (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-finance-marche",
+  "parcours": [],
+  "nombre_cours": 5,
+  "nombre_groupes": 29
+ },
+ {
+  "id": "microprogramme-finance-entreprise",
+  "titre": "Microprogramme en finance d’entreprise (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-finance-entreprise",
+  "parcours": [],
+  "nombre_cours": 8,
+  "nombre_groupes": 40
+ },
+ {
+  "id": "microprogramme-gestion-comptable-pme",
+  "titre": "Microprogramme en gestion comptable des PME (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-comptable-pme",
+  "parcours": [],
+  "nombre_cours": 5,
+  "nombre_groupes": 33
+ },
+ {
+  "id": "microprogramme-gestion-excellence-operationnelle",
+  "titre": "Microprogramme en gestion de l'excellence opérationnelle (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-excellence-operationnelle",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 31
+ },
+ {
+  "id": "microprogramme-gestion-performance-employes",
+  "titre": "Microprogramme en gestion de la performance des employés (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-performance-employes",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 51
+ },
+ {
+  "id": "microprogramme-gestion-transition-durable",
+  "titre": "Microprogramme en gestion de la transition durable (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-transition-durable",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 13
+ },
+ {
+  "id": "microprogramme-gestion-affaires-internationales",
+  "titre": "Microprogramme en gestion des affaires internationales (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-affaires-internationales",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 20
+ },
+ {
+  "id": "microprogramme-gestion-conflits-milieu-travail",
+  "titre": "Microprogramme en gestion des conflits en milieu de travail (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-conflits-milieu-travail",
+  "parcours": [],
+  "nombre_cours": 16,
+  "nombre_groupes": 59
+ },
+ {
+  "id": "microprogramme-gestion-operations-entreprises-services",
+  "titre": "Microprogramme en gestion des opérations dans les entreprises de services (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-operations-entreprises-services",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 43
+ },
+ {
+  "id": "microprogramme-gestion-changement",
+  "titre": "Microprogramme en gestion du changement (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-changement",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 46
+ },
+ {
+  "id": "microprogramme-gestion-entreprises",
+  "titre": "Microprogramme en gestion d’entreprises (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-entreprises",
+  "parcours": [],
+  "nombre_cours": 5,
+  "nombre_groupes": 56
+ },
+ {
+  "id": "microprogramme-innovation-developpement-pme",
+  "titre": "Microprogramme en innovation et développement des PME (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-innovation-developpement-pme",
+  "parcours": [],
+  "nombre_cours": 14,
+  "nombre_groupes": 51
+ },
+ {
+  "id": "microprogramme-leadership-organisationnel",
+  "titre": "Microprogramme en leadership organisationnel (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-leadership-organisationnel",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 29
+ },
+ {
+  "id": "microprogramme-logistique",
+  "titre": "Microprogramme en logistique (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-logistique",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 35
+ },
+ {
+  "id": "microprogramme-management-leadership-coaching-sportif",
+  "titre": "Microprogramme en management et leadership de coaching sportif (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-management-leadership-coaching-sportif",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 33
+ },
+ {
+  "id": "microprogramme-marketing-numerique",
+  "titre": "Microprogramme en marketing numérique (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-marketing-numerique",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 44
+ },
+ {
+  "id": "microprogramme-mobilisation-personnel",
+  "titre": "Microprogramme en mobilisation du personnel (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-mobilisation-personnel",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 46
+ },
+ {
+  "id": "microprogramme-planification-financiere-personnelle",
+  "titre": "Microprogramme en planification financière personnelle (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-planification-financiere-personnelle",
+  "parcours": [],
+  "nombre_cours": 8,
+  "nombre_groupes": 32
+ },
+ {
+  "id": "microprogramme-progiciel-gestion-integre-sap",
+  "titre": "Microprogramme en progiciel de gestion intégré (ERP) SAP (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-progiciel-gestion-integre-sap",
+  "parcours": [],
+  "nombre_cours": 5,
+  "nombre_groupes": 39
+ },
+ {
+  "id": "microprogramme-recrutement-personnel",
+  "titre": "Microprogramme en recrutement du personnel (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-recrutement-personnel",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 48
+ },
+ {
+  "id": "microprogramme-supervision",
+  "titre": "Microprogramme en supervision (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-supervision",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 35
+ },
+ {
+  "id": "microprogramme-vente-relationnelle",
+  "titre": "Microprogramme en vente relationnelle (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-vente-relationnelle",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 37
+ },
+ {
+  "id": "microprogramme-multidisciplinaire-gestion",
+  "titre": "Microprogramme multidisciplinaire en gestion (1",
+  "type": "microprogramme_1er_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-multidisciplinaire-gestion",
+  "parcours": [],
+  "nombre_cours": 166,
+  "nombre_groupes": 506
+ },
+ {
+  "id": "microprogramme-administration-affaires",
+  "titre": "Microprogramme en administration des affaires (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-administration-affaires",
+  "parcours": [],
+  "nombre_cours": 9,
+  "nombre_groupes": 21
+ },
+ {
+  "id": "microprogramme-amelioration-performance-operationnelle",
+  "titre": "Microprogramme en amélioration de la performance opérationnelle (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-amelioration-performance-operationnelle",
+  "parcours": [],
+  "nombre_cours": 7,
+  "nombre_groupes": 18
+ },
+ {
+  "id": "microprogramme-analyse-affaires-technologies-information",
+  "titre": "Microprogramme en analyse d’affaires – technologies de l’information (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-analyse-affaires-technologies-information",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 32
+ },
+ {
+  "id": "microprogramme-approvisionnement-strategique",
+  "titre": "Microprogramme en approvisionnement stratégique (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-approvisionnement-strategique",
+  "parcours": [],
+  "nombre_cours": 6,
+  "nombre_groupes": 20
+ },
+ {
+  "id": "microprogramme-commerce-electronique",
+  "titre": "Microprogramme en commerce électronique (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-commerce-electronique",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 24
+ },
+ {
+  "id": "microprogramme-decroissance-soutenable",
+  "titre": "Microprogramme en décroissance soutenable (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-decroissance-soutenable",
+  "parcours": [],
+  "nombre_cours": 5,
+  "nombre_groupes": 10
+ },
+ {
+  "id": "microprogramme-developpement-organisationnel",
+  "titre": "Microprogramme en développement organisationnel (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-developpement-organisationnel",
+  "parcours": [],
+  "nombre_cours": 8,
+  "nombre_groupes": 21
+ },
+ {
+  "id": "microprogramme-entrepreneuriat-innovation",
+  "titre": "Microprogramme en entrepreneuriat et innovation (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-entrepreneuriat-innovation",
+  "parcours": [],
+  "nombre_cours": 9,
+  "nombre_groupes": 13
+ },
+ {
+  "id": "microprogramme-fiscalite",
+  "titre": "Microprogramme en fiscalité (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-fiscalite",
+  "parcours": [],
+  "nombre_cours": 5,
+  "nombre_groupes": 12
+ },
+ {
+  "id": "microprogramme-gestion-innovation-sociale",
+  "titre": "Microprogramme en gestion de l'innovation sociale (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-innovation-sociale",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 18
+ },
+ {
+  "id": "microprogrammes-1er-cycle-microprogramme-gestion-projets",
+  "titre": "Microprogramme en gestion de projets (1",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-projets",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 59
+ },
+ {
+  "id": "microprogrammes-2e-cycle-microprogramme-gestion-projets",
+  "titre": "Microprogramme en gestion de projets (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-projets",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 50
+ },
+ {
+  "id": "microprogramme-gestion-organismes-culturels",
+  "titre": "Microprogramme en gestion des organismes culturels (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-organismes-culturels",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 15
+ },
+ {
+  "id": "microprogramme-gestion-ressources-humaines",
+  "titre": "Microprogramme en gestion des ressources humaines (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-ressources-humaines",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 21
+ },
+ {
+  "id": "microprogramme-gestion-et-developpement-durable",
+  "titre": "Microprogramme en gestion et développement durable (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-et-developpement-durable",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 19
+ },
+ {
+  "id": "microprogramme-option-personnalisee",
+  "titre": "Microprogramme en gestion – option personnalisée (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-option-personnalisee",
+  "parcours": [],
+  "nombre_cours": 59,
+  "nombre_groupes": 127
+ },
+ {
+  "id": "microprogramme-gestion-secteurs-prive-et-public",
+  "titre": "Microprogramme en gestion – secteurs privé et public (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-secteurs-prive-et-public",
+  "parcours": [],
+  "nombre_cours": 6,
+  "nombre_groupes": 17
+ },
+ {
+  "id": "microprogramme-intelligence-artificielle-transformation-numerique",
+  "titre": "Microprogramme en intelligence artificielle dans la transformation numérique (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-intelligence-artificielle-transformation-numerique",
+  "parcours": [],
+  "nombre_cours": 7,
+  "nombre_groupes": 24
+ },
+ {
+  "id": "microprogramme-intelligence-affaires",
+  "titre": "Microprogramme en intelligence d'affaires (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-intelligence-affaires",
+  "parcours": [],
+  "nombre_cours": 8,
+  "nombre_groupes": 25
+ },
+ {
+  "id": "microprogramme-management",
+  "titre": "Microprogramme en management (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-management",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 39
+ },
+ {
+  "id": "microprogramme-management-sport",
+  "titre": "Microprogramme en management du sport (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-management-sport",
+  "parcours": [],
+  "nombre_cours": 13,
+  "nombre_groupes": 17
+ },
+ {
+  "id": "microprogrammes-1er-cycle-microprogramme-marketing",
+  "titre": "Microprogramme en marketing (1",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-marketing",
+  "parcours": [],
+  "nombre_cours": 11,
+  "nombre_groupes": 44
+ },
+ {
+  "id": "microprogrammes-2e-cycle-microprogramme-marketing",
+  "titre": "Microprogramme en marketing (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-marketing",
+  "parcours": [],
+  "nombre_cours": 12,
+  "nombre_groupes": 19
+ },
+ {
+  "id": "microprogramme-operations-et-chaine-approvisionnement",
+  "titre": "Microprogramme en opérations et chaîne d'approvisionnement (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-operations-et-chaine-approvisionnement",
+  "parcours": [],
+  "nombre_cours": 16,
+  "nombre_groupes": 44
+ },
+ {
+  "id": "microprogramme-philanthropie-contemporaine",
+  "titre": "Microprogramme en philanthropie contemporaine (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-philanthropie-contemporaine",
+  "parcours": [],
+  "nombre_cours": 3,
+  "nombre_groupes": 4
+ },
+ {
+  "id": "microprogramme-professions-financieres",
+  "titre": "Microprogramme en professions financières (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-professions-financieres",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 10
+ },
+ {
+  "id": "microprogramme-science-donnees-analytique-affaires",
+  "titre": "Microprogramme en science des données et analytique d’affaires (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-science-donnees-analytique-affaires",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 20
+ },
+ {
+  "id": "microprogramme-strategie",
+  "titre": "Microprogramme en stratégie (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-strategie",
+  "parcours": [],
+  "nombre_cours": 5,
+  "nombre_groupes": 7
+ },
+ {
+  "id": "microprogramme-transition-energetique",
+  "titre": "Microprogramme en transition énergétique (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-transition-energetique",
+  "parcours": [],
+  "nombre_cours": 3,
+  "nombre_groupes": 5
+ },
+ {
+  "id": "microprogramme-economie-circulaire",
+  "titre": "Microprogramme en économie circulaire (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-economie-circulaire",
+  "parcours": [],
+  "nombre_cours": 3,
+  "nombre_groupes": 6
+ },
+ {
+  "id": "microprogramme-faire-affaires-international",
+  "titre": "Microprogramme – Faire affaires à l’international (2",
+  "type": "microprogramme_2e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-faire-affaires-international",
+  "parcours": [],
+  "nombre_cours": 8,
+  "nombre_groupes": 18
+ },
+ {
+  "id": "microprogrammes-2e-cycle-microprogramme-experience-utilisateur",
+  "titre": "Microprogramme en expérience utilisateur (2",
+  "type": "microprogramme_3e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-experience-utilisateur",
+  "parcours": [],
+  "nombre_cours": 10,
+  "nombre_groupes": 8
+ },
+ {
+  "id": "microprogrammes-3e-cycle-microprogramme-experience-utilisateur",
+  "titre": "Microprogramme en expérience utilisateur (3",
+  "type": "microprogramme_3e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-experience-utilisateur",
+  "parcours": [],
+  "nombre_cours": 4,
+  "nombre_groupes": 2
+ },
+ {
+  "id": "microprogramme-gestion-operations-et-logistique",
+  "titre": "Microprogramme en gestion des opérations et de la logistique (3",
+  "type": "microprogramme_3e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-gestion-operations-et-logistique",
+  "parcours": [],
+  "nombre_cours": 2,
+  "nombre_groupes": 1
+ },
+ {
+  "id": "microprogramme-science-donnees",
+  "titre": "Microprogramme en science des données (3",
+  "type": "microprogramme_3e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-science-donnees",
+  "parcours": [],
+  "nombre_cours": 7,
+  "nombre_groupes": 7
+ },
+ {
+  "id": "microprogramme-science-decision",
+  "titre": "Microprogramme en sciences de la décision (3",
+  "type": "microprogramme_3e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-science-decision",
+  "parcours": [],
+  "nombre_cours": 8,
+  "nombre_groupes": 5
+ },
+ {
+  "id": "microprogramme-technologies-information",
+  "titre": "Microprogramme en technologies de l'information (3",
+  "type": "microprogramme_3e_cycle",
+  "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-technologies-information",
+  "parcours": [],
+  "nombre_cours": 4,
+  "nombre_groupes": 2
+ }
+]

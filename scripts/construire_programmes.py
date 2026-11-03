@@ -1,0 +1,248 @@
+"""Construit un catalogue par programme de HEC à partir des sources officielles, dans la forme que lit le moteur.
+
+Usage : python3 scripts/construire_programmes.py data/clean data/clean/programmes
+
+Entrées (data/clean/) : programmes-hec.json (hec.ca), hec-enligne-complet.json (HEC en ligne), referentiel-hec.json (types).
+Sorties (un fichier par programme, pour ne charger que celui de l'étudiant) :
+- index.json : la liste des programmes, pour le choix dans l'interface ;
+- <programme>.json : parcours et blocs, cours et variantes anglaises, groupes des sessions publiées, exigences officielles.
+
+Nature d'un bloc : d'abord son titre (« obligatoire », « tronc commun », « option », « choix », « préparation », « mémoire »…),
+sinon l'arithmétique (un bloc qui exige autant de crédits que ses cours en totalisent est obligatoire), sinon à option.
+Un cours listé dans deux blocs d'un même parcours garde le bloc le plus contraignant ; c'est noté dans le fichier.
+Rien n'est deviné : un crédit ou un titre absent reste null.
+"""
+
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+from officiel.exigences import CODE, ETIQUETTE_ANGLAIS, TYPE_PAR_ETIQUETTE, lire_exigence, segments_etiquetes
+from officiel.groupes import bornes_des_sessions, groupe_officiel
+
+NATURE_OBLIGATOIRE = "obligatoire_programme"
+NATURE_OPTION = "option_specialisation"
+NATURE_PREPARATION = "preparation"
+NATURE_ACTIVITE = "activite"
+# Mots du titre d'un bloc -> nature, dans l'ordre où on les cherche.
+MOTS_NATURE = (
+    (("obligatoire", "tronc commun"), NATURE_OBLIGATOIRE),
+    (("préparation", "preparation"), NATURE_PREPARATION),
+    (("option", "choix"), NATURE_OPTION),
+    (("mémoire", "projet supervisé", "thèse", "stage", "essai"), NATURE_ACTIVITE),
+)
+# Quand un cours tombe dans deux blocs d'un même parcours, le plus contraignant l'emporte.
+RANG_NATURE = {NATURE_PREPARATION: 0, NATURE_OBLIGATOIRE: 1, NATURE_OPTION: 2, NATURE_ACTIVITE: 3}
+SUFFIXE_ANGLAIS = "A"
+SOURCE = "HEC en ligne (recherche de cours) et hec.ca (pages des programmes), lus le 2 nov. 2026"
+EXTRAIT_LE = "2026-11-02"
+
+
+def lire(chemin):
+    return json.loads(Path(chemin).read_text(encoding="utf-8"))
+
+
+def identifiant(url):
+    return url.rstrip("/").split("/")[-1]
+
+
+def identifiants_uniques(pages):
+    """Dernier segment de l'URL ; en cas de doublon (même nom au 1er et au 2e cycle), préfixé par la section du site."""
+    derniers = [identifiant(page["url"]) for page in pages]
+    resultat = {}
+    for page, dernier in zip(pages, derniers):
+        section = page["url"].rstrip("/").split("/")[-2]
+        resultat[page["url"]] = dernier if derniers.count(dernier) == 1 else f"{section}-{dernier}"
+    return resultat
+
+
+def slug(texte):
+    sans_accents = unicodedata.normalize("NFKD", texte).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", sans_accents.lower()).strip("-")[:60]
+
+
+def nature_du_titre(titre):
+    bas = titre.lower()
+    for mots, nature in MOTS_NATURE:
+        if any(mot in bas for mot in mots):
+            return nature
+    return None
+
+
+def nature_du_bloc(titre, entrees):
+    nature = nature_du_titre(titre)
+    if nature:
+        return nature
+    credits_max = entrees[0]["bloc_credits_max"]
+    credits = {entree["code"]: entree["credits"] for entree in entrees}
+    if credits_max is not None and None not in credits.values() and sum(credits.values()) == credits_max:
+        return NATURE_OBLIGATOIRE
+    return NATURE_OPTION
+
+
+def numero(code_complet):
+    return code_complet.split()[1]
+
+
+def blocs_du_parcours(entrees):
+    """Entrées d'un parcours -> blocs ordonnés ; chaque cours dans un seul bloc."""
+    par_titre = {}
+    for entree in entrees:
+        par_titre.setdefault(entree["bloc"], []).append(entree)
+    blocs = []
+    for titre, liste in par_titre.items():
+        blocs.append({
+            "id": slug(titre) or "bloc",
+            "nom": titre,
+            "nature": nature_du_bloc(titre, liste),
+            "credits_min": liste[0]["bloc_credits_min"],
+            "credits_max": liste[0]["bloc_credits_max"],
+            "codes": list(dict.fromkeys(numero(entree["code"]) for entree in liste)),
+        })
+    ids_vus = {}
+    for bloc in blocs:
+        rang = ids_vus.get(bloc["id"], 0)
+        ids_vus[bloc["id"]] = rang + 1
+        if rang:
+            bloc["id"] = f"{bloc['id']}-{rang + 1}"
+    return retirer_doublons(blocs)
+
+
+def retirer_doublons(blocs):
+    doublons = []
+    gardien = {}
+    for bloc in sorted(blocs, key=lambda b: RANG_NATURE[b["nature"]]):
+        for code in bloc["codes"]:
+            gardien.setdefault(code, bloc["id"])
+    for bloc in blocs:
+        retires = [code for code in bloc["codes"] if gardien[code] != bloc["id"]]
+        doublons += [{"code": code, "bloc_ignore": bloc["nom"]} for code in retires]
+        bloc["codes"] = [code for code in bloc["codes"] if gardien[code] == bloc["id"]]
+    return [bloc for bloc in blocs if bloc["codes"]], doublons
+
+
+def parcours_du_programme(page):
+    noms = page["parcours"] or [None]
+    resultat, doublons = [], []
+    for nom in noms:
+        entrees = [entree for entree in page["cours"] if entree["parcours"] in (nom, None)]
+        blocs, ignores = blocs_du_parcours(entrees)
+        resultat.append({"nom": nom, "blocs": blocs})
+        doublons += [{**doublon, "parcours": nom} for doublon in ignores]
+    return resultat, doublons
+
+
+def cours_du_programme(page, offerts):
+    """Cours listés par la page, plus leur version anglaise quand HEC en ligne l'offre."""
+    fiches = {numero(entree["code"]): entree for entree in page["cours"]}
+    cours, equivalences = [], []
+    for code, fiche in fiches.items():
+        offert = offerts.get(code) or {}
+        cours.append({"code": code, "titre": offert.get("titre") or fiche["titre"],
+                      "credits": offert.get("credits") or fiche["credits"],
+                      "langue": "en" if code.endswith(SUFFIXE_ANGLAIS) else "fr"})
+        anglais = f"{code}{SUFFIXE_ANGLAIS}"
+        if code.endswith(SUFFIXE_ANGLAIS) or anglais not in offerts or anglais in fiches:
+            continue
+        cours.append({"code": anglais, "titre": offerts[anglais]["titre"] or fiche["titre"],
+                      "credits": offerts[anglais]["credits"] or fiche["credits"], "langue": "en"})
+        equivalences.append([code, anglais])
+    for code in fiches:
+        if code.endswith(SUFFIXE_ANGLAIS) and code[:-1] in fiches:
+            equivalences.append([code[:-1], code])
+    return cours, equivalences
+
+
+def groupes_du_programme(codes, offerts):
+    groupes = {}
+    for code in sorted(codes):
+        offert = offerts.get(code)
+        if not offert:
+            continue
+        for session, liste in offert["sessions"].items():
+            for groupe in liste:
+                cle = (session, groupe["numero_classe"] or groupe["numero"])
+                if cle in groupes or not groupe["seances_hebdo"]:
+                    continue
+                groupes[cle] = groupe_officiel(offert, session, groupe)
+    return sorted(groupes.values(), key=lambda groupe: groupe["id"])
+
+
+def exigences_du_programme(page, connus):
+    """Préalables et concomitants publiés : convertis quand ils sont sans ambiguïté, sinon gardés avec leur raison."""
+    exigences = []
+    for entree in page["cours"]:
+        code = numero(entree["code"])
+        for remarque in entree["remarques"]:
+            for etiquette, texte in segments_etiquetes(remarque):
+                if etiquette == ETIQUETTE_ANGLAIS or etiquette not in TYPE_PAR_ETIQUETTE:
+                    continue
+                regles, raison = lire_exigence(code, texte, connus, TYPE_PAR_ETIQUETTE[etiquette])
+                exigence = {"cours": code, "texte": texte, "regles": regles, "raison": raison, "source": page["url"]}
+                if exigence not in exigences:
+                    exigences.append(exigence)
+    return exigences
+
+
+def construire(page, id_programme, offerts, type_programme):
+    parcours, doublons = parcours_du_programme(page)
+    cours, equivalences = cours_du_programme(page, offerts)
+    codes = {c["code"] for c in cours}
+    groupes = groupes_du_programme(codes, offerts)
+    return {
+        "id": id_programme,
+        "titre": page["titre"],
+        "type": type_programme,
+        "url": page["url"],
+        "source": SOURCE,
+        "extrait_le": EXTRAIT_LE,
+        "parcours": parcours,
+        "cours": cours,
+        "equivalences": equivalences,
+        "sessions": bornes_des_sessions(groupes),
+        "groupes": groupes,
+        "prealables": exigences_du_programme(page, codes),
+        "doublons_ignores": doublons,
+    }
+
+
+def entree_index(programme):
+    return {
+        "id": programme["id"],
+        "titre": programme["titre"],
+        "type": programme["type"],
+        "url": programme["url"],
+        "parcours": [p["nom"] for p in programme["parcours"] if p["nom"]],
+        "nombre_cours": len({c["code"].removesuffix(SUFFIXE_ANGLAIS) for c in programme["cours"]}),
+        "nombre_groupes": len(programme["groupes"]),
+    }
+
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    dossier, sortie = Path(sys.argv[1]), Path(sys.argv[2])
+    pages = [page for page in lire(dossier / "programmes-hec.json") if page["cours"]]
+    offerts = {cours["code"]: cours for cours in lire(dossier / "hec-enligne-complet.json")["cours"]}
+    types = {p["id"]: p["type"] for p in lire(dossier / "referentiel-hec.json")["programmes"]}
+    sortie.mkdir(parents=True, exist_ok=True)
+    # Le dossier est entièrement généré : un programme retiré de hec.ca ne doit pas y rester.
+    for ancien in sortie.glob("*.json"):
+        ancien.unlink()
+    ids = identifiants_uniques(pages)
+    index = []
+    for page in pages:
+        programme = construire(page, ids[page["url"]], offerts, types.get(identifiant(page["url"])))
+        (sortie / f"{programme['id']}.json").write_text(
+            json.dumps(programme, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        index.append(entree_index(programme))
+    index.sort(key=lambda p: (p["type"] or "", p["titre"]))
+    (sortie / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    sans_groupe = sum(1 for p in index if p["nombre_groupes"] == 0)
+    print(f"{len(index)} programmes ({sans_groupe} sans groupe publié) -> {sortie}")
+
+
+if __name__ == "__main__":
+    main()

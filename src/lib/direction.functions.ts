@@ -49,6 +49,7 @@ import {
 } from "@/server/horaires/depot-horaires.server";
 import { lireHorairesHec } from "@/server/horaires/lire-horaires-hec";
 import { agregerTraces } from "@/server/statistiques/agreger";
+import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { depotTraces, limiteConservation } from "@/server/statistiques/depot-traces.server";
 import { construireRapportSession, placesParCours } from "@/server/statistiques/rapport-session";
 
@@ -176,7 +177,8 @@ export const obtenirStatistiques = createServerFn({ method: "GET" })
       const depuis = new Date(Date.now() - data.jours * MS_PAR_JOUR);
       try {
         const titres = new Map(coursDuCatalogue().map((c) => [c.code, c.titre]));
-        return agregerTraces(await depotTraces.lireDepuis(depuis), data.jours, titres);
+        const programmes = new Map(listerProgrammesOfficiels().map((p) => [p.id, p.titre]));
+        return agregerTraces(await depotTraces.lireDepuis(depuis), data.jours, titres, programmes);
       } catch (erreur) {
         console.error(`Lecture des traces impossible : ${String(erreur)}`);
         throw new ErreurStatistiques("Statistiques momentanément indisponibles.");

@@ -1,10 +1,11 @@
 import { CHEMINEMENTS } from "@/domain/catalogue";
-import { PROGRAMMES, SAISONS_ENTREE } from "@/domain/profil";
+import { SAISONS_ENTREE } from "@/domain/profil";
+import type { ChoixProgramme as Programme } from "@/domain/programmes";
 import type { Referentiel, SessionReferentiel } from "@/domain/recommandation";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
-import { DESCRIPTION_PROGRAMME, LIBELLE_PROGRAMME } from "@/data/programmes";
 import type { Brouillon } from "@/components/assistant/etapes/brouillon";
 import { Champ } from "@/components/assistant/etapes/Champ";
+import { ChoixProgramme } from "@/components/assistant/champs/ChoixProgramme";
 import { ImportReleve } from "@/components/assistant/champs/ImportReleve";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
 import { ListeCoursFaits } from "@/components/assistant/champs/ListeCoursFaits";
@@ -31,18 +32,32 @@ const OPTIONS_ENTREE = SAISONS_ENTREE.map((s) => ({
   libelle: s === "automne" ? "À l'automne" : "À l'hiver",
 }));
 
+// Un autre programme : son cheminement, son parcours et ses cours faits ne valent plus.
+const DOSSIER_VIDE: Partial<Brouillon> = {
+  cheminement: null,
+  parcours: null,
+  saison_entree: null,
+  est_preparation_exigee: false,
+  cours_reussis: [],
+};
+
 export function EtapeDossier({
+  programmes,
   referentiel,
+  estReferentielPret,
   brouillon,
   set,
   ajouterCoursFaits,
 }: {
+  programmes: Programme[];
   referentiel: Referentiel;
+  estReferentielPret: boolean;
   brouillon: Brouillon;
   set: (b: Partial<Brouillon>) => void;
   ajouterCoursFaits: (ids: string[]) => void;
 }) {
   const estMsc = brouillon.programme === "msc";
+  const parcours = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];
   // Après un import, la liste sert à vérifier ; sans relevé, à tout cocher soi-même.
   const estListeVisible = brouillon.est_sans_releve || brouillon.cours_reussis.length > 0;
 
@@ -57,23 +72,26 @@ export function EtapeDossier({
         />
       </Champ>
 
-      <Champ titre="Votre programme" aide="En intelligence d'affaires.">
-        <div role="radiogroup" aria-label="Programme" className="grid gap-3 sm:grid-cols-3">
-          {PROGRAMMES.map((p) => (
-            <button
-              key={p}
-              type="button"
-              role="radio"
-              aria-checked={brouillon.programme === p}
-              onClick={() => set({ programme: p })}
-              className="tuile"
-            >
-              <span className="font-semibold text-primary">{LIBELLE_PROGRAMME[p]}</span>
-              <span className="text-sm text-muted-foreground">{DESCRIPTION_PROGRAMME[p]}</span>
-            </button>
-          ))}
-        </div>
+      <Champ titre="Votre programme" aide="Tous les programmes publiés par HEC Montréal.">
+        <ChoixProgramme
+          programmes={programmes}
+          valeur={brouillon.programme}
+          onChange={(programme) =>
+            programme !== brouillon.programme && set({ ...DOSSIER_VIDE, programme })
+          }
+        />
       </Champ>
+
+      {parcours.length > 1 && (
+        <Champ titre="Votre parcours">
+          <Segmente
+            label="Parcours"
+            options={parcours.map((p) => ({ valeur: p, libelle: p }))}
+            valeur={brouillon.parcours}
+            onChange={(choisi) => set({ parcours: choisi })}
+          />
+        </Champ>
+      )}
 
       {estMsc && (
         <Champ titre="Votre cheminement">
@@ -99,14 +117,21 @@ export function EtapeDossier({
         titre="Cours déjà faits ou en cours"
         aide="Ils ne vous seront pas proposés. La version française ou anglaise compte."
       >
-        {!brouillon.est_sans_releve && <ImportReleve onCoursReconnus={ajouterCoursFaits} />}
+        {!brouillon.est_sans_releve && (
+          <ImportReleve programme={brouillon.programme} onCoursReconnus={ajouterCoursFaits} />
+        )}
         <Interrupteur
           libelle="Cocher mes cours moi-même, sans relevé"
           aide="Cochez les cours réussis ou en cours. Vous commencez le programme ? Ne cochez rien."
           valeur={brouillon.est_sans_releve}
           onChange={(est_sans_releve) => set({ est_sans_releve })}
         />
-        {estListeVisible && (
+        {estListeVisible && !estReferentielPret && (
+          <p role="status" className="text-sm text-muted-foreground">
+            Chargement des cours du programme…
+          </p>
+        )}
+        {estListeVisible && estReferentielPret && (
           <ListeCoursFaits
             cours={referentiel.cours}
             programme={brouillon.programme}

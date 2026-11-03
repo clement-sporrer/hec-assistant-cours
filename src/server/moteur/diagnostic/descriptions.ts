@@ -1,6 +1,6 @@
 import type { Cours } from "@/domain/catalogue";
 import type { SeanceProposee } from "@/domain/recommandation";
-import { jourLabel, libelleCategorie } from "@/data/libelles";
+import { jourLabel, libelleBloc, libelleCategorie } from "@/data/libelles";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { groupesSeChevauchent, seancesCompletes } from "@/server/moteur/horaires";
 import type { Option } from "@/server/moteur/recherche";
@@ -65,8 +65,9 @@ export function plafondsAtteints(
   for (const [categorie, plafond] of contexte.admissibilite.plafonds) {
     const nombre = candidats.filter((c) => c[0]!.cours.categorie === categorie).length;
     if (nombre <= plafond || plafond >= demande) continue;
+    const bloc = contexte.catalogue.blocs.find((b) => b.categorie === categorie);
     lignes.push(
-      `${libelleCategorie(categorie)} : les crédits restants de ce bloc ne permettent que ${plafond} cours de plus`,
+      `${bloc ? libelleBloc(bloc) : libelleCategorie(categorie)} : les crédits restants de ce bloc ne permettent que ${plafond} cours de plus`,
     );
   }
   return lignes;

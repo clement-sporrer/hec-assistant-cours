@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { brouillonInitial, brouillonSchema } from "@/components/assistant/etapes/brouillon";
+import {
+  brouillonInitial,
+  brouillonSchema,
+  champsManquants,
+  versRequete,
+} from "@/components/assistant/etapes/brouillon";
 
 // Le brouillon gardé dans l'onglet est relu après un rechargement : seule une forme valide est reprise.
 describe("brouillon gardé dans l'onglet", () => {
@@ -11,5 +16,29 @@ describe("brouillon gardé dans l'onglet", () => {
 
   it("ignore un brouillon d'une forme inattendue", () => {
     expect(brouillonSchema.safeParse({ session_cible: "demain" }).success).toBe(false);
+  });
+});
+
+describe("dossier d'un programme officiel", () => {
+  const brouillon = {
+    ...brouillonInitial(),
+    session_cible: "H2027",
+    programme: "maitrise-finance",
+  };
+
+  it("demande le parcours quand le programme en publie plusieurs", () => {
+    expect(champsManquants(brouillon, ["Mémoire", "Projet supervisé"])).toEqual(["votre parcours"]);
+  });
+
+  it("n'en demande pas quand le programme n'en a qu'un", () => {
+    expect(champsManquants(brouillon, [])).toEqual([]);
+  });
+
+  it("envoie le parcours choisi et jamais le cheminement de la M. Sc. IA", () => {
+    const requete = versRequete({ ...brouillon, parcours: "Mémoire", cheminement: "THESIS" }, [
+      "Mémoire",
+      "Projet supervisé",
+    ]);
+    expect([requete?.profil.parcours, requete?.profil.cheminement]).toEqual(["Mémoire", null]);
   });
 });

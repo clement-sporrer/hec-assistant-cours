@@ -87,3 +87,8 @@ export type Cours = z.infer<typeof coursSchema>;
 export type Groupe = z.infer<typeof groupeSchema>;
 export type Seance = z.infer<typeof seanceSchema>;
 export type Bloc = z.infer<typeof blocSchema>;
+
+// Dans un programme tiré des pages officielles, chaque bloc a sa propre catégorie (« option_specialisation:finance »)
+// pour que ses crédits se comptent à part ; la partie avant le séparateur donne le poids, le libellé et la planification.
+export const SEPARATEUR_CATEGORIE = ":";
+export const natureCategorie = (categorie: string) => categorie.split(SEPARATEUR_CATEGORIE)[0]!;

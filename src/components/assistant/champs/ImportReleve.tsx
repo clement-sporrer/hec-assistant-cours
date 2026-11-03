@@ -28,10 +28,16 @@ function Message({ etat }: { etat: EtatImport }) {
 }
 
 // Raccourci d'accueil : le relevé coche les cours à la place de l'étudiant, qui garde la main sur la liste.
-export function ImportReleve({ onCoursReconnus }: { onCoursReconnus: (ids: string[]) => void }) {
+export function ImportReleve({
+  programme,
+  onCoursReconnus,
+}: {
+  programme: string;
+  onCoursReconnus: (ids: string[]) => void;
+}) {
   const champ = useRef<HTMLInputElement>(null);
   const [estSurvole, setEstSurvole] = useState(false);
-  const { etat, importer } = useImportReleve(onCoursReconnus);
+  const { etat, importer } = useImportReleve(programme, onCoursReconnus);
   const choisir = (fichier: File | undefined) => fichier && void importer(fichier);
 
   return (

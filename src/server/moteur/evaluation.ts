@@ -1,4 +1,4 @@
-import type { Cours, Saison } from "@/domain/catalogue";
+import { natureCategorie, type Cours, type Saison } from "@/domain/catalogue";
 import type { Plage, Preferences, Priorite } from "@/domain/preferences";
 import type { SeanceProposee } from "@/domain/recommandation";
 import { jourLabel } from "@/data/libelles";
@@ -57,7 +57,8 @@ export function evaluerOption(
   estImpose: boolean,
 ): Evaluation {
   const evaluation: Evaluation = {
-    score: POIDS_CATEGORIE[cours.categorie] ?? 0,
+    score:
+      POIDS_CATEGORIE[cours.categorie] ?? POIDS_CATEGORIE[natureCategorie(cours.categorie)] ?? 0,
     // La catégorie s'affiche à part (badge) : les raisons ne disent que ce qui distingue ce cours.
     raisons: [],
     remarques: [],

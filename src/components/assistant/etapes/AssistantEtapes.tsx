@@ -1,5 +1,7 @@
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import type { Preferences } from "@/domain/preferences";
+import { natureCategorie } from "@/domain/catalogue";
+import type { ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/recommandation";
 import { champsManquants, type Brouillon } from "@/components/assistant/etapes/brouillon";
 import { EtapeDossier } from "@/components/assistant/etapes/EtapeDossier";
@@ -11,6 +13,7 @@ import { etiquettesDuCode } from "@/data/etiquettes";
 import { coursDuProgramme, uneLigneParCours, varianteAnglaise } from "@/lib/cours-du-programme";
 
 const CATEGORIE_PREPARATION = "preparation";
+const MANQUE_COURS_DU_PROGRAMME = "la liste des cours du programme (chargement)";
 
 // Cours qu'on peut encore demander : du programme, pas déjà faits (ni leur variante), hors préparation.
 function coursProposables(referentiel: Referentiel, brouillon: Brouillon) {
@@ -22,14 +25,17 @@ function coursProposables(referentiel: Referentiel, brouillon: Brouillon) {
   const estFait = (id: string | undefined) => !!id && brouillon.cours_reussis.includes(id);
   return uneLigneParCours(duProgramme).filter(
     (c) =>
-      c.categorie !== CATEGORIE_PREPARATION &&
+      natureCategorie(c.categorie) !== CATEGORIE_PREPARATION &&
       !estFait(c.id) &&
       !estFait(varianteAnglaise(c, duProgramme)),
   );
 }
 
 interface Props {
+  programmes: ChoixProgramme[];
   referentiel: Referentiel;
+  // Faux pendant le chargement des cours d'un autre programme : la liste affichée serait fausse.
+  estReferentielPret: boolean;
   brouillon: Brouillon;
   onBrouillon: React.Dispatch<React.SetStateAction<Brouillon>>;
   etape: number;
@@ -39,7 +45,9 @@ interface Props {
 }
 
 export function AssistantEtapes({
+  programmes,
   referentiel,
+  estReferentielPret,
   brouillon,
   onBrouillon,
   etape,
@@ -56,7 +64,12 @@ export function AssistantEtapes({
       ...precedent,
       cours_reussis: [...new Set([...precedent.cours_reussis, ...ids])],
     }));
-  const manque = etape === 0 ? champsManquants(brouillon) : [];
+  const parcoursProposes = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];
+  const manqueDossier = [
+    ...champsManquants(brouillon, parcoursProposes),
+    ...(estReferentielPret ? [] : [MANQUE_COURS_DU_PROGRAMME]),
+  ];
+  const manque = etape === 0 ? manqueDossier : [];
   const proposables = coursProposables(referentiel, brouillon);
   // Un thème sans cours dans le programme choisi n'est pas proposé.
   const etiquettesDisponibles = referentiel.etiquettes.filter((e) =>
@@ -79,7 +92,7 @@ export function AssistantEtapes({
     <div className="mx-auto max-w-3xl space-y-8">
       <Progression
         courante={etape}
-        estDossierComplet={champsManquants(brouillon).length === 0}
+        estDossierComplet={manqueDossier.length === 0}
         onAller={aller}
       />
 
@@ -96,7 +109,9 @@ export function AssistantEtapes({
         </header>
         {etape === 0 && (
           <EtapeDossier
+            programmes={programmes}
             referentiel={referentiel}
+            estReferentielPret={estReferentielPret}
             brouillon={brouillon}
             set={set}
             ajouterCoursFaits={ajouterCoursFaits}

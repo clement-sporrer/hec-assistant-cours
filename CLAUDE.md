@@ -11,14 +11,16 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
   - `structurer_hec_ca.py` et `structurer_hec_enligne_complet.py` : extraction complète (tous programmes, tous cycles) vers `data/clean/programmes-hec.json` et `data/clean/hec-enligne-complet.json`.
   - `relier_hec.py` : relie programmes, cours et groupes dans `data/clean/referentiel-hec.json`, base pour étendre l'outil à d'autres programmes.
   - `construire_officiel_ia.py` : en tire `data/clean/officiel-ia.json` (programmes IA), appliqué au catalogue au chargement. Les préalables officiels y sont seulement proposés à la direction.
+  - `construire_programmes.py` : un catalogue par programme de HEC (`data/clean/programmes/`, 153 fichiers et `index.json`), chargé à la demande. Lecture partagée des exigences et des groupes dans `officiel/`.
   - `importer_catalogue.py` : classeur de travail vers `data/clean/catalogue.json`, lu par le moteur.
   - `classeur/` : lecture et écriture XLSX.
 - `src/domain/` : types et schémas zod partagés (catalogue, profil, préférences, contrat requête/réponse).
 - `src/data/` : constantes et libellés d'affichage.
 - `src/server/` : code serveur uniquement (import interdit côté client par TanStack Start).
   - `catalogue/` : chargement et validation du catalogue, référentiel exposé à l'interface.
+    - `programmes/` : programmes officiels hors intelligence d'affaires, chargés un par un, découpés au parcours de l'étudiant (`catalogue-etudiant.server.ts` choisit entre classeur et programme officiel).
   - `moteur/` : sessions et horaires, admissibilité, règles de la direction, progression (rareté, parcours affiché), évaluation, options, recherche, orchestration.
-  - `regles/` : dépôt des règles de la direction ; table Supabase en production (`supabase/migrations/`), `data/regles/regles-programme.json` en local.
+  - `regles/` : dépôt des règles de la direction ; table Supabase en production (`supabase/migrations/`), `data/regles/regles-programme.json` en local. `regles-officielles.ts` : préalables publiés par HEC, appliqués d'office s'ils sont sans ambiguïté.
   - `direction/` : session de la direction (code + cookie signé).
   - `horaires/` : lecture de l'export CSV de HEC, aperçu, dépôt des horaires importés et fusion avec le catalogue.
   - `statistiques/` : trace anonyme de chaque recherche, dépôt (12 mois) et agrégation du tableau de bord.

@@ -1,5 +1,5 @@
 import type { Compte, StatistiquesRecherches, TraceRecherche } from "@/domain/statistiques";
-import { LIBELLE_PROGRAMME } from "@/data/programmes";
+import { libelleProgramme } from "@/data/programmes";
 import { libelleSession } from "@/data/sessions";
 
 // Lignes gardées par classement : la direction lit les premiers, pas une liste de 40 cours.
@@ -28,6 +28,8 @@ export function agregerTraces(
   traces: TraceRecherche[],
   jours: number,
   titres: Map<string, string> = new Map(),
+  // id -> titre officiel, pour nommer les programmes hors intelligence d'affaires.
+  programmes: Map<string, string> = new Map(),
 ): StatistiquesRecherches {
   const nommer = nommerCours(titres);
   return {
@@ -35,7 +37,9 @@ export function agregerTraces(
     total: traces.length,
     sans_solution: traces.filter((t) => t.statut === "aucune_solution").length,
     incompletes: traces.filter(estIncomplete).length,
-    par_programme: classer(traces.map((t) => LIBELLE_PROGRAMME[t.programme])),
+    par_programme: classer(
+      traces.map((t) => libelleProgramme(t.programme, programmes.get(t.programme))),
+    ),
     par_session: classer(traces.map((t) => libelleSession(t.session_cible))),
     cours_proposes: classer(traces.flatMap((t) => t.cours_proposes.map(nommer))),
     cours_retenus_par_regles: classer(

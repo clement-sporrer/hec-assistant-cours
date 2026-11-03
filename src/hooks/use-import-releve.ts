@@ -20,7 +20,7 @@ function enBase64(fichier: File): Promise<string> {
 }
 
 // Envoie le relevé au serveur et renvoie les cours reconnus ; le fichier n'est conservé nulle part.
-export function useImportReleve(onCoursReconnus: (ids: string[]) => void) {
+export function useImportReleve(programme: string, onCoursReconnus: (ids: string[]) => void) {
   const lire = useServerFn(lireReleve);
   const [etat, setEtat] = useState<EtatImport>({ etape: "attente" });
 
@@ -31,7 +31,9 @@ export function useImportReleve(onCoursReconnus: (ids: string[]) => void) {
       return setEtat({ etape: "erreur", message: "Le relevé dépasse 5 Mo." });
     setEtat({ etape: "lecture", nomFichier: fichier.name });
     try {
-      const resultat = await lire({ data: { contenu_base64: await enBase64(fichier) } });
+      const resultat = await lire({
+        data: { contenu_base64: await enBase64(fichier), programme },
+      });
       if (resultat.statut === "erreur")
         return setEtat({ etape: "erreur", message: resultat.message });
       onCoursReconnus(resultat.cours_ids);

@@ -7,10 +7,13 @@ import { resoudreSession } from "@/server/moteur/horaires";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 
 // Ce que l'interface a besoin de connaître du catalogue : les intérêts proposés et les cours à cocher,
-// avec leur catégorie dans chaque programme.
-export function construireReferentiel(catalogue: Catalogue): Referentiel {
-  const categories = new Map<string, Partial<Record<Programme, string>>>();
-  for (const programme of PROGRAMMES)
+// avec leur catégorie dans chaque programme. Un programme officiel arrive seul, déjà découpé.
+export function construireReferentiel(
+  catalogue: Catalogue,
+  programmes: readonly Programme[] = PROGRAMMES,
+): Referentiel {
+  const categories = new Map<string, Record<Programme, string>>();
+  for (const programme of programmes)
     for (const c of catalogueDuProgramme(catalogue, programme).cours)
       categories.set(c.id, { ...categories.get(c.id), [programme]: c.categorie });
 

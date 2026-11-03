@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import type { Preferences } from "@/domain/preferences";
 import type { Referentiel } from "@/domain/recommandation";
-import { obtenirReferentiel } from "@/lib/recommandation.functions";
+import type { ChoixProgramme } from "@/domain/programmes";
+import { listerProgrammes, obtenirReferentiel } from "@/lib/recommandation.functions";
+import { useReferentiel } from "@/hooks/use-referentiel";
 import { useRecherche } from "@/hooks/use-recherche";
 import { EnTete } from "@/components/assistant/EnTete";
 import { Attente } from "@/components/assistant/etat/Attente";
@@ -13,10 +15,10 @@ import { brouillonDepuis, versRequete } from "@/components/assistant/etapes/brou
 import { useBrouillonOnglet } from "@/hooks/use-brouillon-onglet";
 import { Resultats } from "@/components/assistant/resultats/Resultats";
 
-const TITRE = "Choix de cours en intelligence d'affaires";
+const TITRE = "Choix de cours à HEC Montréal";
 const DESCRIPTION =
   "Trois questions, puis jusqu'à trois horaires sans conflit, avec la raison de chaque cours.";
-const SOUS_TITRE = "M. Sc., D.E.S.S. et microprogramme en intelligence d'affaires";
+const SOUS_TITRE = "Tous les programmes publiés par HEC Montréal";
 const CONFIRMATION_RECOMMENCER = "Effacer toutes vos réponses et recommencer ?";
 
 export const Route = createFileRoute("/")({
@@ -30,12 +32,15 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: () => obtenirReferentiel(),
+  loader: async () => {
+    const [referentiel, programmes] = await Promise.all([obtenirReferentiel(), listerProgrammes()]);
+    return { referentiel, programmes };
+  },
   component: Index,
 });
 
 function Index() {
-  const resultat = Route.useLoaderData();
+  const { referentiel: resultat, programmes } = Route.useLoaderData();
   if (!resultat.estDisponible) {
     return (
       <div className="min-h-screen bg-muted">
@@ -46,16 +51,26 @@ function Index() {
       </div>
     );
   }
-  return <Assistant referentiel={resultat.referentiel} />;
+  return <Assistant referentielIa={resultat.referentiel} programmes={programmes} />;
 }
 
-function Assistant({ referentiel }: { referentiel: Referentiel }) {
+function Assistant({
+  referentielIa,
+  programmes,
+}: {
+  referentielIa: Referentiel;
+  programmes: ChoixProgramme[];
+}) {
   const recherche = useRecherche();
   const { brouillon, setBrouillon, etape, setEtape, effacer } = useBrouillonOnglet();
+  const charge = useReferentiel(referentielIa, brouillon.programme);
+  // Pendant un chargement, le référentiel IA ne sert qu'aux sessions ; la liste des cours attend le bon.
+  const referentiel = charge.referentiel ?? referentielIa;
+  const parcoursProposes = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];
   const [estEnSaisie, setEstEnSaisie] = useState(true);
 
   const soumettre = () => {
-    const requete = versRequete(brouillon);
+    const requete = versRequete(brouillon, parcoursProposes);
     if (!requete) return setEtape(0);
     setEstEnSaisie(false);
     // Une nouvelle demande du formulaire ne réaffiche pas l'ancienne réponse pendant le calcul.
@@ -102,8 +117,15 @@ function Assistant({ referentiel }: { referentiel: Referentiel }) {
                 <p className="mt-2 text-lg text-muted-foreground">{DESCRIPTION}</p>
               </div>
             )}
+            {charge.erreur && (
+              <BanniereEchec
+                echec={{ titre: "Cours du programme indisponibles", detail: charge.erreur }}
+              />
+            )}
             <AssistantEtapes
+              programmes={programmes}
               referentiel={referentiel}
+              estReferentielPret={charge.referentiel !== null}
               brouillon={brouillon}
               onBrouillon={setBrouillon}
               etape={etape}

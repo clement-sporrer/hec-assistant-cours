@@ -18,60 +18,19 @@ import re
 import sys
 from pathlib import Path
 
+from officiel.exigences import CODE, ETIQUETTE_ANGLAIS, TYPE_PAR_ETIQUETTE, lire_exigence, segments_etiquetes
+from officiel.groupes import bornes_des_sessions, groupe_officiel
+
 PAGES_IA = ("maitrise-intelligence-affaires", "dess-gestion-intelligence-affaires", "microprogramme-intelligence-affaires")
-CODE = re.compile(r"\b([A-Z]{2,5}) (\d{5})(\(A\)|A)?")
-ETIQUETTE = re.compile(r"(Préalable\(s\)|Concomitant\(s\)|Cours équivalent\(s\)|Cours mutuellement exclusif\(s\)|Cours en anglais)\s*:")
-# Étiquette d'exigence -> type de règle qu'elle donne par défaut ; « (Co) » dans un préalable donne aussi un concomitant.
-TYPE_PAR_ETIQUETTE = {"Préalable(s)": "prealable", "Concomitant(s)": "concomitant"}
-MARQUE_CONCOMITANT = "(Co)"
-ETIQUETTE_ANGLAIS = "Cours en anglais"
-ALTERNATIVES_MAX = 4
 # Les options du cheminement mémoire sont des cours avancés (maîtrise / doctorat) dans le classeur.
 CATEGORIE_OPTION_MEMOIRE = "avance"
 CHEMINEMENT_MEMOIRE = "THESIS"
 PARCOURS_MEMOIRE = "Mémoire"
 SESSIONS = ("A2026", "H2027", "E2027")
-STATUTS_CONNUS = ("ouvert", "liste_attente", "ferme")
-STATUT_PAR_DEFAUT = "ouvert"
 
 
 def lire(chemin):
     return json.loads(Path(chemin).read_text(encoding="utf-8"))
-
-
-def segments_etiquetes(remarque):
-    """« Cours en anglais : X Préalable(s) : Y » -> [(étiquette, texte qui suit jusqu'à l'étiquette suivante)]."""
-    reperes = list(ETIQUETTE.finditer(remarque))
-    segments = []
-    for rang, repere in enumerate(reperes):
-        fin = reperes[rang + 1].start() if rang + 1 < len(reperes) else len(remarque)
-        segments.append((repere[1], remarque[repere.end():fin].strip()))
-    return segments
-
-
-def lire_exigence(cours, texte, connus, type_par_defaut):
-    """Une phrase d'exigences -> règles exprimables, ou une raison de ne pas convertir."""
-    codes = [trouve[2] for trouve in CODE.finditer(texte)]
-    if not codes:
-        return [], "aucun code de cours"
-    if "," in texte.split(".")[0] and " et " not in texte and " ou " not in texte:
-        return [], "liste sans « et » ni « ou » : on ne sait pas s'il faut tous les cours ou l'un d'eux"
-    hors_catalogue = sorted({code for code in codes if code not in connus})
-    reste = re.sub(r"\(A\)", "", texte)
-    regles = []
-    for partie in re.split(r"\s+et\s+", reste):
-        options = [trouve[2] for trouve in CODE.finditer(partie) if trouve[2] in connus]
-        if not options:
-            continue
-        type_regle = "concomitant" if MARQUE_CONCOMITANT in partie else type_par_defaut
-        regles.append({"cours": cours, "type": type_regle, "requis": options[0],
-                       "alternatives": options[1:ALTERNATIVES_MAX + 1]})
-    raison = None
-    if hors_catalogue:
-        raison = f"codes hors du catalogue ignorés : {', '.join(hors_catalogue)}"
-    if "Doctorat" in texte or "admis" in texte:
-        raison = (raison + " ; " if raison else "") + "une condition d'admission ne s'exprime pas en règle de cours"
-    return regles, raison
 
 
 def cours_des_pages(programmes):
@@ -81,23 +40,6 @@ def cours_des_pages(programmes):
         for cours in page["cours"]:
             fiches.setdefault(cours["code"], {**cours, "url_programme": page["url"]})
     return fiches
-
-
-def groupe_officiel(cours, session, groupe):
-    return {
-        "id": f"{session}_{cours['code']}_{groupe['numero']}",
-        "cours_id": f"C_{cours['code']}",
-        "session_id": session,
-        "numero": groupe["numero"],
-        "numero_classe": groupe["numero_classe"] or "",
-        "est_provisoire": False,
-        "statut": groupe["statut"] if groupe["statut"] in STATUTS_CONNUS else STATUT_PAR_DEFAUT,
-        "places": groupe["places"],
-        "seances": groupe["seances_hebdo"],
-        "seances_ponctuelles": [{"date": seance["date"], "debut": seance["debut"], "fin": seance["fin"]}
-                                for seance in groupe["seances_ponctuelles"]],
-        "dates": sorted({seance["date"] for seance in groupe["seances"]}),
-    }
 
 
 def groupes_officiels(complet, codes):
@@ -168,16 +110,6 @@ def titres_publies(fiches, catalogue, offerts):
         if numero in titres_classeur and officiel and officiel != titres_classeur[numero]:
             titres[numero] = officiel
     return dict(sorted(titres.items()))
-
-
-def bornes_des_sessions(groupes):
-    bornes = {}
-    for groupe in groupes:
-        for date in groupe["dates"]:
-            debut, fin = bornes.get(groupe["session_id"], (date, date))
-            bornes[groupe["session_id"]] = (min(debut, date), max(fin, date))
-    return [{"id": session, "premiere_seance": debut, "derniere_seance": fin}
-            for session, (debut, fin) in sorted(bornes.items())]
 
 
 def main():

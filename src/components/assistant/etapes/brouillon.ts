@@ -2,6 +2,7 @@ import { z } from "zod";
 import { cheminementSchema, type Cheminement } from "@/domain/catalogue";
 import { preferencesInitiales, preferencesSchema, type Preferences } from "@/domain/preferences";
 import {
+  estProgrammeIa,
   programmeSchema,
   SAISONS_ENTREE,
   type Programme,
@@ -14,6 +15,8 @@ export interface Brouillon {
   session_cible: string | null;
   programme: Programme;
   cheminement: Cheminement | null;
+  // Parcours d'un programme officiel qui en publie plusieurs.
+  parcours: string | null;
   saison_entree: SaisonEntree | null;
   est_preparation_exigee: boolean;
   cours_reussis: string[];
@@ -30,6 +33,7 @@ export const brouillonSchema: z.ZodType<Brouillon> = z.object({
     .nullable(),
   programme: programmeSchema,
   cheminement: cheminementSchema.nullable(),
+  parcours: z.string().max(200).nullable(),
   saison_entree: z.enum(SAISONS_ENTREE).nullable(),
   est_preparation_exigee: z.boolean(),
   cours_reussis: z.array(z.string().max(20)).max(60),
@@ -41,6 +45,7 @@ export const brouillonInitial = (): Brouillon => ({
   session_cible: null,
   programme: "msc",
   cheminement: null,
+  parcours: null,
   saison_entree: null,
   est_preparation_exigee: false,
   cours_reussis: [],
@@ -56,15 +61,19 @@ export const brouillonDepuis = (requete: Requete): Brouillon => ({
   preferences: requete.preferences,
 });
 
-export function champsManquants(brouillon: Brouillon): string[] {
+// parcoursProposes : parcours publiés par le programme choisi ; l'étudiant en choisit un s'il y en a plusieurs.
+export function champsManquants(brouillon: Brouillon, parcoursProposes: string[] = []): string[] {
   const manque: string[] = [];
   if (!brouillon.session_cible) manque.push("la session visée");
   if (brouillon.programme === "msc" && !brouillon.cheminement) manque.push("votre cheminement");
+  if (parcoursProposes.length > 1 && !parcoursProposes.includes(brouillon.parcours ?? ""))
+    manque.push("votre parcours");
   return manque;
 }
 
-export function versRequete(brouillon: Brouillon): Requete | null {
-  if (champsManquants(brouillon).length > 0 || !brouillon.session_cible) return null;
+export function versRequete(brouillon: Brouillon, parcoursProposes: string[] = []): Requete | null {
+  if (champsManquants(brouillon, parcoursProposes).length > 0 || !brouillon.session_cible)
+    return null;
   // Cheminement, parcours type et préparation 20712 n'existent qu'à la M. Sc.
   const estMsc = brouillon.programme === "msc";
   return {
@@ -72,6 +81,7 @@ export function versRequete(brouillon: Brouillon): Requete | null {
     profil: {
       programme: brouillon.programme,
       cheminement: estMsc ? brouillon.cheminement : null,
+      parcours: estProgrammeIa(brouillon.programme) ? null : brouillon.parcours,
       saison_entree: estMsc ? brouillon.saison_entree : null,
       est_preparation_exigee: estMsc && brouillon.est_preparation_exigee,
       cours_reussis: brouillon.cours_reussis,

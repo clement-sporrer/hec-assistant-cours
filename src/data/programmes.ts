@@ -1,4 +1,4 @@
-import type { Programme } from "@/domain/profil";
+import { estProgrammeIa, type Programme, type ProgrammeIa } from "@/domain/profil";
 
 // Structure officielle du D.E.S.S. et du microprogramme en intelligence d'affaires, relevée sur hec.ca le 29 oct. 2026.
 // Tous leurs cours existent déjà dans le catalogue de la M. Sc. : seuls les blocs et les catégories changent.
@@ -17,13 +17,17 @@ export interface StructureProgramme {
   blocs: BlocProgramme[];
 }
 
-export const LIBELLE_PROGRAMME: Record<Programme, string> = {
+export const LIBELLE_PROGRAMME: Record<ProgrammeIa, string> = {
   msc: "M. Sc.",
   dess: "D.E.S.S.",
   microprogramme: "Microprogramme",
 };
 
-export const DESCRIPTION_PROGRAMME: Record<Programme, string> = {
+// Nom court des programmes IA, titre officiel des autres (ou leur identifiant faute de titre).
+export const libelleProgramme = (programme: Programme, titre?: string) =>
+  estProgrammeIa(programme) ? LIBELLE_PROGRAMME[programme] : (titre ?? programme);
+
+export const DESCRIPTION_PROGRAMME: Record<ProgrammeIa, string> = {
   msc: "Maîtrise, 45 crédits, avec mémoire ou projet supervisé",
   dess: "30 crédits : 5 cours obligatoires et 5 à option",
   microprogramme: "15 crédits : 3 cours obligatoires et 2 à option",
@@ -32,7 +36,7 @@ export const DESCRIPTION_PROGRAMME: Record<Programme, string> = {
 // Crédits par cours indiqués sur les pages des programmes : sert à convertir les blocs en nombre de cours.
 export const CREDITS_PAR_COURS_PROGRAMME = 3;
 
-export const STRUCTURES_PROGRAMME: Record<Exclude<Programme, "msc">, StructureProgramme> = {
+export const STRUCTURES_PROGRAMME: Record<Exclude<ProgrammeIa, "msc">, StructureProgramme> = {
   dess: {
     source: "https://www.hec.ca/programmes/dess/dess-gestion-intelligence-affaires/",
     blocs: [
@@ -101,3 +105,20 @@ export const STRUCTURES_PROGRAMME: Record<Exclude<Programme, "msc">, StructurePr
 // Le cours au choix du D.E.S.S. (hors catalogue) ne peut pas être planifié : on le dit à l'étudiant.
 export const AVERTISSEMENT_COURS_AU_CHOIX_DESS =
   "Le D.E.S.S. permet de remplacer un cours à option par un cours au choix hors programme : il n'est pas proposé ici.";
+
+// Familles de programmes publiées par hec.ca, dans l'ordre où l'étudiant les cherche.
+export const LIBELLE_TYPE_PROGRAMME: Record<string, string> = {
+  maitrise: "Maîtrises",
+  dess: "D.E.S.S.",
+  microprogramme_2e_cycle: "Microprogrammes de 2e cycle",
+  mba: "MBA",
+  baccalaureat: "Baccalauréat",
+  certificat: "Certificats",
+  microprogramme_1er_cycle: "Microprogrammes de 1er cycle",
+  doctorat: "Doctorat",
+  microprogramme_3e_cycle: "Microprogrammes de 3e cycle",
+};
+export const ORDRE_TYPES_PROGRAMME = Object.keys(LIBELLE_TYPE_PROGRAMME);
+export const LIBELLE_TYPE_AUTRE = "Autres programmes";
+// Résultats montrés à la fois : au-delà, l'étudiant précise sa recherche.
+export const RESULTATS_PROGRAMME_MAX = 8;

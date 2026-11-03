@@ -1,7 +1,7 @@
 import { LANGUES, type Cours } from "@/domain/catalogue";
 import type { Preferences } from "@/domain/preferences";
 import { LIBELLE_LANGUE } from "@/data/libelles";
-import { CATEGORIES_OBLIGATOIRES } from "@/server/moteur/admissibilite";
+import { estObligatoire } from "@/server/moteur/admissibilite";
 import { aUneSolution, calculer, type Calcul } from "@/server/moteur/calcul";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import type { CoursBloque } from "@/server/moteur/regles";
@@ -152,9 +152,7 @@ export function pisteIndisponibilites(etat: Etat): Piste | null {
 export function pisteNombreObligatoires(etat: Etat): Piste | null {
   const voulu = etat.preferences.nombre_obligatoires;
   if (voulu === null) return null;
-  const obligatoires = candidats(etat).filter((c) =>
-    CATEGORIES_OBLIGATOIRES.includes(c[0]!.cours.categorie),
-  );
+  const obligatoires = candidats(etat).filter((c) => estObligatoire(c[0]!.cours.categorie));
   const noms = obligatoires.map((c) => nomCours(c[0]!.cours));
   return {
     cause:

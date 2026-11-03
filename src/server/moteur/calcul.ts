@@ -1,5 +1,5 @@
 import type { Preferences } from "@/domain/preferences";
-import { CATEGORIES_OBLIGATOIRES } from "@/server/moteur/admissibilite";
+import { estObligatoire } from "@/server/moteur/admissibilite";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { aDesInterets, interetsSatisfaits } from "@/server/moteur/interets";
 import { clesImposees, construireOptions, type OptionsConstruites } from "@/server/moteur/options";
@@ -40,8 +40,7 @@ function critereScenario(contexte: ContexteMoteur, preferences: Preferences) {
   if (nombreObligatoires !== null)
     criteres.push(
       (choisies) =>
-        choisies.filter((o) => CATEGORIES_OBLIGATOIRES.includes(o.cours.categorie)).length ===
-        nombreObligatoires,
+        choisies.filter((o) => estObligatoire(o.cours.categorie)).length === nombreObligatoires,
     );
   if (criteres.length === 0) return undefined;
   return (choisies: Option[]) => criteres.every((critere) => critere(choisies));
@@ -58,7 +57,7 @@ function estImpossibleDOffice(options: Option[], preferences: Preferences): bool
     return true;
   if (nombre_obligatoires === null) return false;
   const obligatoires = new Set(
-    options.filter((o) => CATEGORIES_OBLIGATOIRES.includes(o.cours.categorie)).map((o) => o.cle),
+    options.filter((o) => estObligatoire(o.cours.categorie)).map((o) => o.cle),
   );
   return obligatoires.size < nombre_obligatoires;
 }

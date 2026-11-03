@@ -3,7 +3,7 @@ import type { CoursPropose } from "@/domain/recommandation";
 import {
   estCategorieObligatoire,
   jourLabel,
-  LIBELLE_CATEGORIE_COURT,
+  libelleCategorieCourt,
   LIBELLE_LANGUE,
 } from "@/data/libelles";
 import { teinteCours } from "@/lib/scenario-affichage";
@@ -16,7 +16,7 @@ function Badge({ categorie }: { categorie: string }) {
         estObligatoire ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
       }`}
     >
-      {LIBELLE_CATEGORIE_COURT[categorie] ?? categorie}
+      {libelleCategorieCourt(categorie)}
     </span>
   );
 }

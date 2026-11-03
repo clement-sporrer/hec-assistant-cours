@@ -1,3 +1,4 @@
+import { natureCategorie } from "@/domain/catalogue";
 import { useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import type { Cheminement } from "@/domain/catalogue";
@@ -61,8 +62,12 @@ export function ListeCoursFaits({
   const [estDeplie, setEstDeplie] = useState(false);
   const duProgramme = coursDuProgramme(cours, programme, cheminement);
   const visibles = uneLigneParCours(duProgramme);
-  const obligatoires = visibles.filter((c) => CATEGORIES_VISIBLES.includes(c.categorie));
-  const autres = visibles.filter((c) => !CATEGORIES_VISIBLES.includes(c.categorie));
+  const obligatoires = visibles.filter((c) =>
+    CATEGORIES_VISIBLES.includes(natureCategorie(c.categorie)),
+  );
+  const autres = visibles.filter(
+    (c) => !CATEGORIES_VISIBLES.includes(natureCategorie(c.categorie)),
+  );
   // Une ligne vaut pour le cours et sa version anglaise : cochée si l'une des deux l'est, décochée ensemble.
   const variante = (c: CoursReferentiel) => varianteAnglaise(c, duProgramme);
   const estFait = (c: CoursReferentiel) =>
