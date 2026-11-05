@@ -1,6 +1,7 @@
 // Familles d'intérêts proposées à l'étudiant, à la place d'une liste de sujets. Une famille est une courte liste de
-// facettes (mots-clés français et anglais), chacune classée par le même moteur que le sujet libre ; un cours est
-// d'une famille quand sa meilleure facette le rapproche assez (voir SEUIL_FAMILLE). Aucun cours n'est étiqueté à la main.
+// facettes (mots-clés français et anglais) classées par le même moteur que le sujet libre ; un cours est d'une famille
+// quand sa proximité à l'ensemble de ses mots-clés dépasse SEUIL_FAMILLE. Aucun cours n'est étiqueté à la main.
+// Équilibre visé : une famille compte de 15 à 60 cours du corpus, ni un domaine entier ni un sujet isolé.
 export interface FamilleInteret {
   id: string;
   libelle: string;
@@ -9,25 +10,43 @@ export interface FamilleInteret {
 
 export const FAMILLES_INTERETS: FamilleInteret[] = [
   {
-    id: "finance",
-    libelle: "Finance et investissement",
+    id: "marches_investissement",
+    libelle: "Marchés financiers et investissement",
     facettes: [
-      "finance financement",
-      "investissement portefeuille",
       "marchés financiers capitaux",
-      "dérivés risque financier",
-      "banque institutions financières",
-      "évaluation d'entreprise fusions acquisitions capital de risque",
+      "investissement portefeuille gestion d'actifs",
+      "produits dérivés options",
+      "ingénierie financière",
+      "institutions financières",
     ],
   },
   {
-    id: "marketing",
-    libelle: "Marketing et ventes",
+    id: "finance_entreprise",
+    libelle: "Finance d'entreprise et financement",
     facettes: [
-      "marketing",
-      "marque consommateur",
-      "vente relation client",
-      "publicité communication marketing",
+      "finance d'entreprise décisions financières",
+      "financement structure de capital",
+      "fusions acquisitions",
+      "capital de risque financement des PME",
+    ],
+  },
+  {
+    id: "marque_consommateur",
+    libelle: "Marque, consommateur et recherche marketing",
+    facettes: [
+      "marque gestion de marque",
+      "comportement du consommateur",
+      "recherche marketing études de marché",
+      "communication marketing publicité",
+    ],
+  },
+  {
+    id: "marketing_numerique_ventes",
+    libelle: "Marketing numérique, client et ventes",
+    facettes: [
+      "marketing numérique médias sociaux",
+      "expérience client relation client CRM",
+      "vente gestion des ventes",
       "commerce de détail distribution",
     ],
   },
@@ -45,26 +64,41 @@ export const FAMILLES_INTERETS: FamilleInteret[] = [
   },
   {
     id: "statistique_optimisation",
-    libelle: "Statistique, mathématiques et optimisation",
+    libelle: "Statistique, optimisation et mathématiques",
     facettes: [
-      "statistique",
-      "probabilités inférence régression",
+      "statistique probabilités inférence régression",
       "optimisation recherche opérationnelle",
       "mathématiques calcul algèbre",
       "méthodes quantitatives modélisation",
-      "économétrie",
+      "économétrie séries temporelles",
     ],
   },
   {
-    id: "technologies",
-    libelle: "Technologies, données et cybersécurité",
+    id: "systemes_information",
+    libelle: "Systèmes d'information et ERP",
     facettes: [
-      "technologies de l'information",
       "systèmes d'information",
-      "base de données",
-      "cybersécurité",
       "progiciel de gestion intégré ERP",
-      "gouvernance des données infrastructure numérique",
+      "analyse d'affaires processus d'affaires",
+      "base de données",
+    ],
+  },
+  {
+    id: "transformation_numerique",
+    libelle: "Transformation numérique",
+    facettes: [
+      "transformation numérique stratégie numérique",
+      "technologies émergentes commerce électronique",
+      "changement technologique gestion des TI",
+    ],
+  },
+  {
+    id: "cybersecurite_donnees",
+    libelle: "Cybersécurité et gouvernance des données",
+    facettes: [
+      "cybersécurité sécurité informatique",
+      "gouvernance des données protection des données",
+      "infrastructure informatique sécurité",
     ],
   },
   {
@@ -78,14 +112,21 @@ export const FAMILLES_INTERETS: FamilleInteret[] = [
   },
   {
     id: "comptabilite",
-    libelle: "Comptabilité, audit et fiscalité",
+    libelle: "Comptabilité financière et de gestion",
     facettes: [
-      "comptabilité",
-      "audit certification",
-      "fiscalité impôt",
-      "états financiers information financière",
-      "contrôle de gestion coûts",
+      "comptabilité financière états financiers",
+      "comptabilité de gestion contrôle de gestion coûts",
     ],
+  },
+  {
+    id: "audit",
+    libelle: "Audit et comptabilité professionnelle",
+    facettes: ["audit certification", "contrôle interne fraude", "profession comptable CPA"],
+  },
+  {
+    id: "fiscalite",
+    libelle: "Fiscalité",
+    facettes: ["fiscalité impôt", "droit fiscal planification fiscale"],
   },
   {
     id: "ressources_humaines",
@@ -101,30 +142,44 @@ export const FAMILLES_INTERETS: FamilleInteret[] = [
   },
   {
     id: "operations",
-    libelle: "Opérations et chaîne logistique",
+    libelle: "Opérations et amélioration continue",
     facettes: [
-      "opérations",
+      "gestion des opérations",
+      "qualité lean amélioration continue",
+      "production planification",
+    ],
+  },
+  {
+    id: "chaine_logistique",
+    libelle: "Chaîne d'approvisionnement et logistique",
+    facettes: [
       "chaîne d'approvisionnement",
       "logistique entreposage transport",
-      "production planification",
       "achats approvisionnement",
-      "qualité lean amélioration continue",
     ],
   },
   {
-    id: "strategie_leadership",
-    libelle: "Stratégie, leadership et management",
+    id: "strategie",
+    libelle: "Stratégie d'entreprise",
     facettes: [
-      "stratégie",
+      "stratégie d'entreprise management stratégique",
+      "exécution de la stratégie",
+      "stratégie concurrentielle avantage concurrentiel",
+      "planification stratégique diagnostic stratégique",
+    ],
+  },
+  {
+    id: "leadership",
+    libelle: "Leadership et comportement organisationnel",
+    facettes: [
       "leadership",
-      "management direction",
       "comportement organisationnel",
       "changement organisationnel",
-      "équipes gestionnaire",
+      "coaching équipes de travail",
     ],
   },
   {
-    id: "entrepreneuriat",
+    id: "entrepreneuriat_innovation",
     libelle: "Entrepreneuriat et innovation",
     facettes: [
       "entrepreneuriat",
@@ -156,14 +211,22 @@ export const FAMILLES_INTERETS: FamilleInteret[] = [
     ],
   },
   {
-    id: "durable",
-    libelle: "Développement durable et transition",
+    id: "climat_environnement",
+    libelle: "Climat, environnement et économie circulaire",
     facettes: [
       "développement durable",
       "transition climat changements climatiques",
       "environnement écologique",
       "économie circulaire",
-      "responsabilité sociale ESG",
+    ],
+  },
+  {
+    id: "responsabilite_sociale",
+    libelle: "Responsabilité sociale et innovation sociale",
+    facettes: [
+      "responsabilité sociale des entreprises RSE",
+      "innovation sociale entreprise sociale",
+      "impact sociétal organisations",
     ],
   },
   {
@@ -183,17 +246,14 @@ export const FAMILLES_INTERETS: FamilleInteret[] = [
     ],
   },
   {
-    id: "sport_culture",
-    libelle: "Sport, arts et culture",
-    facettes: ["sport", "culture arts", "organismes culturels musées", "événements médias"],
+    id: "sport",
+    libelle: "Sport",
+    facettes: ["sport", "organisations sportives", "coaching sportif événements sportifs"],
   },
   {
-    id: "sante_public",
-    libelle: "Santé, philanthropie et OBNL",
-    facettes: [
-      "santé système de santé services sociaux soins",
-      "OBNL philanthropie organisme sans but lucratif",
-    ],
+    id: "arts_culture",
+    libelle: "Arts et culture",
+    facettes: ["culture arts", "organismes culturels musées", "événements médias"],
   },
 ];
 

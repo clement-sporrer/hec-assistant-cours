@@ -3,7 +3,6 @@ import type { Plage, Preferences, Priorite } from "@/domain/preferences";
 import type { SeanceProposee } from "@/domain/recommandation";
 import { jourLabel } from "@/data/libelles";
 import { seChevauchent } from "@/server/moteur/horaires";
-import { interetsSatisfaits } from "@/server/moteur/interets";
 import { lirePertinence, raisonsDePertinence } from "@/server/moteur/pertinence/lecture";
 import { aDesCriteres, type PertinenceInterets } from "@/server/moteur/pertinence/types";
 import type { Progression } from "@/server/moteur/progression";
@@ -23,8 +22,8 @@ export const POIDS_CATEGORIE: Record<string, number> = {
   option_bloc_1: 40,
   option_bloc_2: 40,
 };
-// En priorité « intérêts », un cours à option d'un domaine choisi dépasse un obligatoire (40 + 100 > 100).
-export const BONUS_DOMAINE: Record<Priorite, number> = { obligatoires: 25, interets: 100 };
+// En priorité « intérêts », un cours à option qui correspond pleinement dépasse un obligatoire (40 + 100 > 100).
+export const BONUS_INTERET: Record<Priorite, number> = { obligatoires: 25, interets: 100 };
 // Offert une seule saison par an : le reporter, c'est attendre un an. Une option rare vaut alors un obligatoire du programme.
 export const BONUS_SEULE_SAISON = 40;
 // Un créneau « à éviter » coûte moins qu'un obligatoire ne rapporte : on l'évite si une autre option existe.
@@ -50,9 +49,9 @@ export const touchePlage = (seances: SeanceProposee[], plage: Plage) =>
     seChevauchent(s, { jour_iso: plage.jour_iso, debut: plage.debut, fin: plage.fin }),
   );
 
-// Le sujet libre et les familles ne font que monter un cours dans le classement, au prorata de sa proximité : jamais d'exclusion.
+// Les familles et le sujet libre ne font que monter un cours dans le classement, au prorata de sa proximité : jamais d'exclusion.
 // Retourne le bonus ; ajoute la raison ou la remarque qui l'explique.
-function appliquerSujetLibre(
+function appliquerInterets(
   cours: Cours,
   preferences: Preferences,
   pertinences: PertinenceInterets | null,
@@ -68,7 +67,7 @@ function appliquerSujetLibre(
   }
   if (lecture.statut === "hors_sujet") return 0;
   evaluation.raisons.push(...raisonsDePertinence(lecture.pertinence));
-  return Math.round(BONUS_DOMAINE[preferences.priorite] * lecture.pertinence.score);
+  return Math.round(BONUS_INTERET[preferences.priorite] * lecture.pertinence.score);
 }
 
 export function evaluerOption(
@@ -98,13 +97,7 @@ export function evaluerOption(
       `Offert seulement ${SAISON_DANS_LA_PHRASE[saisonCible]} : sinon, attendre un an`,
     );
   }
-  // Un seul bonus même si le cours touche plusieurs intérêts : le domaine, ses thèmes et le sujet libre ne se cumulent pas.
-  const interets = interetsSatisfaits(cours, preferences.interets);
-  const bonusDomaine = interets.length > 0 ? BONUS_DOMAINE[preferences.priorite] : 0;
-  if (interets.length > 0)
-    evaluation.raisons.push(`Correspond à votre intérêt : ${interets.join(", ")}`);
-  const bonusSujet = appliquerSujetLibre(cours, preferences, pertinences, evaluation);
-  evaluation.score += Math.max(bonusDomaine, bonusSujet);
+  evaluation.score += appliquerInterets(cours, preferences, pertinences, evaluation);
   if (estImpose) evaluation.raisons.push("Vous avez demandé ce cours");
   return evaluation;
 }

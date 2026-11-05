@@ -46,16 +46,6 @@ describe("recommander : horaire et choix", () => {
     expect(scenarios(reponse)[0]!.cours).toHaveLength(5);
   });
 
-  it("refuse un intérêt que le catalogue ne connaît pas, sans lancer la recherche", () => {
-    const reponse = executer({
-      interets: { domaines: ["Astronomie"], etiquettes: [], imperatif: true },
-    });
-    expect(reponse).toEqual({
-      statut: "erreur",
-      message: "Intérêt inconnu du catalogue : Astronomie.",
-    });
-  });
-
   it("renvoie une erreur sans horaire de même saison", () => {
     expect(executer({}, { session_cible: "E2027" }).statut).toBe("erreur");
   });
@@ -132,33 +122,6 @@ describe("recommander : préférences de l'étudiant", () => {
     });
     const jeudi = scenarios(reponse)[0]!.cours.find((c) => c.id === "C_20001");
     expect(jeudi?.remarques).toEqual(["Sur un créneau à éviter (jeudi de 18:00 à 22:00)"]);
-  });
-
-  it("favorise un domaine d'intérêt et l'explique", () => {
-    const marketing = scenarios(
-      executer({ interets: { domaines: ["Marketing"], etiquettes: [], imperatif: false } }),
-    )
-      .flatMap((s) => s.cours)
-      .find((c) => c.id === "C_20001");
-    expect(marketing?.raisons).toContain("Correspond à votre intérêt : Marketing");
-  });
-
-  it("impose un cours d'un domaine obligatoire dans chaque scénario", () => {
-    const reponse = executer({
-      interets: { domaines: ["Sciences de la décision"], etiquettes: [], imperatif: true },
-    });
-    for (const scenario of scenarios(reponse))
-      expect(scenario.cours.some((c) => c.domaine === "Sciences de la décision")).toBe(true);
-  });
-
-  it("fait passer un intérêt devant les obligatoires quand la priorité est aux intérêts", () => {
-    const preferences = {
-      nombre_cours: { valeur: 2, imperatif: true },
-      interets: { domaines: ["Marketing"], etiquettes: [], imperatif: false },
-    };
-    expect(idsProposes(executer(preferences))).not.toContain("C_20001");
-    const interets = scenarios(executer({ ...preferences, priorite: "interets" }))[0]!;
-    expect(interets.cours.map((c) => c.id)).toContain("C_20001");
   });
 
   it("respecte le nombre de cours obligatoires choisi", () => {

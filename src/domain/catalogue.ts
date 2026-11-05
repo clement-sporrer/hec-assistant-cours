@@ -31,7 +31,6 @@ export const coursSchema = z.object({
   langue: langueSchema.nullable(),
   categorie: z.string(),
   cheminement: cheminementSchema.nullable(),
-  domaine: z.string().nullable(),
   exclu_des_cohortes_des: z.string().nullable(),
   note: z.string().nullable(),
 });

@@ -1,7 +1,6 @@
 import type { Preferences } from "@/domain/preferences";
 import { estObligatoire } from "@/server/moteur/admissibilite";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
-import { aDesInterets, interetsSatisfaits } from "@/server/moteur/interets";
 import { clesImposees, construireOptions, type OptionsConstruites } from "@/server/moteur/options";
 import { enumererCombinaisons, type Combinaison, type Option } from "@/server/moteur/recherche";
 
@@ -26,16 +25,11 @@ function critereConcomitants(contexte: ContexteMoteur): Critere | null {
   };
 }
 
-// Contraintes sur le scénario entier : règles concomitantes, intérêt obligatoire, nombre d'obligatoires choisi.
+// Contraintes sur le scénario entier : règles concomitantes, nombre d'obligatoires choisi.
 export function critereScenario(contexte: ContexteMoteur, preferences: Preferences) {
   const criteres: Critere[] = [];
   const concomitants = critereConcomitants(contexte);
   if (concomitants) criteres.push(concomitants);
-  const { interets } = preferences;
-  if (interets.imperatif && aDesInterets(interets))
-    criteres.push((choisies) =>
-      choisies.some((o) => interetsSatisfaits(o.cours, interets).length > 0),
-    );
   const nombreObligatoires = preferences.nombre_obligatoires;
   if (nombreObligatoires !== null)
     criteres.push(
@@ -48,13 +42,7 @@ export function critereScenario(contexte: ContexteMoteur, preferences: Preferenc
 
 // Contraintes sur le scénario entier qu'aucune option ne peut satisfaire : inutile de chercher.
 function estImpossibleDOffice(options: Option[], preferences: Preferences): boolean {
-  const { interets, nombre_obligatoires } = preferences;
-  if (
-    interets.imperatif &&
-    aDesInterets(interets) &&
-    !options.some((o) => interetsSatisfaits(o.cours, interets).length > 0)
-  )
-    return true;
+  const { nombre_obligatoires } = preferences;
   if (nombre_obligatoires === null) return false;
   const obligatoires = new Set(
     options.filter((o) => estObligatoire(o.cours.categorie)).map((o) => o.cle),

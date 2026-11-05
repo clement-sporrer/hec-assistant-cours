@@ -1,6 +1,6 @@
 import type { Reponse, Requete } from "@/domain/recommandation";
 import type { TraceRecherche } from "@/domain/statistiques";
-import { codeDeBase } from "@/data/etiquettes";
+import { codeDeBase } from "@/data/codes-cours";
 
 // Réduit une recherche à sa trace anonyme : aucune donnée du dossier de l'étudiant n'en sort.
 export function construireTrace(

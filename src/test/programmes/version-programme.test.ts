@@ -41,15 +41,6 @@ describe.skipIf(!estDisponible)("version du programme selon l'année d'admission
     expect(chargement.catalogue.blocs.map((b) => b.nom)).toContain("Mémoire (24 crédits)");
   });
 
-  it("reporte les domaines d'intérêt du classeur sur la structure officielle", async () => {
-    const chargement = await msc(2026);
-    if (!chargement.estDisponible) throw new Error(chargement.raison);
-    const classeur = chargerCatalogue();
-    if (!classeur.estDisponible) throw new Error(classeur.raison);
-    const domaine = classeur.catalogue.cours.find((c) => c.code === "60600")?.domaine;
-    expect(chargement.catalogue.cours.find((c) => c.code === "60600")?.domaine).toBe(domaine);
-  });
-
   it("n'applique pas d'office les préalables officiels des programmes IA", async () => {
     const chargement = await msc(2026);
     if (!chargement.estDisponible) throw new Error(chargement.raison);

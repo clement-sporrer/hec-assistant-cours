@@ -61,7 +61,6 @@ export interface CoursPropose {
   titre: string;
   credits: number | null;
   categorie: string;
-  domaine: string | null;
   langue: Langue | null;
   groupe: string | null;
   groupe_id: string;
@@ -158,11 +157,6 @@ export interface CoursReferentiel {
   cheminement: Cheminement | null;
 }
 
-export interface EtiquetteReferentiel {
-  id: string;
-  libelle: string;
-}
-
 // Session proposée à l'étudiant, et d'où vient son horaire.
 export interface SessionReferentiel {
   id: string;
@@ -183,9 +177,6 @@ export interface FamilleReferentiel {
 export interface Referentiel {
   version_programme: string;
   sessions: SessionReferentiel[];
-  domaines: string[];
-  // Thèmes portés par au moins un cours du catalogue.
-  etiquettes: EtiquetteReferentiel[];
   // Familles d'intérêts proposées pour ce programme ; vide tant que les descriptions ne sont pas lues.
   familles: FamilleReferentiel[];
   cours: CoursReferentiel[];

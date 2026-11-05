@@ -35,17 +35,12 @@ export const preferencesSchema = z
     // Nombre exact de cours obligatoires par scénario ; null = le moteur choisit.
     nombre_obligatoires: z.number().int().min(0).max(NOMBRE_COURS_MAX).nullable(),
     plages_interdites: z.array(plageSchema).max(20),
-    // Domaines du catalogue (subject_area) et thèmes plus fins (src/data/etiquettes.ts) : un cours correspond s'il est
-    // dans un domaine OU porte un thème choisi. Obligatoire = chaque scénario contient au moins un cours correspondant
-    // (ne vaut que pour les domaines et thèmes, jamais pour le texte libre).
+    // Ce qui intéresse l'étudiant : des familles (src/data/familles-interets.ts) et/ou un sujet libre. Ils classent les
+    // cours d'après leur description publique, sans jamais en écarter ni rien rendre obligatoire. Un ancien brouillon
+    // qui contient domaines, thèmes ou « exiger » se relit : ces champs sont ignorés.
     interets: z.object({
-      domaines: z.array(z.string().max(100)).max(10),
-      etiquettes: z.array(z.string().max(40)).max(20),
-      // Sujet en texte libre : le moteur le compare aux descriptions publiques des cours. Il ne rend rien obligatoire.
       texte: z.string().max(TEXTE_INTERET_MAX).optional(),
-      // Familles d'intérêts choisies (src/data/familles-interets.ts) : elles classent les cours, n'en écartent aucun.
       familles: z.array(z.string().max(40)).max(FAMILLES_CHOISIES_MAX).optional(),
-      imperatif: z.boolean(),
     }),
     // Identifiants de cours à placer dans chaque scénario (une variante linguistique suffit).
     cours_imposes: z.array(z.string().max(20)).max(COURS_IMPOSES_MAX),
@@ -78,7 +73,7 @@ export const preferencesInitiales = (): Preferences => ({
   nombre_cours: { valeur: 3, imperatif: false },
   nombre_obligatoires: null,
   plages_interdites: [],
-  interets: { domaines: [], etiquettes: [], familles: [], texte: "", imperatif: false },
+  interets: { familles: [], texte: "" },
   cours_imposes: [],
   cours_exclus: [],
   priorite: "obligatoires",

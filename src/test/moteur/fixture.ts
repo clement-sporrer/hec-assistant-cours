@@ -14,7 +14,6 @@ const cours = (id: string, categorie: string, extra: Partial<Cours> = {}): Cours
   langue: id.endsWith("A") ? "en" : "fr",
   categorie,
   cheminement: null,
-  domaine: null,
   exclu_des_cohortes_des: null,
   note: null,
   ...extra,
@@ -62,12 +61,11 @@ export function catalogueTest(): Catalogue {
       cours("C_10001", "obligatoire_specialisation"),
       cours("C_10002", "obligatoire_specialisation"),
       cours("C_10002A", "obligatoire_specialisation"),
-      cours("C_20001", "option_specialisation", { domaine: "Marketing" }),
-      cours("C_20002", "option_specialisation", { domaine: "Sciences de la décision" }),
+      cours("C_20001", "option_specialisation"),
+      cours("C_20002", "option_specialisation"),
       // Seul cours offert uniquement à l'hiver : sert aux tests de rareté.
       cours("C_20004", "option_specialisation"),
       cours("C_20003", "option_specialisation", {
-        domaine: "Marketing",
         exclu_des_cohortes_des: "A2025",
       }),
       cours("C_30001", "avance", { cheminement: "THESIS" }),

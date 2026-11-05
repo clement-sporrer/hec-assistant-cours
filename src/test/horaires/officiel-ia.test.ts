@@ -16,7 +16,6 @@ const coursAjoute = (code: string): Cours => ({
   langue: code.endsWith("A") ? "en" : "fr",
   categorie: "avance",
   cheminement: "THESIS",
-  domaine: null,
   exclu_des_cohortes_des: null,
   note: null,
 });

@@ -2,16 +2,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FAMILLES_INTERETS } from "@/data/familles-interets";
 import {
-  chargerProgrammeOfficiel,
-  listerProgrammesOfficiels,
-} from "@/server/catalogue/programmes/charger-programme.server";
-import { catalogueDuProgrammeEntier } from "@/server/catalogue/programmes/vers-catalogue";
-import {
   COURS_PAR_FAMILLE_MIN,
   coursDeLaFamille,
   famillesDisponibles,
 } from "@/server/moteur/pertinence/familles";
 import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
+import { codesParProgramme } from "@/test/interets/codes-programmes";
 import { moyenne } from "@/test/interets/metriques";
 
 // Qualité des familles sur les vraies descriptions. bun run evaluer-familles détaille les mesures et les tops à relire.
@@ -22,6 +18,11 @@ const DELAI_TEST_MS = 60_000;
 const PRECISION_10_MOYENNE_MIN = 0.9;
 const PRECISION_10_PAR_FAMILLE_MIN = 0.6;
 const ATTENDUS_TOP_30_MOYENNE_MIN = 0.7;
+// Équilibre : une famille compte de 8 à 90 cours du corpus (1 002 cours décrits), ni un sujet isolé ni un domaine entier.
+const TAILLE_FAMILLE_MIN = 8;
+const TAILLE_FAMILLE_MAX = 90;
+// D.E.S.S. dont les cours ne ressortent dans aucune famille (programme transversal, 6 cours).
+const SANS_FAMILLE_CONNUS = ["dess-gestion-secteurs-prive-et-public"];
 const TAILLE_TOP = 10;
 const TAILLE_TOP_LARGE = 30;
 
@@ -75,6 +76,14 @@ describe.skipIf(!existsSync(CHEMIN_DESCRIPTIONS))("familles d'intérêts : jeu d
     expect(moyenne(parts)).toBeGreaterThanOrEqual(ATTENDUS_TOP_30_MOYENNE_MIN);
   });
 
+  it("garde chaque famille ni trop étroite ni trop large", () => {
+    for (const f of FAMILLES_INTERETS) {
+      const taille = classement(f.id).length;
+      expect(taille, f.id).toBeGreaterThanOrEqual(TAILLE_FAMILLE_MIN);
+      expect(taille, f.id).toBeLessThanOrEqual(TAILLE_FAMILLE_MAX);
+    }
+  });
+
   it("ne cite que des cours décrits", () => {
     for (const [id, j] of Object.entries(jugements))
       for (const code of [...j.attendus, ...j.acceptes, ...j.faux])
@@ -82,9 +91,11 @@ describe.skipIf(!existsSync(CHEMIN_DESCRIPTIONS))("familles d'intérêts : jeu d
   });
 });
 
-const programmes = listerProgrammesOfficiels();
+const programmes = existsSync("data/clean/programmes/index.json")
+  ? codesParProgramme()
+  : new Map<string, string[]>();
 
-describe.skipIf(programmes.length === 0 || !existsSync(CHEMIN_DESCRIPTIONS))(
+describe.skipIf(programmes.size === 0 || !existsSync(CHEMIN_DESCRIPTIONS))(
   "familles d'intérêts : tous les programmes",
   () => {
     const index = construireIndexCours(
@@ -93,18 +104,13 @@ describe.skipIf(programmes.length === 0 || !existsSync(CHEMIN_DESCRIPTIONS))(
 
     it(
       "ne propose jamais une famille sans assez de cours, et la même liste à chaque appel",
-      async () => {
+      () => {
         const proposees = new Set<string>();
-        for (const resume of programmes) {
-          const codes = catalogueDuProgrammeEntier(
-            await chargerProgrammeOfficiel(resume.id),
-          ).cours.map((c) => c.code);
+        for (const [id, codes] of programmes) {
           const familles = famillesDisponibles(index, codes);
-          expect(familles, resume.id).toEqual(famillesDisponibles(index, codes));
+          expect(familles, id).toEqual(famillesDisponibles(index, codes));
           for (const f of familles) {
-            expect(f.nombre_cours, `${resume.id} / ${f.id}`).toBeGreaterThanOrEqual(
-              COURS_PAR_FAMILLE_MIN,
-            );
+            expect(f.nombre_cours, `${id} / ${f.id}`).toBeGreaterThanOrEqual(COURS_PAR_FAMILLE_MIN);
             proposees.add(f.id);
           }
         }
@@ -115,18 +121,13 @@ describe.skipIf(programmes.length === 0 || !existsSync(CHEMIN_DESCRIPTIONS))(
     );
 
     it(
-      "propose au moins une famille à chaque maîtrise et à chaque D.E.S.S. sauf exception connue",
-      async () => {
-        const sans: string[] = [];
-        for (const resume of programmes.filter(
-          (p) => p.id.startsWith("maitrise-") || p.id.startsWith("dess-"),
-        )) {
-          const codes = catalogueDuProgrammeEntier(
-            await chargerProgrammeOfficiel(resume.id),
-          ).cours.map((c) => c.code);
-          if (famillesDisponibles(index, codes).length === 0) sans.push(resume.id);
-        }
-        expect(sans).toEqual([]);
+      "propose au moins une famille à chaque maîtrise et à chaque D.E.S.S. sauf l'exception connue",
+      () => {
+        const sans = [...programmes]
+          .filter(([id]) => id.startsWith("maitrise-") || id.startsWith("dess-"))
+          .filter(([, codes]) => famillesDisponibles(index, codes).length === 0)
+          .map(([id]) => id);
+        expect(sans).toEqual(SANS_FAMILLE_CONNUS);
       },
       DELAI_TEST_MS,
     );

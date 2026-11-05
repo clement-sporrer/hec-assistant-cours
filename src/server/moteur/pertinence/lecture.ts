@@ -1,11 +1,11 @@
-import { codeDeBase } from "@/data/etiquettes";
+import { codeDeBase } from "@/data/codes-cours";
 import type { PertinenceCours, PertinenceInterets } from "@/server/moteur/pertinence/types";
 
 // En dessous de cette part du meilleur score, un recoupement de vocabulaire est du bruit : ni bonus ni raison.
 export const SEUIL_PERTINENCE = 0.3;
 
 // Une famille d'intérêts est plus large qu'un sujet : seuls les cours nettement dedans en font partie.
-export const SEUIL_FAMILLE = 0.3;
+export const SEUIL_FAMILLE = 0.35;
 
 export type LecturePertinence =
   | { statut: "proche"; pertinence: PertinenceCours }

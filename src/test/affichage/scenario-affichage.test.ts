@@ -8,7 +8,6 @@ const cours = (code: string): CoursPropose => ({
   titre: code,
   credits: 3,
   categorie: "option_specialisation",
-  domaine: null,
   langue: "fr",
   groupe: "J01",
   groupe_id: `H2027_${code}_J01`,

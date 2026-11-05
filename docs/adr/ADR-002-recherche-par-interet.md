@@ -68,7 +68,7 @@ Les plus faibles (au moins 3 requêtes) : D.E.S.S. et microprogramme en entrepre
 - Les 153 programmes référencent 841 numéros de cours distincts : 837 ont une description publique. **Quatre n'en ont pas** : 60032 et 60032A (Stratégies concurrentielle et commerciale), 80300 et 80300A (Théories fondamentales en ressources humaines). Un test (`tous-programmes.test.ts`) fixe cette liste : si elle change, il échoue.
 - Sur les 1 018 fiches de hec.ca, 16 n'ont pas de description (56104, 46431A, 68006, 68050 à 68053, 60032, 46433A, 46434A, 46437A, 46440A, 46442A, 87000, 40413, 80300). Un cours sans description reçoit la remarque « Pas de description publique : votre sujet n'a pas pu être comparé à ce cours » ; il n'est pas pénalisé.
 - Les 44 cours du classeur IA sont tous décrits (la version anglaise sans fiche propre lit la fiche française).
-- Le moteur applique le sujet libre à tout programme servi : le test lance une recherche avec sujet sur le premier parcours d'un programme sur trois (51 sur 153) et vérifie que le statut est le même que sans sujet. Il ne reste que le planificateur, qui l'ignore (dette n° 22).
+- Le moteur applique le sujet libre à tout programme servi : le test lance une recherche avec sujet sur le premier parcours d'un programme sur cinq (31 sur 153) et vérifie que le statut est le même que sans sujet. Il ne reste que le planificateur, qui l'ignore (dette n° 22).
 - Le glossaire de synonymes (70 groupes) est une liste française/anglaise du vocabulaire général de HEC, pas seulement de l'IA.
 
 ## Le dense en production : mesures réelles
@@ -107,7 +107,7 @@ Raisons :
 - `preferences.interets.texte` (120 caractères) : champ « Un sujet précis » dans l'écran des envies.
 - Le score d'un cours est rapporté au meilleur cours du corpus pour ce sujet (0 à 1). Sous 0,3, ni bonus ni raison.
 - Bonus = `BONUS_DOMAINE[priorité] × score` : au plus 25 en priorité « obligatoires », 100 en priorité « intérêts », comme un domaine choisi. Un domaine et un sujet ne se cumulent pas (le plus grand compte).
-- **Jamais un filtre.** Le sujet n'a pas d'option « obligatoire » ; un test lance une recherche avec et sans sujet sur un programme sur trois (51 sur 153) et vérifie que le statut est identique.
+- **Jamais un filtre.** Le sujet n'a pas d'option « obligatoire » ; un test lance une recherche avec et sans sujet sur un programme sur cinq (31 sur 153) et vérifie que le statut est identique.
 - Raisons : « Sa description recoupe votre sujet « … » : mots », et « Dans sa description : « phrase » ».
 - Avertissements : sujet non lu (descriptions indisponibles) ; aucun cours proposé ne recoupe le sujet.
 - Le texte du sujet n'est ni stocké ni tracé (`construireTrace` ne le lit pas).
@@ -115,36 +115,47 @@ Raisons :
 
 ## Familles d'intérêts
 
-Un étudiant ne doit pas faire face à des centaines de sujets. L'écran des envies propose donc des **familles** (18), choisies par programme, et garde « Un sujet précis » en champ libre facultatif. Les trois domaines du classeur et les thèmes fins ne sont plus affichés ; un ancien brouillon qui les contient se relit sans erreur et ils sont neutralisés à l'envoi (`versRequete`).
+Un étudiant ne doit pas faire face à des centaines de sujets, ni à quelques grands domaines trop vagues. L'écran des envies propose des **familles**, choisies par programme, et garde « Un sujet précis » en champ libre facultatif. Les domaines du classeur, les thèmes fins et l'option « exiger » sont retirés (schéma, moteur, diagnostic, écran) ; un ancien brouillon qui les contient se relit sans erreur, ces champs sont ignorés.
 
-### Définition
+### Définition et équilibre
 
-`src/data/familles-interets.ts` : pour chaque famille, un identifiant, un libellé et quelques facettes (mots-clés français et anglais). Une famille est classée par le même moteur BM25 que le sujet libre, sur la concaténation de ses facettes ; aucun cours n'est étiqueté à la main. Un cours est de la famille si sa proximité dépasse `SEUIL_FAMILLE` (0,3) et si son titre ou sa description contient au moins 2 mots distincts de la famille (un mot générique seul ne suffit pas).
+`src/data/familles-interets.ts` : pour chaque famille, un identifiant, un libellé et quelques facettes (mots-clés français et anglais) ; aucun cours n'est étiqueté à la main. Une famille est classée par le même moteur BM25 que le sujet libre. Un cours en fait partie si sa proximité dépasse `SEUIL_FAMILLE` (0,35) et si son titre ou sa description contient au moins 2 mots distincts de la famille.
 
-Familles : Finance et investissement ; Marketing et ventes ; Analytique, IA et science des données ; Statistique, mathématiques et optimisation ; Technologies, données et cybersécurité ; Design et expérience utilisateur ; Comptabilité, audit et fiscalité ; Ressources humaines ; Opérations et chaîne logistique ; Stratégie, leadership et management ; Entrepreneuriat et innovation ; Affaires internationales ; Droit, éthique et gouvernance ; Développement durable et transition ; Gestion de projet ; Économie ; Sport, arts et culture ; Santé, philanthropie et OBNL.
+Équilibre visé : **de 8 à 90 cours du corpus par famille** (1 002 cours décrits), ni un sujet isolé ni un domaine entier. Résultat : 27 familles de 10 à 81 cours, médiane 38. Une première version à 18 familles agrégeait trop (finance 116 cours, stratégie 96, statistique et technologies mélangées, santé et OBNL, sport et culture) ; les plus larges ont été scindées :
 
-Une famille « Communication et langues des affaires » a été écrite puis retirée : elle ne ressortait dans aucun programme (les cours de langues n'appartiennent à aucun des 153 programmes lus).
+- Finance : Marchés financiers et investissement (81) ; Finance d'entreprise et financement (47).
+- Marketing : Marque, consommateur et recherche marketing (42) ; Marketing numérique, client et ventes (38).
+- Analytique, IA et science des données (35) ; Statistique, optimisation et mathématiques (41).
+- Technologies : Systèmes d'information et ERP (38) ; Transformation numérique (39) ; Cybersécurité et gouvernance des données (10) ; Design et expérience utilisateur (14).
+- Comptabilité : Comptabilité financière et de gestion (56) ; Audit et comptabilité professionnelle (24) ; Fiscalité (29).
+- Opérations et amélioration continue (40) ; Chaîne d'approvisionnement et logistique (22).
+- Ressources humaines (27) ; Leadership et comportement organisationnel (64) ; Stratégie d'entreprise (38).
+- Entrepreneuriat et innovation (34) ; Affaires internationales (54) ; Droit, éthique et gouvernance (20).
+- Climat, environnement et économie circulaire (53) ; Responsabilité sociale et innovation sociale (44).
+- Gestion de projet (41) ; Économie (40) ; Sport (19) ; Arts et culture (18).
+
+Retirées parce qu'elles ne servaient à rien : « Communication et langues des affaires » (aucun des 153 programmes n'en contient les cours), « Santé et services sociaux » (8 cours, aucun dans un programme), « OBNL, philanthropie et secteur public » (précision trop faible : des mots génériques tirent des cours d'audit et de marketing).
 
 ### Qualité (`bun run evaluer-familles`)
 
-- **Précision@10 relue à la main : 0,96** en moyenne (7 cours hors sujet sur 180 relus). Hors sujet relevés : un cours de logistique du commerce électronique en marketing ; la refonte de processus par l'IA et le marketing de l'expérience client en design UX ; la gestion des achats en droit ; trois cours de comptabilité et de projets en santé. La famille la plus faible est Santé, philanthropie et OBNL (0,70).
-- Rappel@5 sur les cours jugés pertinents : 0,99. Cette mesure est en partie circulaire : les cours que j'ai acceptés viennent du top 10 lui-même.
-- **Cours attendus écrits à part** (10 par famille, rédigés d'après les titres sans regarder le classement) **retrouvés dans le top 30 : 0,76.** C'est la mesure la plus honnête ; les familles larges (finance : 116 cours, stratégie : 96) sont celles où le top 30 ne suffit pas à tout contenir.
-- Le top 10 de chaque famille est vérifié à la main et affiché par `bun run evaluer-familles -- --top`.
+- **Précision@10 relue à la main : 0,93** en moyenne sur 27 familles (270 cours relus, 19 jugés hors sujet). Les plus faibles : Design et expérience utilisateur et Audit et comptabilité professionnelle (0,8).
+- Rappel@5 sur les cours jugés pertinents : 0,99. Mesure en partie circulaire : les cours acceptés viennent du top 10 lui-même.
+- **Cours attendus écrits à part** (8 à 10 par famille, d'après les titres sans regarder le classement) **retrouvés dans le top 30 : 0,87** (0,76 avant la scission).
+- Le top 10 de chaque famille est affiché par `bun run evaluer-familles -- --top`.
 
-Essais écartés : une facette = un mini-classement normalisé à part (le maximum des facettes) a fait gonfler les familles à plus de 200 cours et la précision tombait à 0,46 ; un seuil de 0,4 donnait 1,4 famille par programme en moyenne.
+Essais écartés : une facette = un mini-classement normalisé à part, pris au maximum (familles de plus de 200 cours, précision 0,46) ; un seuil de 0,4 (moins d'une famille proposée par microprogramme) ; un seuil de 0,3 (familles jusqu'à 91 cours, plus de bruit).
 
 ### Couverture par programme
 
-Une famille n'est proposée que si le programme compte au moins 2 cours qui en font partie ; le serveur la calcule (`obtenirReferentiel`), le navigateur ne fait que l'afficher. Familles proposées par programme (moyenne, minimum, maximum) : baccalauréat 7 (7 à 7) ; certificat 3,3 (1 à 17) ; D.E.S.S. 3,7 (1 à 16) ; maîtrise 4,5 (2 à 8) ; MBA 12 ; microprogramme 1er cycle 2,6 (1 à 17) ; microprogramme 2e cycle 2,5 (0 à 16) ; microprogramme 3e cycle 0,5 (0 à 2) ; doctorat 0,6 (0 à 2).
+Une famille n'est proposée que si le programme compte au moins 2 cours qui en font partie ; le serveur la calcule (`obtenirReferentiel`), le navigateur ne fait que l'afficher. Familles proposées par programme (moyenne, minimum, maximum) : baccalauréat 7 ; certificat 3,8 (1 à 25) ; D.E.S.S. 3,6 (0 à 16) ; maîtrise 4,6 (1 à 9) ; MBA 14 ; microprogramme 1er cycle 2,9 (0 à 25) ; 2e cycle 2,3 (0 à 16) ; 3e cycle 0,3 ; doctorat 0,3 (0 à 1).
 
-Aucun programme ne se voit proposer une famille vide. En revanche, **12 programmes sur 153 n'en ont aucune** (surtout des doctorats et de petits microprogrammes de 3 à 5 cours) : l'écran n'affiche alors que « Un sujet précis ». Les familles les plus répandues sont Stratégie (56 programmes), Gestion de projet (50) et Technologies (42) ; les plus rares Design et expérience utilisateur (11), Sport, arts et culture (10) et Droit, éthique et gouvernance (14).
+Aucun programme ne se voit proposer une famille vide. **21 programmes sur 153 n'en ont aucune** (12 doctorats, quelques microprogrammes de 3 à 5 cours, le D.E.S.S. en gestion des secteurs privé et public) : l'écran n'affiche alors que « Un sujet précis ». Les familles les plus répandues : Leadership (34 programmes), Gestion de projet (37), Responsabilité sociale (29) ; les plus rares : Arts et culture (3), Sport (6), Audit (7).
 
 ### Dans le moteur
 
-`preferences.interets.familles` (identifiants) ; une famille inconnue est ignorée (jamais d'erreur sur un ancien brouillon). Le bonus est le même que pour le sujet libre (`BONUS_DOMAINE[priorité] × proximité`, sous 0,3 rien) et pris sur la meilleure origine (domaine, sujet ou famille). Raison affichée : « Famille « Finance et investissement » : « phrase de la description » ». Les familles ne filtrent jamais ; un avertissement apparaît si aucun cours proposé n'en est.
+`preferences.interets.familles` (identifiants) et `texte` ; une famille inconnue est ignorée (jamais d'erreur sur un ancien brouillon). Bonus identique pour une famille et pour le sujet libre : `BONUS_INTERET[priorité] × proximité`, rien sous 0,3, la meilleure origine l'emporte. Raison affichée : « Famille « Marketing numérique, client et ventes » : « phrase de la description » ». Les familles ne filtrent jamais ; un avertissement apparaît si aucun cours proposé n'en est. Le planificateur les prend aussi en compte.
 
 ## Conséquences
 
 - Les titres entrent dans `descriptions-cours.json` (champ `titre`, `scripts/construire_descriptions.py`).
-- Dettes ouvertes : n° 20 (dense), n° 21 (glossaire, familles et jeux non validés par la direction), n° 22 (le planificateur ignore le sujet et les familles). Dette n° 19 : thèmes fins et domaines du classeur retirés de l'écran, code à supprimer.
+- Dettes ouvertes : n° 20 (dense), n° 21 (glossaire, familles et jeux non validés par la direction). Réglées : n° 19 (domaines, thèmes et « exiger » retirés), n° 22 (le planificateur tient compte du sujet et des familles).

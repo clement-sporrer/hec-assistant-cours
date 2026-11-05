@@ -13,7 +13,6 @@ import {
   plafondsAtteints,
   resumer,
 } from "@/server/moteur/diagnostic/descriptions";
-import { aDesInterets, interetsSatisfaits } from "@/server/moteur/interets";
 import { clesImposees } from "@/server/moteur/options";
 
 export interface Etat {
@@ -165,37 +164,6 @@ export function pisteNombreObligatoires(etat: Etat): Piste | null {
     ]),
     estDecisif: () =>
       aUneSolution(etat.contexte, { ...etat.preferences, nombre_obligatoires: null }),
-  };
-}
-
-// Ce qu'il advient d'un cours qui correspond aux intérêts : possible, ou la raison de son absence.
-function sortCoursInteressant(etat: Etat, cours: Cours): string {
-  const { construites } = etat.calcul;
-  const nom = nomCours(cours);
-  if (construites.options.some((o) => o.cours.id === cours.id))
-    return `${nom} : possible, mais pas avec vos autres critères`;
-  if (construites.exclusPlages.includes(cours)) return `${nom} : tombe sur vos indisponibilités`;
-  if (construites.exclusLangue.includes(cours)) return `${nom} : langue non cochée`;
-  return `${nom} : pas offert à la session ${libelleSource(etat)}`;
-}
-
-export function pisteInterets(etat: Etat): Piste | null {
-  const { interets } = etat.preferences;
-  if (!interets.imperatif || !aDesInterets(interets)) return null;
-  const correspondants = etat.contexte.admissibilite.admissibles.filter(
-    (c) => interetsSatisfaits(c, interets).length > 0,
-  );
-  return {
-    cause:
-      correspondants.length === 0
-        ? "Vous exigez un cours de vos intérêts, mais aucun cours qu'il vous reste n'y correspond."
-        : "Vous exigez un cours de vos intérêts dans chaque horaire.",
-    details: resumer(correspondants.map((c) => sortCoursInteressant(etat, c))),
-    estDecisif: () =>
-      aUneSolution(etat.contexte, {
-        ...etat.preferences,
-        interets: { ...interets, imperatif: false },
-      }),
   };
 }
 

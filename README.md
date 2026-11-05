@@ -52,7 +52,7 @@ Une ligne par fait, en-têtes en français, cellule vide = inconnu.
 | Onglet | Une ligne = | Sert à |
 | --- | --- | --- |
 | Lisez-moi | une rubrique | Version du programme, valeurs permises, mode d'emploi |
-| Cours | un cours du programme | Catégorie, cheminement, domaine, langue, variante linguistique |
+| Cours | un cours du programme | Catégorie, cheminement, langue, variante linguistique |
 | Horaires | une séance d'un groupe | Jours et heures par session, pour détecter les conflits |
 | Blocs | un bloc de crédits | Fermer un bloc déjà rempli (ex. 3 crédits d'options en mémoire) |
 | Parcours_types | un cours conseillé à un trimestre | Affiché à l'étudiant comme repère, sans effet sur le choix |
@@ -113,22 +113,21 @@ Le classeur de travail vient d'un export de la BD du cours. Pour 2026-2027, l'ou
 2. **Admissibilité selon le catalogue.** Restent les cours du cheminement non encore faits ; une variante française ou anglaise compte comme faite. Sont exclus les activités de recherche, les cours retirés pour les cohortes A2025 et suivantes et les blocs déjà remplis. Le cours de préparation 20712 n'entre que si l'admission l'exige.
 3. **Règles de la direction.** Les préalables manquants retirent des cours ; les concomitants deviennent une contrainte de scénario.
 3 bis. **Total du programme.** Les crédits faits (un cours compté une fois, quelle que soit sa langue ; la préparation exigée à l'admission hors total), plus les crédits gardés pour une activité pas encore faite (mémoire, projet supervisé, stage), ne laissent qu'un reste : aucun scénario ne le dépasse. Une option ne prend que les crédits que les obligatoires restants lui laissent : le total ne se comble jamais avec des options au détriment d'un obligatoire. Un étudiant qui a atteint le total ne reçoit aucun cours, avec la raison. Total lu dans les caractéristiques de chaque page de hec.ca (null pour le MBA, qui ne l'affiche pas).
-4. **Contraintes strictes de l'étudiant.** Aucun cours sur une case « indisponible ». Aucun cours dans une langue non cochée. Aucun cours écarté par l'étudiant (ni sa variante linguistique), depuis le formulaire ou d'un clic sur « Écarter » dans les résultats. Si des domaines sont marqués obligatoires, chaque scénario en contient au moins un. Si un nombre de cours obligatoires est fixé, chaque scénario en contient exactement ce nombre.
+4. **Contraintes strictes de l'étudiant.** Aucun cours sur une case « indisponible ». Aucun cours dans une langue non cochée. Aucun cours écarté par l'étudiant (ni sa variante linguistique), depuis le formulaire ou d'un clic sur « Écarter » dans les résultats. Si un nombre de cours obligatoires est fixé, chaque scénario en contient exactement ce nombre.
 5. **Score.** Il ne départage que ce qui reste permis :
 
    | Critère | Effet | Pourquoi |
    | --- | --- | --- |
    | Catégorie | préparation exigée 110, obligatoire de spécialisation 100, obligatoire du programme 80, option 40, avancé 30, au choix 20 | La condition d'admission d'abord, puis ce qui fait avancer le diplôme |
    | Offert une seule saison | +40 si le cours n'a été vu qu'à la saison visée dans les horaires 2024-2026 (groupes à horaire complet seulement) | Le reporter, c'est attendre un an (ex. 60105, obligatoire, seulement l'hiver) |
-   | Domaine d'intérêt | +25, ou +100 si la priorité est « explorer mes intérêts » | L'étudiant choisit entre avancer ses obligatoires et explorer |
-   | Familles et sujet libre | +25 × proximité (0 à 1), ou +100 × proximité si la priorité est « explorer mes intérêts » ; sous 0,3 de proximité, rien. 18 familles (`src/data/familles-interets.ts`), proposées selon le programme ; le plus grand bonus compte | L'étudiant écrit un sujet, le moteur le compare aux descriptions publiques (ADR-002) ; il classe, il n'exclut jamais |
+   | Familles et sujet libre | +25 × proximité (0 à 1), ou +100 × proximité si la priorité est « explorer mes intérêts » ; sous 0,3 de proximité, rien. 27 familles (`src/data/familles-interets.ts`), proposées selon le programme ; le plus grand bonus compte | L'étudiant écrit un sujet, le moteur le compare aux descriptions publiques (ADR-002) ; il classe, il n'exclut jamais |
    | Créneau à éviter | −30 si un groupe tombe sur une case « à éviter » (signalé sous le cours) | Préférence : évitée si une autre option existe, jamais bloquante |
 
 6. **Recherche.** Toutes les combinaisons du nombre de cours demandé, sans chevauchement, sans les deux variantes d'un même cours, dans les plafonds de blocs. Les 3 meilleures dont les ensembles de cours diffèrent deviennent les scénarios. S'il n'y en a aucune, le moteur lève chaque contrainte de l'étudiant une à une et recalcule : celles dont le retrait suffit sont présentées comme « ce qui bloque », avec les cours en cause (conflit d'horaire, indisponibilité, langue, préalable manquant), les autres comme « ce qui réduit aussi le choix ». Il ne propose ensuite que les assouplissements qui donnent un résultat. Même explication quand un horaire a moins de cours que demandé. Il n'assouplit jamais une indisponibilité ni une règle de la direction.
 
 La recommandation des professeurs (parcours type) s'affiche à côté des scénarios, avec les cours déjà faits cochés. Elle guide l'étudiant sans modifier le choix.
 
-Pourquoi si peu de critères dans le score : tout ce qui est une exigence (indisponibilité, langue, règle de la direction, nombre d'obligatoires, domaine obligatoire) est un filtre, pas des points. Le score ne départage que les horaires déjà valides, avec 5 critères que l'étudiant comprend en lisant les raisons affichées.
+Pourquoi si peu de critères dans le score : tout ce qui est une exigence (indisponibilité, langue, règle de la direction, nombre d'obligatoires) est un filtre, pas des points. Le score ne départage que les horaires déjà valides, avec 5 critères que l'étudiant comprend en lisant les raisons affichées.
 
 ## Plan jusqu'à la fin des cours
 
@@ -138,7 +137,7 @@ Sur « Où j'en suis », le moteur enchaîne les sessions (sans l'été, sauf si
 
 1. **Votre dossier** : session, cheminement, import du relevé PDF (coche les cours reconnus, rien n'est conservé) ou cases à cocher (obligatoires visibles, options repliées, une ligne par cours), saison d'entrée, préparation 20712.
 2. **Votre semaine** : nombre de cours (et combien d'obligatoires), puis une grille lundi-vendredi sur les 4 créneaux HEC. Un clic = à éviter, deux clics = indisponible.
-3. **Vos envies** : domaines, priorité, langues.
+3. **Vos envies** : familles d'intérêts, sujet précis, priorité, langues.
 
 Résultats : 3 onglets A, B, C résumés par leurs jours de présence, un calendrier de la semaine (une couleur par cours), la liste des cours avec leurs raisons, la progression par bloc de crédits (fait, ajouté par le scénario affiché, restant), la recommandation du programme, un encadré toujours visible sur ce qui reste à confirmer dans HEC en ligne (horaire estimé, crédits supposés, préalables non saisis), et deux exports : copier la liste des cours et groupes, ou imprimer. Pas d'export agenda : la BD ne contient pas les dates de début et de fin des sessions.
 
@@ -219,7 +218,7 @@ Détail et phases : `docs/plan-universite-2026-11-02.md`.
 - **Tous les programmes (livré, phase 1)** : `scripts/construire_programmes.py` écrit un catalogue par programme publié sur hec.ca (`data/clean/programmes/`, 153 programmes). Le serveur ne charge que celui de l'étudiant, découpé à son parcours. Un bloc devient une catégorie propre (« obligatoire_programme:tronc-commun ») : sa nature donne le poids et la planification, ses crédits se comptent à part. Nature d'un bloc : son titre, sinon l'arithmétique (il exige tous les crédits de ses cours), sinon à option. La source est notée sur chaque bloc ; `/direction` montre les blocs déduits à relire, et `data/corrections/natures-blocs.json` corrige une nature (un bloc inconnu y arrête la génération). Les trois programmes IA restent servis par le classeur, qui fait foi pour eux.
 - **Préalables officiels (livré pour les programmes officiels)** : appliqués d'office quand toute la phrase publiée est convertie (441 règles). Une phrase en partie non convertie n'est pas appliquée : en retirer une alternative rendrait la règle plus stricte que HEC. La direction d'un programme en désactive un dans `/direction` : c'est une règle de la direction inactive sur le même lien, qui remplace l'officielle (rétablir la retire). Pour les programmes IA, la règle d'avant reste : proposés dans `/direction`, appliqués une fois ajoutés.
 - **Règles par programme (livré le 3 nov.)** : chaque règle de la direction a une portée, le programme qu'elle vise (`intelligence-affaires` pour les trois programmes IA, qui partagent leur direction). Une recherche n'applique que les règles de son programme. Migration `20261103020000_regles_par_programme.sql`.
-- **Recherche par intérêt (ADR-002, 3 nov.)** : 18 familles d'intérêts par programme et texte libre comparé aux descriptions publiques par BM25 (racines légères, titre ×3, glossaire de synonymes), sans modèle ni réseau à l'exécution. Écarté : embeddings denses (5 points de rappel@5 de plus, même MRR, mais 286 Mo de fonction contre 250 Mo permis et un modèle à charger ; dette n° 20). Mesure reproductible : `bun run evaluer-interets`.
+- **Recherche par intérêt (ADR-002, 3 nov.)** : 27 familles d'intérêts par programme et texte libre comparé aux descriptions publiques par BM25 (racines légères, titre ×3, glossaire de synonymes), sans modèle ni réseau à l'exécution. Écarté : embeddings denses (5 points de rappel@5 de plus, même MRR, mais 286 Mo de fonction contre 250 Mo permis et un modèle à charger ; dette n° 20). Mesure reproductible : `bun run evaluer-interets`.
 - **Profil étudiant** : gardé sur l'appareil (export et import d'un fichier), jamais sur nos serveurs. Un compte ne viendra que si un test montre un gain net.
 
 ## Limites connues

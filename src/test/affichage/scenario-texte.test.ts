@@ -8,7 +8,6 @@ const cours = (extra: Partial<CoursPropose> = {}): CoursPropose => ({
   titre: "Analyse des bases de données en marketing",
   credits: null,
   categorie: "obligatoire_specialisation",
-  domaine: null,
   langue: "fr",
   groupe: "2",
   groupe_id: "H2027_60105_2",

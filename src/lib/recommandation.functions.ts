@@ -120,9 +120,16 @@ export const obtenirPlan = createServerFn({ method: "POST" })
         chargement.reglesOfficielles,
         porteeDuProgramme(data.profil.programme),
       );
+      const pertinences = await lireInterets(data.preferences.interets);
       return {
         estDisponible: true,
-        plan: planifierAvecReports(chargement.catalogue, appliquees, data),
+        plan: planifierAvecReports(
+          chargement.catalogue,
+          appliquees,
+          data,
+          () => performance.now(),
+          pertinences,
+        ),
       };
     } catch (erreur) {
       if (!(erreur instanceof ErreurDepotRegles || erreur instanceof ErreurDepotHoraires))

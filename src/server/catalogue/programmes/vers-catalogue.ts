@@ -55,7 +55,6 @@ export function catalogueDuParcours(
         langue: fiche.langue,
         categorie,
         cheminement: null,
-        domaine: null,
         exclu_des_cohortes_des: null,
         note: null,
       });

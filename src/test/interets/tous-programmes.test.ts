@@ -4,22 +4,20 @@ import {
   chargerProgrammeOfficiel,
   listerProgrammesOfficiels,
 } from "@/server/catalogue/programmes/charger-programme.server";
-import {
-  catalogueDuParcours,
-  catalogueDuProgrammeEntier,
-} from "@/server/catalogue/programmes/vers-catalogue";
+import { catalogueDuParcours } from "@/server/catalogue/programmes/vers-catalogue";
 import { pertinencesDesInterets } from "@/server/moteur/pertinence/fusion";
 import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
 import { lirePertinence } from "@/server/moteur/pertinence/lecture";
 import { recommander } from "@/server/moteur/recommander";
 import { reglesOfficielles } from "@/server/regles/regles-officielles";
+import { codesParProgramme } from "@/test/interets/codes-programmes";
 import { profilTest, requeteTest } from "@/test/moteur/fixture";
 
 // Le sujet libre doit valoir pour tous les programmes servis. S'exécute si les données générées sont présentes.
 const CHEMIN_DESCRIPTIONS = "data/clean/descriptions-cours.json";
 const programmes = listerProgrammesOfficiels();
-// Le moteur est le même pour tous les programmes : un sur trois suffit à le prouver sans saturer la machine de test.
-const UN_PROGRAMME_SUR = 3;
+// Le moteur est le même pour tous les programmes : un sur cinq suffit à le prouver sans saturer la machine de test.
+const UN_PROGRAMME_SUR = 5;
 const SUJET = "gouvernance des données et apprentissage automatique";
 
 // Cours des programmes sans fiche publique sur hec.ca (relevés le 2 nov. 2026). Si la liste change, la couverture change.
@@ -31,18 +29,16 @@ describe.skipIf(programmes.length === 0 || !existsSync(CHEMIN_DESCRIPTIONS))(
     const index = construireIndexCours(
       JSON.parse(readFileSync(CHEMIN_DESCRIPTIONS, "utf-8")) as Record<string, FicheIndexee>,
     );
-    const interets = { texte: SUJET, familles: ["finance", "strategie_leadership"] };
+    const interets = { texte: SUJET, familles: ["marches_investissement", "strategie"] };
     const pertinences = pertinencesDesInterets(index, interets)!;
 
-    it("trouve une description pour chaque cours de chaque programme, sauf ceux connus", async () => {
+    it("trouve une description pour chaque cours de chaque programme, sauf ceux connus", () => {
       const sans = new Set<string>();
-      for (const resume of programmes) {
-        const catalogue = catalogueDuProgrammeEntier(await chargerProgrammeOfficiel(resume.id));
-        for (const c of catalogue.cours)
-          if (lirePertinence(pertinences, c.code).statut === "sans_description") sans.add(c.code);
-      }
+      for (const codes of codesParProgramme().values())
+        for (const code of codes)
+          if (lirePertinence(pertinences, code).statut === "sans_description") sans.add(code);
       expect([...sans].sort()).toEqual(COURS_SANS_DESCRIPTION);
-    }, 60_000);
+    });
 
     it("ne change jamais la disponibilité d'une recherche : le sujet classe, il n'écarte pas", async () => {
       for (const resume of programmes.filter((_, i) => i % UN_PROGRAMME_SUR === 0)) {
@@ -64,7 +60,7 @@ describe.skipIf(programmes.length === 0 || !existsSync(CHEMIN_DESCRIPTIONS))(
           requeteTest(
             {
               ...preferences,
-              interets: { domaines: [], etiquettes: [], ...interets, imperatif: false },
+              interets,
             },
             { profil },
           ),

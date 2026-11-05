@@ -1,5 +1,5 @@
 import { FAMILLES_INTERETS, type FamilleInteret } from "@/data/familles-interets";
-import { codeDeBase } from "@/data/etiquettes";
+import { codeDeBase } from "@/data/codes-cours";
 import { termesCommuns } from "@/server/moteur/pertinence/explication";
 import { proximites, type OptionsClassement } from "@/server/moteur/pertinence/classer";
 import type { IndexCours } from "@/server/moteur/pertinence/index-cours";
@@ -49,6 +49,19 @@ export function coursDeLaFamille(
 
 // Les familles d'un programme, avec leur nombre de cours ; seules celles qui en ont assez sont rendues.
 // La version anglaise d'un cours (suffixe A) sans fiche propre compte par la fiche française.
+// Appartenances sans explications, calculées une fois par index : les familles d'un programme n'ont besoin que de comptes.
+const APPARTENANCES = new WeakMap<IndexCours, Map<string, Map<string, PertinenceCours>>>();
+
+function appartenances(index: IndexCours, famille: FamilleInteret): Map<string, PertinenceCours> {
+  const parFamille = APPARTENANCES.get(index) ?? new Map<string, Map<string, PertinenceCours>>();
+  APPARTENANCES.set(index, parFamille);
+  const connues = parFamille.get(famille.id);
+  if (connues) return connues;
+  const calculees = coursDeLaFamille(index, famille, { avecExplications: false });
+  parFamille.set(famille.id, calculees);
+  return calculees;
+}
+
 export function famillesDisponibles(
   index: IndexCours,
   codesDuProgramme: Iterable<string>,
@@ -57,7 +70,7 @@ export function famillesDisponibles(
   const codes = [...codesDuProgramme].map((c) => (index.fiches.has(c) ? c : codeDeBase(c)));
   return familles
     .map((f) => {
-      const membres = coursDeLaFamille(index, f, { avecExplications: false });
+      const membres = appartenances(index, f);
       return {
         id: f.id,
         libelle: f.libelle,

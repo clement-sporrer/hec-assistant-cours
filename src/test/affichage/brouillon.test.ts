@@ -53,19 +53,17 @@ describe("dossier d'un programme officiel", () => {
     expect([requete?.profil.parcours, requete?.profil.cheminement]).toEqual(["Mémoire", null]);
   });
 
-  it("lit un ancien brouillon (domaines, thèmes, exiger) sans le casser et sans filtrer en silence", () => {
+  it("lit un ancien brouillon (domaines, thèmes, exiger) sans le casser et sans garder ces champs", () => {
     const ancien = {
       ...brouillon,
-      parcours: "Mémoire",
-      session_cible: "H2027",
       preferences: {
         ...brouillon.preferences,
         interets: { domaines: ["Marketing"], etiquettes: ["statistique"], imperatif: true },
       },
     };
-    expect(brouillonSchema.safeParse(ancien).success).toBe(true);
-    const { interets } = versRequete(ancien, ["Mémoire"])!.preferences;
-    expect([interets.domaines, interets.etiquettes, interets.imperatif]).toEqual([[], [], false]);
+    const relu = brouillonSchema.safeParse(ancien);
+    expect(relu.success).toBe(true);
+    expect(relu.data?.preferences.interets).toEqual({});
   });
 
   it("garde les familles et le sujet choisis", () => {
@@ -80,23 +78,6 @@ describe("dossier d'un programme officiel", () => {
     };
     const { interets } = versRequete(choisi, ["Mémoire"])!.preferences;
     expect([interets.familles, interets.texte]).toEqual([["finance"], "risque"]);
-  });
-
-  it("n'envoie pas un thème gardé tant que les thèmes ne sont pas proposés", () => {
-    const avecTheme = {
-      ...brouillon,
-      parcours: "Mémoire",
-      session_cible: "H2027",
-      preferences: {
-        ...brouillon.preferences,
-        interets: {
-          ...brouillon.preferences.interets,
-          etiquettes: ["statistique"],
-          imperatif: true,
-        },
-      },
-    };
-    expect(versRequete(avecTheme, ["Mémoire"])?.preferences.interets.etiquettes).toEqual([]);
   });
 });
 

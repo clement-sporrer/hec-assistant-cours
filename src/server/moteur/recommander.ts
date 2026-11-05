@@ -18,7 +18,6 @@ import { aUneSolution, calculer } from "@/server/moteur/calcul";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { resoudreSession } from "@/server/moteur/horaires";
 import { diagnostiquer } from "@/server/moteur/diagnostic/diagnostiquer";
-import { interetInconnu } from "@/server/moteur/interets";
 import { construireProgression } from "@/server/moteur/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
 import { lirePertinence } from "@/server/moteur/pertinence/lecture";
@@ -55,7 +54,6 @@ export function versScenario(
     titre: o.cours.titre,
     credits: o.cours.credits,
     categorie: o.cours.categorie,
-    domaine: o.cours.domaine,
     langue: o.cours.langue,
     groupe: o.groupe,
     groupe_id: o.groupe_id,
@@ -94,11 +92,6 @@ function assouplissements(preferences: Preferences): Ajustement[] {
     candidats.push({
       libelle: "Laisser le moteur choisir le nombre d'obligatoires",
       preferences: { ...preferences, nombre_obligatoires: null },
-    });
-  if (preferences.interets.imperatif)
-    candidats.push({
-      libelle: "Rendre vos intérêts souhaités plutôt qu'obligatoires",
-      preferences: { ...preferences, interets: { ...preferences.interets, imperatif: false } },
     });
   if (preferences.cours_exclus.length > 0)
     candidats.push({
@@ -254,12 +247,9 @@ export function recommanderAvecTrace(
   requete: Requete,
   pertinences: PertinenceInterets | null = null,
 ): RecommandationTracee {
-  const sansTrace = (reponse: Reponse) => ({ reponse, coursRetenusParRegles: [] });
-  const inconnu = interetInconnu(catalogueComplet, requete.preferences.interets);
-  if (inconnu)
-    return sansTrace({ statut: "erreur", message: `Intérêt inconnu du catalogue : ${inconnu}.` });
   const prepare = preparerContexte(catalogueComplet, regles, requete, pertinences);
-  if ("message" in prepare) return sansTrace({ statut: "erreur", message: prepare.message });
+  if ("message" in prepare)
+    return { reponse: { statut: "erreur", message: prepare.message }, coursRetenusParRegles: [] };
   const { catalogue, session, contexte, contexteSansRegles, application } = prepare;
   const { profil, preferences } = requete;
   const calcul = calculer(contexte, preferences);

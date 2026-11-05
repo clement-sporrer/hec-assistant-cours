@@ -5,6 +5,7 @@ import type { Regle } from "@/domain/regles";
 import { libelleSession } from "@/data/sessions";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 import { analyserAdmissibilite } from "@/server/moteur/admissibilite";
+import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
 import { preparerContexte } from "@/server/moteur/recommander";
 import { calculer } from "@/server/moteur/calcul";
 import { choisirScenariosDistincts } from "@/server/moteur/recherche";
@@ -53,6 +54,7 @@ function planifierSession(
   session: string,
   etat: Etat,
   exclus: string[],
+  pertinences: PertinenceInterets | null,
 ): SessionPlanifiee {
   const preferences = {
     ...demande.preferences,
@@ -61,11 +63,16 @@ function planifierSession(
     cours_imposes: etat.sessions.length === 0 ? demande.preferences.cours_imposes : [],
   };
   const libelle = libelleSession(session);
-  const prepare = preparerContexte(catalogue, regles, {
-    session_cible: session,
-    profil: { ...demande.profil, cours_reussis: etat.cours_reussis },
-    preferences,
-  });
+  const prepare = preparerContexte(
+    catalogue,
+    regles,
+    {
+      session_cible: session,
+      profil: { ...demande.profil, cours_reussis: etat.cours_reussis },
+      preferences,
+    },
+    pertinences,
+  );
   if ("message" in prepare)
     return {
       id: session,
@@ -105,6 +112,7 @@ export function planifier(
   regles: Regle[],
   demande: PlanDemande,
   exclusPremiereSession: string[] = [],
+  pertinences: PertinenceInterets | null = null,
 ): Omit<Plan, "reports"> {
   const etat: Etat = {
     cours_reussis: demande.profil.cours_reussis,
@@ -119,7 +127,15 @@ export function planifier(
   )) {
     if (coursRestants(catalogue, demande, etat.cours_reussis).estFini) break;
     const exclus = etat.sessions.length === 0 ? exclusPremiereSession : [];
-    const planifiee = planifierSession(catalogue, regles, demande, session, etat, exclus);
+    const planifiee = planifierSession(
+      catalogue,
+      regles,
+      demande,
+      session,
+      etat,
+      exclus,
+      pertinences,
+    );
     etat.sessions.push(planifiee);
     etat.vides_de_suite = planifiee.cours.length === 0 ? etat.vides_de_suite + 1 : 0;
     if (planifiee.cours.length > 0) fin = { id: planifiee.id, libelle: planifiee.libelle };
@@ -150,9 +166,10 @@ export function planifierAvecReports(
   regles: Regle[],
   demande: PlanDemande,
   maintenant: () => number = () => performance.now(),
+  pertinences: PertinenceInterets | null = null,
 ): Plan {
   const debut = maintenant();
-  const plan = planifier(catalogue, regles, demande);
+  const plan = planifier(catalogue, regles, demande, [], pertinences);
   const duree = maintenant() - debut;
   const premiere = plan.sessions[0]?.cours ?? [];
   if (duree * premiere.length > BUDGET_REPORTS_MS)
@@ -161,7 +178,7 @@ export function planifierAvecReports(
   const idParCode = new Map(catalogue.cours.map((c) => [c.code, c.id]));
   const reports: ReportCours[] = premiere.map((c) => {
     const id = idParCode.get(c.code);
-    const sansLui = id ? planifier(catalogue, regles, demande, [id]) : null;
+    const sansLui = id ? planifier(catalogue, regles, demande, [id], pertinences) : null;
     const fin = sansLui ? rangDe(sansLui) : null;
     return {
       code: c.code,

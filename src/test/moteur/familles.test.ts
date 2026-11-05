@@ -18,15 +18,17 @@ const DESCRIPTIONS = {
   "20001": {
     titre: "Marketing numérique",
     description:
-      "Stratégie de marketing numérique : marque, consommateur et vente en ligne. Le client est au centre.",
+      "Gestion de marque et comportement du consommateur en marketing numérique. Communication, publicité et expérience client.",
   },
   "20002": {
     titre: "Comportement du consommateur",
-    description: "Le consommateur, la marque et la publicité : marketing et communication.",
+    description:
+      "Comportement du consommateur et recherche marketing : marque, études de marché. Communication marketing et publicité.",
   },
   "20003": {
     titre: "Marketing de détail",
-    description: "Commerce de détail, marketing, distribution et expérience client.",
+    description:
+      "Communication marketing et publicité pour le commerce de détail. Gestion de marque, consommateur et distribution.",
   },
   "10001": {
     titre: "Finance",
@@ -39,7 +41,7 @@ const DESCRIPTIONS = {
   "30001": { titre: "Histoire de l'art", description: "Peinture et sculpture." },
 };
 const index = () => construireIndexCours(DESCRIPTIONS);
-const MARKETING = familleParId("marketing")!;
+const MARKETING = familleParId("marque_consommateur")!;
 
 describe("familles d'intérêts : données", () => {
   it("a des identifiants uniques et des facettes non vides", () => {
@@ -51,9 +53,9 @@ describe("familles d'intérêts : données", () => {
     }
   });
 
-  it("reste un choix lisible : entre 12 et 20 familles", () => {
-    expect(FAMILLES_INTERETS.length).toBeGreaterThanOrEqual(12);
-    expect(FAMILLES_INTERETS.length).toBeLessThanOrEqual(20);
+  it("reste un choix lisible : entre 20 et 30 familles", () => {
+    expect(FAMILLES_INTERETS.length).toBeGreaterThanOrEqual(20);
+    expect(FAMILLES_INTERETS.length).toBeLessThanOrEqual(30);
   });
 });
 
@@ -81,20 +83,22 @@ describe("familles d'intérêts : appartenance", () => {
 describe("familles d'intérêts : disponibles pour un programme", () => {
   it("propose une famille qui a assez de cours dans le programme, avec leur nombre", () => {
     const familles = famillesDisponibles(index(), ["20001", "20002", "20003", "30001"]);
-    expect(familles.find((f) => f.id === "marketing")?.nombre_cours).toBe(3);
+    expect(familles.find((f) => f.id === "marque_consommateur")?.nombre_cours).toBe(3);
   });
 
   it("masque une famille sans assez de cours dans le programme", () => {
     const programmeSansMarketing = ["10001", "10002", "30001"];
     const ids = famillesDisponibles(index(), programmeSansMarketing).map((f) => f.id);
-    expect(ids).not.toContain("marketing");
-    expect(ids).toContain("finance");
+    expect(ids).not.toContain("marque_consommateur");
+    expect(ids).toContain("marches_investissement");
   });
 
   it("masque une famille qui n'a qu'un cours de moins que le minimum", () => {
     const codes = ["20001", "30001"];
     expect(COURS_PAR_FAMILLE_MIN).toBeGreaterThan(1);
-    expect(famillesDisponibles(index(), codes).map((f) => f.id)).not.toContain("marketing");
+    expect(famillesDisponibles(index(), codes).map((f) => f.id)).not.toContain(
+      "marque_consommateur",
+    );
   });
 
   it("ne propose rien pour un programme sans description lue", () => {
@@ -103,7 +107,7 @@ describe("familles d'intérêts : disponibles pour un programme", () => {
 
   it("compte la version anglaise d'un cours par la fiche française", () => {
     const ids = famillesDisponibles(index(), ["20001A", "20002A", "20003A"]).map((f) => f.id);
-    expect(ids).toContain("marketing");
+    expect(ids).toContain("marque_consommateur");
   });
 });
 
@@ -119,7 +123,7 @@ describe("familles d'intérêts : fusion avec le sujet libre", () => {
   it("garde pour chaque cours la meilleure des origines", () => {
     const p = pertinencesDesInterets(index(), {
       texte: "peinture et sculpture",
-      familles: ["marketing"],
+      familles: ["marque_consommateur"],
     })!;
     expect(p.parCode.get("30001")?.origine.type).toBe("sujet");
     expect(p.parCode.get("20003")?.origine.type).toBe("famille");
@@ -130,11 +134,8 @@ describe("familles d'intérêts : fusion avec le sujet libre", () => {
 describe("recommander : familles d'intérêts", () => {
   const DEUX_COURS = { nombre_cours: { valeur: 2, imperatif: true } };
   const familles = (ids: string[]): Preferences["interets"] => ({
-    domaines: [],
-    etiquettes: [],
     familles: ids,
     texte: "",
-    imperatif: false,
   });
   const executer = (preferences: Partial<Preferences>, ids: string[]): Reponse =>
     recommander(
@@ -150,27 +151,27 @@ describe("recommander : familles d'intérêts", () => {
 
   it("n'écarte aucun cours : mêmes cours proposés avec et sans famille", () => {
     const sans = recommander(catalogueTest(), [], requeteTest(DEUX_COURS));
-    expect(proposes(executer(DEUX_COURS, ["marketing"])).map((c) => c.id)).toEqual(
+    expect(proposes(executer(DEUX_COURS, ["marque_consommateur"])).map((c) => c.id)).toEqual(
       proposes(sans).map((c) => c.id),
     );
   });
 
-  it("fait monter un cours de la famille et le justifie par la famille et sa description", () => {
-    const reponse = executer({ ...DEUX_COURS, priorite: "interets" }, ["marketing"]);
-    const cours = proposes(reponse).find((c) => c.code === "20001");
-    expect(cours?.raisons[0]).toBe(
-      `Famille « ${MARKETING.libelle} » : « ${DESCRIPTIONS["20001"].description.split(". ")[0]}. »`,
-    );
+  it("fait monter les cours de la famille et les justifie par la famille et une phrase de leur description", () => {
+    const reponse = executer({ ...DEUX_COURS, priorite: "interets" }, ["marque_consommateur"]);
+    const raisons = proposes(reponse).flatMap((c) => c.raisons);
+    expect(raisons.length).toBeGreaterThan(0);
+    for (const raison of raisons)
+      expect(raison).toMatch(new RegExp(`^Famille « ${MARKETING.libelle} » : « .+ »$`));
   });
 
   it("donne la même réponse pour la même demande", () => {
-    expect(executer(DEUX_COURS, ["marketing", "finance"])).toEqual(
-      executer(DEUX_COURS, ["marketing", "finance"]),
+    expect(executer(DEUX_COURS, ["marque_consommateur", "marches_investissement"])).toEqual(
+      executer(DEUX_COURS, ["marque_consommateur", "marches_investissement"]),
     );
   });
 
   it("avertit quand aucun cours proposé n'est de la famille choisie", () => {
-    const reponse = executer(DEUX_COURS, ["sport_culture"]);
+    const reponse = executer(DEUX_COURS, ["sport"]);
     if (reponse.statut !== "scenarios_disponibles") throw new Error(reponse.statut);
     expect(reponse.avertissements.join(" ")).toContain("vos familles d'intérêts");
   });

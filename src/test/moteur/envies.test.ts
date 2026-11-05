@@ -14,29 +14,6 @@ function scenarios(reponse: Reponse) {
   return reponse.scenarios;
 }
 
-describe("recommander : thèmes d'intérêt", () => {
-  it("favorise un cours portant le thème choisi et nomme le thème", () => {
-    const reponse = executer({
-      interets: { domaines: [], etiquettes: ["visualisation"], imperatif: false },
-    });
-    const cours = scenarios(reponse)
-      .flatMap((s) => s.cours)
-      .find((c) => c.id === "C_60701");
-    expect(cours?.raisons).toContain(
-      "Correspond à votre intérêt : Tableaux de bord et visualisation",
-    );
-  });
-
-  it("impose un cours du thème obligatoire dans chaque scénario", () => {
-    const reponse = executer({
-      nombre_cours: { valeur: 2, imperatif: true },
-      interets: { domaines: [], etiquettes: ["visualisation"], imperatif: true },
-    });
-    for (const scenario of scenarios(reponse))
-      expect(scenario.cours.map((c) => c.id)).toContain("C_60701");
-  });
-});
-
 describe("recommander : cours à suivre absolument", () => {
   it("place le cours demandé dans chaque scénario, même peu prioritaire", () => {
     const reponse = executer({

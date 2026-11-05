@@ -106,16 +106,7 @@ export function versProfil(brouillon: Brouillon, parcoursProposes: string[] = []
 export function versRequete(brouillon: Brouillon, parcoursProposes: string[] = []): Requete | null {
   const profil = versProfil(brouillon, parcoursProposes);
   if (!profil || !brouillon.session_cible) return null;
-  // Domaines, thèmes et « exiger » d'un ancien brouillon n'ont plus d'écran : ils ne doivent pas filtrer en silence.
-  const preferences = {
-    ...brouillon.preferences,
-    interets: {
-      ...brouillon.preferences.interets,
-      domaines: [],
-      etiquettes: [],
-      imperatif: false,
-    },
-  };
+  const { preferences } = brouillon;
   return { session_cible: brouillon.session_cible, profil, preferences };
 }
 

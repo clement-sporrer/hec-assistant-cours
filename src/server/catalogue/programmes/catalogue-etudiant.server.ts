@@ -3,7 +3,6 @@ import type { Regle } from "@/domain/regles";
 import { estProgrammeIa, type Profil, type ProgrammeIa } from "@/domain/profil";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { estVersionOfficielle } from "@/data/programmes";
-import { codeDeBase } from "@/data/etiquettes";
 import { chargerCatalogueActuel } from "@/server/catalogue/catalogue-actuel.server";
 import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";
 import {
@@ -39,20 +38,6 @@ const suitLeClasseur = (profil: Pick<Profil, "programme" | "annee_admission">) =
 const idOfficiel = (programme: string) =>
   estProgrammeIa(programme) ? ID_OFFICIEL_PAR_IA[programme] : programme;
 
-// Les domaines d'intérêt n'existent que dans le classeur : on les reporte, par code, sur la structure officielle.
-function avecDomainesDuClasseur(catalogue: Catalogue): Catalogue {
-  const classeur = chargerCatalogue();
-  if (!classeur.estDisponible) return catalogue;
-  const domaines = new Map(classeur.catalogue.cours.map((c) => [codeDeBase(c.code), c.domaine]));
-  return {
-    ...catalogue,
-    cours: catalogue.cours.map((c) => ({
-      ...c,
-      domaine: domaines.get(codeDeBase(c.code)) ?? null,
-    })),
-  };
-}
-
 async function avecProgrammeOfficiel<T>(
   programme: string,
   lire: (officiel: Awaited<ReturnType<typeof chargerProgrammeOfficiel>>) => T,
@@ -83,7 +68,7 @@ export async function chargerCatalogueEtudiant(profil: ProfilVersion): Promise<C
     }
     const catalogue = catalogueDuParcours(officiel, parcours);
     return estIa
-      ? { estDisponible: true, catalogue: avecDomainesDuClasseur(catalogue), reglesOfficielles: [] }
+      ? { estDisponible: true, catalogue, reglesOfficielles: [] }
       : { estDisponible: true, catalogue, reglesOfficielles: reglesOfficielles(officiel) };
   });
 }
@@ -99,7 +84,7 @@ export async function chargerCatalogueDuProgramme(
     const catalogue = catalogueDuProgrammeEntier(officiel);
     return {
       estDisponible: true,
-      catalogue: estProgrammeIa(programme) ? avecDomainesDuClasseur(catalogue) : catalogue,
+      catalogue,
     };
   });
 }

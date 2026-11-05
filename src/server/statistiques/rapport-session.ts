@@ -5,7 +5,7 @@ import type {
   ScenarioGarde,
   TraceRecherche,
 } from "@/domain/statistiques";
-import { codeDeBase } from "@/data/etiquettes";
+import { codeDeBase } from "@/data/codes-cours";
 import {
   aEviteUnPrealable,
   classer,

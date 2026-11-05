@@ -4,10 +4,11 @@ import type { Reponse } from "@/domain/recommandation";
 import { classerParInteret } from "@/server/moteur/pertinence/classer";
 import { construireIndexCours } from "@/server/moteur/pertinence/index-cours";
 import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
+import { planifier } from "@/server/moteur/plan/planifier";
 import { recommander } from "@/server/moteur/recommander";
-import { catalogueTest, requeteTest } from "@/test/moteur/fixture";
+import { catalogueTest, profilTest, requeteTest } from "@/test/moteur/fixture";
 
-// C_20001 (domaine Marketing) est une option qu'un obligatoire devance tant que le sujet ne la pousse pas.
+// C_20001 est une option de spécialisation qu'un obligatoire devance tant que le sujet ne la pousse pas.
 const DESCRIPTIONS = {
   "20001": {
     titre: "Marketing numérique",
@@ -20,10 +21,7 @@ const pertinencesDe = (texte: string) =>
   classerParInteret(construireIndexCours(DESCRIPTIONS), texte);
 
 const interets = (texte: string): Preferences["interets"] => ({
-  domaines: [],
-  etiquettes: [],
   texte,
-  imperatif: false,
 });
 
 const executer = (
@@ -81,7 +79,7 @@ describe("recommander : sujet libre", () => {
     expect(avec).toEqual(sans);
   });
 
-  it("pèse comme un domaine choisi quand la priorité va aux intérêts, et moins sinon", () => {
+  it("pèse plus quand la priorité va aux intérêts que dans le cas contraire", () => {
     const base = { ...DEUX_COURS, interets: interets("marketing numérique") };
     expect(idsProposes(executer(base, pertinencesDe("marketing numérique")))).not.toContain(
       "C_20001",
@@ -137,5 +135,29 @@ describe("recommander : sujet libre", () => {
     expect(executer(preferences, pertinencesDe("marketing numérique"))).toEqual(
       executer(preferences, pertinencesDe("marketing numérique")),
     );
+  });
+});
+
+describe("planifier : sujet libre", () => {
+  const demande = (texte: string) => ({
+    profil: profilTest(),
+    preferences: {
+      ...requeteTest().preferences,
+      nombre_cours: { valeur: 2, imperatif: true },
+      priorite: "interets" as const,
+      interets: { texte },
+    },
+    session_depart: "H2027",
+    est_ete_inclus: false,
+  });
+  const codesDeLaPremiereSession = (plan: ReturnType<typeof planifier>) =>
+    plan.sessions[0]!.cours.map((c) => c.code);
+
+  it("tient compte du sujet : le cours qui s'en rapproche entre dans la première session", () => {
+    const d = demande("marketing numérique");
+    const sans = planifier(catalogueTest(), [], d);
+    const avec = planifier(catalogueTest(), [], d, [], pertinencesDe("marketing numérique"));
+    expect(codesDeLaPremiereSession(sans)).not.toContain("20001");
+    expect(codesDeLaPremiereSession(avec)).toContain("20001");
   });
 });
