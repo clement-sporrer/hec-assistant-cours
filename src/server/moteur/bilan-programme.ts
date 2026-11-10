@@ -7,6 +7,7 @@ import { analyserAdmissibilite, estObligatoire } from "@/server/moteur/admissibi
 import { construireBilanBlocs } from "@/server/moteur/bilan-blocs";
 import { saisonsOffertes } from "@/server/moteur/progression";
 import { estApplicable } from "@/server/moteur/regles";
+import { estVersionDeLAdmission } from "@/server/moteur/recommander";
 
 // Les quelques cours qui débloquent le plus de suite : au-delà, la liste ne guide plus.
 export const DEBLOQUANTS_MAX = 5;
@@ -78,6 +79,10 @@ export function construireBilanProgramme(
   const coursParCode = new Map(catalogue.cours.map((c) => [c.code, c]));
   return {
     version: catalogue.version_programme.annee_reference,
+    est_version_admission: estVersionDeLAdmission(
+      catalogue.version_programme.annee_reference,
+      profil.annee_admission,
+    ),
     credits: admissibilite.creditsProgramme,
     blocs: bilanBlocs.blocs,
     obligatoires_restants: restants.filter((c) => estObligatoire(c.categorie)).map(versBilan),

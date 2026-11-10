@@ -148,7 +148,7 @@ describe("recommander : préférences de l'étudiant", () => {
     );
     const [rare] = scenarios(reponse)[0]!.cours;
     expect(rare?.id).toBe("C_20004");
-    expect(rare?.raisons.join(" ")).toContain("Offert seulement à l'hiver");
+    expect(rare?.alerte_report).toContain("Offert seulement à l'hiver");
   });
 
   it("ne compte pas une saison où le cours n'a qu'un horaire incomplet", () => {
@@ -166,7 +166,7 @@ describe("recommander : préférences de l'étudiant", () => {
       { profil: profilTest({ cours_reussis: ["C_10001", "C_10002", "C_60701"] }) },
     );
     const [rare] = scenarios(recommander(catalogue, [], requete))[0]!.cours;
-    expect(rare?.raisons.join(" ")).toContain("Offert seulement à l'hiver");
+    expect(rare?.alerte_report).toContain("Offert seulement à l'hiver");
   });
 
   it("place en premier le cours de préparation exigé à l'admission", () => {

@@ -6,6 +6,7 @@ import { ProgressionBlocs } from "@/components/assistant/resultats/ProgressionBl
 import { BilanCredits } from "@/components/accueil/BilanCredits";
 import { ListeCoursBilan } from "@/components/accueil/ListeCoursBilan";
 import { ConseilsDirection } from "@/components/accueil/ConseilsDirection";
+import { ECOLE } from "@/data/ecole";
 import { Squelette } from "@/components/mise-en-page/Squelette";
 
 // « Où j'en suis » : une phrase d'état, une action, puis les crédits faits face aux crédits requis.
@@ -65,6 +66,17 @@ export function Accueil({
           </p>
         </div>
       </header>
+
+      {!bilan.est_version_admission && (
+        <p
+          role="status"
+          className="rounded-lg bg-warning-soft px-4 py-3 text-sm text-warning-foreground"
+        >
+          <span className="font-semibold">Ce bilan suit les exigences {bilan.version}.</span> Vous
+          avez été admis une autre année : votre grille peut différer, et un cours affiché « à faire
+          » peut ne pas vous être demandé. Vérifiez votre structure dans {ECOLE.portail}.
+        </p>
+      )}
 
       <ConseilsDirection programme={programme} />
 

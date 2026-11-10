@@ -39,6 +39,8 @@ export interface Evaluation {
   score: number;
   raisons: string[];
   remarques: string[];
+  // Le prix d'un report, dit à part des raisons : cours offert une seule saison par an. null sinon.
+  alerte_report: string | null;
 }
 
 export const decrirePlage = (p: Plage) =>
@@ -85,6 +87,7 @@ export function evaluerOption(
     // La catégorie s'affiche à part (badge) : les raisons ne disent que ce qui distingue ce cours.
     raisons: [],
     remarques: [],
+    alerte_report: null,
   };
   for (const plage of preferences.plages_interdites.filter((p) => p.niveau === "a_eviter")) {
     if (!touchePlage(seances, plage)) continue;
@@ -93,9 +96,7 @@ export function evaluerOption(
   }
   if (progression.estOffertSeulementCetteSaison(cours.id)) {
     evaluation.score += BONUS_SEULE_SAISON;
-    evaluation.raisons.push(
-      `Offert seulement ${SAISON_DANS_LA_PHRASE[saisonCible]} : sinon, attendre un an`,
-    );
+    evaluation.alerte_report = `Offert seulement ${SAISON_DANS_LA_PHRASE[saisonCible]} : le reporter, c'est attendre un an`;
   }
   evaluation.score += appliquerInterets(cours, preferences, pertinences, evaluation);
   if (estImpose) evaluation.raisons.push("Vous avez demandé ce cours");

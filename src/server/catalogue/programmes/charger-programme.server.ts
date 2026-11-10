@@ -1,3 +1,4 @@
+import { z } from "zod";
 import {
   programmeOfficielSchema,
   resumeProgrammeSchema,
@@ -46,4 +47,33 @@ export async function chargerProgrammeOfficiel(id: string): Promise<ProgrammeOff
     );
   cache.set(id, valide.data);
   return valide.data;
+}
+
+// Seuls le titre et les numéros de cours sont lus : assez pour reconnaître un programme dans un relevé,
+// sans valider les 153 fichiers en entier.
+const coursDuProgrammeSchema = z.object({
+  id: z.string(),
+  titre: z.string(),
+  cours: z.array(z.object({ code: z.string() })),
+});
+export interface CoursDuProgramme {
+  id: string;
+  titre: string;
+  codes: string[];
+}
+let coursParProgramme: Promise<CoursDuProgramme[]> | null = null;
+
+export function listerCoursParProgramme(): Promise<CoursDuProgramme[]> {
+  coursParProgramme ??= Promise.all(
+    listerProgrammesOfficiels().map(async ({ id }) => {
+      const lire = fichiers[cheminDe(id)];
+      const valide = coursDuProgrammeSchema.safeParse(lire ? await lire() : undefined);
+      if (!valide.success) throw new ErreurProgramme(`Programme ${id} illisible.`);
+      return { id, titre: valide.data.titre, codes: valide.data.cours.map((c) => c.code) };
+    }),
+  ).catch((erreur: unknown) => {
+    coursParProgramme = null;
+    throw erreur;
+  });
+  return coursParProgramme;
 }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credo, Direction des technologies</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header><span class="marque">Credo</span><span class="public">Direction des technologies</span></header>
+<h1>Comment Credo s'installe chez vous.</h1>
+<p class="chapeau">Un moteur de règles qui lit vos données de programmes et d'horaires, en lecture seule, et ne garde rien sur les étudiants. Deux temps, chacun utile sans l'autre.</p>
+
+<section class="deux">
+  <div>
+    <h2>Temps 1 : structurer les données</h2>
+    <p>Programmes, parcours, blocs de crédits, cours, groupes et préalables reliés dans un référentiel unique. Fait aujourd'hui sur 153 programmes à partir des pages publiques. Avec votre export officiel : plus exact, et réutilisable par vos autres outils.</p>
+  </div>
+  <div>
+    <h2>Temps 2 : brancher dans le portail</h2>
+    <p>Le module s'ouvre depuis HEC en ligne, sous votre authentification. Il appelle le référentiel en lecture seule. L'étudiant n'en sort pas : il compose sa session, puis s'inscrit comme aujourd'hui.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Ce qui circule, ce qui reste</h2>
+  <table>
+    <tr><th>Donnée</th><th>Où elle vit</th><th>Durée</th></tr>
+    <tr><td>Programmes, cours, horaires</td><td>Chez vous, en lecture seule</td><td>Votre référentiel</td></tr>
+    <tr><td>Dossier de l'étudiant</td><td>Son appareil seulement</td><td>Effaçable</td></tr>
+    <tr><td>Relevé de notes PDF</td><td>Mémoire du serveur, jamais écrit</td><td>La lecture</td></tr>
+    <tr><td>Trace anonyme d'une recherche</td><td>Base au Canada, sans nom ni adresse IP</td><td>12 mois</td></tr>
+    <tr><td>Règles et recommandations de la direction</td><td>Base au Canada, serveur seulement</td><td>Modifiable</td></tr>
+  </table>
+</section>
+
+<section class="deux">
+  <div>
+    <h2>Technique</h2>
+    <ul>
+      <li><b>Aucun modèle de langage</b> dans la décision : filtres, score, recherche exhaustive. Même demande, même réponse.</li>
+      <li><b>TypeScript, serveur Node autonome</b>, 341 tests automatisés, un test par règle du moteur.</li>
+      <li><b>Sept tables Postgres</b> sous RLS, fermées au navigateur, hébergées au Canada ou chez vous.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Ce qu'il nous faut de vous</h2>
+    <ul>
+      <li>L'export des horaires d'une session (le CSV existe déjà).</li>
+      <li>La structure des programmes, ou l'accord d'utiliser les pages publiques.</li>
+      <li>Votre authentification pour l'espace direction, à la place du code partagé du prototype.</li>
+      <li>Votre service juridique, pour fixer l'accès aux données par écrit.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chiffres">
+  <div class="chiffre"><b>0</b><span>donnée personnelle d'étudiant conservée</span><small>Vérifiable dans le schéma</small></div>
+  <div class="chiffre"><b>120 à 540 $US</b><span>par an d'hébergement, sans coût par recherche</span><small>Prototype actuel</small></div>
+  <div class="chiffre"><b>30 à 250 k$US</b><span>par an pour un outil commercial comparable</span><small>Contrats publics EAB Navigate</small></div>
+</section>
+
+<p class="note"><b>Dit franchement.</b> Le prototype lit des pages publiques et la recherche de cours, relues à la main à chaque horaire publié. Ce n'est pas un mode de production : c'est ce que votre export remplace. Votre projet interne peut s'en inspirer ou le reprendre.</p>
+
+<div class="suite"><b>Une heure avec votre équipe : le code, le schéma, les tests.</b><span>credo-assistant.vercel.app</span></div>
+<footer>Outil indépendant, non affilié à HEC Montréal. Sources de chaque chiffre fournies sur demande. Version du 9 nov. 2026.</footer>
+</body></html>

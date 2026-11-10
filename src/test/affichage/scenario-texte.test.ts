@@ -16,6 +16,7 @@ const cours = (extra: Partial<CoursPropose> = {}): CoursPropose => ({
   groupes: [],
   raisons: [],
   remarques: [],
+  alerte_report: null,
   ...extra,
 });
 

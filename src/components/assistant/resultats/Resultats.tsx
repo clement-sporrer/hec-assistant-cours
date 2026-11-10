@@ -13,6 +13,7 @@ import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AucuneSolution } from "@/components/assistant/resultats/AucuneSolution";
 import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche";
 import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
+import { Partager } from "@/components/assistant/partage/Partager";
 import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
 import { FicheCours } from "@/components/assistant/resultats/FicheCours";
 import { useAjustementHoraire } from "@/hooks/use-ajustement-horaire";
@@ -191,6 +192,11 @@ export function Resultats({
                 </button>
               </p>
             )}
+            <Partager
+              scenario={scenario}
+              libelleSession={reponse.session.libelle.toLowerCase()}
+              lien={typeof window === "undefined" ? "" : window.location.origin}
+            />
             <div className="flex flex-wrap items-center justify-between gap-3">
               <ExportScenario
                 scenario={scenario}

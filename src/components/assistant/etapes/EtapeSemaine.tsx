@@ -101,8 +101,8 @@ export function EtapeSemaine({
       </Champ>
 
       <Champ
-        titre="Quand êtes-vous libre ?"
-        aide="Touchez un créneau pour le passer à « à éviter » (possible si nécessaire), puis à « indisponible » (jamais de cours)."
+        titre="Sur quelles plages souhaitez-vous suivre vos cours ?"
+        aide="Tout est libre au départ : ne marquez que ce qui vous gêne. Un clic sur un créneau : à éviter. Deux clics : indisponible. Trois : de nouveau libre."
       >
         <GrilleSemaine
           plages={preferences.plages_interdites}

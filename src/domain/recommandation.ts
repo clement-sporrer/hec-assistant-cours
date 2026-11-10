@@ -71,6 +71,8 @@ export interface CoursPropose {
   raisons: string[];
   // Préférences souples que ce cours ne respecte pas (ex. créneau à éviter).
   remarques: string[];
+  // Cours offert une seule saison par an : ce que coûte un report. null pour les autres cours.
+  alerte_report: string | null;
 }
 
 export interface Scenario {
