@@ -41,7 +41,7 @@ export function EspaceDirection({
       {section === "conseils" && <SectionConseils programmes={espace.programmes} />}
       {section === "tableau" && <TableauBord />}
       {section === "inscriptions" && <SectionRemplissage programmes={espace.programmes} />}
-      {section === "rapport" && <RapportSession />}
+      {section === "rapport" && <RapportSession programmes={espace.programmes} />}
     </div>
   );
 }

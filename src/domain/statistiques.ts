@@ -72,7 +72,11 @@ export interface StatistiquesRecherches {
 }
 
 // Rapport d'une session, que la direction transmet : demande, places publiées, règles et blocages.
-export const rapportSessionSchema = z.object({ session_id: SESSION_ID });
+export const rapportSessionSchema = z.object({
+  session_id: SESSION_ID,
+  // Programme de la direction qui consulte ; « msc » couvre les trois programmes en intelligence d'affaires.
+  programme: programmeSchema.default("msc"),
+});
 
 export interface DemandeCours {
   code: string;
@@ -82,6 +86,8 @@ export interface DemandeCours {
   // Somme des capacités publiées des groupes de la session ; null si HEC n'a publié aucune capacité.
   places: number | null;
   groupes: number;
+  // Groupes en liste d'attente : complets, leur capacité n'est plus publiée.
+  groupes_complets: number;
 }
 
 export interface RapportSession {

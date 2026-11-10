@@ -1,7 +1,10 @@
 import { Printer } from "lucide-react";
 import type { DemandeCours, RapportSession as Rapport } from "@/domain/statistiques";
 import { SESSIONS_CIBLES, libelleSession } from "@/data/sessions";
+import type { ChoixProgramme as Choix } from "@/domain/programmes";
+import { useProgrammeDirection } from "@/hooks/use-programme-direction";
 import { useRapportSession } from "@/hooks/use-rapport-session";
+import { ChoixProgramme } from "@/components/assistant/champs/ChoixProgramme";
 import { dateCourte } from "@/lib/dates";
 import { pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
@@ -20,8 +23,8 @@ function TableDemande({ demande, relevees }: { demande: DemandeCours[]; relevees
     <section className="surface p-5">
       <h2 className="font-semibold text-primary">Demande et places publiées</h2>
       <p className="mt-1 text-xs text-muted-foreground">
-        Recherches où le cours figure dans au moins un horaire proposé, à côté de la capacité totale
-        de ses groupes
+        Recherches où le cours figure dans au moins un horaire proposé, à côté de la capacité de ses
+        groupes ouverts (un groupe en liste d'attente est complet, sa capacité n'est plus publiée)
         {relevees ? `, relevée dans ${ECOLE.portail} le ${dateCourte(relevees)}` : ""}. Une
         recherche n'est pas un étudiant : un même étudiant peut chercher plusieurs fois. Le chiffre
         signale une tendance, pas un effectif.
@@ -45,11 +48,19 @@ function TableDemande({ demande, relevees }: { demande: DemandeCours[]; relevees
                   {d.titre ?? <span className="text-muted-foreground">titre inconnu</span>}
                 </td>
                 <td className="chiffres py-2 pr-4 text-right">{d.recherches}</td>
-                <td className="chiffres py-2 pr-4 text-right">{d.groupes || "aucun"}</td>
+                <td className="chiffres py-2 pr-4 text-right">
+                  {d.groupes || "aucun"}
+                  {d.groupes_complets > 0 && (
+                    <span className="block text-xs text-muted-foreground">
+                      dont {pluriel(d.groupes_complets, "complet")}
+                    </span>
+                  )}
+                </td>
                 <td className="chiffres py-2 pr-4 text-right">{d.places ?? "non publiées"}</td>
                 <td className="py-2 text-xs">
                   {depassePlaces(d) && "Plus de recherches que de places"}
                   {d.groupes === 0 && "Aucun groupe publié pour cette session"}
+                  {d.groupes > 0 && d.groupes_complets === d.groupes && "Tous les groupes complets"}
                 </td>
               </tr>
             ))}
@@ -132,10 +143,19 @@ function Contenu({ r }: { r: Rapport }) {
 }
 
 // Le document que la direction transmet en fin de période d'inscription.
-export function RapportSession() {
-  const { session, setSession, rapport, erreur, estOccupe } = useRapportSession();
+export function RapportSession({ programmes }: { programmes: Choix[] }) {
+  const choix = useProgrammeDirection();
+  const { session, setSession, rapport, erreur, estOccupe } = useRapportSession(choix.programme);
   return (
     <div className="space-y-6">
+      <section className="space-y-2 print:hidden" aria-label="Programme">
+        <h2 className="text-sm font-semibold text-primary">Programme</h2>
+        <ChoixProgramme
+          programmes={programmes}
+          valeur={choix.programme}
+          onChange={choix.setProgramme}
+        />
+      </section>
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <p className="max-w-2xl text-sm text-muted-foreground">
           Le bilan d'une session à transmettre : ce que les étudiants ont cherché, face aux places
@@ -157,7 +177,8 @@ export function RapportSession() {
         </p>
       </div>
       <p className="hidden text-sm font-semibold text-primary print:block">
-        {NOM_PRODUIT} · Rapport de session · {libelleSession(session)}
+        {NOM_PRODUIT} · Rapport de session · {libelleSession(session)} ·{" "}
+        {programmes.find((p) => p.id === choix.programme)?.titre ?? choix.programme}
       </p>
       {erreur && <BanniereEchec echec={{ titre: "Rapport indisponible", detail: erreur }} />}
       <div className="transition-opacity aria-busy:opacity-60" aria-busy={estOccupe}>
