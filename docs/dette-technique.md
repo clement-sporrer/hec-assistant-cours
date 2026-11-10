@@ -8,7 +8,7 @@ Tenu à jour à chaque décision qui en crée ou en retire. Une ligne par dette,
 
 | N° | Dette | Type | Impact | Risque | Effort | Score | Pourquoi elle existe | Ce qui la règle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 7 | Relevé PDF validé sur un faux relevé seulement ; les cours échoués comptent comme réussis | Tests | 3 | 4 | 2 | 28 | Aucun vrai relevé disponible | Un relevé HEC anonymisé, lecture de la colonne note, test de non-régression |
+| 7 | Relevé PDF validé sur un faux relevé seulement (cours, et depuis le 9 nov. programme et année d'admission) ; les cours échoués comptent comme réussis | Tests | 3 | 4 | 2 | 28 | Aucun vrai relevé disponible | Un relevé HEC anonymisé, lecture de la colonne note, test de non-régression |
 | 4 | 109 blocs sur 459 ont une nature déduite (14 par les crédits, 95 supposés à option), pas encore relus | Données | 3 | 4 | 2 | 28 | Pages hec.ca non structurées ; la source de chaque nature est maintenant notée et montrée dans `/direction` | Relecture par chaque direction, corrections dans `data/corrections/natures-blocs.json` |
 | 8 | Pas de limite de requêtes par IP, pas de CSP, code de direction partagé | Infrastructure | 2 | 4 | 2 | 24 | Prototype de cours | Règle du pare-feu Vercel, CSP avec nonce, comptes via l'authentification HEC |
 | 12 | Migrations Supabase appliquées à la main, jamais rejouées en intégration continue | Infrastructure | 2 | 3 | 2 | 20 | Pas d'environnement de préproduction | Base de préproduction Supabase et application des migrations au déploiement |

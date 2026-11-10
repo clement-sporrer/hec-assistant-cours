@@ -6,6 +6,19 @@ Deux interfaces sur un même moteur déterministe :
 - **Étudiant** (`/`) : session visée, cheminement, cours déjà faits, indisponibilités, langues, intérêts. Le moteur renvoie jusqu'à 3 scénarios sans conflit d'horaire, chaque cours avec la raison de son choix.
 - **Direction de programme** (`/direction`) : quatre sections. Règles (préalables et concomitants, dont « l'un de ces cours »), tableau de bord des recherches anonymes, rapport de session imprimable (demande par cours face aux places publiées par HEC, règles et contraintes qui bloquent), import des horaires d'une nouvelle session depuis l'export CSV de HEC. Tout s'applique immédiatement aux recherches des étudiants.
 
+## Comment on en est arrivé là
+
+Le chemin du projet, pour le rapport. Chaque étape a son document daté dans `docs/`.
+
+| Date | Étape | Ce qu'on a appris |
+| --- | --- | --- |
+| Oct. 2026 | Prototype N8N avec un LLM qui choisit les cours | Bon brouillon de la logique, mais deux réponses différentes pour la même demande, un coût par appel et aucune raison vérifiable. Abandonné comme décideur |
+| 28 oct. | Moteur déterministe en TypeScript, classeur nettoyé (33 onglets vers 6), décisions verrouillées | Filtres stricts, score additif, recherche exhaustive : même demande, même réponse, une raison par cours (`docs/diagnostic-2026-10-28.md`) |
+| 29 oct. | Espace direction, règles et traces anonymes dans Supabase | La direction change une règle sans développeur ; chaque recherche laisse une trace sans donnée d'étudiant |
+| 2 nov. | Collecte des données officielles : HEC en ligne et hec.ca | 990 cours, 2 679 groupes, 26 348 séances, 153 programmes ; le payeur est l'université (`docs/recherche-client-universite-2026-11-02.md`) |
+| 3 nov. | Version du programme par année d'admission (ADR-001), recherche par intérêt BM25 (ADR-002), refonte de l'expérience, nom Credo | Deux grilles justes pour deux cohortes ; les embeddings denses n'apportent pas assez pour leur poids |
+| 9 nov. | Retours de la séance de test | Relevé en première question, grille de la semaine dite en clair, « Affiner » visible, alerte du cours offert une seule saison, « Partager » distinct d'« Imprimer » |
+
 ## Démarrer
 
 ```sh
@@ -30,6 +43,47 @@ Espace direction : définir deux variables d'environnement avant `bun run dev`, 
 Vérifications : `bun run lint` · `bun run test` · `bun run build`
 
 Sans les variables Supabase, les règles sont écrites dans `data/regles/` en local, et dans `/tmp` sur Vercel, où elles s'effacent au redémarrage (l'espace direction le signale).
+
+## D'où vient chaque donnée
+
+```
+data/raw/                               data/clean/                          lu par
+BD_projet_intelligence_affaires.xlsx -> BD_cours_MSc_IA.xlsx -> catalogue.json   moteur (programmes IA, admission avant 2026)
+hec-enligne/complet/ (JSON par cours) -> hec-enligne-complet.json --+
+hec-ca/ (fiches et pages de programmes) -> programmes-hec.json -----+-> referentiel-hec.json
+                                                                    +-> officiel-ia.json      moteur (programmes IA, admission 2026 et après)
+                                                                    +-> programmes/*.json     moteur (150 autres programmes, un fichier chacun)
+hec-ca/cours.jsonl -------------------> descriptions-cours.json                fiche d'un cours, recherche par intérêt
+```
+
+| Fichier de `data/clean/` | Produit par | Contenu | Taille |
+| --- | --- | --- | --- |
+| `BD_cours_MSc_IA.xlsx` | `bun run nettoyer-bd` | Classeur de travail, 6 onglets, version 2025-2026 des programmes IA | 19 Ko |
+| `catalogue.json` | `bun run catalogue` | Le classeur, validé par zod, lu par le moteur | 67 Ko |
+| `hec-enligne-complet.json` | `structurer_hec_enligne_complet.py` | Chaque cours offert, ses groupes, ses séances hebdomadaires et ponctuelles, ses places | 8,7 Mo |
+| `programmes-hec.json` | `structurer_hec_ca.py` | Chaque programme publié : parcours, blocs, crédits, cours | 1,5 Mo |
+| `referentiel-hec.json` | `relier_hec.py` | Programmes, cours et groupes reliés dans les deux sens | 9,8 Mo |
+| `officiel-ia.json` | `construire_officiel_ia.py` | Part des programmes IA : horaires, crédits, préalables proposés | 75 Ko |
+| `programmes/` | `construire_programmes.py` | 153 catalogues, un par programme, et `index.json` | 4,7 Mo |
+| `descriptions-cours.json` | `bun run descriptions` | Titre, description et thèmes publics de chaque cours | 1,1 Mo |
+
+`bun run hec-complet` refait tout ce qui suit l'extraction. Rien de `data/` ne contient de donnée d'étudiant.
+
+### Base de données (Supabase, région Canada)
+
+Sept tables, toutes sous RLS, accessibles au seul rôle serveur (`service_role`) : le navigateur n'y touche jamais. Schéma : `supabase/migrations/`. En local sans Supabase, chaque dépôt écrit en mémoire ou dans `data/regles/`.
+
+| Table | Une ligne = | Colonnes utiles | Écrite par | Conservation |
+| --- | --- | --- | --- | --- |
+| `regles_programme` | un préalable ou concomitant | type, cours, requis, alternatives, condition, portée (programme), active | Direction | Jusqu'à suppression |
+| `conseils_direction` | la recommandation d'un programme | programme, titre, texte (6 000 caractères) | Direction | Remplacée à chaque publication |
+| `horaires_importes` | une session importée | session, groupes (JSON) | Direction, import CSV | Remplacée à chaque import |
+| `recherches_anonymes` | une recherche | programme, session, statut, cours demandés et obtenus, cours proposés, cours retenus par une règle, causes décisives | Serveur | 12 mois |
+| `scenarios_gardes` | un clic « C'est mon choix » | programme, session, rang | Serveur | 12 mois |
+| `profils_crees` | une bienvenue terminée | programme, date | Serveur | 12 mois |
+| `echecs_connexion_direction` | un essai de connexion raté | date | Serveur | 15 min (limite de 5 essais) |
+
+Aucune table ne contient de nom, de matricule, de relevé, de cours réussi ni d'adresse IP. Le dossier de l'étudiant ne quitte pas son appareil.
 
 ## Trois couches de données, trois responsables
 
@@ -135,11 +189,13 @@ Sur « Où j'en suis », le moteur enchaîne les sessions (sans l'été, sauf si
 
 ## L'expérience étudiant
 
-1. **Votre dossier** : session, cheminement, import du relevé PDF (coche les cours reconnus, rien n'est conservé) ou cases à cocher (obligatoires visibles, options repliées, une ligne par cours), saison d'entrée, préparation 20712.
-2. **Votre semaine** : nombre de cours (et combien d'obligatoires), puis une grille lundi-vendredi sur les 4 créneaux HEC. Un clic = à éviter, deux clics = indisponible.
-3. **Vos envies** : familles d'intérêts, sujet précis, priorité, langues.
+1. **Votre dossier** : le relevé PDF d'abord. Il donne le programme (celui dont le relevé contient le plus de cours, le titre départageant les égalités), l'année et la saison d'admission (premier trimestre du relevé) et les cours faits. L'étudiant ne répond qu'à ce que le relevé ne dit pas (le parcours, par exemple) et vérifie le reste. Deux programmes à égalité sont proposés, jamais choisis à sa place. Sans relevé : programme, admission, cours à cocher. Rien du relevé n'est conservé.
+2. **Votre semaine** : nombre de cours (et combien d'obligatoires), puis une grille lundi-vendredi sur les 4 créneaux HEC, libre au départ. Un clic = à éviter, deux clics = indisponible. La légende dit l'effet de chaque état.
+3. **Vos envies** : un encadré « Affiner » sous la grille. Cours à garder, cours à écarter, familles d'intérêts, sujet précis, priorité, langues.
 
-Résultats : 3 onglets A, B, C résumés par leurs jours de présence, un calendrier de la semaine (une couleur par cours), la liste des cours avec leurs raisons, la progression par bloc de crédits (fait, ajouté par le scénario affiché, restant), la recommandation du programme, un encadré toujours visible sur ce qui reste à confirmer dans HEC en ligne (horaire estimé, crédits supposés, préalables non saisis), et deux exports : copier la liste des cours et groupes, ou imprimer. Pas d'export agenda : la BD ne contient pas les dates de début et de fin des sessions.
+Résultats : 3 onglets A, B, C résumés par leurs jours de présence, un calendrier de la semaine (une couleur par cours), la liste des cours avec leurs raisons, la progression par bloc de crédits (fait, ajouté par le scénario affiché, restant), la recommandation du programme, un encadré toujours visible sur ce qui reste à confirmer dans HEC en ligne (horaire estimé, crédits supposés, préalables non saisis), et trois sorties : partager, copier la liste des cours et groupes, imprimer. Un cours offert une seule saison porte une alerte à part (« le reporter, c'est attendre un an »), dans la liste et sur le calendrier. Le bilan prévient quand ses exigences ne sont pas celles de l'année d'admission.
+
+**Partager** produit une image de l'horaire (SVG dessiné depuis le scénario, converti en PNG dans le navigateur) avec le lien de l'outil. Sur téléphone, la feuille de partage du système l'envoie où l'étudiant veut (WhatsApp, Instagram, Messages, courriel). Sur ordinateur : télécharger, copier, ou ouvrir WhatsApp, le courriel ou Gmail avec le message écrit. Aucune clé, aucun compte, aucun envoi au serveur. Le moyen utilisé est compté de façon anonyme (événement `partage_horaire` de Vercel Analytics).
 
 Les poids sont dans `src/server/moteur/evaluation.ts`, un test par règle dans `src/test/moteur/`.
 
@@ -221,6 +277,18 @@ Détail et phases : `docs/plan-universite-2026-11-02.md`.
 - **Recherche par intérêt (ADR-002, 3 nov.)** : 27 familles d'intérêts par programme et texte libre comparé aux descriptions publiques par BM25 (racines légères, titre ×3, glossaire de synonymes), sans modèle ni réseau à l'exécution. Écarté : embeddings denses (5 points de rappel@5 de plus, même MRR, mais 286 Mo de fonction contre 250 Mo permis et un modèle à charger ; dette n° 20). Mesure reproductible : `bun run evaluer-interets`.
 - **Profil étudiant** : gardé sur l'appareil (export et import d'un fichier), jamais sur nos serveurs. Un compte ne viendra que si un test montre un gain net.
 
+### Décisions du 9 nov. 2026
+
+Retours de la séance de test (trois testeurs devant l'outil, un coach).
+
+| Sujet | Choix | Raison | Écarté |
+| --- | --- | --- | --- |
+| Première question | Le relevé, lu par `src/server/releve/reconnaitre-dossier.ts` | Trois questions de moins ; demande unanime des testeurs | Deviner le parcours (mémoire ou projet) : le relevé ne le dit pas, la question reste posée |
+| Grille de la semaine | Trois états gardés, libre par défaut, effet de chaque état écrit | Un étudiant à temps plein a plus de créneaux libres que pris : moins de clics. Un testeur avait coché l'inverse de son intention | Cocher ses disponibilités (plus de clics, perd « à éviter ») |
+| Partage | API Web Share du navigateur et liens d'envoi, image dessinée en SVG | Aucune dépendance, aucune clé ; tous les testeurs partageaient déjà leur horaire par « Imprimer » | Bibliothèque de capture d'écran ; SDK des réseaux sociaux ; lien vers un scénario enregistré (il faudrait stocker l'horaire) |
+| Alerte de report | Champ `alerte_report` du moteur, affiché à part des raisons | C'est le signal qui évite un an de retard : il ne doit pas se lire comme une raison parmi d'autres | Une couleur seule |
+| Écartés pour la preuve de concept | Découverte de cours hors programme, agent d'inscription, ordre des cours déduit des descriptions, notes et CV | Gain faible, erreurs probables, hors du problème présenté | |
+
 ## Limites connues
 
 - **Version du programme** (ADR-001) : l'année d'admission, obligatoire, choisit la version. Programmes IA : classeur (2025-2026) avant 2026, pages officielles (2026-2027) ensuite. Autres programmes : seule la version 2026-2027 est connue ; un étudiant admis avant en est averti. Dettes associées : `docs/dette-technique.md`.
@@ -228,9 +296,10 @@ Détail et phases : `docs/plan-universite-2026-11-02.md`.
 - Cours du programme non offerts en 2026-2027 selon HEC en ligne (60622, 80101A, 80109A, 80621A, 80636A, 80747A) : listés, jamais planifiés. 60700A et 60711A existent dans HEC en ligne mais pas dans la BD. Préalables officiels non convertis (70630 : liste ambiguë ; 20712 : cours de baccalauréat) : affichés à la direction avec la raison.
 - Préalables absents de la BD : 4 préalables officiels relevés sur hec.ca sont saisis (60629 exige 60600 et 60602, 60656 exige 60105, 60105 exige 60600, 60602 ou 60619), à valider par la direction ; les autres restent à saisir dans `/direction` (voir `docs/prealables-officiels-2026-10-28.md`).
 - Sessions sans extraction : numéros de groupe provisoires, aucune capacité ni place disponible.
-- Domaines d'intérêt limités aux 3 domaines du catalogue, faute de syllabus.
+- Intérêts : familles et sujet libre comparés aux descriptions publiques (ADR-002) ; les plans de cours ne sont pas lus.
 - Modalité (présentiel, en ligne) et lieu absents : non proposés comme critères.
-- Lecture du relevé validée sur un PDF fictif seulement : à confirmer sur un vrai relevé HEC (les cours échoués ne sont pas encore distingués).
+- Lecture du relevé (cours, programme, année d'admission) validée sur un PDF fictif seulement : à confirmer sur un vrai relevé HEC. Les cours échoués ne sont pas distingués ; le parcours n'est pas lu.
+- Partage : Instagram n'accepte une image que par la feuille de partage d'un téléphone ; sur ordinateur, il faut la télécharger. Le lien mène à l'outil, pas à l'horaire partagé.
 - Sur Vercel sans Supabase branché, les modifications de la direction sont temporaires.
 - Deux instances qui modifient les règles au même instant peuvent s'écraser (pas de verrou entre instances) : acceptable avec une direction, à revoir avec plusieurs.
 

@@ -29,9 +29,11 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - `src/components/direction/` et `src/routes/direction.tsx` : interface direction.
 - Catalogue (classeur) et règles du programme (direction) sont séparés : ne jamais remettre de préalable dans le classeur.
 - `src/lib/*.functions.ts` : seuls points d'entrée serveur appelés par l'interface (recommandation, relevé, direction).
-- `src/server/releve/` : lecture du relevé PDF (`unpdf`) et reconnaissance des codes de cours. Rien n'est stocké.
+- `src/server/releve/` : lecture du relevé PDF (`unpdf`), reconnaissance des codes de cours, du programme et de l'année d'admission (`reconnaitre-dossier.ts`). Rien n'est stocké.
+- `src/lib/image-horaire.ts` et `src/lib/partage.ts` : image SVG d'un scénario et liens d'envoi, mise en forme seulement.
 - `src/components/assistant/` : présentation seulement.
   - `etapes/` : saisie en 3 étapes (dossier, semaine, envies) et brouillon du formulaire.
+  - `partage/` : partager l'horaire (image et lien), distinct de l'impression.
   - `champs/` : contrôles réutilisables (choix segmenté, compteur, interrupteur, grille de la semaine, cours faits).
   - `resultats/` : onglets de scénarios, calendrier hebdomadaire, liste des cours, recommandation du programme.
   - `etat/` : attente et erreurs.
