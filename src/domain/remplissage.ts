@@ -36,3 +36,33 @@ export interface RemplissageSession {
   inscrits: number;
   places: number;
 }
+
+export const remplissageEcoleDemandeSchema = z.object({ session_id: SESSION_ID });
+
+// Une ligne par programme dans la vue de l'école.
+export interface RemplissageProgramme {
+  id: string;
+  titre: string;
+  type: string | null;
+  cours: number;
+  cours_complets: number;
+  obligatoires_complets: number;
+  cours_sous_moitie: number;
+  inscrits: number;
+  places: number;
+}
+
+// Toute l'école pour une session. Les totaux comptent chaque groupe une fois, même s'il sert plusieurs programmes ;
+// les lignes par programme, elles, comptent un cours partagé dans chacun.
+export interface RemplissageEcole {
+  session_id: string;
+  releve_le: string | null;
+  programmes: RemplissageProgramme[];
+  groupes: number;
+  groupes_complets: number;
+  // Groupes dont l'effectif est publié, et ceux remplis à moins de la moitié.
+  groupes_mesures: number;
+  groupes_sous_moitie: number;
+  inscrits: number;
+  places: number;
+}

@@ -1,13 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
 import { estProgrammeIa, type ProgrammeIa } from "@/domain/profil";
-import { remplissageDemandeSchema, type RemplissageSession } from "@/domain/remplissage";
+import {
+  remplissageDemandeSchema,
+  remplissageEcoleDemandeSchema,
+  type RemplissageEcole,
+  type RemplissageSession,
+} from "@/domain/remplissage";
 import {
   chargerProgrammeOfficiel,
+  chargerTousLesProgrammes,
   ErreurProgramme,
 } from "@/server/catalogue/programmes/charger-programme.server";
 import { IA_PAR_ID_OFFICIEL } from "@/server/catalogue/programmes/choix-programmes";
 import { executerPourDirection, type Resultat } from "@/server/direction/executer-direction.server";
-import { remplissageDuProgramme } from "@/server/statistiques/remplissage";
+import { remplissageDeLEcole, remplissageDuProgramme } from "@/server/statistiques/remplissage";
 
 const ID_OFFICIEL_PAR_IA = Object.fromEntries(
   Object.entries(IA_PAR_ID_OFFICIEL).map(([id, ia]) => [ia, id]),
@@ -23,4 +29,14 @@ export const obtenirRemplissage = createServerFn({ method: "GET" })
         : data.programme;
       return remplissageDuProgramme(await chargerProgrammeOfficiel(id), data.session_id);
     }, [ErreurProgramme]),
+  );
+
+// Inscriptions réelles de toute l'école pour une session. Réservé à la direction : la session est vérifiée.
+export const obtenirRemplissageEcole = createServerFn({ method: "GET" })
+  .validator((d: unknown) => remplissageEcoleDemandeSchema.parse(d))
+  .handler(({ data }): Promise<Resultat<RemplissageEcole>> =>
+    executerPourDirection(
+      async () => remplissageDeLEcole(await chargerTousLesProgrammes(), data.session_id),
+      [ErreurProgramme],
+    ),
   );
