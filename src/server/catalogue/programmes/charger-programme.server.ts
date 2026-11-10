@@ -78,3 +78,7 @@ export function listerCoursParProgramme(): Promise<CoursDuProgramme[]> {
   });
   return coursParProgramme;
 }
+
+// Tous les programmes publiés, validés : la vue de l'école les lit ensemble. Chacun reste en cache ensuite.
+export const chargerTousLesProgrammes = (): Promise<ProgrammeOfficiel[]> =>
+  Promise.all(listerProgrammesOfficiels().map(({ id }) => chargerProgrammeOfficiel(id)));

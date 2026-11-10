@@ -1,5 +1,11 @@
 import type { ProgrammeOfficiel } from "@/domain/programmes";
-import type { RemplissageCours, RemplissageSession, SignalRemplissage } from "@/domain/remplissage";
+import type {
+  RemplissageCours,
+  RemplissageEcole,
+  RemplissageProgramme,
+  RemplissageSession,
+  SignalRemplissage,
+} from "@/domain/remplissage";
 import { codeDeBase } from "@/data/codes-cours";
 
 type Groupe = ProgrammeOfficiel["groupes"][number];
@@ -93,5 +99,56 @@ export function remplissageDuProgramme(
     groupes_complets: cours.reduce((s, c) => s + c.groupes_complets, 0),
     inscrits: cours.reduce((s, c) => s + (c.inscrits ?? 0), 0),
     places: cours.reduce((s, c) => s + (c.places ?? 0), 0),
+  };
+}
+
+function ligneDuProgramme(programme: ProgrammeOfficiel, sessionId: string): RemplissageProgramme {
+  const r = remplissageDuProgramme(programme, sessionId);
+  const complets = r.cours.filter((c) => c.signal === "sature");
+  return {
+    id: programme.id,
+    titre: programme.titre,
+    type: programme.type,
+    cours: r.cours.length,
+    cours_complets: complets.length,
+    obligatoires_complets: complets.filter((c) => c.est_obligatoire).length,
+    cours_sous_moitie: r.cours.filter((c) => c.signal === "sous_utilise").length,
+    inscrits: r.inscrits,
+    places: r.places,
+  };
+}
+
+// Toute l'école : une ligne par programme qui a des groupes cette session, les plus saturés d'abord, et des totaux
+// où chaque groupe compte une fois.
+export function remplissageDeLEcole(
+  programmes: ProgrammeOfficiel[],
+  sessionId: string,
+): RemplissageEcole {
+  const groupes = new Map<string, Groupe>();
+  for (const programme of programmes)
+    for (const groupe of programme.groupes)
+      if (groupe.session_id === sessionId) groupes.set(groupe.id, groupe);
+  const tous = [...groupes.values()];
+  const mesurables = tous.filter(estMesurable);
+  return {
+    session_id: sessionId,
+    releve_le: programmes[0]?.extrait_le ?? null,
+    programmes: programmes
+      .map((p) => ligneDuProgramme(p, sessionId))
+      .filter((p) => p.cours > 0)
+      .sort(
+        (a, b) =>
+          b.obligatoires_complets - a.obligatoires_complets ||
+          b.cours_complets - a.cours_complets ||
+          a.titre.localeCompare(b.titre),
+      ),
+    groupes: tous.length,
+    groupes_complets: tous.filter(estComplet).length,
+    groupes_mesures: mesurables.length,
+    groupes_sous_moitie: mesurables.filter(
+      (g) => inscritsDe(g) / g.places!.capacite < SEUIL_SOUS_UTILISE,
+    ).length,
+    inscrits: mesurables.reduce((s, g) => s + inscritsDe(g), 0),
+    places: mesurables.reduce((s, g) => s + g.places!.capacite, 0),
   };
 }

@@ -1,6 +1,6 @@
 # De la M. Sc. IA à toute l'université (2 nov. 2026)
 
-But : un outil pour n'importe quel programme de HEC, avec un parcours étudiant sans reproche et un gain mesurable. Si l'étudiant ne gagne pas, l'université ne gagne rien. Pourquoi l'université en veut : `docs/recherche-client-universite-2026-11-02.md`.
+But : un outil pour n'importe quel programme de HEC, avec un parcours étudiant sans reproche et un gain mesurable. Si l'étudiant ne gagne pas, l'université ne gagne rien. Pourquoi l'université en veut : `docs/produit/recherche-client-universite-2026-11-02.md`.
 
 ## L'expérience visée
 

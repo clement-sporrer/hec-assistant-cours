@@ -1,6 +1,6 @@
 # Chiffres d'impact (9 nov. 2026)
 
-Complète `docs/recherche-client-universite-2026-11-02.md`. Trois recherches web le 9 nov., plus un calcul sur nos propres données. Chaque chiffre porte sa source et sa fiabilité. Ce qui n'a pas été trouvé est dit : ne pas le remplacer par une estimation au moment du pitch.
+Complète `docs/produit/recherche-client-universite-2026-11-02.md`. Trois recherches web le 9 nov., plus un calcul sur nos propres données. Chaque chiffre porte sa source et sa fiabilité. Ce qui n'a pas été trouvé est dit : ne pas le remplacer par une estimation au moment du pitch.
 
 ## Le gain de l'école, en trois lignes
 

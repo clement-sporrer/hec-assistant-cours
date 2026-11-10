@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ProgrammeOfficiel } from "@/domain/programmes";
-import { remplissageDuProgramme } from "@/server/statistiques/remplissage";
+import { remplissageDeLEcole, remplissageDuProgramme } from "@/server/statistiques/remplissage";
 
 type Groupe = ProgrammeOfficiel["groupes"][number];
 
@@ -107,5 +107,30 @@ describe("inscriptions réelles par cours", () => {
     );
     expect(r.cours.map((c) => c.code)).toEqual(["10001", "20001"]);
     expect(r).toMatchObject({ inscrits: 60, places: 80, groupes: 2 });
+  });
+});
+
+describe("inscriptions réelles de l'école", () => {
+  const partage = groupe("10001", "J01", { capacite: 40, restantes: 0 });
+  const a = {
+    ...programme([partage, groupe("20001", "J01", { capacite: 40, restantes: 30 })]),
+    id: "a",
+  };
+  const b = { ...programme([partage]), id: "b", titre: "Autre programme" };
+  const ecole = remplissageDeLEcole([a, b], "A2026");
+
+  it("compte une fois un groupe partagé entre deux programmes", () => {
+    expect(ecole).toMatchObject({ groupes: 2, inscrits: 50, places: 80, groupes_sous_moitie: 1 });
+  });
+
+  it("donne une ligne par programme, le cours partagé compté dans chacun", () => {
+    expect(ecole.programmes.map((p) => [p.id, p.cours_complets, p.obligatoires_complets])).toEqual([
+      ["b", 1, 1],
+      ["a", 1, 1],
+    ]);
+  });
+
+  it("écarte un programme sans groupe cette session", () => {
+    expect(remplissageDeLEcole([a], "E2027").programmes).toEqual([]);
   });
 });
