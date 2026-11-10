@@ -40,6 +40,44 @@ Calcul à présenter, hypothèses nommées :
 - Résultat : 1 % de 1 166 groupes = 12 groupes par session d'automne, soit environ 138 000 $ d'enseignement par session. À 3 %, 35 groupes, environ 400 000 $.
 - Sans la subvention par étudiant, le seuil de rentabilité d'un groupe ne se calcule pas : ne pas l'avancer.
 
+## 1 bis. M. Sc. en intelligence d'affaires : ce que les données montrent déjà
+
+Parcours projet supervisé, 25 cours, photo du 2 nov. 2026. Tout se recalcule depuis `data/clean/`.
+
+| Constat                                                           | Chiffre                                                                                                                                | Ce que l'outil en fait                                                        |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Un obligatoire n'est offert qu'à l'hiver                          | 60105 : 0 groupe à l'automne, 3 à l'hiver, 0 à l'été                                                                                   | Alerte « le reporter, c'est attendre un an »                                  |
+| L'été ne permet presque pas d'avancer les obligatoires            | 2 obligatoires sur 6 offerts à l'été (60701, 60401)                                                                                    | Bilan des obligatoires restants par session                                   |
+| Les options sont rares                                            | 7 options sur 16 offertes une seule session par an, 1 pas offerte du tout (60622)                                                      | Même alerte ; rapport à la direction                                          |
+| Étudier le soir laisse une seule fenêtre par obligatoire          | Soir à l'automne : 60401, 60602, 60619. Soir à l'hiver : 60105, 60401, 60600. 60701 le soir : seulement à l'été                        | Un étudiant qui travaille de jour et rate une fenêtre perd un an sur ce cours |
+| Le choix à la main est une recherche dans des milliers d'horaires | Hiver 2027 : 20 566 horaires de 4 cours possibles parmi 17 cours offerts, dont 15 511 sans conflit, avant préalables et disponibilités | Le moteur les parcourt tous et en rend 3                                      |
+| Les obligatoires étaient presque pleins à l'automne               | 477 inscrits pour 553 places (86 %) sur 5 obligatoires, aucune liste d'attente                                                         | Demande connue d'avance : la marge est de 76 places                           |
+| La capacité change fort d'une session à l'autre                   | 60619 : 60 places à l'automne, 30 à l'hiver. 60602 : 70 puis 30. 60105 : 0 puis 90                                                     | Le rapport de session met la demande en face de ces places                    |
+| L'enseignant est souvent inconnu au moment du choix               | 38 groupes sur 69 affichent « À communiquer »                                                                                          | Rien : limite à dire                                                          |
+| Trois campus                                                      | Côte-des-Neiges 35 groupes, LGR 17, Decelles 11, virtuel 5                                                                             | Pas encore exploité (voir plus bas)                                           |
+
+### Données utilisables, par source
+
+| Donnée                                              | Source       | Déjà exploitée               | Levier d'impact                                                         |
+| --------------------------------------------------- | ------------ | ---------------------------- | ----------------------------------------------------------------------- |
+| Groupes, horaires hebdomadaires, séances datées     | HEC en ligne | Oui : scénarios sans conflit | Nombre d'horaires possibles ; conflits structurels entre cours          |
+| Places restantes, capacité, liste d'attente         | HEC en ligne | Affichées, pas dans le choix | Remplissage par cours ; goulots ; places en face de la demande          |
+| Sessions où un cours est offert                     | HEC en ligne | Oui : alerte de report       | Cours à fenêtre unique, par programme                                   |
+| Campus et salle                                     | HEC en ligne | Non                          | Trajets entre campus le même jour, à signaler ou à éviter               |
+| Enseignant                                          | HEC en ligne | Non                          | Part des groupes sans enseignant connu au moment du choix               |
+| Dates de début et de fin, séances ponctuelles       | HEC en ligne | En partie                    | Export agenda ; semaines chargées (reprises, samedis)                   |
+| Crédits, mode, langue                               | Les deux     | Oui                          | Options en anglais, cours en ligne                                      |
+| Préalables, concomitants, équivalences              | hec.ca       | Oui : 441 règles             | Cours qui débloquent le plus de suite ; ordre imposé                    |
+| Structure des programmes : parcours, blocs, crédits | hec.ca       | Oui : 153 programmes         | Cours partagés entre programmes, donc en concurrence pour les places    |
+| Descriptions et thèmes                              | hec.ca       | Oui : recherche par intérêt  | Familles d'intérêts sans cours offert cette session                     |
+| Recherches anonymes, scénarios gardés, partages     | Nos traces   | Tableau de bord              | Demande par cours avant l'inscription : la seule donnée que HEC n'a pas |
+
+### Trois calculs à faire ensuite, par ordre de valeur
+
+1. **Fenêtres uniques sur les 153 programmes.** Combien d'obligatoires ne sont offerts qu'une session par an, par programme. C'est le chiffre « risque de retard » pour toute l'école, calculable aujourd'hui.
+2. **Goulots.** Obligatoires pleins ou en liste d'attente à l'automne 2026, par programme. C'est là qu'un groupe de plus se justifie.
+3. **Demande face aux places.** Dès que 30 à 50 étudiants d'un programme ont composé leur hiver : cours demandés par plus d'étudiants qu'il n'y a de places. C'est la démonstration du produit.
+
 ## 2. Diplomation retardée
 
 | Mesure                                                        | Valeur                                                                                                              | Source                                                                                                                                   | Fiabilité           |
