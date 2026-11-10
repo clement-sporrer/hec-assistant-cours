@@ -10,7 +10,7 @@ export function FenetresUniques({ rares }: { rares: CoursRare[] }) {
   return (
     <section
       aria-label="Cours obligatoires offerts une seule saison"
-      className="space-y-2 rounded-xl bg-warning-soft p-4 text-warning-foreground"
+      className="space-y-2 rounded-xl bg-abricot p-4 text-foreground"
     >
       <h2 className="flex items-center gap-2 font-semibold">
         <CalendarClock className="h-4 w-4 shrink-0" aria-hidden />

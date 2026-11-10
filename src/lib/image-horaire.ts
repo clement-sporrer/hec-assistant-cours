@@ -10,6 +10,7 @@ export const LARGEUR_IMAGE = 1080;
 export const HAUTEUR_IMAGE = 1350;
 
 const MARGE = 64;
+const HAUT_BANDEAU = 196;
 const HAUT_GRILLE = 250;
 const BAS_GRILLE = 900;
 const LARGEUR_HEURES = 70;
@@ -17,12 +18,17 @@ const HAUT_LEGENDE = 960;
 const PAS_LEGENDE = 50;
 const COURS_EN_LEGENDE_MAX = 6;
 const TITRE_LEGENDE_MAX = 52;
-// Teintes des cours : les mêmes que --cours-1 à --cours-6 de styles.css.
-const TEINTES = [192, 265, 145, 25, 310, 75];
-const ENCRE = "oklch(0.3 0.08 257)";
-const ENCRE_DOUCE = "oklch(0.5 0.03 255)";
-const TRAIT = "oklch(0.91 0.012 250)";
+// Teintes des cours : les mêmes que --cours-1 à --cours-6 de styles.css. Couleurs de la marque en dur :
+// l'image est dessinée hors de la page, sans accès à ses variables ni à ses polices.
+const TEINTES = [320, 280, 355, 235, 175, 130];
+const PRUNE = "#35173f";
+const ABRICOT = "#ffb25e";
+const ENCRE = "#1c1024";
+const ENCRE_DOUCE = "#6b5a75";
+const TRAIT = "#e2d8ea";
 const POLICE = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
+// Les polices de la page ne se chargent pas dans une image : un titre à empattements du système en tient lieu.
+const POLICE_TITRE = "Georgia, 'Times New Roman', serif";
 
 const enHeures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
 
@@ -36,9 +42,13 @@ const texte = (
   x: number,
   y: number,
   contenu: string,
-  { taille = 28, graisse = 400, couleur = ENCRE, ancre = "start" } = {},
+  { taille = 28, graisse = 400, couleur = ENCRE, ancre = "start", police = POLICE } = {},
 ) =>
-  `<text x="${x}" y="${y}" font-size="${taille}" font-weight="${graisse}" fill="${couleur}" text-anchor="${ancre}">${echapper(contenu)}</text>`;
+  `<text x="${x}" y="${y}" font-family="${police}" font-size="${taille}" font-weight="${graisse}" fill="${couleur}" text-anchor="${ancre}">${echapper(contenu)}</text>`;
+
+// Le signe de Credo (trois marches vers un point), posé dans le bandeau.
+const signe = (x: number, y: number, taille: number) =>
+  `<g transform="translate(${x} ${y}) scale(${taille / 64})"><path d="M8 56V44h16V32h16V20h16v36z" fill="white"/><circle cx="48" cy="10" r="6" fill="${ABRICOT}"/></g>`;
 
 export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: string): string {
   const seances = scenario.cours.flatMap((c) => c.seances);
@@ -78,17 +88,15 @@ export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: s
         const haut = y(enHeures(s.debut));
         const hauteur = y(enHeures(s.fin)) - haut;
         const x = xJour(s.jour_iso) + 6;
+        // Le cours offert une seule saison est abricot, comme à l'écran.
+        const estRare = c.alerte_report !== null;
+        const fond = estRare ? ABRICOT : `oklch(0.94 0.045 ${teinte})`;
+        const bord = estRare ? ABRICOT : `oklch(0.82 0.08 ${teinte})`;
+        const encre = estRare ? ENCRE : `oklch(0.3 0.09 ${teinte})`;
         return (
-          `<rect x="${x}" y="${haut}" width="${largeurJour - 12}" height="${hauteur}" rx="14" fill="oklch(0.94 0.045 ${teinte})" stroke="oklch(0.82 0.08 ${teinte})" stroke-width="2"/>` +
-          texte(x + 14, haut + 38, c.code, {
-            taille: 28,
-            graisse: 700,
-            couleur: `oklch(0.3 0.09 ${teinte})`,
-          }) +
-          texte(x + 14, haut + 68, `${s.debut} à ${s.fin}`, {
-            taille: 20,
-            couleur: `oklch(0.3 0.09 ${teinte})`,
-          })
+          `<rect x="${x}" y="${haut}" width="${largeurJour - 12}" height="${hauteur}" rx="14" fill="${fond}" stroke="${bord}" stroke-width="2"/>` +
+          texte(x + 14, haut + 38, c.code, { taille: 28, graisse: 700, couleur: encre }) +
+          texte(x + 14, haut + 68, `${s.debut} à ${s.fin}`, { taille: 20, couleur: encre })
         );
       });
   });
@@ -106,11 +114,17 @@ export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: s
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGEUR_IMAGE}" height="${HAUTEUR_IMAGE}" viewBox="0 0 ${LARGEUR_IMAGE} ${HAUTEUR_IMAGE}" font-family="${POLICE}">`,
     `<rect width="${LARGEUR_IMAGE}" height="${HAUTEUR_IMAGE}" fill="white"/>`,
-    texte(MARGE, 110, `Mon horaire, ${libelleSession}`, { taille: 56, graisse: 700 }),
-    texte(MARGE, 160, `${scenario.cours.length} cours, fait avec ${NOM_PRODUIT}`, {
-      taille: 28,
-      couleur: ENCRE_DOUCE,
+    `<rect width="${LARGEUR_IMAGE}" height="${HAUT_BANDEAU}" fill="${PRUNE}"/>`,
+    texte(MARGE, 104, `Mon horaire, ${libelleSession}`, {
+      taille: 58,
+      couleur: "white",
+      police: POLICE_TITRE,
     }),
+    texte(MARGE, 152, `${scenario.cours.length} cours, fait avec ${NOM_PRODUIT}`, {
+      taille: 28,
+      couleur: "#e0cfea",
+    }),
+    signe(LARGEUR_IMAGE - MARGE - 72, 54, 72),
     ...grille,
     ...blocs,
     ...legende,

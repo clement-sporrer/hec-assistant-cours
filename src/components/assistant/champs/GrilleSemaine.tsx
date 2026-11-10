@@ -11,7 +11,7 @@ import {
 
 const STYLE_CASE: Record<EtatCase, string> = {
   libre: "bg-card hover:bg-accent-soft border-border",
-  a_eviter: "bg-eviter border-eviter-bord text-warning-foreground",
+  a_eviter: "bg-eviter border-input text-foreground",
   indisponible: "bg-indispo border-indispo text-indispo-foreground",
 };
 

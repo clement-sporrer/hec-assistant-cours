@@ -12,7 +12,7 @@ import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
 
 const POLICE =
-  "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Hedvig+Letters+Serif:opsz@12..24&display=swap";
 
 function PageIntrouvable() {
   return (
@@ -81,6 +81,12 @@ function Document({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        {/* Contrat de direction (docs/marque/06-direction-e.md).
+            THESIS : un degré est une marche et un grade ; chaque session est une marche vers le diplôme. Refuse le ton magazine et la page à trois cartes.
+            OWN-WORLD : prune des toges en aplat, blanc teinté de prune, abricot pour l'action sur prune et le cours une fois l'an ; titres Hedvig Letters Serif en graisse normale, texte Hanken Grotesk ; rayons de 10 px, boutons en pilule, marches en motif ; aucun dégradé.
+            STORY : l'étudiant voit où il en est, compose sa session, repère le cours à ne pas reporter.
+            FIRST VIEWPORT : le relevé en première question ; puis un bilan sur aplat prune, marches au pied.
+            SIGNATURE : les marches. */}
         {children}
         {/* Pages vues anonymes de Vercel Web Analytics : sans cookie, sans donnée du dossier. */}
         <Analytics />

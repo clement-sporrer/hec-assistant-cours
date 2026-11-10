@@ -31,7 +31,7 @@ export function Indicateur({
         {detail && <span className="block text-xs">{detail}</span>}
       </dt>
       <dd
-        className={`chiffres font-bold leading-none text-primary ${estPrincipal ? "text-5xl" : "text-2xl"}`}
+        className={`titre chiffres leading-none text-primary ${estPrincipal ? "text-5xl" : "text-2xl"}`}
       >
         {valeur}
       </dd>

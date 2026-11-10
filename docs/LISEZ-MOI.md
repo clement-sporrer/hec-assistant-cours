@@ -7,6 +7,8 @@
 | Ce qui reste fragile dans le code                            | `dette-technique.md`                                |
 | Pourquoi la version du programme suit l'année d'admission    | `adr/ADR-001-version-du-programme.md`               |
 | Pourquoi la recherche par intérêt est lexicale               | `adr/ADR-002-recherche-par-interet.md`              |
+| Les règles de design (couleurs, polices, signe)              | `../DESIGN.md`                                      |
+| La marque : références, identité, maquettes, logos           | `marque/`                                           |
 | Les chiffres du pitch et leurs sources                       | `pitch/impact-chiffres-2026-11-09.md`               |
 | Les chiffres par programme                                   | `pitch/programmes-fenetres-goulots.md`              |
 | Le brouillon du deck                                         | `pitch/deck-impact-brouillon.md`                    |

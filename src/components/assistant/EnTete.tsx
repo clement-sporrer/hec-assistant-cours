@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { RotateCcw } from "lucide-react";
 import { NOM_PRODUIT } from "@/data/produit";
+import { Signe } from "@/components/mise-en-page/Signe";
 
 // La marque, une phrase qui dit ce qu'est l'outil, puis la navigation de l'écran quand il y en a une.
 export function EnTete({
@@ -16,7 +17,10 @@ export function EnTete({
     <header className="border-b border-border bg-card print:hidden">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 sm:px-6">
         <div className="flex items-baseline gap-3 py-3">
-          <p className="text-xl font-bold tracking-tight text-primary">{NOM_PRODUIT}</p>
+          <p className="titre flex items-center gap-2 text-2xl text-primary">
+            <Signe className="h-6 w-6 self-center" />
+            {NOM_PRODUIT}
+          </p>
           <p className="hidden text-xs text-muted-foreground lg:block">{sousTitre}</p>
         </div>
         {(navigation || onRecommencer) && (
