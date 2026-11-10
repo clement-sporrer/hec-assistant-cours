@@ -1,12 +1,13 @@
-// Sections de l'espace direction, dans l'ordre d'une session : publier l'horaire, tenir les règles, parler aux
-// étudiants, suivre la demande, transmettre le rapport.
+// Sections de l'espace direction, de ce qui se lit à ce qui se règle : ce qui s'est passé (inscriptions réelles),
+// ce qui s'annonce (demande, rapport à transmettre), ce que la direction dit et impose aux étudiants, et en dernier
+// l'import manuel d'un horaire, qui ne sert que lorsque l'offre de cours n'est pas lue directement.
 export const SECTIONS_DIRECTION = [
-  { id: "horaires", libelle: "Horaires de la session" },
-  { id: "regles", libelle: "Règles du programme" },
-  { id: "conseils", libelle: "Recommandations aux étudiants" },
-  { id: "tableau", libelle: "Suivi" },
   { id: "inscriptions", libelle: "Inscriptions réelles" },
+  { id: "tableau", libelle: "Demande des étudiants" },
   { id: "rapport", libelle: "Rapport de session" },
+  { id: "conseils", libelle: "Recommandations aux étudiants" },
+  { id: "regles", libelle: "Règles du programme" },
+  { id: "horaires", libelle: "Import d'un horaire" },
 ] as const;
 
 // Sessions dont les places ont été relevées, la session en cours d'abord : ses inscriptions sont finales.
