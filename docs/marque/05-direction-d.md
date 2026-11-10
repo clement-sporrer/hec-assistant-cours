@@ -1,5 +1,7 @@
 # Direction D : « Le bloc » (10 nov. 2026)
 
+**Non retenue (10 nov.) :** trop vive, ton de magazine, ne dit pas l'université. Suite : `06-direction-e.md`. Ses logos ont été remplacés dans `logo/` par ceux de la direction E.
+
 Quatrième proposition, après le refus des trois premières (`04-maquettes.md`). Planches dans `maquettes/d/` : `accueil`, `application`, `marque`. Logos dans `logo/`.
 
 ## Ce que le refus nous a appris
