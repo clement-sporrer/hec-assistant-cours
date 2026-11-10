@@ -26,9 +26,9 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
   - `moteur/` : sessions et horaires, admissibilité, règles de la direction, progression (rareté, parcours affiché), évaluation, options, recherche, orchestration.
   - `regles/` : dépôt des règles de la direction ; table Supabase en production (`supabase/migrations/`), `data/regles/regles-programme.json` en local. `regles-officielles.ts` : préalables publiés par HEC, appliqués d'office s'ils sont sans ambiguïté.
   - `direction/` : session de la direction (code + cookie signé).
-  - `horaires/` : lecture de l'export CSV de HEC, aperçu, dépôt des horaires importés et fusion avec le catalogue.
-  - `statistiques/` : trace anonyme de chaque recherche, dépôt (12 mois) et agrégation du tableau de bord ; `remplissage.ts` : inscriptions réelles par cours d'après les places publiées.
-- `src/lib/direction.functions.ts` : fonctions serveur de la direction ; chacune vérifie la session.
+  - `horaires/` : lecture de l'export CSV de HEC, aperçu, dépôt des horaires importés et fusion avec le catalogue. Sans écran depuis le 10 nov. (dette n° 22).
+  - `statistiques/` : trace anonyme de chaque recherche, dépôt (12 mois) et agrégation du tableau de bord ; `remplissage.ts` : inscriptions réelles par cours, par programme et pour l'école, d'après les places publiées.
+- `src/lib/direction.functions.ts`, `conseils.functions.ts`, `remplissage.functions.ts` : fonctions serveur de la direction ; chacune vérifie la session.
 - `src/components/direction/` et `src/routes/direction.tsx` : interface direction.
 - Catalogue (classeur) et règles du programme (direction) sont séparés : ne jamais remettre de préalable dans le classeur.
 - `src/lib/*.functions.ts` : seuls points d'entrée serveur appelés par l'interface (recommandation, relevé, direction).
@@ -44,7 +44,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - `src/lib/scenario-affichage.ts` : comptes d'affichage d'un scénario (jours, soirs), aucune décision.
 - `src/hooks/` : état et appels serveur des écrans (recherche, import du relevé, espace direction).
 - `src/test/` : tests du moteur (fixture fictive + catalogue réel s'il est présent), du relevé et du routage. Environnement node, pas de DOM simulé.
-- `docs/` : notes de séance, diagnostic, décisions. `docs/adr/` : décisions d'architecture. `docs/dette-technique.md` : registre de dette, à tenir à jour à chaque décision qui en crée ou en retire.
+- `docs/` : index dans `docs/LISEZ-MOI.md`. `HANDOVER.md` (état et suite), `fiche-donnees.md`, `dette-technique.md` (à tenir à jour à chaque décision qui crée ou retire une dette), `adr/` (décisions d'architecture), `pitch/` (chiffres et deck), `one-pagers/`, `produit/` (spec, plan, recherche client), `historique/` (notes datées, plus à jour).
 - `data/` : BD Excel, catalogue généré et règles de départ, versionnés pour le MVP (aucune donnée d'étudiant, PDF ignorés).
 
 ## Commandes

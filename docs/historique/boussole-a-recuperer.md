@@ -8,7 +8,7 @@ Constat : Boussole est une maquette (données fictives dans `lib/data.ts`, aucun
 3. Fiche cours en modale avec justification (`CourseModal`) : le moteur renvoie déjà `raisons` par cours ; les préalables manquent dans la BD (point qualité Q002).
 4. Barres de score par axe (préférences, intérêts, progression, charge) : à exposer depuis le moteur (il calcule déjà ces composantes), jamais calculées côté interface.
 
-Mise à jour du 28 oct. 2026 : N8N est remplacé par le moteur serveur (`src/server/moteur/`), voir `docs/diagnostic-2026-10-28.md`.
+Mise à jour du 28 oct. 2026 : N8N est remplacé par le moteur serveur (`src/server/moteur/`), voir `docs/historique/diagnostic-2026-10-28.md`.
 
 ## À ne pas reprendre
 Données en dur (`COMPLETED`, `COURSES`, `SCENARIOS`, `PROGRAMS`), animation d'analyse factice (`PIPE`), saisie des préférences en texte libre.

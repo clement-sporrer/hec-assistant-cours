@@ -17,7 +17,9 @@
     "test:watch": "vitest",
     "evaluer-interets": "bun scripts/evaluer_interets.ts",
     "evaluer-familles": "bun scripts/evaluer_familles.ts",
-    "descriptions": "python3 scripts/construire_descriptions.py data/raw/hec-ca/cours.jsonl data/clean/descriptions-cours.json"
+    "descriptions": "python3 scripts/construire_descriptions.py data/raw/hec-ca/cours.jsonl data/clean/descriptions-cours.json",
+    "mesurer-remplissage": "python3 scripts/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026",
+    "mesurer-programmes": "python3 scripts/mesurer_programmes.py data/clean/programmes"
   },
   "overrides": {
     "rolldown": "1.2.1"

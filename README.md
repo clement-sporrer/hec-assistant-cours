@@ -1,24 +1,38 @@
 # Credo : vos cours, dans le bon ordre
 
-Outil indépendant de choix de cours (projet TECH60711), non affilié à l'école dont il lit les données publiques. Le nom de l'école, de son portail et de sa source vit dans `src/data/ecole.ts` ; aujourd'hui, HEC Montréal. Refonte de l'expérience : `docs/spec-experience-2026-11-03.md`.
+Outil indépendant de choix de cours (projet TECH60711), non affilié à l'école dont il lit les données publiques. Le nom de l'école, de son portail et de sa source vit dans `src/data/ecole.ts` ; aujourd'hui, HEC Montréal. Refonte de l'expérience : `docs/produit/spec-experience-2026-11-03.md`.
 
 Deux interfaces sur un même moteur déterministe :
 
-- **Étudiant** (`/`) : session visée, cheminement, cours déjà faits, indisponibilités, langues, intérêts. Le moteur renvoie jusqu'à 3 scénarios sans conflit d'horaire, chaque cours avec la raison de son choix.
-- **Direction de programme** (`/direction`) : six sections, dont « Inscriptions réelles » (inscrits et places de chaque cours du programme pour la session relevée : cours complets, cours sous la moitié). Règles (préalables et concomitants, dont « l'un de ces cours »), tableau de bord des recherches anonymes, rapport de session imprimable (demande par cours face aux places publiées par HEC, règles et contraintes qui bloquent), import des horaires d'une nouvelle session depuis l'export CSV de HEC. Tout s'applique immédiatement aux recherches des étudiants.
+- **Étudiant** (`/`) : il dépose son relevé (ou répond à trois questions), dit sa semaine, et reçoit jusqu'à 3 horaires sans conflit, chaque cours avec la raison de son choix. Il les partage, les copie ou les imprime.
+- **Direction** (`/direction`) : cinq sections. Inscriptions réelles (toute l'école, puis programme par programme), demande des étudiants, rapport de session à transmettre, recommandations aux étudiants, règles du programme. Tout changement s'applique à la recherche suivante.
+
+## De bout en bout
+
+| Étape              | Ce qui se passe                                                                                                                | Où                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| 1. Collecter       | L'offre de cours (cours, groupes, séances, places) est lue dans HEC en ligne ; les programmes, fiches et préalables sur hec.ca | `scripts/extraire_hec_ca.py`, `data/raw/`, `docs/fiche-donnees.md`                    |
+| 2. Structurer      | Programmes, cours et groupes reliés ; un catalogue par programme                                                               | `scripts/structurer_*.py`, `relier_hec.py`, `construire_programmes.py`, `data/clean/` |
+| 3. Lire le dossier | Le relevé PDF donne programme, admission et cours faits, en mémoire seulement                                                  | `src/server/releve/`                                                                  |
+| 4. Décider         | Filtres stricts (indisponibilités, langues, règles), score, recherche exhaustive : 3 horaires, une raison par cours            | `src/server/moteur/`                                                                  |
+| 5. Montrer         | Bilan, alerte des cours offerts une seule saison, horaires, partage                                                            | `src/components/`                                                                     |
+| 6. Mesurer         | Trace anonyme de chaque recherche ; inscriptions réelles par cours, par programme et pour l'école                              | `src/server/statistiques/`, `scripts/mesurer_*.py`                                    |
+
+Où trouver quoi : `docs/LISEZ-MOI.md`. Chiffres du pitch : `docs/pitch/`. One-pagers : `docs/one-pagers/`.
 
 ## Comment on en est arrivé là
 
 Le chemin du projet, pour le rapport. Chaque étape a son document daté dans `docs/`.
 
-| Date      | Étape                                                                                                                          | Ce qu'on a appris                                                                                                                                                   |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Oct. 2026 | Prototype N8N avec un LLM qui choisit les cours                                                                                | Bon brouillon de la logique, mais deux réponses différentes pour la même demande, un coût par appel et aucune raison vérifiable. Abandonné comme décideur           |
-| 28 oct.   | Moteur déterministe en TypeScript, classeur nettoyé (33 onglets vers 6), décisions verrouillées                                | Filtres stricts, score additif, recherche exhaustive : même demande, même réponse, une raison par cours (`docs/diagnostic-2026-10-28.md`)                           |
-| 29 oct.   | Espace direction, règles et traces anonymes dans Supabase                                                                      | La direction change une règle sans développeur ; chaque recherche laisse une trace sans donnée d'étudiant                                                           |
-| 2 nov.    | Collecte des données officielles : HEC en ligne et hec.ca                                                                      | 990 cours, 2 679 groupes, 26 348 séances, 153 programmes ; le payeur est l'université (`docs/recherche-client-universite-2026-11-02.md`)                            |
-| 3 nov.    | Version du programme par année d'admission (ADR-001), recherche par intérêt BM25 (ADR-002), refonte de l'expérience, nom Credo | Deux grilles justes pour deux cohortes ; les embeddings denses n'apportent pas assez pour leur poids                                                                |
-| 9 nov.    | Retours de la séance de test                                                                                                   | Relevé en première question, grille de la semaine dite en clair, « Affiner » visible, alerte du cours offert une seule saison, « Partager » distinct d'« Imprimer » |
+| Date      | Étape                                                                                                                          | Ce qu'on a appris                                                                                                                                                                                                                                            |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Oct. 2026 | Premier essai : un flux N8N où un LLM choisit les cours                                                                        | Bon brouillon de la logique, mais deux réponses différentes pour la même demande, un coût par appel et aucune raison vérifiable. Abandonné comme décideur                                                                                                    |
+| 28 oct.   | Moteur déterministe en TypeScript, classeur nettoyé (33 onglets vers 6), décisions verrouillées                                | Filtres stricts, score additif, recherche exhaustive : même demande, même réponse, une raison par cours (`docs/historique/diagnostic-2026-10-28.md`)                                                                                                         |
+| 29 oct.   | Espace direction, règles et traces anonymes dans Supabase                                                                      | La direction change une règle sans développeur ; chaque recherche laisse une trace sans donnée d'étudiant                                                                                                                                                    |
+| 2 nov.    | Collecte des données officielles : HEC en ligne et hec.ca                                                                      | 990 cours, 2 679 groupes, 26 348 séances, 153 programmes ; le payeur est l'université (`docs/produit/recherche-client-universite-2026-11-02.md`)                                                                                                             |
+| 3 nov.    | Version du programme par année d'admission (ADR-001), recherche par intérêt BM25 (ADR-002), refonte de l'expérience, nom Credo | Deux grilles justes pour deux cohortes ; les embeddings denses n'apportent pas assez pour leur poids                                                                                                                                                         |
+| 9 nov.    | Retours de la séance de test                                                                                                   | Relevé en première question, grille de la semaine dite en clair, « Affiner » visible, alerte du cours offert une seule saison, « Partager » distinct d'« Imprimer »                                                                                          |
+| 10 nov.   | Vrai relevé, données retournées vers l'école                                                                                   | Le relevé nomme son programme : il suffit de le lire. Les places collectées donnent les inscriptions réelles : 1 obligatoire sur 5 offert une seule session par an, 44 programmes avec un obligatoire complet. L'import manuel d'horaire sort de l'interface |
 
 ## Démarrer
 
@@ -88,15 +102,15 @@ Aucune table ne contient de nom, de matricule, de relevé, de cours réussi ni d
 
 ## Trois couches de données, trois responsables
 
-| Couche                | Qui la modifie                             | Où                                                                                        | Contenu                                                                                      |
-| --------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Catalogue académique  | Registraire, via le classeur               | `data/clean/BD_cours_MSc_IA.xlsx`                                                         | Cours, horaires, blocs de crédits, parcours types                                            |
-| Horaires importés     | Direction, via `/direction` (CSV HEC)      | Table Supabase `horaires_importes`, mémoire en local                                      | Groupes d'une session, qui remplacent ceux du catalogue pour cette session                   |
-| Règles du programme   | Direction, via `/direction`                | Supabase en production, `data/regles/regles-programme.json` en local                      | Préalables, concomitants, actifs ou non                                                      |
-| Traces anonymes       | Écrites par le serveur à chaque recherche  | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois                           | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
-| Dossier de l'étudiant | Étudiant, via `/`                          | Son appareil seulement (`localStorage`), exportable dans un fichier ; rien sur le serveur | Programme, année d'admission, parcours, cours faits, semaine type, préférences               |
-| Scénarios gardés      | Clic anonyme de l'étudiant                 | Table Supabase `scenarios_gardes`, mémoire en local, 12 mois                              | Programme, session visée, rang du scénario                                                   |
-| Profils créés         | Fin de la bienvenue, une fois par appareil | Table Supabase `profils_crees`, mémoire en local, 12 mois                                 | Programme et date seulement : ni dossier, ni cours, ni identifiant                           |
+| Couche                | Qui la modifie                               | Où                                                                                        | Contenu                                                                                      |
+| --------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Catalogue académique  | Registraire, via le classeur                 | `data/clean/BD_cours_MSc_IA.xlsx`                                                         | Cours, horaires, blocs de crédits, parcours types                                            |
+| Horaires importés     | Plus d'écran depuis le 10 nov. (dette n° 22) | Table Supabase `horaires_importes`, mémoire en local                                      | Groupes d'une session, qui remplacent ceux du catalogue pour cette session                   |
+| Règles du programme   | Direction, via `/direction`                  | Supabase en production, `data/regles/regles-programme.json` en local                      | Préalables, concomitants, actifs ou non                                                      |
+| Traces anonymes       | Écrites par le serveur à chaque recherche    | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois                           | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
+| Dossier de l'étudiant | Étudiant, via `/`                            | Son appareil seulement (`localStorage`), exportable dans un fichier ; rien sur le serveur | Programme, année d'admission, parcours, cours faits, semaine type, préférences               |
+| Scénarios gardés      | Clic anonyme de l'étudiant                   | Table Supabase `scenarios_gardes`, mémoire en local, 12 mois                              | Programme, session visée, rang du scénario                                                   |
+| Profils créés         | Fin de la bienvenue, une fois par appareil   | Table Supabase `profils_crees`, mémoire en local, 12 mois                                 | Programme et date seulement : ni dossier, ni cours, ni identifiant                           |
 
 Le catalogue décrit ce qui existe. Les règles disent ce que le programme impose en plus, et changent sans toucher au catalogue. L'étudiant ne voit les règles qu'à travers leur effet : un cours « pas encore accessible », avec la raison.
 
@@ -226,7 +240,7 @@ Le résultat donne, pour chaque cours, les facteurs qui l'ont fait choisir, et p
 
 ### Pourquoi ce modèle répond au problème
 
-Le problème est une sélection sous contraintes, pas une tâche de langage. Un étudiant a quelques dizaines de cours admissibles et en choisit 3 à 5. Les horaires peuvent se chevaucher, et les blocs de crédits et les préalables imposent des règles. Le diagnostic du 28 oct. 2026 (`docs/diagnostic-2026-10-28.md`) l'établit à partir du code et des séances 6 et 8.
+Le problème est une sélection sous contraintes, pas une tâche de langage. Un étudiant a quelques dizaines de cours admissibles et en choisit 3 à 5. Les horaires peuvent se chevaucher, et les blocs de crédits et les préalables imposent des règles. Le diagnostic du 28 oct. 2026 (`docs/historique/diagnostic-2026-10-28.md`) l'établit à partir du code et des séances 6 et 8.
 
 - **Il suit la décision d'équipe de la séance 6.** Le LLM sert d'interface (comprendre, reformuler) et l'horaire est calculé de façon déterministe pour éviter les hallucinations. Le prototype N8N faisait l'inverse : le LLM construisait les scénarios.
 - **Explicable.** Chaque choix porte sa raison. Un étudiant ou la direction peut contester une règle précise ou un poids précis, pas une boîte noire.
@@ -270,7 +284,7 @@ Ne rien changer ici sans mettre cette section à jour d'abord.
 
 ### Décisions du 2 nov. 2026
 
-Détail et phases : `docs/plan-universite-2026-11-02.md`.
+Détail et phases : `docs/produit/plan-universite-2026-11-02.md`.
 
 - **Tous les programmes (livré, phase 1)** : `scripts/construire_programmes.py` écrit un catalogue par programme publié sur hec.ca (`data/clean/programmes/`, 153 programmes). Le serveur ne charge que celui de l'étudiant, découpé à son parcours. Un bloc devient une catégorie propre (« obligatoire_programme:tronc-commun ») : sa nature donne le poids et la planification, ses crédits se comptent à part. Nature d'un bloc : son titre, sinon l'arithmétique (il exige tous les crédits de ses cours), sinon à option. La source est notée sur chaque bloc ; `/direction` montre les blocs déduits à relire, et `data/corrections/natures-blocs.json` corrige une nature (un bloc inconnu y arrête la génération). Les trois programmes IA restent servis par le classeur, qui fait foi pour eux.
 - **Préalables officiels (livré pour les programmes officiels)** : appliqués d'office quand toute la phrase publiée est convertie (441 règles). Une phrase en partie non convertie n'est pas appliquée : en retirer une alternative rendrait la règle plus stricte que HEC. La direction d'un programme en désactive un dans `/direction` : c'est une règle de la direction inactive sur le même lien, qui remplace l'officielle (rétablir la retire). Pour les programmes IA, la règle d'avant reste : proposés dans `/direction`, appliqués une fois ajoutés.
@@ -290,12 +304,22 @@ Retours de la séance de test (trois testeurs devant l'outil, un coach).
 | Alerte de report                  | Champ `alerte_report` du moteur, affiché à part des raisons                                                   | C'est le signal qui évite un an de retard : il ne doit pas se lire comme une raison parmi d'autres                               | Une couleur seule                                                                                                            |
 | Écartés pour la preuve de concept | Découverte de cours hors programme, agent d'inscription, ordre des cours déduit des descriptions, notes et CV | Gain faible, erreurs probables, hors du problème présenté                                                                        |                                                                                                                              |
 
+### Décisions du 10 nov. 2026
+
+| Sujet                      | Choix                                                                                                 | Raison                                                                                                                   | Écarté                                                             |
+| -------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Programme lu sur le relevé | La ligne « Programme : M.Sc. … » : le sigle donne la famille, le reste la spécialisation              | Un vrai relevé a montré que compter les cours laissait maîtrise et D.E.S.S. à égalité                                    | Demander le programme à l'étudiant qui vient de déposer son relevé |
+| Inscriptions réelles       | Section de l'espace direction, calculée sur les places collectées : école, puis programme, puis cours | Les traces de recherche sont encore rares ; les places, elles, couvrent toute l'école                                    | Attendre d'avoir assez de recherches pour montrer quelque chose    |
+| Liste d'attente            | Un groupe en liste d'attente est complet et non mesurable                                             | HEC en ligne publie alors les places de la liste (5 places, 0 prise) : le compter comme vide a faussé un premier chiffre | Le compter avec les autres                                         |
+| Import d'un horaire        | Retiré de l'interface le 10 nov.                                                                      | L'offre de cours est lue directement ; un dépôt de fichier par session est un travail de plus pour la direction          | Le garder « au cas où » : dette n° 22 pour le code serveur restant |
+| Prix visé                  | 8 000 $ par école et par an                                                                           | Coût de service de 140 à 540 $US par an ; un groupe à moitié vide évité dépasse ce prix                                  |                                                                    |
+
 ## Limites connues
 
 - **Version du programme** (ADR-001) : l'année d'admission, obligatoire, choisit la version. Programmes IA : classeur (2025-2026) avant 2026, pages officielles (2026-2027) ensuite. Autres programmes : seule la version 2026-2027 est connue ; un étudiant admis avant en est averti. Dettes associées : `docs/dette-technique.md`.
 - Horaires officiels d'Automne 2026, Hiver 2027 et Été 2027 extraits de HEC en ligne le 2 nov. 2026, avec les vrais numéros de groupe et les crédits. Automne 2027 reste simulé à partir d'Automne 2026. Les places restantes ne sont qu'une photo du 2 nov. : elles ne servent pas au choix. Un import CSV de la direction ne donne pas les numéros de groupe : ils restent provisoires.
 - Cours du programme non offerts en 2026-2027 selon HEC en ligne (60622, 80101A, 80109A, 80621A, 80636A, 80747A) : listés, jamais planifiés. 60700A et 60711A existent dans HEC en ligne mais pas dans la BD. Préalables officiels non convertis (70630 : liste ambiguë ; 20712 : cours de baccalauréat) : affichés à la direction avec la raison.
-- Préalables absents de la BD : 4 préalables officiels relevés sur hec.ca sont saisis (60629 exige 60600 et 60602, 60656 exige 60105, 60105 exige 60600, 60602 ou 60619), à valider par la direction ; les autres restent à saisir dans `/direction` (voir `docs/prealables-officiels-2026-10-28.md`).
+- Préalables absents de la BD : 4 préalables officiels relevés sur hec.ca sont saisis (60629 exige 60600 et 60602, 60656 exige 60105, 60105 exige 60600, 60602 ou 60619), à valider par la direction ; les autres restent à saisir dans `/direction` (voir `docs/historique/prealables-officiels-2026-10-28.md`).
 - Sessions sans extraction : numéros de groupe provisoires, aucune capacité ni place disponible.
 - Intérêts : familles et sujet libre comparés aux descriptions publiques (ADR-002) ; les plans de cours ne sont pas lus.
 - Modalité (présentiel, en ligne) et lieu absents : non proposés comme critères.

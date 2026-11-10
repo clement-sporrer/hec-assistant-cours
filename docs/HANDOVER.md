@@ -1,53 +1,48 @@
-# Passation (mise à jour le 2 nov. 2026)
+# Passation (mise à jour le 10 nov. 2026)
 
-Où en est le projet et ce qui reste à faire. Le fonctionnement détaillé et les décisions verrouillées sont dans le README.
+Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : README. Index des documents : `docs/LISEZ-MOI.md`.
 
 ## État
 
-- **Production** : https://credo-assistant.vercel.app, déployée par Vercel depuis `main` (constaté le 10 nov. 2026). Règles, traces anonymes, échecs de connexion et horaires importés dans Supabase (région Canada).
-- **Interface étudiant** (`/`) :
-  - tous les programmes publiés par HEC (153), choisis par recherche, avec leur parcours ; les trois programmes IA restent servis par le classeur ;
-  - dossier gardé sur l'appareil (programme, année d'admission, cours faits), exportable dans un fichier ;
-  - page « Où j'en suis » : crédits du programme, blocs, obligatoires rares, cours qui débloquent la suite, obligatoires restants, et plan jusqu'à la fin des cours avec le prix d'un report ;
-  - préparation d'une session en 2 étapes (session et semaine, envies), relevé PDF ou cases à cocher ;
-  - bouton « Je garde ce scénario », compté de façon anonyme dans le tableau de bord et le rapport de session ;
-  - jusqu'à 3 scénarios sans conflit, chaque cours avec sa raison, progression par bloc de crédits ;
-  - ajustements depuis les résultats (garder, écarter, nombre de cours) ;
-  - un horaire impossible nomme la contrainte qui bloque et les cours en cause.
-- **Interface direction** (`/direction`) :
-  - règles du programme, dont « l'un de ces cours » et les préalables publiés par HEC à valider un par un ;
-  - tableau de bord anonyme (12 mois) ;
-  - rapport de session à transmettre : demande par cours face aux places publiées, règles et blocages (pourquoi : `docs/recherche-client-universite-2026-11-02.md`) ;
-  - import CSV des horaires d'une session.
-- **Données** : extraction complète 2026-2027 de HEC en ligne et de hec.ca, reliée dans `data/clean/referentiel-hec.json` (méthode : README, « Collecte des données officielles »). Le moteur n'en lit que la part des programmes IA (`data/clean/officiel-ia.json`).
-- **Vérifié** : 146 tests, lint, typecheck et build ; parcours étudiant et direction testés dans le navigateur.
+- **Production** : https://credo-assistant.vercel.app, déployée par Vercel à chaque push sur `main`. Base Supabase, région Canada.
+- **Étudiant** (`/`) :
+  - relevé PDF en première question : programme, année d'admission et cours faits lus d'un coup ; sinon trois questions ;
+  - bilan : crédits faits et restants, et en tête les obligatoires offerts une seule saison par an ;
+  - préparation d'une session sur un écran : session, nombre de cours, semaine (libre, à éviter, indisponible), puis « Affiner » ;
+  - jusqu'à 3 horaires sans conflit, une raison par cours, alerte « le reporter, c'est attendre un an » ;
+  - partager (image et lien), copier la liste, imprimer ; « C'est mon choix », compté de façon anonyme ;
+  - 153 programmes ; dossier gardé sur l'appareil seulement.
+- **Direction** (`/direction`) :
+  - inscriptions réelles : toute l'école, puis un programme, puis ses cours (complets, sous la moitié) ;
+  - demande des étudiants et rapport de session (programmes en intelligence d'affaires) ;
+  - recommandations publiées aux étudiants ; règles du programme.
+- **Données** : photo du 2 nov. 2026 de HEC en ligne et de hec.ca (`docs/fiche-donnees.md`).
+- **Vérifié le 10 nov.** : lint, typecheck, build, tests du moteur et des scripts ; parcours étudiant et direction passés dans le navigateur.
 
-## À faire par la direction (dans `/direction`)
+## À faire, par ordre de valeur
 
-- Ajouter les préalables officiels encore absents : 80648 exige 60600 ou 60629 ; 66202 et 66248 ont un concomitant.
-- Trancher les préalables ambigus de 70630 (« 60600, 60603, 60629 » : tous ou l'un d'eux ?).
-- Valider les thèmes d'intérêt attribués par l'équipe (`src/data/etiquettes.ts`).
+1. **Faire composer leur hiver à 30 à 50 étudiants d'un même programme.** C'est ce qui remplit « Demande des étudiants » et le rapport de session, et donne la seule donnée que l'école n'a pas.
+2. **Obtenir les réponses de HEC** : demandes au registrariat par session, diplomation en 2 ans, délai d'ouverture d'un groupe (`docs/produit/recherche-client-universite-2026-11-02.md`).
+3. **Contrôle à la main de 15 groupes** dans HEC en ligne (`docs/fiche-donnees.md`).
+4. **Sondage de temps** auprès des étudiants : temps pour bâtir un horaire sans l'outil.
+5. **Identité visuelle** de Credo : pas commencée.
+6. **Rapport de session pour tous les programmes** : il ne couvre que l'intelligence d'affaires.
+7. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
+8. Vérifier le rendu imprimé d'un horaire.
 
-## Prochaines étapes, dans l'ordre
-
-Plan d'extension à toute l'université, décisions et phases : `docs/plan-universite-2026-11-02.md`. Il remplace l'ordre ci-dessous à partir de l'étape 2.
-
-1. **Expérience et clarté de chaque page**, avant d'élargir : relire chaque écran du point de vue d'un étudiant et de la direction.
-2. **Étendre à d'autres programmes** : le référentiel relie déjà 153 programmes à leurs cours et groupes. Il faut généraliser la vue par programme (aujourd'hui codée en dur pour le D.E.S.S. et le microprogramme dans `src/data/programmes.ts`) à partir de `programmes-hec.json`.
-3. **Export agenda `.ics`** : les dates réelles de chaque séance sont maintenant connues.
-4. **Places et liste d'attente** : collectées, pas encore utilisées (signaler un groupe complet).
-5. **Sécurité** : limite de débit par IP sur la recherche (pare-feu Vercel), CSP.
-6. **Chat explicatif** (P2) : le LLM reformule les résultats du moteur, ne décide rien, ne reçoit aucune donnée de relevé.
+Dette technique : `docs/dette-technique.md`.
 
 ## À savoir
 
-- La collecte est une photo du 2 nov. 2026 : places et enseignants changent. La relancer à chaque publication d'horaire (README, « Méthode »).
-- Les plans de cours ne sont pas collectés (ZoneCours, droit d'auteur des professeurs).
-- Les spécialisations du B.A.A. ne sont publiées qu'en PDF : 146 cours du B.A.A. restent sans programme rattaché.
-- Le relevé de notes n'est validé que sur un PDF fictif ; les cours échoués ne sont pas distingués.
+- La collecte est une photo : places et enseignants changent. La relancer à chaque publication d'horaire.
+- Le collecteur de HEC en ligne n'est pas dans le dépôt : seuls sa méthode et ses résultats y sont.
+- Un groupe en liste d'attente publie les places de sa liste : il est complet, pas vide.
+- Les plans de cours ne sont pas collectés.
+- Le dossier `n8n/`, vide et hors du dépôt, peut être supprimé à la main.
 
 ## Repères
 
-- Lancer : `bun install`, `bun run dev`. Pour `/direction` en local, définir `DIRECTION_CODE` et `DIRECTION_SECRET`.
-- Régénérer les données : `bun run catalogue` (classeur), `bun run hec-complet` (données officielles).
+- Lancer : `bun install`, `bun run dev`. Pour `/direction` en local : `DIRECTION_CODE` et `DIRECTION_SECRET`.
+- Régénérer les données : `bun run catalogue`, `bun run hec-complet`.
+- Mesures du pitch : `bun run mesurer-remplissage`, `bun run mesurer-programmes`.
 - Règles du projet : `CLAUDE.md` et `AGENTS.md`.
