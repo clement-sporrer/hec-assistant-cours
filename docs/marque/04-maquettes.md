@@ -1,5 +1,7 @@
 # Trois maquettes à départager (10 nov. 2026)
 
+**Décision du 10 nov. :** aucune des trois n'est retenue. Raisons et quatrième proposition : `05-direction-d.md`.
+
 Trois habillages complets du même contenu : même horaire réel (60701, 60619, 60105), mêmes chiffres de l'école, même action. Fichiers dans `docs/marque/maquettes/` (HTML et image). Ce qui ne change pas d'une maquette à l'autre : `03-identite.md`.
 
 Aucune ne reprend le bleu marine et turquoise actuel, les cartes arrondies à bord gris ni la police neutre.

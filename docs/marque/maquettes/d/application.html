@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credo, direction D : application</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="d.css">
+<style>
+body { background: var(--pale); padding: 56px 64px 64px; }
+.haut { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; }
+.haut h1 { font-size: 64px; }
+.planche { display: grid; grid-template-columns: 372px 372px 1fr; gap: 28px; align-items: start; }
+.tel { background: var(--blanc); border-radius: 28px; overflow: hidden; outline: 8px solid var(--encre); font-size: 15px; }
+.tel header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 12px; }
+.tel .logo { font-size: 22px; gap: 8px; } .tel .logo svg { width: 26px; height: 26px; }
+.tel nav { display: flex; gap: 4px; padding: 0 16px 12px; }
+.tel nav span { font-weight: 600; font-size: 14px; padding: 8px 10px; border-radius: var(--rayon); color: var(--gris); }
+.tel nav .actif { background: var(--pale); color: var(--outremer); }
+.corps { padding: 8px 20px 24px; }
+.bilan { background: var(--outremer); color: var(--blanc); margin: 0 -20px; padding: 24px 20px 26px; }
+.bilan h2 { font-size: 38px; }
+.bilan .bouton { margin-top: 20px; width: 100%; justify-content: center; }
+.ligne { padding: 16px 0; border-top: 1px solid var(--filet); }
+.ligne:first-of-type { border-top: 0; }
+.ligne div { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+.jauge { width: 100%; }
+.onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 14px 0; }
+.onglets span { border-radius: var(--rayon); background: var(--pale); padding: 10px 12px; font-size: 13px; line-height: 1.25; }
+.onglets b { display: block; font: 800 20px/1 var(--titre); margin-bottom: 3px; }
+.onglets .actif { background: var(--encre); color: var(--blanc); }
+.mini { grid-template-columns: 30px repeat(5, 1fr); grid-template-rows: 22px repeat(4, 58px); gap: 4px; }
+.mini .bloc { padding: 6px 7px; font-size: 0; } .mini .bloc b { font-size: 14px; margin: 0; }
+.mini .heure { font-size: 10px; } .mini .jour { font-size: 11px; line-height: 22px; }
+.cours { padding: 14px 0; border-top: 1px solid var(--filet); }
+.cours b { font: 800 18px/1.2 var(--titre); margin-right: 6px; }
+.cours small { display: block; color: var(--gris); font-size: 13px; margin-top: 3px; }
+.direction { background: var(--blanc); border-radius: 12px; padding: 28px 28px 20px; }
+.direction td.complet { white-space: nowrap; }
+.direction h2 { font-size: 34px; margin-bottom: 4px; }
+.vues { display: flex; gap: 6px; margin: 20px 0; }
+.vues span { font: 600 14px/1 var(--texte); padding: 10px 14px; border-radius: var(--rayon); background: var(--pale); }
+.vues .actif { background: var(--encre); color: var(--blanc); }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 22px; }
+.chiffres div { background: var(--pale); border-radius: var(--rayon); padding: 14px 16px 16px; font-size: 13px; line-height: 1.3; }
+.chiffres b { display: block; font: 800 44px/1 var(--titre); letter-spacing: -0.03em; color: var(--outremer); margin-bottom: 6px; }
+.complet { font-weight: 700; color: #b3261e; }
+td, th { font-size: 14px; } td { padding: 11px 12px 11px 0; }
+.jauge.p { width: 84px; }
+.direction td:last-child { white-space: nowrap; }
+.direction td:first-child { white-space: nowrap; }
+</style></head>
+<body>
+<div class="haut"><h1><span class="leger">Credo,</span> à l'usage</h1><p style="max-width:440px">Côté étudiant : une idée par écran, la couleur en aplat. Côté école : des tableaux, la couleur seulement où il faut décider.</p></div>
+<div class="planche">
+  <div class="tel">
+    <header><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="12" height="48" rx="4" fill="#1f2bd6"/><rect x="8" y="8" width="48" height="12" rx="4" fill="#1f2bd6"/><rect x="8" y="44" width="48" height="12" rx="4" fill="#1f2bd6"/><rect x="32" y="24" width="16" height="16" rx="4" fill="#ffd84a"/></svg> Credo</div><span style="font-size:13px;color:var(--gris)">M. Sc. · projet</span></header>
+    <nav><span class="actif">Bilan</span><span>Préparer</span><span>Horaires</span><span>Dossier</span></nav>
+    <div class="corps">
+      <div class="bilan"><h2><span class="leger">Il vous reste</span> 27 crédits de cours.</h2><p style="margin-top:10px;color:var(--pale)">Puis le projet supervisé, 9 crédits.</p><span class="bouton clair">Préparer l'hiver 2027</span></div>
+      <div class="alerte" style="margin:18px 0 6px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="3" fill="none" stroke="#0d0e1a" stroke-width="2"/><path d="M6 2v4M14 2v4M10 9v4h3" fill="none" stroke="#0d0e1a" stroke-width="2" stroke-linecap="round"/></svg><span>60105 n'est offert qu'à l'hiver. Le reporter, c'est attendre un an.</span></div>
+      <div class="ligne"><div><span>Cours obligatoires</span><span>6 sur 18 crédits</span></div><div class="jauge"><i style="width:33%"></i></div></div>
+      <div class="ligne"><div><span>Cours à option</span><span>3 sur 15 crédits</span></div><div class="jauge"><i style="width:20%"></i></div></div>
+      <div class="ligne"><div><span>Projet supervisé</span><span>9 crédits, à faire</span></div></div>
+    </div>
+  </div>
+  <div class="tel">
+    <header><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="12" height="48" rx="4" fill="#1f2bd6"/><rect x="8" y="8" width="48" height="12" rx="4" fill="#1f2bd6"/><rect x="8" y="44" width="48" height="12" rx="4" fill="#1f2bd6"/><rect x="32" y="24" width="16" height="16" rx="4" fill="#ffd84a"/></svg> Credo</div><span style="font-size:13px;color:var(--gris)">Hiver 2027</span></header>
+    <nav><span>Bilan</span><span>Préparer</span><span class="actif">Horaires</span><span>Dossier</span></nav>
+    <div class="corps">
+      <div class="onglets"><span class="actif"><b>A</b>Lun · Mar · Jeu</span><span><b>B</b>Lun · Mar · Mer</span><span><b>C</b>Mar · Jeu</span></div>
+      <span class="bouton" style="width:100%;justify-content:center;background:var(--outremer);margin-bottom:16px">Partager mon horaire</span>
+      <div class="semaine mini">
+        <span></span><span class="jour">L</span><span class="jour">M</span><span class="jour">M</span><span class="jour">J</span><span class="jour">V</span>
+        <span class="heure">8 h 30</span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span>
+        <span class="heure">12 h</span><div class="bloc"><b>60701</b></div><span class="case"></span><span class="case"></span><div class="bloc jaune"><b>60105</b></div><span class="case"></span>
+        <span class="heure">15 h 30</span><span class="case"></span><div class="bloc pale"><b>60619</b></div><span class="case"></span><span class="case"></span><span class="case"></span>
+        <span class="heure">18 h 45</span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span>
+      </div>
+      <div class="cours" style="margin-top:16px"><b>60105</b>Bases de données en marketing<small>Obligatoire, une fois l'an. Jeudi 12 h à 15 h.</small></div>
+      <div class="cours"><b>60701</b>Technologies de l'intelligence d'affaires<small>Obligatoire. Lundi 12 h à 15 h.</small></div>
+      <div class="cours"><b>60619</b>Analyse et inférence statistique<small>Obligatoire. Mardi 15 h 30 à 18 h 30.</small></div>
+    </div>
+  </div>
+  <div class="direction">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="logo" style="font-size:22px;gap:8px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="12" height="48" rx="4" fill="#1f2bd6"/><rect x="8" y="8" width="48" height="12" rx="4" fill="#1f2bd6"/><rect x="8" y="44" width="48" height="12" rx="4" fill="#1f2bd6"/><rect x="32" y="24" width="16" height="16" rx="4" fill="#ffd84a"/></svg> Credo </div><span style="font-size:14px;color:var(--gris);white-space:nowrap">Espace direction · automne 2026</span></div>
+    <h2 style="margin-top:24px">Inscriptions réelles</h2>
+    <div class="vues"><span class="actif">Toute l'école</span><span>Un programme</span></div>
+    <div class="chiffres"><div><b>81&nbsp;%</b>des places prises</div><div><b>115</b>groupes complets sur 833</div><div><b>49</b>groupes sous la moitié</div><div><b>44</b>programmes avec un obligatoire complet</div></div>
+    <table>
+      <tr><th>Programme</th><th class="n">Cours</th><th class="n">Complets</th><th>Places prises</th><th></th></tr>
+      <tr><td><strong>B.A.A.</strong></td><td class="n">18</td><td class="n complet">5, dont 5 oblig.</td><td><div class="jauge p"><i style="width:88%"></i></div></td><td>88 %</td></tr>
+      <tr><td><strong>M. Sc. management</strong></td><td class="n">18</td><td class="n complet">9, dont 3 oblig.</td><td><div class="jauge p"><i style="width:86%"></i></div></td><td>86 %</td></tr>
+      <tr><td><strong>Certificat en comptabilité</strong></td><td class="n">10</td><td class="n complet">3, dont 3 oblig.</td><td><div class="jauge p"><i style="width:77%"></i></div></td><td>77 %</td></tr>
+      <tr><td><strong>M. Sc. stratégie</strong></td><td class="n">23</td><td class="n complet">10, dont 2 oblig.</td><td><div class="jauge p"><i style="width:90%"></i></div></td><td>90 %</td></tr>
+      <tr><td><strong>M. Sc. intelligence d'aff.</strong></td><td class="n">25</td><td class="n">5</td><td><div class="jauge p"><i style="width:85%"></i></div></td><td>85 %</td></tr>
+    </table>
+  </div>
+</div>
+</body></html>

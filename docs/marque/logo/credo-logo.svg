@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="Credo">
+  <!-- Le mot demande la police Bricolage Grotesque 800 (OFL). À vectoriser avant diffusion hors du web. -->
+  <rect x="8" y="8" width="12" height="48" rx="4" fill="#1F2BD6"/>
+  <rect x="8" y="8" width="48" height="12" rx="4" fill="#1F2BD6"/>
+  <rect x="8" y="44" width="48" height="12" rx="4" fill="#1F2BD6"/>
+  <rect x="32" y="24" width="16" height="16" rx="4" fill="#FFD84A"/>
+  <text x="76" y="48" font-family="Bricolage Grotesque" font-weight="800" font-size="46" letter-spacing="-1" fill="#0D0E1A">Credo</text>
+</svg>
