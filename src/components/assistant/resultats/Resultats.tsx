@@ -174,6 +174,11 @@ export function Resultats({
             className="surface space-y-8 p-4 sm:p-6"
           >
             <h2 className="sr-only">Horaire {LETTRES[selection]}</h2>
+            <Partager
+              scenario={scenario}
+              libelleSession={reponse.session.libelle.toLowerCase()}
+              lien={typeof window === "undefined" ? "" : window.location.origin}
+            />
             <CalendrierSemaine cours={scenario.cours} onOuvrir={ouvrir} />
             <ListeCours
               cours={scenario.cours}
@@ -192,11 +197,6 @@ export function Resultats({
                 </button>
               </p>
             )}
-            <Partager
-              scenario={scenario}
-              libelleSession={reponse.session.libelle.toLowerCase()}
-              lien={typeof window === "undefined" ? "" : window.location.origin}
-            />
             <div className="flex flex-wrap items-center justify-between gap-3">
               <ExportScenario
                 scenario={scenario}
