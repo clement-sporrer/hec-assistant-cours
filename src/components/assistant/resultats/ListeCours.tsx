@@ -1,4 +1,4 @@
-import { Ban, Clock, Pin } from "lucide-react";
+import { Ban, CalendarClock, Clock, Pin } from "lucide-react";
 import type { CoursPropose } from "@/domain/recommandation";
 import { estCategorieObligatoire, jourLabel, LIBELLE_LANGUE } from "@/data/libelles";
 import { teinteCours } from "@/lib/scenario-affichage";
@@ -7,6 +7,16 @@ import { teinteCours } from "@/lib/scenario-affichage";
 function RepereObligatoire({ categorie }: { categorie: string }) {
   if (!estCategorieObligatoire(categorie)) return null;
   return <span className="text-xs font-semibold text-accent-strong">Obligatoire</span>;
+}
+
+// Le seul signal qui change une diplomation : ce cours ne revient que dans un an. Il passe avant les raisons.
+function AlerteReport({ alerte }: { alerte: string | null }) {
+  if (!alerte) return null;
+  return (
+    <p className="flex items-start gap-2 rounded-lg bg-warning-soft px-3 py-2 text-sm font-semibold text-warning-foreground">
+      <CalendarClock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {alerte}
+    </p>
+  );
 }
 
 // Gestes sur un cours proposé : le garder dans chaque scénario, ou ne plus jamais le voir.
@@ -108,6 +118,7 @@ export function ListeCours({
               {c.lieu && ` · ${c.lieu}`}
               {c.langue && ` · ${LIBELLE_LANGUE[c.langue]}`}
             </p>
+            <AlerteReport alerte={c.alerte_report} />
             <Raisons raisons={c.raisons} />
             {c.remarques.map((r) => (
               <p key={r} className="flex items-center gap-1.5 text-xs text-warning-foreground">

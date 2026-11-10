@@ -71,7 +71,15 @@ export function CalendrierSemaine({
                     height: position(s.fin) - position(s.debut),
                   }}
                 >
-                  <span className="chiffres block font-semibold">{c.code}</span>
+                  <span className="chiffres block font-semibold">
+                    {c.code}
+                    {c.alerte_report && (
+                      <span title={c.alerte_report} aria-label={c.alerte_report}>
+                        {" "}
+                        · 1 fois l'an
+                      </span>
+                    )}
+                  </span>
                   <span className="hidden leading-tight sm:line-clamp-2">{c.titre}</span>
                   <span className="chiffres mt-0.5 hidden opacity-80 md:block">
                     {s.debut} à {s.fin}

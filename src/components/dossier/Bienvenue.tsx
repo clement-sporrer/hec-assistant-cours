@@ -9,6 +9,7 @@ import { ChampCoursFaits } from "@/components/dossier/ChampCoursFaits";
 import { ChampEcole } from "@/components/dossier/ChampEcole";
 import { ChampProgramme } from "@/components/dossier/ChampProgramme";
 import { ZoneDepotReleve } from "@/components/assistant/champs/ZoneDepotReleve";
+import { pluriel } from "@/lib/scenario-affichage";
 import { useFocusTitre } from "@/hooks/use-focus-titre";
 import { useReleveEnPremier, type DossierLu } from "@/hooks/use-releve-en-premier";
 
@@ -54,6 +55,7 @@ export function Bienvenue({
   const [question, setQuestion] = useState(RELEVE);
   const [aChoisiProgramme, setAChoisiProgramme] = useState(false);
   const [candidats, setCandidats] = useState<string[]>([]);
+  const [lu, setLu] = useState<DossierLu | null>(null);
   const parcoursDe = (id: string) => programmes.find((p) => p.id === id)?.parcours ?? [];
   const parcours = parcoursDe(brouillon.programme);
   const manque =
@@ -74,6 +76,7 @@ export function Bienvenue({
       cours_reussis: dossier.cours_ids,
     };
     setCandidats(dossier.candidats);
+    setLu(dossier);
     if (dossier.programme === null) {
       set(lu);
       return setQuestion(PROGRAMME);
@@ -122,6 +125,19 @@ export function Bienvenue({
           <h2 className="text-2xl font-bold tracking-tight text-primary">{QUESTIONS[question]}</h2>
         </header>
 
+        {lu && question > RELEVE && (
+          <p role="status" className="rounded-lg bg-accent-soft px-4 py-3 text-sm text-foreground">
+            <span className="font-semibold">Lu dans votre relevé :</span>{" "}
+            {[
+              lu.programme && programmes.find((p) => p.id === lu.programme)?.titre,
+              lu.annee_admission && `admission en ${lu.annee_admission}`,
+              pluriel(lu.cours_ids.length, "cours fait", "cours faits"),
+            ]
+              .filter(Boolean)
+              .join(", ")}
+            . Corrigez ce qui est faux, complétez ce qui manque.
+          </p>
+        )}
         {question === RELEVE && (
           <ZoneDepotReleve
             etat={releve.etat}

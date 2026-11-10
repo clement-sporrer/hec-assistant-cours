@@ -1,3 +1,4 @@
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import type { Preferences } from "@/domain/preferences";
 import { natureCategorie } from "@/domain/catalogue";
 import type { Referentiel } from "@/domain/recommandation";
@@ -89,14 +90,27 @@ export function PreparerSession({
           setPreferences={setPreferences}
         />
 
-        <details className="border-t border-border pt-6" open={aDesEnvies(brouillon.preferences)}>
-          <summary className="cursor-pointer font-semibold text-primary">
-            Affiner (facultatif)
-            <span className="ml-2 font-normal text-muted-foreground">
-              cours à garder ou à écarter, intérêts, langues
+        <details
+          className="group rounded-xl border-2 border-accent bg-accent-soft open:bg-card"
+          open={aDesEnvies(brouillon.preferences)}
+        >
+          <summary className="flex cursor-pointer list-none items-center gap-4 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
+            <SlidersHorizontal className="h-5 w-5 shrink-0 text-accent-strong" aria-hidden />
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-primary">
+                Affiner : un cours à garder, un cours à écarter, vos intérêts
+              </span>
+              <span className="block text-sm text-muted-foreground">
+                Facultatif. C'est ici que vous dites « pas ce cours cette session » ou « plutôt en
+                anglais ».
+              </span>
             </span>
+            <ChevronDown
+              className="h-5 w-5 shrink-0 text-accent-strong transition-transform group-open:rotate-180"
+              aria-hidden
+            />
           </summary>
-          <div className="mt-8">
+          <div className="border-t border-border p-4 sm:p-5">
             <EtapeEnvies
               famillesDisponibles={referentiel.familles}
               coursProposables={proposables}

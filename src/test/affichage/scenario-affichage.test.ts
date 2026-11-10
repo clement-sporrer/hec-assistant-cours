@@ -16,6 +16,7 @@ const cours = (code: string): CoursPropose => ({
   groupes: [],
   raisons: [],
   remarques: [],
+  alerte_report: null,
 });
 
 const scenario = (...codes: string[]): Scenario => ({

@@ -1,7 +1,12 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { listerCoursParProgramme } from "@/server/catalogue/programmes/charger-programme.server";
+import { extraireTexte } from "@/server/releve/extraire-texte.server";
+import { pdfDeTest } from "@/test/releve/pdf-de-test";
 import {
   admissionDuReleve,
   programmeDuReleve,
+  reconnaitreDossier,
   type ProgrammeCandidat,
 } from "@/server/releve/reconnaitre-dossier";
 
@@ -66,5 +71,33 @@ describe("programmeDuReleve", () => {
       programme: null,
       candidats: [],
     });
+  });
+});
+
+// Sur les 153 programmes publiés : un relevé de M. Sc. en intelligence d'affaires ne se confond avec aucun autre.
+const aLesProgrammes = existsSync("data/clean/programmes/index.json");
+describe.skipIf(!aLesProgrammes)("relevé face aux programmes publiés", () => {
+  const LIGNES = [
+    "Releve de notes",
+    "Maitrise en gestion (M. Sc.) - intelligence d'affaires",
+    "Automne 2025",
+    "60600 A",
+    "60602 B+",
+    "Hiver 2026",
+    "60629 A-",
+  ];
+
+  it("lit le programme et l'admission dans un PDF", async () => {
+    const texte = await extraireTexte(pdfDeTest(LIGNES));
+    const dossier = reconnaitreDossier(texte, await listerCoursParProgramme());
+    expect(dossier.programme).toBe("maitrise-intelligence-affaires");
+    expect(dossier.annee_admission).toBe(2025);
+    expect(dossier.saison_entree).toBe("automne");
+  });
+
+  it("propose des candidats quand le titre manque", async () => {
+    const texte = await extraireTexte(pdfDeTest(LIGNES.filter((l) => !l.startsWith("Maitrise"))));
+    const dossier = reconnaitreDossier(texte, await listerCoursParProgramme());
+    expect(dossier.candidats.length).toBeGreaterThan(0);
   });
 });

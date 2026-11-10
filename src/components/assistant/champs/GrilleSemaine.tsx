@@ -21,6 +21,20 @@ const LIBELLE_CASE: Record<EtatCase, string> = {
   indisponible: "Indisponible",
 };
 
+// Ce que le moteur fait de chaque état, dit sous la grille : la couleur seule a trompé des testeurs.
+const EFFET_CASE: Record<EtatCase, string> = {
+  libre: "un cours peut y être placé",
+  a_eviter: "un cours seulement s'il n'y a pas mieux",
+  indisponible: "jamais de cours",
+};
+
+// Écrit dans la case, en plus de la couleur ; une case libre reste vide.
+const MOT_CASE: Record<EtatCase, string> = {
+  libre: "",
+  a_eviter: "Éviter",
+  indisponible: "Indispo",
+};
+
 function IconeCase({ etat }: { etat: EtatCase }) {
   if (etat === "a_eviter") return <Clock className="h-4 w-4" aria-hidden />;
   if (etat === "indisponible") return <Ban className="h-4 w-4" aria-hidden />;
@@ -29,13 +43,16 @@ function IconeCase({ etat }: { etat: EtatCase }) {
 
 function Legende() {
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+    <ul className="space-y-2 text-sm text-muted-foreground">
       {(["libre", "a_eviter", "indisponible"] as const).map((etat) => (
         <li key={etat} className="flex items-center gap-2">
           <span className={`grid h-5 w-5 place-items-center rounded-md border ${STYLE_CASE[etat]}`}>
             <IconeCase etat={etat} />
           </span>
-          {LIBELLE_CASE[etat]}
+          <span>
+            <span className="font-semibold text-foreground">{LIBELLE_CASE[etat]}</span> :{" "}
+            {EFFET_CASE[etat]}
+          </span>
         </li>
       ))}
     </ul>
@@ -80,9 +97,10 @@ export function GrilleSemaine({
                   onClick={() =>
                     onChange(definirCase(plages, jour.iso, creneau, ETAT_SUIVANT[etat]))
                   }
-                  className={`grid h-12 place-items-center rounded-lg border text-xs font-semibold transition-colors sm:h-14 ${STYLE_CASE[etat]}`}
+                  className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg border text-xs font-semibold transition-colors sm:h-14 ${STYLE_CASE[etat]}`}
                 >
                   <IconeCase etat={etat} />
+                  <span className="hidden sm:block">{MOT_CASE[etat]}</span>
                 </button>
               );
             })}

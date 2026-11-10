@@ -66,6 +66,7 @@ export function versScenario(
     groupes: groupesDuCours(contexte, preferences, o, combinaison.options),
     raisons: o.evaluation.raisons,
     remarques: o.evaluation.remarques,
+    alerte_report: o.evaluation.alerte_report,
   }));
   const credits = cours.map((c) => c.credits);
   return {
