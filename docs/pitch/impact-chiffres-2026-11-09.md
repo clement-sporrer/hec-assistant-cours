@@ -159,6 +159,8 @@ Calculs, avec ce qui manque :
 
 ## 4. Coût de l'outil
 
+Prix visé (décision du 10 nov.) : 8 000 $ par école et par an. Coût de service : 140 $US par an aujourd'hui, 540 $US au plus (Vercel et Supabase, aucun modèle de langage). Marge brute : (8 000 − 540) / 8 000 = 93 % au pire, 98 % au coût d'aujourd'hui, avant salaires et sans conversion de devise. Un groupe à moitié vide évité (11 500 $, hypothèse) dépasse le prix d'une année.
+
 Inchangé depuis le 2 nov. : 120 à 540 $US par an d'hébergement, aucun appel de modèle, contre 30 000 à 250 000 $US par an pour un outil commercial (contrats publics EAB).
 
 ## 5. Ce qu'il faut encore obtenir
