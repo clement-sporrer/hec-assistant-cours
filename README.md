@@ -3,6 +3,7 @@
 Outil indépendant de choix de cours (projet TECH60711), non affilié à l'école dont il lit les données publiques. Le nom de l'école, de son portail et de sa source vit dans `src/data/ecole.ts` ; aujourd'hui, HEC Montréal. Refonte de l'expérience : `docs/spec-experience-2026-11-03.md`.
 
 Deux interfaces sur un même moteur déterministe :
+
 - **Étudiant** (`/`) : session visée, cheminement, cours déjà faits, indisponibilités, langues, intérêts. Le moteur renvoie jusqu'à 3 scénarios sans conflit d'horaire, chaque cours avec la raison de son choix.
 - **Direction de programme** (`/direction`) : quatre sections. Règles (préalables et concomitants, dont « l'un de ces cours »), tableau de bord des recherches anonymes, rapport de session imprimable (demande par cours face aux places publiées par HEC, règles et contraintes qui bloquent), import des horaires d'une nouvelle session depuis l'export CSV de HEC. Tout s'applique immédiatement aux recherches des étudiants.
 
@@ -10,14 +11,14 @@ Deux interfaces sur un même moteur déterministe :
 
 Le chemin du projet, pour le rapport. Chaque étape a son document daté dans `docs/`.
 
-| Date | Étape | Ce qu'on a appris |
-| --- | --- | --- |
-| Oct. 2026 | Prototype N8N avec un LLM qui choisit les cours | Bon brouillon de la logique, mais deux réponses différentes pour la même demande, un coût par appel et aucune raison vérifiable. Abandonné comme décideur |
-| 28 oct. | Moteur déterministe en TypeScript, classeur nettoyé (33 onglets vers 6), décisions verrouillées | Filtres stricts, score additif, recherche exhaustive : même demande, même réponse, une raison par cours (`docs/diagnostic-2026-10-28.md`) |
-| 29 oct. | Espace direction, règles et traces anonymes dans Supabase | La direction change une règle sans développeur ; chaque recherche laisse une trace sans donnée d'étudiant |
-| 2 nov. | Collecte des données officielles : HEC en ligne et hec.ca | 990 cours, 2 679 groupes, 26 348 séances, 153 programmes ; le payeur est l'université (`docs/recherche-client-universite-2026-11-02.md`) |
-| 3 nov. | Version du programme par année d'admission (ADR-001), recherche par intérêt BM25 (ADR-002), refonte de l'expérience, nom Credo | Deux grilles justes pour deux cohortes ; les embeddings denses n'apportent pas assez pour leur poids |
-| 9 nov. | Retours de la séance de test | Relevé en première question, grille de la semaine dite en clair, « Affiner » visible, alerte du cours offert une seule saison, « Partager » distinct d'« Imprimer » |
+| Date      | Étape                                                                                                                          | Ce qu'on a appris                                                                                                                                                   |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Oct. 2026 | Prototype N8N avec un LLM qui choisit les cours                                                                                | Bon brouillon de la logique, mais deux réponses différentes pour la même demande, un coût par appel et aucune raison vérifiable. Abandonné comme décideur           |
+| 28 oct.   | Moteur déterministe en TypeScript, classeur nettoyé (33 onglets vers 6), décisions verrouillées                                | Filtres stricts, score additif, recherche exhaustive : même demande, même réponse, une raison par cours (`docs/diagnostic-2026-10-28.md`)                           |
+| 29 oct.   | Espace direction, règles et traces anonymes dans Supabase                                                                      | La direction change une règle sans développeur ; chaque recherche laisse une trace sans donnée d'étudiant                                                           |
+| 2 nov.    | Collecte des données officielles : HEC en ligne et hec.ca                                                                      | 990 cours, 2 679 groupes, 26 348 séances, 153 programmes ; le payeur est l'université (`docs/recherche-client-universite-2026-11-02.md`)                            |
+| 3 nov.    | Version du programme par année d'admission (ADR-001), recherche par intérêt BM25 (ADR-002), refonte de l'expérience, nom Credo | Deux grilles justes pour deux cohortes ; les embeddings denses n'apportent pas assez pour leur poids                                                                |
+| 9 nov.    | Retours de la séance de test                                                                                                   | Relevé en première question, grille de la semaine dite en clair, « Affiner » visible, alerte du cours offert une seule saison, « Partager » distinct d'« Imprimer » |
 
 ## Démarrer
 
@@ -34,10 +35,10 @@ Les données du programme sont dans le repo (`data/`, voir `data/README.md`) : `
 
 Espace direction : définir deux variables d'environnement avant `bun run dev`, sinon `/direction` affiche « non configuré ».
 
-| Variable | Rôle |
-| --- | --- |
-| `DIRECTION_CODE` | Code d'accès partagé de la direction |
-| `DIRECTION_SECRET` | Clé de signature des sessions, 32 caractères minimum (ex. `openssl rand -hex 32`) |
+| Variable                              | Rôle                                                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `DIRECTION_CODE`                      | Code d'accès partagé de la direction                                                                               |
+| `DIRECTION_SECRET`                    | Clé de signature des sessions, 32 caractères minimum (ex. `openssl rand -hex 32`)                                  |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Production : base Supabase où vivent les règles. URL du projet et clé secrète (`sb_secret_...`), serveur seulement |
 
 Vérifications : `bun run lint` · `bun run test` · `bun run build`
@@ -56,16 +57,16 @@ hec-ca/ (fiches et pages de programmes) -> programmes-hec.json -----+-> referent
 hec-ca/cours.jsonl -------------------> descriptions-cours.json                fiche d'un cours, recherche par intérêt
 ```
 
-| Fichier de `data/clean/` | Produit par | Contenu | Taille |
-| --- | --- | --- | --- |
-| `BD_cours_MSc_IA.xlsx` | `bun run nettoyer-bd` | Classeur de travail, 6 onglets, version 2025-2026 des programmes IA | 19 Ko |
-| `catalogue.json` | `bun run catalogue` | Le classeur, validé par zod, lu par le moteur | 67 Ko |
+| Fichier de `data/clean/`   | Produit par                         | Contenu                                                                                | Taille |
+| -------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------- | ------ |
+| `BD_cours_MSc_IA.xlsx`     | `bun run nettoyer-bd`               | Classeur de travail, 6 onglets, version 2025-2026 des programmes IA                    | 19 Ko  |
+| `catalogue.json`           | `bun run catalogue`                 | Le classeur, validé par zod, lu par le moteur                                          | 67 Ko  |
 | `hec-enligne-complet.json` | `structurer_hec_enligne_complet.py` | Chaque cours offert, ses groupes, ses séances hebdomadaires et ponctuelles, ses places | 8,7 Mo |
-| `programmes-hec.json` | `structurer_hec_ca.py` | Chaque programme publié : parcours, blocs, crédits, cours | 1,5 Mo |
-| `referentiel-hec.json` | `relier_hec.py` | Programmes, cours et groupes reliés dans les deux sens | 9,8 Mo |
-| `officiel-ia.json` | `construire_officiel_ia.py` | Part des programmes IA : horaires, crédits, préalables proposés | 75 Ko |
-| `programmes/` | `construire_programmes.py` | 153 catalogues, un par programme, et `index.json` | 4,7 Mo |
-| `descriptions-cours.json` | `bun run descriptions` | Titre, description et thèmes publics de chaque cours | 1,1 Mo |
+| `programmes-hec.json`      | `structurer_hec_ca.py`              | Chaque programme publié : parcours, blocs, crédits, cours                              | 1,5 Mo |
+| `referentiel-hec.json`     | `relier_hec.py`                     | Programmes, cours et groupes reliés dans les deux sens                                 | 9,8 Mo |
+| `officiel-ia.json`         | `construire_officiel_ia.py`         | Part des programmes IA : horaires, crédits, préalables proposés                        | 75 Ko  |
+| `programmes/`              | `construire_programmes.py`          | 153 catalogues, un par programme, et `index.json`                                      | 4,7 Mo |
+| `descriptions-cours.json`  | `bun run descriptions`              | Titre, description et thèmes publics de chaque cours                                   | 1,1 Mo |
 
 `bun run hec-complet` refait tout ce qui suit l'extraction. Rien de `data/` ne contient de donnée d'étudiant.
 
@@ -73,29 +74,29 @@ hec-ca/cours.jsonl -------------------> descriptions-cours.json                f
 
 Sept tables, toutes sous RLS, accessibles au seul rôle serveur (`service_role`) : le navigateur n'y touche jamais. Schéma : `supabase/migrations/`. En local sans Supabase, chaque dépôt écrit en mémoire ou dans `data/regles/`.
 
-| Table | Une ligne = | Colonnes utiles | Écrite par | Conservation |
-| --- | --- | --- | --- | --- |
-| `regles_programme` | un préalable ou concomitant | type, cours, requis, alternatives, condition, portée (programme), active | Direction | Jusqu'à suppression |
-| `conseils_direction` | la recommandation d'un programme | programme, titre, texte (6 000 caractères) | Direction | Remplacée à chaque publication |
-| `horaires_importes` | une session importée | session, groupes (JSON) | Direction, import CSV | Remplacée à chaque import |
-| `recherches_anonymes` | une recherche | programme, session, statut, cours demandés et obtenus, cours proposés, cours retenus par une règle, causes décisives | Serveur | 12 mois |
-| `scenarios_gardes` | un clic « C'est mon choix » | programme, session, rang | Serveur | 12 mois |
-| `profils_crees` | une bienvenue terminée | programme, date | Serveur | 12 mois |
-| `echecs_connexion_direction` | un essai de connexion raté | date | Serveur | 15 min (limite de 5 essais) |
+| Table                        | Une ligne =                      | Colonnes utiles                                                                                                      | Écrite par            | Conservation                   |
+| ---------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------- | ------------------------------ |
+| `regles_programme`           | un préalable ou concomitant      | type, cours, requis, alternatives, condition, portée (programme), active                                             | Direction             | Jusqu'à suppression            |
+| `conseils_direction`         | la recommandation d'un programme | programme, titre, texte (6 000 caractères)                                                                           | Direction             | Remplacée à chaque publication |
+| `horaires_importes`          | une session importée             | session, groupes (JSON)                                                                                              | Direction, import CSV | Remplacée à chaque import      |
+| `recherches_anonymes`        | une recherche                    | programme, session, statut, cours demandés et obtenus, cours proposés, cours retenus par une règle, causes décisives | Serveur               | 12 mois                        |
+| `scenarios_gardes`           | un clic « C'est mon choix »      | programme, session, rang                                                                                             | Serveur               | 12 mois                        |
+| `profils_crees`              | une bienvenue terminée           | programme, date                                                                                                      | Serveur               | 12 mois                        |
+| `echecs_connexion_direction` | un essai de connexion raté       | date                                                                                                                 | Serveur               | 15 min (limite de 5 essais)    |
 
 Aucune table ne contient de nom, de matricule, de relevé, de cours réussi ni d'adresse IP. Le dossier de l'étudiant ne quitte pas son appareil.
 
 ## Trois couches de données, trois responsables
 
-| Couche | Qui la modifie | Où | Contenu |
-| --- | --- | --- | --- |
-| Catalogue académique | Registraire, via le classeur | `data/clean/BD_cours_MSc_IA.xlsx` | Cours, horaires, blocs de crédits, parcours types |
-| Horaires importés | Direction, via `/direction` (CSV HEC) | Table Supabase `horaires_importes`, mémoire en local | Groupes d'une session, qui remplacent ceux du catalogue pour cette session |
-| Règles du programme | Direction, via `/direction` | Supabase en production, `data/regles/regles-programme.json` en local | Préalables, concomitants, actifs ou non |
-| Traces anonymes | Écrites par le serveur à chaque recherche | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
-| Dossier de l'étudiant | Étudiant, via `/` | Son appareil seulement (`localStorage`), exportable dans un fichier ; rien sur le serveur | Programme, année d'admission, parcours, cours faits, semaine type, préférences |
-| Scénarios gardés | Clic anonyme de l'étudiant | Table Supabase `scenarios_gardes`, mémoire en local, 12 mois | Programme, session visée, rang du scénario |
-| Profils créés | Fin de la bienvenue, une fois par appareil | Table Supabase `profils_crees`, mémoire en local, 12 mois | Programme et date seulement : ni dossier, ni cours, ni identifiant |
+| Couche                | Qui la modifie                             | Où                                                                                        | Contenu                                                                                      |
+| --------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Catalogue académique  | Registraire, via le classeur               | `data/clean/BD_cours_MSc_IA.xlsx`                                                         | Cours, horaires, blocs de crédits, parcours types                                            |
+| Horaires importés     | Direction, via `/direction` (CSV HEC)      | Table Supabase `horaires_importes`, mémoire en local                                      | Groupes d'une session, qui remplacent ceux du catalogue pour cette session                   |
+| Règles du programme   | Direction, via `/direction`                | Supabase en production, `data/regles/regles-programme.json` en local                      | Préalables, concomitants, actifs ou non                                                      |
+| Traces anonymes       | Écrites par le serveur à chaque recherche  | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois                           | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
+| Dossier de l'étudiant | Étudiant, via `/`                          | Son appareil seulement (`localStorage`), exportable dans un fichier ; rien sur le serveur | Programme, année d'admission, parcours, cours faits, semaine type, préférences               |
+| Scénarios gardés      | Clic anonyme de l'étudiant                 | Table Supabase `scenarios_gardes`, mémoire en local, 12 mois                              | Programme, session visée, rang du scénario                                                   |
+| Profils créés         | Fin de la bienvenue, une fois par appareil | Table Supabase `profils_crees`, mémoire en local, 12 mois                                 | Programme et date seulement : ni dossier, ni cours, ni identifiant                           |
 
 Le catalogue décrit ce qui existe. Les règles disent ce que le programme impose en plus, et changent sans toucher au catalogue. L'étudiant ne voit les règles qu'à travers leur effet : un cours « pas encore accessible », avec la raison.
 
@@ -103,24 +104,24 @@ Le catalogue décrit ce qui existe. Les règles disent ce que le programme impos
 
 Une ligne par fait, en-têtes en français, cellule vide = inconnu.
 
-| Onglet | Une ligne = | Sert à |
-| --- | --- | --- |
-| Lisez-moi | une rubrique | Version du programme, valeurs permises, mode d'emploi |
-| Cours | un cours du programme | Catégorie, cheminement, langue, variante linguistique |
-| Horaires | une séance d'un groupe | Jours et heures par session, pour détecter les conflits |
-| Blocs | un bloc de crédits | Fermer un bloc déjà rempli (ex. 3 crédits d'options en mémoire) |
-| Parcours_types | un cours conseillé à un trimestre | Affiché à l'étudiant comme repère, sans effet sur le choix |
-| Points_ouverts | une limite connue | Liste à lever avec la direction ; le moteur ne la lit pas |
+| Onglet         | Une ligne =                       | Sert à                                                          |
+| -------------- | --------------------------------- | --------------------------------------------------------------- |
+| Lisez-moi      | une rubrique                      | Version du programme, valeurs permises, mode d'emploi           |
+| Cours          | un cours du programme             | Catégorie, cheminement, langue, variante linguistique           |
+| Horaires       | une séance d'un groupe            | Jours et heures par session, pour détecter les conflits         |
+| Blocs          | un bloc de crédits                | Fermer un bloc déjà rempli (ex. 3 crédits d'options en mémoire) |
+| Parcours_types | un cours conseillé à un trimestre | Affiché à l'étudiant comme repère, sans effet sur le choix      |
+| Points_ouverts | une limite connue                 | Liste à lever avec la direction ; le moteur ne la lit pas       |
 
 L'export brut (33 onglets) reste l'archive. Le nettoyage garde la version 2025-2026 du programme seulement et retire les tables vides, les tables de traçabilité et les doublons de la version 2024-2025.
 
 ### Les règles de la direction
 
-| Type | Effet sur l'étudiant |
-| --- | --- |
-| Préalable | Le cours n'est pas proposé tant que le cours requis n'est pas réussi. Il apparaît dans « Pas encore accessibles » avec la raison. |
+| Type         | Effet sur l'étudiant                                                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Préalable    | Le cours n'est pas proposé tant que le cours requis n'est pas réussi. Il apparaît dans « Pas encore accessibles » avec la raison.                |
 | Alternatives | Une règle peut nommer jusqu'à 4 autres cours qui remplacent le requis (« 60600, 60602 ou 60619 »). Deux règles sur un même cours s'additionnent. |
-| Concomitant | Le cours n'est proposé que si le cours requis est déjà réussi ou dans le même scénario. |
+| Concomitant  | Le cours n'est proposé que si le cours requis est déjà réussi ou dans le même scénario.                                                          |
 
 Chaque règle peut viser tous les étudiants ou seulement ceux dont l'admission exige le cours 20712. Elle vaut aussi pour la variante linguistique du cours. Une règle désactivée reste listée sans s'appliquer. Les règles sont relues à chaque recherche : une modification s'applique à la suivante.
 
@@ -130,11 +131,11 @@ Le classeur de travail vient d'un export de la BD du cours. Pour 2026-2027, l'ou
 
 ### Sources
 
-| Source | Accès | Ce qu'on en tire | Volume |
-| --- | --- | --- | --- |
+| Source                           | Accès                                                          | Ce qu'on en tire                                                                                                 | Volume                                                                        |
+| -------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | HEC en ligne, recherche de cours | Session étudiante d'un membre de l'équipe, dans son navigateur | Cours offerts, groupes, dates de session, chaque séance datée (jour, heures, salle, enseignant), places, crédits | Automne 2026, Hiver 2027, Été 2027 : 990 cours, 2 679 groupes, 26 348 séances |
-| hec.ca, fiches de cours | Pages publiques, listées par le plan du site | Titre, description, thèmes, mode d'enseignement, préalables, concomitants, équivalences, exclusions | 1 018 fiches |
-| hec.ca, pages de programmes | Pages publiques | Parcours (mémoire, projet, profil), blocs avec leurs crédits, sous-blocs, cours de chaque bloc | 163 pages, 153 avec une liste de cours |
+| hec.ca, fiches de cours          | Pages publiques, listées par le plan du site                   | Titre, description, thèmes, mode d'enseignement, préalables, concomitants, équivalences, exclusions              | 1 018 fiches                                                                  |
+| hec.ca, pages de programmes      | Pages publiques                                                | Parcours (mémoire, projet, profil), blocs avec leurs crédits, sous-blocs, cours de chaque bloc                   | 163 pages, 153 avec une liste de cours                                        |
 
 ### Méthode
 
@@ -166,16 +167,16 @@ Le classeur de travail vient d'un export de la BD du cours. Pour 2026-2027, l'ou
 1. **Session.** Si l'horaire de la session visée n'est pas publié, il est repris de la dernière session de même saison (Hiver 2027 reprend Hiver 2026), et c'est affiché.
 2. **Admissibilité selon le catalogue.** Restent les cours du cheminement non encore faits ; une variante française ou anglaise compte comme faite. Sont exclus les activités de recherche, les cours retirés pour les cohortes A2025 et suivantes et les blocs déjà remplis. Le cours de préparation 20712 n'entre que si l'admission l'exige.
 3. **Règles de la direction.** Les préalables manquants retirent des cours ; les concomitants deviennent une contrainte de scénario.
-3 bis. **Total du programme.** Les crédits faits (un cours compté une fois, quelle que soit sa langue ; la préparation exigée à l'admission hors total), plus les crédits gardés pour une activité pas encore faite (mémoire, projet supervisé, stage), ne laissent qu'un reste : aucun scénario ne le dépasse. Une option ne prend que les crédits que les obligatoires restants lui laissent : le total ne se comble jamais avec des options au détriment d'un obligatoire. Un étudiant qui a atteint le total ne reçoit aucun cours, avec la raison. Total lu dans les caractéristiques de chaque page de hec.ca (null pour le MBA, qui ne l'affiche pas).
+   3 bis. **Total du programme.** Les crédits faits (un cours compté une fois, quelle que soit sa langue ; la préparation exigée à l'admission hors total), plus les crédits gardés pour une activité pas encore faite (mémoire, projet supervisé, stage), ne laissent qu'un reste : aucun scénario ne le dépasse. Une option ne prend que les crédits que les obligatoires restants lui laissent : le total ne se comble jamais avec des options au détriment d'un obligatoire. Un étudiant qui a atteint le total ne reçoit aucun cours, avec la raison. Total lu dans les caractéristiques de chaque page de hec.ca (null pour le MBA, qui ne l'affiche pas).
 4. **Contraintes strictes de l'étudiant.** Aucun cours sur une case « indisponible ». Aucun cours dans une langue non cochée. Aucun cours écarté par l'étudiant (ni sa variante linguistique), depuis le formulaire ou d'un clic sur « Écarter » dans les résultats. Si un nombre de cours obligatoires est fixé, chaque scénario en contient exactement ce nombre.
 5. **Score.** Il ne départage que ce qui reste permis :
 
-   | Critère | Effet | Pourquoi |
-   | --- | --- | --- |
-   | Catégorie | préparation exigée 110, obligatoire de spécialisation 100, obligatoire du programme 80, option 40, avancé 30, au choix 20 | La condition d'admission d'abord, puis ce qui fait avancer le diplôme |
-   | Offert une seule saison | +40 si le cours n'a été vu qu'à la saison visée dans les horaires 2024-2026 (groupes à horaire complet seulement) | Le reporter, c'est attendre un an (ex. 60105, obligatoire, seulement l'hiver) |
+   | Critère                 | Effet                                                                                                                                                                                                                             | Pourquoi                                                                                                             |
+   | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+   | Catégorie               | préparation exigée 110, obligatoire de spécialisation 100, obligatoire du programme 80, option 40, avancé 30, au choix 20                                                                                                         | La condition d'admission d'abord, puis ce qui fait avancer le diplôme                                                |
+   | Offert une seule saison | +40 si le cours n'a été vu qu'à la saison visée dans les horaires 2024-2026 (groupes à horaire complet seulement)                                                                                                                 | Le reporter, c'est attendre un an (ex. 60105, obligatoire, seulement l'hiver)                                        |
    | Familles et sujet libre | +25 × proximité (0 à 1), ou +100 × proximité si la priorité est « explorer mes intérêts » ; sous 0,3 de proximité, rien. 27 familles (`src/data/familles-interets.ts`), proposées selon le programme ; le plus grand bonus compte | L'étudiant écrit un sujet, le moteur le compare aux descriptions publiques (ADR-002) ; il classe, il n'exclut jamais |
-   | Créneau à éviter | −30 si un groupe tombe sur une case « à éviter » (signalé sous le cours) | Préférence : évitée si une autre option existe, jamais bloquante |
+   | Créneau à éviter        | −30 si un groupe tombe sur une case « à éviter » (signalé sous le cours)                                                                                                                                                          | Préférence : évitée si une autre option existe, jamais bloquante                                                     |
 
 6. **Recherche.** Toutes les combinaisons du nombre de cours demandé, sans chevauchement, sans les deux variantes d'un même cours, dans les plafonds de blocs. Les 3 meilleures dont les ensembles de cours diffèrent deviennent les scénarios. S'il n'y en a aucune, le moteur lève chaque contrainte de l'étudiant une à une et recalcule : celles dont le retrait suffit sont présentées comme « ce qui bloque », avec les cours en cause (conflit d'horaire, indisponibilité, langue, préalable manquant), les autres comme « ce qui réduit aussi le choix ». Il ne propose ensuite que les assouplissements qui donnent un résultat. Même explication quand un horaire a moins de cours que demandé. Il n'assouplit jamais une indisponibilité ni une règle de la direction.
 
@@ -189,7 +190,7 @@ Sur « Où j'en suis », le moteur enchaîne les sessions (sans l'été, sauf si
 
 ## L'expérience étudiant
 
-1. **Votre dossier** : le relevé PDF d'abord. Il donne le programme (celui dont le relevé contient le plus de cours, le titre départageant les égalités), l'année et la saison d'admission (premier trimestre du relevé) et les cours faits. L'étudiant ne répond qu'à ce que le relevé ne dit pas (le parcours, par exemple) et vérifie le reste. Deux programmes à égalité sont proposés, jamais choisis à sa place. Sans relevé : programme, admission, cours à cocher. Rien du relevé n'est conservé.
+1. **Votre dossier** : le relevé PDF d'abord. Il donne le programme (la ligne « Programme : M.Sc. Intelligence d'affaires » du relevé : le sigle désigne la famille, le reste la spécialisation ; sans cette ligne, le programme dont le relevé contient le plus de cours), l'année et la saison d'admission (premier trimestre passé dans ce programme) et les cours faits ou en cours. L'étudiant ne répond qu'à ce que le relevé ne dit pas (le parcours, par exemple) et vérifie le reste. Deux programmes à égalité sont proposés, jamais choisis à sa place. Sans relevé : programme, admission, cours à cocher. Rien du relevé n'est conservé.
 2. **Votre semaine** : nombre de cours (et combien d'obligatoires), puis une grille lundi-vendredi sur les 4 créneaux HEC, libre au départ. Un clic = à éviter, deux clics = indisponible. La légende dit l'effet de chaque état.
 3. **Vos envies** : un encadré « Affiner » sous la grille. Cours à garder, cours à écarter, familles d'intérêts, sujet précis, priorité, langues.
 
@@ -205,7 +206,7 @@ Les poids sont dans `src/server/moteur/evaluation.ts`, un test par règle dans `
 
 Le moteur de décision est le système d'IA du projet. La définition vue en séance 1 du cours : un système qui perçoit son environnement par des données, produit une prédiction, une catégorisation ou une recommandation, et influence ainsi son environnement. Ici, le moteur perçoit le profil de l'étudiant, le catalogue et les règles du programme, puis recommande un horaire qui oriente l'inscription.
 
-Il relève de l'IA symbolique, pas de l'apprentissage automatique. Les trois techniques sont des chapitres classiques de Russell et Norvig, *Artificial Intelligence: A Modern Approach* :
+Il relève de l'IA symbolique, pas de l'apprentissage automatique. Les trois techniques sont des chapitres classiques de Russell et Norvig, _Artificial Intelligence: A Modern Approach_ :
 
 - **Système à base de connaissances** : les règles du catalogue et de la direction encodent l'expertise du programme. Chaque décision est tracée jusqu'à la règle qui l'a produite.
 - **Satisfaction de contraintes** : conflits d'horaire, indisponibilités, langues, plafonds de blocs, préalables.
@@ -237,12 +238,12 @@ Le problème est une sélection sous contraintes, pas une tâche de langage. Un 
 
 ### Modèles écartés
 
-| Modèle | Raison du rejet |
-| --- | --- |
-| LLM qui choisit les cours (prototype N8N) | Résultat différent à chaque appel, peut inventer un cours ou un horaire, coût et latence à chaque requête (jusqu'à 180 s) |
-| Modèle appris (classification, filtrage collaboratif) | Aucun historique d'étudiants pour l'entraîner : les tables étudiantes de la BD sont vides |
+| Modèle                                                             | Raison du rejet                                                                                                            |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| LLM qui choisit les cours (prototype N8N)                          | Résultat différent à chaque appel, peut inventer un cours ou un horaire, coût et latence à chaque requête (jusqu'à 180 s)  |
+| Modèle appris (classification, filtrage collaboratif)              | Aucun historique d'étudiants pour l'entraîner : les tables étudiantes de la BD sont vides                                  |
 | Solveur d'optimisation (programmation linéaire ou par contraintes) | Surdimensionné pour quelques milliers de combinaisons, et un score additif se lit plus facilement qu'une fonction objectif |
-| Classement cours par cours, sans recherche de combinaisons | Peut proposer 3 bons cours qui se chevauchent, ou rater un meilleur ensemble |
+| Classement cours par cours, sans recherche de combinaisons         | Peut proposer 3 bons cours qui se chevauchent, ou rater un meilleur ensemble                                               |
 
 L'IA générative garde une place, comme interface : le chat prévu dans `docs/HANDOVER.md` explique les scénarios et traduit une demande (« rien le vendredi ») en préférences. Le moteur recalcule, le LLM ne décide pas.
 
@@ -250,22 +251,22 @@ L'IA générative garde une place, comme interface : le chat prévu dans `docs/H
 
 Ne rien changer ici sans mettre cette section à jour d'abord.
 
-| Couche | Choix | Raison | Écarté |
-| --- | --- | --- | --- |
-| Application | TanStack Start 1.168, React 19, Tailwind 4, config Vite explicite (`vite.config.ts`, 4 plugins) | Base existante, SSR et fonctions serveur typées dans un seul projet | Réécriture dans un autre framework ; surcouche Lovable (retirée le 28 oct. 2026) ; kit shadcn (45 composants inutilisés, retiré) |
-| Hébergement | Vercel pour la démo du MVP (preset Nitro détecté automatiquement) ; en local, serveur Node autonome `node .output/server/index.mjs` | Déploiement sans configuration, lien partageable pour le cours | Railway ou Render avec volume (inutile pour une démo) ; Cloudflare Workers |
-| Relevé de notes | `unpdf` 1.8.1 (extraction du texte PDF), codes reconnus contre le catalogue | Le PDF du dossier étudiant contient du texte : lecture exacte, locale, en millisecondes | OCR (inutile sur un PDF texte, plus lent) ; LLM ou service tiers (envoi de notes hors de l'école) |
-| Moteur | TypeScript pur côté serveur (`src/server/moteur/`), filtres stricts + score additif + recherche exhaustive | Voir « Pourquoi ce modèle » | N8N, LLM décideur, solveur LP/CP |
-| Catalogue | Classeur XLSX (6 onglets) → JSON par `scripts/`, Python bibliothèque standard, validé par zod | Éditable dans Excel, aucune dépendance, contrat typé | Export brut de 33 onglets ; paquet `xlsx` de npm (non maintenu) |
-| Règles du programme | Production : table Postgres `regles_programme` sur Supabase (`supabase/migrations/`), lue et remplacée en une transaction par l'API REST avec la clé secrète, sans paquet ajouté. Local : fichier `data/regles/`, écriture atomique. Validation zod dans les deux cas | Base relationnelle visible dans le tableau de bord Supabase, prête pour l'historique des modifications et les statistiques anonymes de la direction | Fichier dans `/tmp` (effacé au redémarrage) ; Redis (une base de plus à apprendre pour un document) ; `@supabase/supabase-js` (deux appels REST suffisent) |
-| Données officielles 2026-2027 | Extraction complète de HEC en ligne (990 cours, tous cycles) et des pages hec.ca (1 018 fiches, 131 programmes), structurées par `extraire_hec_ca.py`, `structurer_hec_*.py` et `construire_officiel_ia.py`. Le moteur n'en lit que la part des programmes IA (`data/clean/officiel-ia.json`) : horaires, crédits, cours manquants, variantes. Les préalables officiels sont proposés dans `/direction`, jamais appliqués d'office ; « (Co) » devient un concomitant. Un créneau vu moins de 3 fois est une séance ponctuelle | Vrais groupes, dates et préalables sans saisie manuelle, la direction gardant la décision | Simuler 2027 ; appliquer les préalables sans validation ; copier les plans de cours (droit d'auteur) |
-| Horaires d'une nouvelle session | La direction dépose l'export CSV de HEC ; lecture en TypeScript sans dépendance, aperçu, puis table `horaires_importes` fusionnée avec le catalogue à chaque recherche. Une cellule sans heure de fin est refusée, jamais complétée | Aucun développeur ni redéploiement à chaque session | Passer par le classeur et les scripts Python (dépend d'un développeur) ; paquet CSV de npm (25 lignes suffisent) |
-| Statistiques de la direction | Une trace anonyme par recherche (table `recherches_anonymes`), agrégée côté serveur, purgée après 12 mois | La direction voit la demande et les règles qui bloquent, sans aucune donnée du dossier de l'étudiant | Compteurs seulement (aucune analyse croisée possible) ; outil d'analytique tiers (envoi hors de l'école) |
-| Accès direction | Code partagé + session signée HMAC dans un cookie httpOnly de 8 h, 5 essais par 15 min | Minimum sûr pour un prototype | Comptes individuels (à brancher sur l'authentification HEC plus tard) |
-| Données du programme | `data/` versionné dans le repo privé (export brut, classeur, catalogue, règles) ; le catalogue est intégré au bundle serveur | Phase MVP : n'importe quel membre de l'équipe ou Vercel construit l'app sans fichier à se passer. Aucune donnée d'étudiant : les tables étudiantes de l'export sont vides et les PDF sont ignorés par git | Données hors git (bloquait le déploiement) |
-| Tests | Vitest, environnement node | Les tests portent sur la logique ; aucun DOM à simuler | jsdom et Testing Library (retirés) |
-| Paquets | bun, versions de `bun.lock` | Seul gestionnaire qui installe correctement ce projet | npm |
-| Mesure d'audience | Vercel Web Analytics, `@vercel/analytics` 2.0.1 (import `/react`, composant dans `src/routes/__root.tsx`), ajouté le 3 nov. 2026 | Pages vues anonymes, sans cookie, déjà incluses dans l'hébergement Vercel ; aucune donnée du dossier n'est envoyée | Google Analytics (cookies, bannière de consentement) ; mesure maison (les traces anonymes Supabase couvrent déjà les recherches) |
+| Couche                          | Choix                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Raison                                                                                                                                                                                                    | Écarté                                                                                                                                                     |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application                     | TanStack Start 1.168, React 19, Tailwind 4, config Vite explicite (`vite.config.ts`, 4 plugins)                                                                                                                                                                                                                                                                                                                                                                                                                               | Base existante, SSR et fonctions serveur typées dans un seul projet                                                                                                                                       | Réécriture dans un autre framework ; surcouche Lovable (retirée le 28 oct. 2026) ; kit shadcn (45 composants inutilisés, retiré)                           |
+| Hébergement                     | Vercel pour la démo du MVP (preset Nitro détecté automatiquement) ; en local, serveur Node autonome `node .output/server/index.mjs`                                                                                                                                                                                                                                                                                                                                                                                           | Déploiement sans configuration, lien partageable pour le cours                                                                                                                                            | Railway ou Render avec volume (inutile pour une démo) ; Cloudflare Workers                                                                                 |
+| Relevé de notes                 | `unpdf` 1.8.1 (extraction du texte PDF), codes reconnus contre le catalogue                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Le PDF du dossier étudiant contient du texte : lecture exacte, locale, en millisecondes                                                                                                                   | OCR (inutile sur un PDF texte, plus lent) ; LLM ou service tiers (envoi de notes hors de l'école)                                                          |
+| Moteur                          | TypeScript pur côté serveur (`src/server/moteur/`), filtres stricts + score additif + recherche exhaustive                                                                                                                                                                                                                                                                                                                                                                                                                    | Voir « Pourquoi ce modèle »                                                                                                                                                                               | N8N, LLM décideur, solveur LP/CP                                                                                                                           |
+| Catalogue                       | Classeur XLSX (6 onglets) → JSON par `scripts/`, Python bibliothèque standard, validé par zod                                                                                                                                                                                                                                                                                                                                                                                                                                 | Éditable dans Excel, aucune dépendance, contrat typé                                                                                                                                                      | Export brut de 33 onglets ; paquet `xlsx` de npm (non maintenu)                                                                                            |
+| Règles du programme             | Production : table Postgres `regles_programme` sur Supabase (`supabase/migrations/`), lue et remplacée en une transaction par l'API REST avec la clé secrète, sans paquet ajouté. Local : fichier `data/regles/`, écriture atomique. Validation zod dans les deux cas                                                                                                                                                                                                                                                         | Base relationnelle visible dans le tableau de bord Supabase, prête pour l'historique des modifications et les statistiques anonymes de la direction                                                       | Fichier dans `/tmp` (effacé au redémarrage) ; Redis (une base de plus à apprendre pour un document) ; `@supabase/supabase-js` (deux appels REST suffisent) |
+| Données officielles 2026-2027   | Extraction complète de HEC en ligne (990 cours, tous cycles) et des pages hec.ca (1 018 fiches, 131 programmes), structurées par `extraire_hec_ca.py`, `structurer_hec_*.py` et `construire_officiel_ia.py`. Le moteur n'en lit que la part des programmes IA (`data/clean/officiel-ia.json`) : horaires, crédits, cours manquants, variantes. Les préalables officiels sont proposés dans `/direction`, jamais appliqués d'office ; « (Co) » devient un concomitant. Un créneau vu moins de 3 fois est une séance ponctuelle | Vrais groupes, dates et préalables sans saisie manuelle, la direction gardant la décision                                                                                                                 | Simuler 2027 ; appliquer les préalables sans validation ; copier les plans de cours (droit d'auteur)                                                       |
+| Horaires d'une nouvelle session | La direction dépose l'export CSV de HEC ; lecture en TypeScript sans dépendance, aperçu, puis table `horaires_importes` fusionnée avec le catalogue à chaque recherche. Une cellule sans heure de fin est refusée, jamais complétée                                                                                                                                                                                                                                                                                           | Aucun développeur ni redéploiement à chaque session                                                                                                                                                       | Passer par le classeur et les scripts Python (dépend d'un développeur) ; paquet CSV de npm (25 lignes suffisent)                                           |
+| Statistiques de la direction    | Une trace anonyme par recherche (table `recherches_anonymes`), agrégée côté serveur, purgée après 12 mois                                                                                                                                                                                                                                                                                                                                                                                                                     | La direction voit la demande et les règles qui bloquent, sans aucune donnée du dossier de l'étudiant                                                                                                      | Compteurs seulement (aucune analyse croisée possible) ; outil d'analytique tiers (envoi hors de l'école)                                                   |
+| Accès direction                 | Code partagé + session signée HMAC dans un cookie httpOnly de 8 h, 5 essais par 15 min                                                                                                                                                                                                                                                                                                                                                                                                                                        | Minimum sûr pour un prototype                                                                                                                                                                             | Comptes individuels (à brancher sur l'authentification HEC plus tard)                                                                                      |
+| Données du programme            | `data/` versionné dans le repo privé (export brut, classeur, catalogue, règles) ; le catalogue est intégré au bundle serveur                                                                                                                                                                                                                                                                                                                                                                                                  | Phase MVP : n'importe quel membre de l'équipe ou Vercel construit l'app sans fichier à se passer. Aucune donnée d'étudiant : les tables étudiantes de l'export sont vides et les PDF sont ignorés par git | Données hors git (bloquait le déploiement)                                                                                                                 |
+| Tests                           | Vitest, environnement node                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Les tests portent sur la logique ; aucun DOM à simuler                                                                                                                                                    | jsdom et Testing Library (retirés)                                                                                                                         |
+| Paquets                         | bun, versions de `bun.lock`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Seul gestionnaire qui installe correctement ce projet                                                                                                                                                     | npm                                                                                                                                                        |
+| Mesure d'audience               | Vercel Web Analytics, `@vercel/analytics` 2.0.1 (import `/react`, composant dans `src/routes/__root.tsx`), ajouté le 3 nov. 2026                                                                                                                                                                                                                                                                                                                                                                                              | Pages vues anonymes, sans cookie, déjà incluses dans l'hébergement Vercel ; aucune donnée du dossier n'est envoyée                                                                                        | Google Analytics (cookies, bannière de consentement) ; mesure maison (les traces anonymes Supabase couvrent déjà les recherches)                           |
 
 ### Décisions du 2 nov. 2026
 
@@ -281,13 +282,13 @@ Détail et phases : `docs/plan-universite-2026-11-02.md`.
 
 Retours de la séance de test (trois testeurs devant l'outil, un coach).
 
-| Sujet | Choix | Raison | Écarté |
-| --- | --- | --- | --- |
-| Première question | Le relevé, lu par `src/server/releve/reconnaitre-dossier.ts` | Trois questions de moins ; demande unanime des testeurs | Deviner le parcours (mémoire ou projet) : le relevé ne le dit pas, la question reste posée |
-| Grille de la semaine | Trois états gardés, libre par défaut, effet de chaque état écrit | Un étudiant à temps plein a plus de créneaux libres que pris : moins de clics. Un testeur avait coché l'inverse de son intention | Cocher ses disponibilités (plus de clics, perd « à éviter ») |
-| Partage | API Web Share du navigateur et liens d'envoi, image dessinée en SVG | Aucune dépendance, aucune clé ; tous les testeurs partageaient déjà leur horaire par « Imprimer » | Bibliothèque de capture d'écran ; SDK des réseaux sociaux ; lien vers un scénario enregistré (il faudrait stocker l'horaire) |
-| Alerte de report | Champ `alerte_report` du moteur, affiché à part des raisons | C'est le signal qui évite un an de retard : il ne doit pas se lire comme une raison parmi d'autres | Une couleur seule |
-| Écartés pour la preuve de concept | Découverte de cours hors programme, agent d'inscription, ordre des cours déduit des descriptions, notes et CV | Gain faible, erreurs probables, hors du problème présenté | |
+| Sujet                             | Choix                                                                                                         | Raison                                                                                                                           | Écarté                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Première question                 | Le relevé, lu par `src/server/releve/reconnaitre-dossier.ts`                                                  | Trois questions de moins ; demande unanime des testeurs                                                                          | Deviner le parcours (mémoire ou projet) : le relevé ne le dit pas, la question reste posée                                   |
+| Grille de la semaine              | Trois états gardés, libre par défaut, effet de chaque état écrit                                              | Un étudiant à temps plein a plus de créneaux libres que pris : moins de clics. Un testeur avait coché l'inverse de son intention | Cocher ses disponibilités (plus de clics, perd « à éviter »)                                                                 |
+| Partage                           | API Web Share du navigateur et liens d'envoi, image dessinée en SVG                                           | Aucune dépendance, aucune clé ; tous les testeurs partageaient déjà leur horaire par « Imprimer »                                | Bibliothèque de capture d'écran ; SDK des réseaux sociaux ; lien vers un scénario enregistré (il faudrait stocker l'horaire) |
+| Alerte de report                  | Champ `alerte_report` du moteur, affiché à part des raisons                                                   | C'est le signal qui évite un an de retard : il ne doit pas se lire comme une raison parmi d'autres                               | Une couleur seule                                                                                                            |
+| Écartés pour la preuve de concept | Découverte de cours hors programme, agent d'inscription, ordre des cours déduit des descriptions, notes et CV | Gain faible, erreurs probables, hors du problème présenté                                                                        |                                                                                                                              |
 
 ## Limites connues
 
@@ -298,7 +299,7 @@ Retours de la séance de test (trois testeurs devant l'outil, un coach).
 - Sessions sans extraction : numéros de groupe provisoires, aucune capacité ni place disponible.
 - Intérêts : familles et sujet libre comparés aux descriptions publiques (ADR-002) ; les plans de cours ne sont pas lus.
 - Modalité (présentiel, en ligne) et lieu absents : non proposés comme critères.
-- Lecture du relevé (cours, programme, année d'admission) validée sur un PDF fictif seulement : à confirmer sur un vrai relevé HEC. Les cours échoués ne sont pas distingués ; le parcours n'est pas lu.
+- Lecture du relevé (cours, programme, année d'admission) : vérifiée sur un vrai relevé non officiel de M. Sc. (10 nov. 2026), dont le format sert de modèle aux tests (`src/test/releve/releve-hec-anonyme.ts`, données personnelles inventées). Un seul relevé, un seul cycle : les autres programmes restent à confirmer. Les cours échoués ne sont pas distingués ; le parcours n'est pas lu.
 - Partage : Instagram n'accepte une image que par la feuille de partage d'un téléphone ; sur ordinateur, il faut la télécharger. Le lien mène à l'outil, pas à l'horaire partagé.
 - Sur Vercel sans Supabase branché, les modifications de la direction sont temporaires.
 - Deux instances qui modifient les règles au même instant peuvent s'écraser (pas de verrou entre instances) : acceptable avec une direction, à revoir avec plusieurs.
@@ -307,15 +308,15 @@ Retours de la séance de test (trois testeurs devant l'outil, un coach).
 
 Le MVP sert à la démonstration en cours. Avant de l'ouvrir à de vrais étudiants ou à la direction, voici ce qui changera pour protéger les données :
 
-| Sujet | MVP aujourd'hui | Déploiement réel |
-| --- | --- | --- |
-| Données du programme | Versionnées dans un repo GitHub privé | Retirées du repo et de son historique, chargées depuis un stockage privé de l'école au démarrage, accord de HEC sur leur hébergement |
-| Règles de la direction | Table Supabase (production), fichier JSON (local) | Base de données gérée, avec historique de chaque modification : qui, quand, avant, après |
-| Accès direction | Code partagé, session signée de 8 h | Comptes individuels via l'authentification HEC, rôle par programme, révocation possible |
-| Relevés de notes | Lus en mémoire, jamais stockés ni journalisés | Inchangé, plus une taille maximale et un contrôle du type réel du fichier, déjà en place, à garder sous test |
-| Traces de recherche | Une ligne anonyme par recherche : programme, session, cours proposés et retenus, blocages. Ni relevé, ni cours réussis, ni IP. Supprimée après 12 mois | Inchangé, durée de conservation à confirmer avec HEC |
-| Dossier de l'étudiant | Gardé dans le `localStorage` de l'appareil (décision du 2 nov. 2026) : codes de cours et préférences, jamais le relevé ni des notes. Exportable dans un fichier, effacé par « Effacer mon dossier » ou « Recommencer » | Inchangé ; avertir sur un ordinateur partagé |
-| Secrets | Variables d'environnement Vercel | Inchangé, avec rotation de `DIRECTION_SECRET` et un code distinct par environnement |
-| Hébergement | Vercel, région par défaut | Région au Canada, conforme à la Loi 25 du Québec pour toute donnée personnelle |
-| Abus | 5 essais de connexion par 15 min | Limite de requêtes sur la recherche et l'import de relevé, journal d'accès sans donnée personnelle |
-| Chat LLM (à venir) | Non déployé | Aucune donnée de relevé envoyée au modèle, seulement les codes de cours et les résultats du moteur |
+| Sujet                  | MVP aujourd'hui                                                                                                                                                                                                        | Déploiement réel                                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Données du programme   | Versionnées dans un repo GitHub privé                                                                                                                                                                                  | Retirées du repo et de son historique, chargées depuis un stockage privé de l'école au démarrage, accord de HEC sur leur hébergement |
+| Règles de la direction | Table Supabase (production), fichier JSON (local)                                                                                                                                                                      | Base de données gérée, avec historique de chaque modification : qui, quand, avant, après                                             |
+| Accès direction        | Code partagé, session signée de 8 h                                                                                                                                                                                    | Comptes individuels via l'authentification HEC, rôle par programme, révocation possible                                              |
+| Relevés de notes       | Lus en mémoire, jamais stockés ni journalisés                                                                                                                                                                          | Inchangé, plus une taille maximale et un contrôle du type réel du fichier, déjà en place, à garder sous test                         |
+| Traces de recherche    | Une ligne anonyme par recherche : programme, session, cours proposés et retenus, blocages. Ni relevé, ni cours réussis, ni IP. Supprimée après 12 mois                                                                 | Inchangé, durée de conservation à confirmer avec HEC                                                                                 |
+| Dossier de l'étudiant  | Gardé dans le `localStorage` de l'appareil (décision du 2 nov. 2026) : codes de cours et préférences, jamais le relevé ni des notes. Exportable dans un fichier, effacé par « Effacer mon dossier » ou « Recommencer » | Inchangé ; avertir sur un ordinateur partagé                                                                                         |
+| Secrets                | Variables d'environnement Vercel                                                                                                                                                                                       | Inchangé, avec rotation de `DIRECTION_SECRET` et un code distinct par environnement                                                  |
+| Hébergement            | Vercel, région par défaut                                                                                                                                                                                              | Région au Canada, conforme à la Loi 25 du Québec pour toute donnée personnelle                                                       |
+| Abus                   | 5 essais de connexion par 15 min                                                                                                                                                                                       | Limite de requêtes sur la recherche et l'import de relevé, journal d'accès sans donnée personnelle                                   |
+| Chat LLM (à venir)     | Non déployé                                                                                                                                                                                                            | Aucune donnée de relevé envoyée au modèle, seulement les codes de cours et les résultats du moteur                                   |
