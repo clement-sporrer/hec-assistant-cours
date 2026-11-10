@@ -14,10 +14,7 @@ import { EspaceDirection } from "@/components/direction/EspaceDirection";
 
 export const Route = createFileRoute("/direction")({
   head: () => ({
-    meta: [
-      { title: `${NOM_PRODUIT} : espace direction de programme` },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: `${NOM_PRODUIT} : espace direction` }, { name: "robots", content: "noindex" }],
   }),
   loader: async () => {
     const etat = await obtenirEtatDirection();
@@ -35,7 +32,7 @@ function PageDirection() {
 
   return (
     <div className="min-h-screen bg-background">
-      <EnTete sousTitre="Espace direction de programme" />
+      <EnTete sousTitre="Espace direction" />
       <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         {!etat.configuration.estConfigure && (
           <BanniereEchec
