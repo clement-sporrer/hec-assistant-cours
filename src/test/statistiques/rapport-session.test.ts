@@ -55,7 +55,7 @@ describe("rapport de session", () => {
   it("compte une recherche une seule fois par cours, variante anglaise comprise", () => {
     const r = rapport([trace({ cours_proposes: ["60105", "60105A"] })]);
     expect(r.demande).toEqual([
-      { code: "60105", titre: null, recherches: 1, places: null, groupes: 0 },
+      { code: "60105", titre: null, recherches: 1, places: null, groupes: 0, groupes_complets: 0 },
     ]);
   });
 
@@ -84,6 +84,33 @@ describe("rapport de session", () => {
     ]);
   });
 
+  it("ne garde que les recherches et les horaires gardés des programmes de la direction", () => {
+    const r = construireRapportSession(
+      [trace({}), trace({ programme: "maitrise-finance" }), trace({ programme: "dess" })],
+      "H2027",
+      AUCUNES_PLACES,
+      AUCUN_TITRE,
+      null,
+      MAINTENANT,
+      [
+        {
+          programme: "msc",
+          session_cible: "H2027",
+          rang: 1,
+          survenue_le: MAINTENANT.toISOString(),
+        },
+        {
+          programme: "maitrise-finance",
+          session_cible: "H2027",
+          rang: 1,
+          survenue_le: MAINTENANT.toISOString(),
+        },
+      ],
+      ["msc", "dess", "microprogramme"],
+    );
+    expect([r.total, r.scenarios_gardes]).toEqual([2, 1]);
+  });
+
   it("reste vide et sans date quand personne n'a cherché cette session", () => {
     const r = rapport([]);
     expect([r.total, r.demande.length, r.premiere_recherche]).toEqual([0, 0, null]);
@@ -97,13 +124,28 @@ describe("places publiées par cours", () => {
         groupe({}),
         groupe({
           cours_id: "C_60105A",
-          places: { restantes: 0, capacite: 30, est_liste_attente: true },
+          places: { restantes: 10, capacite: 30, est_liste_attente: false },
         }),
       ],
       "H2027",
       CODES,
     );
-    expect(places.get("60105")).toEqual({ places: 70, groupes: 2 });
+    expect(places.get("60105")).toEqual({ places: 70, groupes: 2, groupes_complets: 0 });
+  });
+
+  it("compte un groupe en liste d'attente comme complet, sans ajouter les places de sa liste", () => {
+    const places = placesParCours(
+      [
+        groupe({}),
+        groupe({
+          statut: "liste_attente",
+          places: { restantes: 5, capacite: 5, est_liste_attente: true },
+        }),
+      ],
+      "H2027",
+      CODES,
+    );
+    expect(places.get("60105")).toEqual({ places: 40, groupes: 2, groupes_complets: 1 });
   });
 
   it("ignore les groupes d'une autre session", () => {
@@ -113,7 +155,7 @@ describe("places publiées par cours", () => {
 
   it("laisse les places inconnues quand HEC n'en publie aucune", () => {
     const places = placesParCours([groupe({ places: null })], "H2027", CODES);
-    expect(places.get("60105")).toEqual({ places: null, groupes: 1 });
+    expect(places.get("60105")).toEqual({ places: null, groupes: 1, groupes_complets: 0 });
   });
 });
 

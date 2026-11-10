@@ -17,11 +17,7 @@ import {
   type RapportSession,
   type StatistiquesRecherches,
 } from "@/domain/statistiques";
-import {
-  chargerCatalogue,
-  groupesOfficiels,
-  prealablesOfficiels,
-} from "@/server/catalogue/charger-catalogue.server";
+import { chargerCatalogue, prealablesOfficiels } from "@/server/catalogue/charger-catalogue.server";
 import { construireReferentiel } from "@/server/catalogue/referentiel";
 import { chargerCatalogueDuProgramme } from "@/server/catalogue/programmes/catalogue-etudiant.server";
 import {
@@ -53,11 +49,15 @@ import {
 } from "@/server/regles/depot-regles.server";
 import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { agregerTraces } from "@/server/statistiques/agreger";
+import {
+  chargerContexteRapport,
+  ErreurContexteRapport,
+} from "@/server/statistiques/contexte-rapport.server";
 import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { depotTraces, limiteConservation } from "@/server/statistiques/depot-traces.server";
 import { depotScenariosGardes } from "@/server/statistiques/depot-scenarios-gardes.server";
 import { depotProfilsCrees } from "@/server/statistiques/depot-profils-crees.server";
-import { construireRapportSession, placesParCours } from "@/server/statistiques/rapport-session";
+import { construireRapportSession } from "@/server/statistiques/rapport-session";
 
 // Chaque fonction réservée vérifie la session elle-même : protéger la page ne protège pas ces points d'accès.
 
@@ -79,6 +79,8 @@ class ErreurStatistiques extends Error {}
 const MS_PAR_JOUR = 86_400_000;
 
 const ERREURS_ATTENDUES = [
+  ErreurContexteRapport,
+  ErreurProgramme,
   ErreurDepotRegles,
   ErreurRegle,
   ErreurStatistiques,
@@ -282,16 +284,7 @@ export const obtenirRapportSession = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<Resultat<RapportSession>> =>
     executerPourDirection(async () => {
       const maintenant = new Date();
-      const chargement = chargerCatalogue();
-      if (!chargement.estDisponible) throw new ErreurRegle(chargement.raison);
-      const cours = chargement.catalogue.cours;
-      const titres = new Map(cours.map((c) => [c.code, c.titre]));
-      const officiels = groupesOfficiels();
-      const places = placesParCours(
-        officiels?.groupes ?? [],
-        data.session_id,
-        new Map(cours.map((c) => [c.id, c.code])),
-      );
+      const contexte = await chargerContexteRapport(data.programme, data.session_id);
       try {
         const depuis = limiteConservation(maintenant);
         const [traces, gardes] = await Promise.all([
@@ -301,11 +294,12 @@ export const obtenirRapportSession = createServerFn({ method: "GET" })
         return construireRapportSession(
           traces,
           data.session_id,
-          places,
-          titres,
-          officiels?.extrait_le ?? null,
+          contexte.places,
+          contexte.titres,
+          contexte.places_relevees_le,
           maintenant,
           gardes,
+          contexte.programmes,
         );
       } catch (erreur) {
         console.error(`Lecture des traces impossible : ${String(erreur)}`);

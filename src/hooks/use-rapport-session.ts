@@ -5,8 +5,8 @@ import { obtenirRapportSession } from "@/lib/direction.functions";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { ERREUR_RESEAU } from "@/lib/erreurs";
 
-// Rapport de la session choisie, rechargé à chaque changement de session.
-export function useRapportSession() {
+// Rapport du programme et de la session choisis, rechargé à chaque changement.
+export function useRapportSession(programme: string) {
   const obtenir = useServerFn(obtenirRapportSession);
   const [session, setSession] = useState<string>(SESSIONS_CIBLES[0]?.id ?? "");
   const [rapport, setRapport] = useState<RapportSession | null>(null);
@@ -17,7 +17,7 @@ export function useRapportSession() {
     let estActuel = true;
     setEstOccupe(true);
     setErreur(null);
-    obtenir({ data: { session_id: session } })
+    obtenir({ data: { session_id: session, programme } })
       .then((resultat) => {
         if (!estActuel) return;
         if (resultat.estReussi) setRapport(resultat.donnees);
@@ -28,7 +28,7 @@ export function useRapportSession() {
     return () => {
       estActuel = false;
     };
-  }, [obtenir, session]);
+  }, [obtenir, session, programme]);
 
   return { session, setSession, rapport, erreur, estOccupe };
 }

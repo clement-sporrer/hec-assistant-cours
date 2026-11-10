@@ -14,7 +14,7 @@ Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : RE
   - 153 programmes ; dossier gardé sur l'appareil seulement.
 - **Direction** (`/direction`) :
   - inscriptions réelles : toute l'école, puis un programme, puis ses cours (complets, sous la moitié) ;
-  - demande des étudiants et rapport de session (programmes en intelligence d'affaires) ;
+  - demande des étudiants ; rapport de session pour chacun des 153 programmes (demande face aux places, groupes complets) ;
   - recommandations publiées aux étudiants ; règles du programme.
 - **Données** : photo du 2 nov. 2026 de HEC en ligne et de hec.ca (`docs/fiche-donnees.md`).
 - **Vérifié le 10 nov.** : lint, typecheck, build, tests du moteur et des scripts ; parcours étudiant et direction passés dans le navigateur.
@@ -26,9 +26,8 @@ Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : RE
 3. **Contrôle à la main de 15 groupes** dans HEC en ligne (`docs/fiche-donnees.md`).
 4. **Sondage de temps** auprès des étudiants : temps pour bâtir un horaire sans l'outil.
 5. **Identité visuelle** de Credo : pas commencée.
-6. **Rapport de session pour tous les programmes** : il ne couvre que l'intelligence d'affaires.
-7. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
-8. Vérifier le rendu imprimé d'un horaire.
+6. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
+7. Vérifier le rendu imprimé d'un horaire.
 
 Dette technique : `docs/dette-technique.md`.
 
