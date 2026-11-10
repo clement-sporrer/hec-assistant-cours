@@ -61,16 +61,46 @@ Mesure corrigée, automne 2026 (`python3 scripts/mesurer_remplissage.py data/cle
 - **Capacité publiée.** Elle peut être celle de la salle plutôt que la cible de l'école.
 - **Le collecteur de HEC en ligne n'est pas dans le dépôt.** Seuls ses résultats et sa méthode y sont. Le rejouer demande de le réécrire.
 
-## Autorisation : ce qui est établi, ce qui ne l'est pas
+## Fiabilité : ce qui est vérifié
 
-Établi :
+Vérifié le 10 nov. 2026, rejouable.
 
-- hec.ca : pages publiques, lues lentement, avec un agent qui dit qui il est.
-- HEC en ligne : rien d'autre que ce qu'un étudiant connecté voit en cherchant un cours. Aucune protection contournée, aucun compte d'un tiers, aucune écriture.
+| Test                                                                                      | Résultat                                                         | Où                                            |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------- |
+| Chaque cours de l'inventaire a été lu                                                     | 990 sur 990                                                      | `index.jsonl` face à `cours.jsonl`            |
+| Chaque session annoncée pour un cours a été lue                                           | 0 manquante                                                      | idem                                          |
+| Rien perdu ni ajouté au nettoyage                                                         | 2 679 groupes et 26 348 séances avant et après                   | brut face à `hec-enligne-complet.json`        |
+| Deux vues du site disent la même chose : le résumé d'un groupe et la liste de ses séances | 2 342 groupes comparés, 0 écart (M. Sc. IA : 71 sur 71)          | `scripts/tests/test_coherence_hec_enligne.py` |
+| Deux sources disent la même chose : crédits de hec.ca et de HEC en ligne                  | 23 cours de la M. Sc. IA comparés, 0 écart                       | calcul du 10 nov.                             |
+| Séances illisibles, groupes en double                                                     | 0 et 0                                                           | brut                                          |
+| Places non publiées                                                                       | 12 groupes, tous affichés « Fermé » : laissés vides, pas devinés | brut                                          |
 
-Pas établi :
+Ce que ces tests ne prouvent pas :
 
-- Aucun accord écrit de HEC. Les conditions d'utilisation de HEC en ligne et le Règlement sur l'utilisation des ressources informationnelles n'ont pas été relus point par point pour une lecture automatisée ni pour la republication des données.
-- Republier ces données dans un outil hébergé ailleurs est une question distincte de les lire.
+- **Que l'inventaire est complet.** Il contient tout ce que la recherche de cours renvoie pour les trois sessions. Aucun total officiel de HEC n'a servi de comparaison. Formule juste : « tous les cours que la recherche de HEC en ligne propose », pas « tous les cours de HEC ».
+- **Que chaque champ est lu dans le bon sens.** Le piège des listes d'attente l'a montré.
+- **Que c'est encore vrai.** Photo du 2 nov. 2026.
 
-Pour le pitch : dire « données visibles par tout étudiant, lues une par une », et que l'accès en production se fixe par écrit avec l'école. Ne pas parler de « faille » ni d'« export caché » : le dépôt ne montre rien de tel, et le mot invite la question qu'on veut éviter.
+337 groupes n'ont pas de séances détaillées : 259 affichent « À communiquer », 78 ont un horaire dans leur résumé, repris tel quel.
+
+### Contrôle à la main, à faire une fois
+
+Quinze groupes de la M. Sc. IA tirés au hasard (graine 20261110). Ouvrir chacun dans HEC en ligne, comparer horaire et campus ; les inscrits ont pu monter depuis le 2 nov. Cocher la dernière colonne. Quinze sur quinze s'écrit dans le rapport.
+
+| Cours  | Session | Groupe | Horaire relevé                         | Campus          | Inscrits au 2 nov. | Conforme ? |
+| ------ | ------- | ------ | -------------------------------------- | --------------- | ------------------ | ---------- |
+| 20712  | H2027   | A01    | ven. 12:00 à 15:00                     | Côte-des-Neiges | 0 sur 60           |            |
+| 60110  | A2026   | S01    | mar. 18:45 à 21:45                     | Decelles        | 27 sur 30          |            |
+| 60401  | A2026   | J01    | lun. 08:30 à 11:30                     | LGR             | 35 sur 40          |            |
+| 60401  | E2027   | J01    | lun. 08:30 à 11:30, jeu. 08:30 à 11:30 | Côte-des-Neiges | 0 sur 40           |            |
+| 60401  | E2027   | J02    | lun. 08:00 à 11:00, jeu. 08:00 à 11:00 | Côte-des-Neiges | 0 sur 40           |            |
+| 60401  | H2027   | J04    | mer. 15:30 à 18:30                     | Côte-des-Neiges | 0 sur 40           |            |
+| 60602  | H2027   | J01    | lun. 08:30 à 11:30                     | Côte-des-Neiges | 0 sur 30           |            |
+| 60613  | A2026   | J01    | lun. 15:30 à 18:30                     | LGR             | 0 sur 2            |            |
+| 60702  | A2026   | J01    | lun. 08:30 à 11:30                     | Decelles        | 28 sur 30          |            |
+| 60712  | H2027   | J01    | lun. 15:30 à 18:30                     | Côte-des-Neiges | 0 sur 30           |            |
+| 60720  | A2026   | J01    | jeu. 15:30 à 18:30                     | LGR             | 0 sur 5            |            |
+| 60771  | H2027   | S02    | lun. 18:45 à 21:45                     | Côte-des-Neiges | 0 sur 30           |            |
+| 70611  | H2027   | J01    | jeu. 15:30 à 18:30                     | Côte-des-Neiges | 0 sur 30           |            |
+| 80627A | H2027   | J01    | ven. 08:30 à 11:30                     | Côte-des-Neiges | 0 sur 30           |            |
+| 80723A | H2027   | J01    | jeu. 08:30 à 11:30                     | Côte-des-Neiges | 0 sur 30           |            |
