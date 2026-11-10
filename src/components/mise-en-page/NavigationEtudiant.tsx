@@ -24,15 +24,15 @@ export function NavigationEtudiant({
   ];
   return (
     <nav aria-label="Navigation" className="-mb-px min-w-0 overflow-x-auto [scrollbar-width:none]">
-      <ul className="flex gap-1 whitespace-nowrap">
+      <ul className="flex whitespace-nowrap min-[360px]:gap-1">
         {lieux.map(([lieu, libelle, court]) => (
-          <li key={lieu}>
+          <li key={lieu} className="shrink-0">
             <button
               type="button"
               aria-current={actif === lieu ? "page" : undefined}
               onClick={() => onAller(lieu)}
               aria-label={libelle}
-              className="border-b-2 border-transparent px-2.5 py-3 sm:px-3 text-sm font-semibold text-muted-foreground hover:text-primary aria-[current=page]:border-accent-strong aria-[current=page]:text-primary"
+              className="shrink-0 border-b-2 border-transparent px-1.5 py-3 text-[13px] font-semibold text-muted-foreground hover:text-primary aria-[current=page]:border-accent-strong aria-[current=page]:text-primary min-[360px]:px-2.5 min-[360px]:text-sm sm:px-3"
             >
               <span className="hidden sm:inline">{libelle}</span>
               <span className="sm:hidden">{court}</span>

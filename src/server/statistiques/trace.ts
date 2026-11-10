@@ -1,13 +1,16 @@
 import type { Reponse, Requete } from "@/domain/recommandation";
 import type { TraceRecherche } from "@/domain/statistiques";
+import { normaliserDureePremierHoraire } from "@/domain/statistiques";
 import { codeDeBase } from "@/data/codes-cours";
 
 // Réduit une recherche à sa trace anonyme : aucune donnée du dossier de l'étudiant n'en sort.
+// dureePremierHoraireS vient du navigateur (voir src/lib/mesure-premier-horaire.ts) ; jamais vu par le moteur.
 export function construireTrace(
   requete: Requete,
   reponse: Reponse,
   coursRetenusParRegles: string[],
   maintenant: Date,
+  dureePremierHoraireS: number | null = null,
 ): TraceRecherche {
   const base = {
     survenue_le: maintenant.toISOString(),
@@ -17,6 +20,7 @@ export function construireTrace(
     nombre_cours_demandes: requete.preferences.nombre_cours.valeur,
     // Une règle vise le cours et sa version anglaise : on compte le cours, pas la variante.
     cours_retenus_par_regles: [...new Set(coursRetenusParRegles.map(codeDeBase))],
+    duree_premier_horaire_s: normaliserDureePremierHoraire(dureePremierHoraireS),
   };
   if (reponse.statut === "erreur")
     return {

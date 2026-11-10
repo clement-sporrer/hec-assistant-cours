@@ -4,12 +4,7 @@ import { z } from "zod";
 import type { ChoixProgramme } from "@/domain/programmes";
 import { anneeAdmissionSchema, PROGRAMMES, profilSchema, programmeSchema } from "@/domain/profil";
 import { estCatalogueParBlocs } from "@/domain/catalogue";
-import {
-  requeteSchema,
-  type Referentiel,
-  type Reponse,
-  type Requete,
-} from "@/domain/recommandation";
+import type { Referentiel, Reponse, Requete } from "@/domain/recommandation";
 import {
   chargerCatalogueDuProgramme,
   chargerCatalogueEtudiant,
@@ -33,7 +28,11 @@ import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { ErreurDepotRegles, lireRegles } from "@/server/regles/depot-regles.server";
 import { depotTraces } from "@/server/statistiques/depot-traces.server";
 import { depotScenariosGardes } from "@/server/statistiques/depot-scenarios-gardes.server";
-import { profilCreeSaisieSchema, scenarioGardeSaisieSchema } from "@/domain/statistiques";
+import {
+  profilCreeSaisieSchema,
+  requeteMesureeSchema,
+  scenarioGardeSaisieSchema,
+} from "@/domain/statistiques";
 import { depotProfilsCrees } from "@/server/statistiques/depot-profils-crees.server";
 import { construireTrace } from "@/server/statistiques/trace";
 
@@ -186,27 +185,36 @@ async function lireInterets(interets: Requete["preferences"]["interets"]) {
 }
 
 export const obtenirScenarios = createServerFn({ method: "POST" })
-  .validator((d: unknown) => requeteSchema.parse(d))
+  .validator((d: unknown) => requeteMesureeSchema.parse(d))
   .handler(async ({ data }): Promise<Reponse> => {
+    // La durée mesurée par le navigateur ne doit jamais entrer dans le moteur de décision : on la retire
+    // de la requête avant de la lui passer, elle ne sert qu'à la trace anonyme.
+    const { duree_premier_horaire_s, ...requete } = data;
     try {
       // Règles et horaires relus à chaque demande : une modification de la direction s'applique tout de suite.
       const [chargement, regles] = await Promise.all([
-        chargerCatalogueEtudiant(data.profil),
+        chargerCatalogueEtudiant(requete.profil),
         lireRegles(),
       ]);
       if (!chargement.estDisponible) return { statut: "erreur", message: chargement.raison };
-      const pertinences = await lireInterets(data.preferences.interets);
+      const pertinences = await lireInterets(requete.preferences.interets);
       const { reponse, coursRetenusParRegles } = recommanderAvecTrace(
         chargement.catalogue,
         reglesApplicables(
           regles,
           chargement.reglesOfficielles,
-          porteeDuProgramme(data.profil.programme),
+          porteeDuProgramme(requete.profil.programme),
         ),
-        data,
+        requete,
         pertinences,
       );
-      await tracer(data, reponse, coursRetenusParRegles, new Date());
+      await tracer(
+        requete,
+        reponse,
+        coursRetenusParRegles,
+        new Date(),
+        duree_premier_horaire_s ?? null,
+      );
       return reponse;
     } catch (erreur) {
       if (!(erreur instanceof ErreurDepotRegles || erreur instanceof ErreurDepotHoraires))
