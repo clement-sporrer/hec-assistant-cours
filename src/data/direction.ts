@@ -5,8 +5,12 @@ export const SECTIONS_DIRECTION = [
   { id: "regles", libelle: "Règles du programme" },
   { id: "conseils", libelle: "Recommandations aux étudiants" },
   { id: "tableau", libelle: "Suivi" },
+  { id: "inscriptions", libelle: "Inscriptions réelles" },
   { id: "rapport", libelle: "Rapport de session" },
 ] as const;
+
+// Sessions dont les places ont été relevées, la session en cours d'abord : ses inscriptions sont finales.
+export const SESSIONS_RELEVEES = ["A2026", "H2027", "E2027"] as const;
 
 export type SectionDirection = (typeof SECTIONS_DIRECTION)[number]["id"];
 
