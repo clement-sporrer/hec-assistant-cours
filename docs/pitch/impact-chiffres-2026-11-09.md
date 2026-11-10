@@ -72,11 +72,37 @@ Parcours projet supervisé, 25 cours, photo du 2 nov. 2026. Tout se recalcule de
 | Descriptions et thèmes                              | hec.ca       | Oui : recherche par intérêt  | Familles d'intérêts sans cours offert cette session                     |
 | Recherches anonymes, scénarios gardés, partages     | Nos traces   | Tableau de bord              | Demande par cours avant l'inscription : la seule donnée que HEC n'a pas |
 
-### Trois calculs à faire ensuite, par ordre de valeur
+## 1 ter. Les 153 programmes : fenêtres uniques et obligatoires saturés
 
-1. **Fenêtres uniques sur les 153 programmes.** Combien d'obligatoires ne sont offerts qu'une session par an, par programme. C'est le chiffre « risque de retard » pour toute l'école, calculable aujourd'hui.
-2. **Goulots.** Obligatoires pleins ou en liste d'attente à l'automne 2026, par programme. C'est là qu'un groupe de plus se justifie.
-3. **Demande face aux places.** Dès que 30 à 50 étudiants d'un programme ont composé leur hiver : cours demandés par plus d'étudiants qu'il n'y a de places. C'est la démonstration du produit.
+Calculé le 10 nov. par `python3 scripts/mesurer_programmes.py data/clean/programmes`. Détail par programme : `programmes-fenetres-goulots.md`.
+
+139 programmes ont au moins un cours obligatoire reconnu, pour 727 obligatoires (un cours et sa version dans l'autre langue comptés une fois ; un cours obligatoire dans deux programmes compté dans chacun).
+
+| Mesure                                                           | Obligatoires | Cours distincts | Programmes touchés |
+| ---------------------------------------------------------------- | ------------ | --------------- | ------------------ |
+| Offerts une seule session sur les trois                          | 163 (22 %)   | 115             | 76 sur 139         |
+| Offerts plusieurs sessions, mais une seule le soir               | 91           | 44              | 47 sur 139         |
+| Tous leurs groupes pleins ou en liste d'attente à l'automne 2026 | 63           | 32              | 44 sur 139         |
+| Sans aucun groupe sur les trois sessions                         | 54           | 31              | 28 sur 139         |
+
+Aux maîtrises seules : 18 programmes sur 24 ont un obligatoire à fenêtre unique (45 obligatoires sur 153), et 13 sur 24 un obligatoire saturé à l'automne.
+
+Lecture :
+
+- **Un obligatoire sur cinq n'a qu'une fenêtre par an.** Le rater repousse d'un an. C'est le risque que l'alerte de Credo rend visible, dans plus d'un programme sur deux.
+- **Dans 44 programmes, un obligatoire n'avait plus une place à l'automne.** C'est là que la demande connue d'avance change une décision : ouvrir un groupe.
+- **Le soir, la contrainte double.** 47 programmes ont un obligatoire offert le soir une seule session.
+
+Limites à dire :
+
+- Certains programmes sont en cohorte : un cours par an y est voulu (D.E.S.S. en professions financières, 10 obligatoires sur 10). La fenêtre unique reste un risque pour qui décroche de sa cohorte.
+- « Sans aucun groupe » peut être un cours non offert cette année ou un cours que la recherche de HEC en ligne ne renvoie pas (D.E.S.S. CPA : 8 sur 11). À ne pas présenter comme un constat.
+- 8 programmes ont un bloc obligatoire dont la nature est déduite : à relire.
+- Trois sessions seulement : un cours donné un an sur deux n'est pas distingué.
+
+### Calcul restant
+
+**Demande face aux places.** Dès que 30 à 50 étudiants d'un programme ont composé leur hiver : cours demandés par plus d'étudiants qu'il n'y a de places. C'est la démonstration du produit, et la seule donnée que HEC n'a pas.
 
 ## 2. Diplomation retardée
 
