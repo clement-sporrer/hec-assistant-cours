@@ -15,6 +15,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
   - `construire_programmes.py` : un catalogue par programme de HEC (`data/clean/programmes/`, 153 fichiers et `index.json`), chargé à la demande. Lecture partagée des exigences et des groupes dans `officiel/`.
   - `importer_catalogue.py` : classeur de travail vers `data/clean/catalogue.json`, lu par le moteur.
   - `construire_descriptions.py` : descriptions publiques des cours vers `data/clean/descriptions-cours.json`, pour la fiche ouverte au clic sur un cours.
+  - `mesurer_remplissage.py` : remplissage des groupes d'une session d'après la photo de HEC en ligne (chiffres du pitch).
   - `classeur/` : lecture et écriture XLSX.
 - `src/domain/` : types et schémas zod partagés (catalogue, profil, préférences, contrat requête/réponse).
 - `src/data/` : constantes et libellés d'affichage.

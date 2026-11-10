@@ -4,20 +4,24 @@ Complète `docs/recherche-client-universite-2026-11-02.md`. Trois recherches web
 
 ## 1. Offre de cours : le seul chiffre qui vient de HEC même
 
-Calculé sur `data/clean/hec-enligne-complet.json` (photo de HEC en ligne du 2 nov. 2026, session d'automne 2026 en cours, groupes de 5 places et plus).
+Calculé par `python3 scripts/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026` (photo de HEC en ligne du 2 nov. 2026, session d'automne 2026 en cours).
 
-| Mesure, automne 2026            | Valeur     |
-| ------------------------------- | ---------- |
-| Groupes avec places publiées    | 1 151      |
-| Groupes remplis à moins de 50 % | 302 (26 %) |
-| Groupes remplis à moins de 70 % | 456 (40 %) |
-| Groupes avec liste d'attente    | 147        |
-| Groupes remplis à 95 % et plus  | 141 (12 %) |
-| Remplissage médian d'un groupe  | 77 %       |
+Corrigé le 10 nov. : une première version comptait 302 groupes sous 50 %. Elle incluait 147 groupes en liste d'attente, dont HEC en ligne publie les places de la liste (5 places, 0 prise) et non celles de la classe, et 38 groupes ouverts sans aucun inscrit. Ces groupes sont maintenant comptés à part.
 
-Lecture : la même session a 302 groupes à moitié vides et 147 groupes où des étudiants attendent. C'est l'écart que la demande connue d'avance réduit.
+| Mesure, automne 2026                                 | Valeur     |
+| ---------------------------------------------------- | ---------- |
+| Groupes de la session                                | 1 166      |
+| Groupes en liste d'attente, donc complets            | 151 (13 %) |
+| Groupes ouverts sans aucun inscrit, écartés          | 38         |
+| Groupes mesurés (5 à 200 places, au moins 1 inscrit) | 953        |
+| Groupes mesurés remplis à moins de 50 %              | 105 (11 %) |
+| Groupes mesurés remplis à moins de 70 %              | 258 (27 %) |
+| Groupes remplis à 95 % et plus                       | 141 (12 %) |
+| Remplissage médian d'un groupe mesuré                | 81 %       |
 
-Limites à dire : la capacité publiée peut être celle de la salle, pas la cible de l'école ; photo d'un jour ; nous ne savons pas quels groupes HEC juge trop petits. Fiabilité : haute sur le décompte, moyenne sur l'interprétation.
+Lecture : la même session a 105 groupes à moitié vides et 151 groupes complets où des étudiants attendent. C'est l'écart que la demande connue d'avance réduit.
+
+Limites à dire : les 38 groupes sans inscrit peuvent être des groupes annulés ou de vrais groupes vides, nous ne le savons pas ; la capacité publiée peut être celle de la salle, pas la cible de l'école ; photo d'un jour ; nous ne savons pas quels groupes HEC juge trop petits. Fiabilité : haute sur le décompte, moyenne sur l'interprétation.
 
 Repères externes :
 
@@ -33,7 +37,7 @@ Calcul à présenter, hypothèses nommées :
 
 - Hypothèse A : un groupe de 3 crédits coûte à HEC au moins le forfait d'enseignement, autour de 11 500 $ (taux Laval pris comme ordre de grandeur).
 - Hypothèse B : connaître la demande d'avance permet de ne pas ouvrir, ou de fusionner, 1 % des groupes.
-- Résultat : 1 % de 1 151 groupes = 12 groupes par session d'automne, soit environ 138 000 $ d'enseignement par session. À 3 %, 35 groupes, environ 400 000 $.
+- Résultat : 1 % de 1 166 groupes = 12 groupes par session d'automne, soit environ 138 000 $ d'enseignement par session. À 3 %, 35 groupes, environ 400 000 $.
 - Sans la subvention par étudiant, le seuil de rentabilité d'un groupe ne se calcule pas : ne pas l'avancer.
 
 ## 2. Diplomation retardée
