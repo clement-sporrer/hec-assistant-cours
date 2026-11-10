@@ -5,6 +5,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 @AGENTS.md
 
 ## Structure
+
 - `scripts/` : Python, bibliothèque standard seulement.
   - `nettoyer_bd.py` : export brut (`data/raw/`, 33 onglets) vers le classeur de travail `data/clean/BD_cours_MSc_IA.xlsx` (6 onglets).
   - `extraire_hec_ca.py` : lit les fiches de cours et pages de programmes publiques de hec.ca (`data/raw/hec-ca/`).
@@ -45,9 +46,11 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - `data/` : BD Excel, catalogue généré et règles de départ, versionnés pour le MVP (aucune donnée d'étudiant, PDF ignorés).
 
 ## Commandes
+
 `bun install` · `bun run nettoyer-bd` · `bun run catalogue` · `bun run dev` · `bun run build` puis `node .output/server/index.mjs` · `bun run lint` · `bun run test`
 
 ## Règles
+
 - Aucune logique de recommandation dans le navigateur : tout vient du moteur serveur (`src/server/moteur/`).
 - Le moteur n'invente rien : une donnée absente de la BD reste null et l'interface le dit. Toute hypothèse (crédits présumés, horaire repris d'une session antérieure) est nommée dans une constante et affichée en avertissement.
 - Chaque choix du moteur porte sa raison ; pas de LLM dans la décision.
@@ -59,4 +62,5 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - Ne jamais commiter de données d'étudiants. Repo privé.
 
 ## Prochaines étapes
+
 Voir `docs/HANDOVER.md` (à faire, chat LLM, pistes) et le README (décisions verrouillées).
