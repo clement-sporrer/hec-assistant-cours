@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credo, direction F : application</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="f.css">
+<style>
+body { background: #f4f7fb; padding: 56px 64px 64px; }
+.haut { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; }
+.haut h1 { font-size: 52px; }
+.planche { display: grid; grid-template-columns: 372px 372px 1fr; gap: 28px; align-items: start; }
+.tel { background: var(--blanc); border-radius: 28px; overflow: hidden; outline: 8px solid var(--encre); font-size: 15px; display: flex; flex-direction: column; min-height: 748px; }
+.tel header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 14px; border-bottom: 1px solid var(--filet); }
+.tel .logo { font-size: 17px; gap: 7px; } .tel .logo svg { width: 18px; height: 18px; }
+.corps { padding: 22px 20px 20px; flex: 1; }
+.barre { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--filet); }
+.barre span { text-align: center; font: 600 13px/1 var(--texte); padding: 16px 0 18px; color: var(--gris); border-top: 3px solid transparent; margin-top: -1px; }
+.barre .actif { color: var(--marine); border-top-color: var(--marine); }
+.grand { font: 700 72px/1 var(--texte); letter-spacing: -0.03em; color: var(--marine); }
+.ligne { padding: 16px 0; border-top: 1px solid var(--filet); }
+.ligne div { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+.ligne span + span { color: var(--gris); font-weight: 500; }
+.jauge { width: 100%; }
+.onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #f4f7fb; border-radius: var(--rayon); padding: 4px; margin-bottom: 16px; }
+.onglets span { text-align: center; font: 600 14px/1 var(--texte); padding: 10px 0; border-radius: 6px; color: var(--gris); }
+.onglets .actif { background: var(--blanc); color: var(--marine); box-shadow: 0 0 0 1px var(--filet); }
+.mini { grid-template-columns: 40px repeat(5, 1fr); grid-template-rows: 22px repeat(4, 58px); gap: 4px; }
+.mini .bloc { padding: 6px 7px; font-size: 0; } .mini .bloc b { font-size: 13px; margin: 0; }
+.mini .heure { font-size: 10px; white-space: nowrap; } .mini .jour { font-size: 11px; line-height: 22px; }
+.cours { padding: 12px 0; border-top: 1px solid var(--filet); display: flex; justify-content: space-between; gap: 12px; }
+.cours b { color: var(--marine); margin-right: 8px; }
+.cours small { color: var(--gris); font-size: 13px; white-space: nowrap; }
+.direction { background: var(--blanc); border-radius: 12px; padding: 28px 28px 20px; }
+.direction h2 { font-size: 28px; }
+.direction td:first-child, .direction td:last-child, .direction td.complet { white-space: nowrap; }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 24px 0; font-size: 13px; line-height: 1.3; color: var(--gris); }
+.chiffres b { display: block; font: 700 36px/1 var(--texte); letter-spacing: -0.02em; color: var(--marine); margin-bottom: 6px; }
+td, th { font-size: 14px; } th { white-space: nowrap; } td { padding: 11px 12px 11px 0; }
+.jauge.p { width: 84px; }
+</style></head>
+<body>
+<div class="haut"><h1>Credo, à l'usage</h1><p style="max-width:440px;color:var(--gris)">Une question par écran, une action par écran. Les quatre lieux restent sous le pouce.</p></div>
+<div class="planche">
+  <div class="tel">
+    <header><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#0b2b5c"/><circle cx="48" cy="10" r="6" fill="#1466c0"/></svg> Credo</div><span style="font-size:13px;color:var(--gris)">M. Sc.</span></header>
+    <div class="corps">
+      <p style="color:var(--gris);font-weight:600">Il vous reste</p>
+      <p class="grand">27</p>
+      <p style="font-weight:600;margin-bottom:22px">crédits de cours, puis le projet.</p>
+      <div class="ligne"><div><span>Obligatoires</span><span>6 sur 18</span></div><div class="jauge"><i style="width:33%"></i></div></div>
+      <div class="ligne"><div><span>À option</span><span>3 sur 15</span></div><div class="jauge"><i style="width:20%"></i></div></div>
+      <div class="alerte" style="margin:8px 0 18px"><i></i><span>60105 : seulement à l'hiver.</span></div>
+      <span class="bouton" style="width:100%">Préparer l'hiver 2027</span>
+    </div>
+    <div class="barre"><span class="actif">Bilan</span><span>Préparer</span><span>Horaires</span><span>Dossier</span></div>
+  </div>
+  <div class="tel">
+    <header><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#0b2b5c"/><circle cx="48" cy="10" r="6" fill="#1466c0"/></svg> Credo</div><span style="font-size:13px;color:var(--gris)">Hiver 2027</span></header>
+    <div class="corps">
+      <div class="onglets"><span class="actif">Horaire A</span><span>B</span><span>C</span></div>
+      <div class="semaine mini">
+        <span></span><span class="jour">L</span><span class="jour">M</span><span class="jour">M</span><span class="jour">J</span><span class="jour">V</span>
+        <span class="heure">8 h 30</span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span>
+        <span class="heure">12 h</span><div class="bloc"><b>60701</b></div><span class="case"></span><span class="case"></span><div class="bloc rare"><b>60105</b></div><span class="case"></span>
+        <span class="heure">15 h 30</span><span class="case"></span><div class="bloc clair"><b>60619</b></div><span class="case"></span><span class="case"></span><span class="case"></span>
+        <span class="heure">18 h 45</span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span>
+      </div>
+      <div class="cours" style="margin-top:16px"><span><b>60105</b>Une fois l'an</span><small>Jeu 12 h</small></div>
+      <div class="cours"><span><b>60701</b>Obligatoire</span><small>Lun 12 h</small></div>
+      <div class="cours" style="margin-bottom:16px"><span><b>60619</b>Obligatoire</span><small>Mar 15 h 30</small></div>
+      <span class="bouton" style="width:100%">Partager mon horaire</span>
+    </div>
+    <div class="barre"><span>Bilan</span><span>Préparer</span><span class="actif">Horaires</span><span>Dossier</span></div>
+  </div>
+  <div class="direction">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><div class="logo" style="font-size:17px"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#0b2b5c"/><circle cx="48" cy="10" r="6" fill="#1466c0"/></svg> Credo</div><span style="font-size:14px;color:var(--gris)">Espace direction · automne 2026</span></div>
+    <h2>Inscriptions réelles</h2>
+    <div class="chiffres"><div><b>81&nbsp;%</b>des places prises</div><div><b>115</b>groupes complets sur 833</div><div><b>49</b>groupes sous la moitié</div><div><b>44</b>programmes avec un obligatoire complet</div></div>
+    <table>
+      <tr><th>Programme</th><th class="n">Cours</th><th class="n">Complets</th><th>Places prises</th><th></th></tr>
+      <tr><td><strong>B.A.A.</strong></td><td class="n">18</td><td class="n complet">5, dont 5 oblig.</td><td><div class="jauge p"><i style="width:88%"></i></div></td><td>88 %</td></tr>
+      <tr><td><strong>M. Sc. management</strong></td><td class="n">18</td><td class="n complet">9, dont 3 oblig.</td><td><div class="jauge p"><i style="width:86%"></i></div></td><td>86 %</td></tr>
+      <tr><td><strong>Certificat en comptabilité</strong></td><td class="n">10</td><td class="n complet">3, dont 3 oblig.</td><td><div class="jauge p"><i style="width:77%"></i></div></td><td>77 %</td></tr>
+      <tr><td><strong>M. Sc. stratégie</strong></td><td class="n">23</td><td class="n complet">10, dont 2 oblig.</td><td><div class="jauge p"><i style="width:90%"></i></div></td><td>90 %</td></tr>
+      <tr><td><strong>M. Sc. intelligence d'aff.</strong></td><td class="n">25</td><td class="n">5</td><td><div class="jauge p"><i style="width:85%"></i></div></td><td>85 %</td></tr>
+    </table>
+  </div>
+</div>
+</body></html>

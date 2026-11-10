@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credo, direction F : accueil</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="f.css">
+<style>
+nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 64px; border-bottom: 1px solid var(--filet); font-size: 15px; }
+.hero { display: grid; grid-template-columns: 520px 1fr; gap: 72px; padding: 88px 64px 96px; align-items: center; }
+.hero h1 { font-size: 68px; }
+.hero p { font-size: 21px; margin: 24px 0 36px; color: var(--gris); max-width: 430px; }
+.actions { display: flex; align-items: center; gap: 24px; }
+.feuille { border: 1px solid var(--filet); border-radius: 12px; padding: 24px; }
+.feuille header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.onglets { display: flex; gap: 4px; background: #f4f7fb; border-radius: var(--rayon); padding: 4px; }
+.onglets span { font: 600 14px/1 var(--texte); padding: 9px 14px; border-radius: 6px; color: var(--gris); }
+.onglets .actif { background: var(--blanc); color: var(--marine); box-shadow: 0 0 0 1px var(--filet); }
+.etapes { list-style: none; padding: 0 64px 96px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; counter-reset: e; }
+.etapes li { counter-increment: e; border-top: 2px solid var(--marine); padding-top: 18px; color: var(--gris); }
+.etapes li::before { content: counter(e); font: 700 15px/1 var(--texte); color: var(--bleu); display: block; margin-bottom: 10px; }
+.etapes b { display: block; font-size: 22px; color: var(--marine); margin-bottom: 4px; }
+.ecole { background: var(--ciel); padding: 72px 64px; display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: center; }
+.ecole h2 { font-size: 36px; margin-bottom: 28px; }
+.chiffres { display: flex; gap: 64px; font-size: 15px; color: var(--gris); }
+.chiffres b { display: block; font: 700 48px/1 var(--texte); letter-spacing: -0.02em; color: var(--marine); margin-bottom: 6px; }
+footer { padding: 28px 64px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--gris); }
+</style></head>
+<body>
+<nav><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#0b2b5c"/><circle cx="48" cy="10" r="6" fill="#1466c0"/></svg> Credo</div><span class="lien">Espace direction</span></nav>
+<div class="hero">
+  <div>
+    <h1>Votre session, sans conflit d'horaire.</h1>
+    <p>Déposez votre relevé. Recevez jusqu'à trois horaires prêts à suivre.</p>
+    <div class="actions"><span class="bouton">Déposer mon relevé</span><span class="lien">Continuer sans relevé</span></div>
+  </div>
+  <div class="feuille">
+    <header><h3 style="font-size:22px">Hiver 2027</h3><div class="onglets"><span class="actif">Horaire A</span><span>B</span><span>C</span></div></header>
+    <div class="semaine">
+      <span></span><span class="jour">Lun</span><span class="jour">Mar</span><span class="jour">Mer</span><span class="jour">Jeu</span><span class="jour">Ven</span>
+      <span class="heure">8 h 30</span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span>
+      <span class="heure">12 h</span><div class="bloc"><b>60701</b>Technologies de l'intelligence d'affaires</div><span class="case"></span><span class="case"></span><div class="bloc rare"><b>60105</b>Une fois l'an</div><span class="case"></span>
+      <span class="heure">15 h 30</span><span class="case"></span><div class="bloc clair"><b>60619</b>Analyse et inférence statistique</div><span class="case"></span><span class="case"></span><span class="case"></span>
+      <span class="heure">18 h 45</span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span>
+    </div>
+  </div>
+</div>
+<ol class="etapes">
+  <li><b>Votre relevé</b>Lu une fois, jamais conservé.</li>
+  <li><b>Votre semaine</b>Vous marquez ce qui est impossible.</li>
+  <li><b>Vos horaires</b>Jusqu'à trois, chacun avec ses raisons.</li>
+</ol>
+<section class="ecole">
+  <div><h2>Ce que l'école voit avant l'inscription.</h2>
+    <div class="chiffres"><div><b>81&nbsp;%</b>des places prises à l'automne 2026</div><div><b>115</b>groupes complets</div><div><b>44</b>programmes avec un obligatoire complet</div></div></div>
+  <span class="bouton">Voir l'espace direction</span>
+</section>
+<footer><div class="logo" style="font-size:16px"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#0b2b5c"/><circle cx="48" cy="10" r="6" fill="#1466c0"/></svg> Credo</div><span>Outil indépendant, non affilié à une école.</span></footer>
+</body></html>
