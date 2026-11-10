@@ -2,8 +2,9 @@
 @source "../src";
 
 /*
- * Jetons de design : couleurs en oklch dans :root, exposées en classes Tailwind par @theme inline
- * (--color-primary -> bg-primary, text-primary). Ajouter une couleur = une variable ici + une ligne dans @theme.
+ * Jetons de design de Credo, direction « Les degrés » (docs/marque/06-direction-e.md, DESIGN.md).
+ * Couleurs dans :root, exposées en classes Tailwind par @theme inline (--color-primary -> bg-primary, text-primary).
+ * Ajouter une couleur = une variable ici + une ligne dans @theme.
  */
 
 @theme inline {
@@ -28,47 +29,60 @@
   --color-indispo-foreground: var(--indispo-foreground);
   --color-eviter: var(--eviter);
   --color-eviter-bord: var(--eviter-bord);
+  --color-abricot: var(--abricot);
+  --color-lilas: var(--lilas);
+  --color-prune-vive: var(--prune-vive);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  /* Atkinson Hyperlegible Next : dessinée pour la lisibilité ; son zéro barré distingue 0 et O dans les codes de cours. */
-  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  /* Hanken Grotesk pour lire : chiffres alignés dans les tableaux et les codes de cours. */
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* Hedvig Letters Serif pour les titres : une seule graisse, jamais en gras ni en capitales. */
+  --font-titre: "Hedvig Letters Serif", ui-serif, Georgia, serif;
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.24 0.05 257);
-  --card: oklch(1 0 0);
-  --primary: oklch(0.3 0.08 257);
-  --primary-foreground: oklch(0.99 0 0);
-  --muted: oklch(0.975 0.006 240);
-  --muted-foreground: oklch(0.5 0.03 255);
-  --accent: oklch(0.66 0.11 192);
-  --accent-foreground: oklch(0.99 0 0);
-  --accent-soft: oklch(0.95 0.035 192);
-  --accent-strong: oklch(0.45 0.09 195);
-  --warning-soft: oklch(0.96 0.05 85);
-  --warning-foreground: oklch(0.42 0.09 70);
-  --indispo: oklch(0.3 0.08 257);
-  --indispo-foreground: oklch(0.97 0.01 240);
-  --eviter: oklch(0.93 0.07 85);
-  --eviter-bord: oklch(0.78 0.12 78);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.91 0.012 250);
+  --radius: 0.625rem;
+  --background: #ffffff;
+  /* Encre : un noir teinté de prune. */
+  --foreground: #1c1024;
+  --card: #ffffff;
+  /* Prune : la couleur de la marque, en aplats et sur les actions. */
+  --primary: #35173f;
+  --primary-foreground: #ffffff;
+  --prune-vive: #5a2a6b;
+  /* Abricot : l'action principale sur fond prune, et le cours offert une seule saison. Rien d'autre. */
+  --abricot: #ffb25e;
+  --lilas: #e0cfea;
+  /* Fond de page : blanc teinté de prune, ni gris ni crème. */
+  --muted: #f7f2fa;
+  --muted-foreground: #6b5a75;
+  /* Bords d'un choix retenu, anneaux de focus, liens : 3:1 au moins sur blanc. */
+  --accent: #5a2a6b;
+  --accent-foreground: #ffffff;
+  --accent-soft: #f3ecf7;
+  --accent-strong: #5a2a6b;
+  --warning-soft: #ffe8cc;
+  --warning-foreground: #6a3b08;
+  --indispo: #1c1024;
+  --indispo-foreground: #ffffff;
+  --eviter: #e0cfea;
+  --eviter-bord: #ffb25e;
+  --destructive: #b3261e;
+  --border: #e2d8ea;
   /* Bord des champs et des choix : 3:1 sur blanc (WCAG 1.4.11), le seul repère d'un champ sur fond identique. */
-  --input: oklch(0.66 0.02 250);
-  --ring: oklch(0.66 0.11 192);
+  --input: #94809f;
+  --ring: #5a2a6b;
   /* Une seule ombre, réservée à l'élément actif (onglet ou segment choisi) : le reste est à plat. */
-  --shadow-actif: 0 1px 2px oklch(0.3 0.08 257 / 8%), 0 4px 12px -6px oklch(0.3 0.08 257 / 22%);
-  /* Une teinte par cours dans le calendrier : fond clair, bord et texte foncés de la même teinte. */
-  --cours-1: 192;
-  --cours-2: 265;
-  --cours-3: 145;
-  --cours-4: 25;
-  --cours-5: 310;
-  --cours-6: 75;
+  --shadow-actif: 0 1px 2px rgb(53 23 63 / 8%), 0 4px 12px -6px rgb(53 23 63 / 22%);
+  /* Une teinte par cours dans le calendrier, autour de la prune ; l'abricot est réservé au cours une fois l'an. */
+  --cours-1: 320;
+  --cours-2: 280;
+  --cours-3: 355;
+  --cours-4: 235;
+  --cours-5: 175;
+  --cours-6: 130;
 }
 
 @utility btn-primary {
@@ -76,18 +90,34 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius);
-  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
   font-weight: 600;
   background: var(--primary);
   color: var(--primary-foreground);
   transition: background 0.15s;
   &:hover:not(:disabled) {
-    background: color-mix(in oklab, var(--primary) 88%, var(--accent));
+    background: var(--prune-vive);
   }
   &:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+  }
+}
+/* L'action principale posée sur un aplat prune : abricot, texte encre. */
+@utility btn-abricot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-weight: 600;
+  background: var(--abricot);
+  color: var(--foreground);
+  transition: background 0.15s;
+  &:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--abricot) 86%, white);
   }
 }
 @utility btn-secondary {
@@ -95,7 +125,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius);
+  border-radius: 999px;
   padding: 0.5rem 1rem;
   font-weight: 600;
   font-size: 0.875rem;
@@ -182,6 +212,41 @@
   color: oklch(0.3 0.09 var(--teinte));
   border: 1px solid oklch(0.82 0.08 var(--teinte));
 }
+/* Le cours offert une seule saison : abricot, quelle que soit sa place dans la liste. */
+@utility bloc-cours-rare {
+  background: var(--abricot);
+  color: var(--foreground);
+  border: 1px solid color-mix(in oklab, var(--abricot) 70%, var(--foreground));
+}
+/* Les degrés : trois marches en pied d'un aplat prune, derrière le contenu. Un degré est une marche et un grade. */
+@utility degres {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3rem;
+    background: var(--prune-vive);
+    clip-path: polygon(
+      0 100%,
+      0 75%,
+      25% 75%,
+      25% 50%,
+      50% 50%,
+      50% 25%,
+      75% 25%,
+      75% 0,
+      100% 0,
+      100% 100%
+    );
+  }
+  & > * {
+    position: relative;
+  }
+}
 @utility pastille-cours {
   --teinte: var(--cours-1);
   background: oklch(0.6 0.12 var(--teinte));
@@ -202,8 +267,8 @@
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--accent-soft);
-    color: var(--primary);
+    background: var(--abricot);
+    color: var(--foreground);
   }
   /* Les parties que le navigateur dessine portent aussi la palette. */
   html {
@@ -226,6 +291,15 @@
   .chiffres {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Hors couche : passe devant les classes de graisse posées sur un titre. Les titres sont à empattements,
+   en graisse normale ; la police n'en a qu'une, un gras serait simulé par le navigateur. */
+h1,
+.titre {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 /* Impression : une page lettre US (format nord-américain), marges d'un demi-pouce.

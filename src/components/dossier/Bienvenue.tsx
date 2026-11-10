@@ -128,7 +128,7 @@ export function Bienvenue({
           <p className="chiffres text-sm text-muted-foreground">
             Question {question + 1} sur {QUESTIONS.length}
           </p>
-          <h2 className="text-2xl font-bold tracking-tight text-primary">{QUESTIONS[question]}</h2>
+          <h2 className="titre text-3xl text-primary">{QUESTIONS[question]}</h2>
         </header>
 
         {lu && question > RELEVE && (

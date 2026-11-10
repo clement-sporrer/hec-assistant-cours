@@ -64,7 +64,7 @@ export function CalendrierSemaine({
                   disabled={!onOuvrir}
                   onClick={() => onOuvrir?.(c)}
                   key={`${c.id}-${s.debut}`}
-                  className="bloc-cours absolute inset-x-1 flex flex-col items-start justify-start overflow-hidden rounded-md px-1.5 py-1 text-left enabled:cursor-pointer enabled:hover:brightness-95"
+                  className={`${c.alerte_report ? "bloc-cours-rare" : "bloc-cours"} absolute inset-x-1 flex flex-col items-start justify-start overflow-hidden rounded-md px-1.5 py-1 text-left enabled:cursor-pointer enabled:hover:brightness-95`}
                   style={{
                     ["--teinte" as string]: teinteCours(index),
                     top: position(s.debut),

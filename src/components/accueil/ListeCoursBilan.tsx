@@ -20,7 +20,7 @@ export function ListeCoursBilan<T extends CoursBilan>({
   return (
     <section className="space-y-3">
       <div>
-        <h2 className="text-lg font-semibold text-primary">{titre}</h2>
+        <h2 className="titre text-xl text-primary">{titre}</h2>
         <p className="mt-0.5 text-sm text-muted-foreground">{aide}</p>
       </div>
       {cours.length === 0 ? (

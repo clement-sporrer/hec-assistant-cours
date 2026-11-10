@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credo, direction E : accueil</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="e.css">
+<style>
+.champ { background: var(--prune); color: var(--blanc); padding: 28px 64px 176px; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+nav ul { display: flex; gap: 34px; list-style: none; padding: 0; font-weight: 600; font-size: 15px; align-items: center; }
+.hero { display: grid; grid-template-columns: 560px 1fr; gap: 56px; padding-top: 64px; align-items: center; }
+.hero h1 { font-size: 84px; }
+.hero p { font-size: 21px; margin: 28px 0 34px; max-width: 470px; color: var(--pale); }
+.actions { display: flex; align-items: center; gap: 26px; }
+.feuille { background: var(--blanc); color: var(--encre); border-radius: 16px; padding: 24px 24px 24px; box-shadow: 0 24px 48px -16px rgba(20, 6, 26, .45); }
+.feuille header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.onglets { display: flex; gap: 6px; }
+.onglets span { font: 700 14px/1 var(--texte); padding: 10px 14px; border-radius: var(--rayon); background: var(--pale); }
+.onglets .actif { background: var(--encre); color: var(--blanc); }
+.suite { padding: 80px 64px 80px; display: grid; grid-template-columns: 560px 1fr; gap: 56px; }
+.etapes { list-style: none; padding: 0; display: grid; gap: 22px; counter-reset: e; }
+.etapes li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; counter-increment: e; }
+.etapes li::before { content: counter(e); font: 800 22px/44px var(--titre); text-align: center; background: var(--pale); border-radius: var(--rayon); color: var(--prune); }
+.etapes b { display: block; font-size: 19px; }
+.raisons { display: grid; gap: 10px; }
+.raisons div { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding-top: 12px; border-top: 1px solid var(--filet); font-size: 15px; }
+.raisons b { font: 400 19px/1.2 var(--titre); }
+.ecole { background: var(--pale); padding: 72px 64px; display: grid; grid-template-columns: 420px 1fr; gap: 72px; }
+.ecole h2 { font-size: 46px; }
+.ecole p { margin-top: 18px; max-width: 380px; }
+.chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 30px; }
+.chiffres div { background: var(--blanc); border-radius: var(--rayon); padding: 18px 20px 20px; font-size: 15px; }
+.chiffres b { display: block; font: 400 64px/1 var(--titre); letter-spacing: -0.02em; color: var(--prune); margin-bottom: 6px; }
+.complet { font-weight: 700; color: #b3261e; }
+footer { background: var(--encre); color: var(--blanc); padding: 36px 64px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+</style></head>
+<body>
+<!--
+THESIS : un degré est une marche et un grade ; chaque session est une marche vers le diplôme, et la première image est un vrai horaire. Refuse le ton magazine et la page à trois cartes.
+OWN-WORLD : prune des toges en aplat, blanc, un abricot pour l'action et le cours une fois l'an ; titres à empattements Hedvig Letters Serif en graisse normale, texte Hanken Grotesk ; rayons de 10 px, boutons en pilule, trois marches en motif ; aucun dégradé.
+STORY : l'étudiant voit un horaire fini, comprend ce qu'il obtient, dépose son relevé. La direction lit ses chiffres plus bas.
+FIRST VIEWPORT : champ outremer, titre à gauche, à droite la feuille blanche de l'horaire A qui déborde sur la suite.
+SIGNATURE : les blocs se posent un à un dans la semaine quand l'horaire est calculé.
+-->
+<div class="champ degres">
+  <nav><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#fff"/><circle cx="48" cy="10" r="6" fill="#ffb25e"/></svg> Credo</div><ul><li>Étudiants</li><li>Écoles</li><li>Comment ça marche</li><li><span class="bouton contour">Espace direction</span></li></ul></nav>
+  <div class="hero">
+    <div>
+      <h1>Votre session, sans conflit d'horaire.</h1>
+      <p>Déposez votre relevé. Credo propose jusqu'à trois horaires qui respectent votre semaine et votre programme, et dit pourquoi chaque cours y est. Une session après l'autre, jusqu'au diplôme.</p>
+      <div class="actions"><span class="bouton clair">Déposer mon relevé</span><span class="lien">Continuer sans relevé</span></div>
+    </div>
+    <div class="feuille">
+      <header><h3 style="font-size:26px">Hiver 2027</h3><div class="onglets"><span class="actif">Horaire A</span><span>B</span><span>C</span></div></header>
+      <div class="semaine">
+        <span></span><span class="jour">Lun</span><span class="jour">Mar</span><span class="jour">Mer</span><span class="jour">Jeu</span><span class="jour">Ven</span>
+        <span class="heure">8 h 30</span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span>
+        <span class="heure">12 h</span><div class="bloc"><b>60701</b>Technologies de l'intelligence d'affaires</div><span class="case"></span><span class="case"></span><div class="bloc jaune"><b>60105</b>Une fois l'an</div><span class="case"></span>
+        <span class="heure">15 h 30</span><span class="case"></span><div class="bloc pale"><b>60619</b>Analyse et inférence statistique</div><span class="case"></span><span class="case"></span><span class="case"></span>
+        <span class="heure">18 h 45</span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span><span class="case"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="suite">
+  <div>
+    <h2 style="font-size:46px;margin-bottom:28px">Trois réponses, puis vos horaires.</h2>
+    <ol class="etapes">
+      <li><div><b>Votre relevé</b>Il donne votre programme, votre année d'admission et vos cours faits. Lu une fois, jamais conservé.</div></li>
+      <li><div><b>Votre semaine</b>Tout est libre au départ. Vous marquez ce qui est à éviter et ce qui est impossible.</div></li>
+      <li><div><b>Vos horaires</b>Jusqu'à trois, sans conflit. Vous les partagez ou vous recopiez la liste dans votre portail.</div></li>
+    </ol>
+  </div>
+  <div>
+    <h2 style="font-size:46px;margin-bottom:28px">Chaque cours a sa raison.</h2>
+    <div class="alerte" style="margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="3" fill="none" stroke="#1c1024" stroke-width="2"/><path d="M6 2v4M14 2v4M10 9v4h3" fill="none" stroke="#1c1024" stroke-width="2" stroke-linecap="round"/></svg><span>60105 n'est offert qu'à l'hiver. Le reporter, c'est attendre un an.</span></div>
+    <div class="raisons">
+      <div><b>60701</b><span><strong>Cours obligatoire.</strong> Lundi 12 h à 15 h, groupe J01.</span></div>
+      <div><b>60619</b><span><strong>Cours obligatoire.</strong> Mardi 15 h 30 à 18 h 30. Débloque 60105 et 60629.</span></div>
+      <div><b>60105</b><span><strong>Cours obligatoire, une fois l'an.</strong> Jeudi 12 h à 15 h, groupe J01.</span></div>
+    </div>
+  </div>
+</section>
+<section class="ecole">
+  <div><h2>Ce que l'école voit avant l'inscription.</h2><p>Chaque horaire composé dit quels cours seront demandés. Les inscriptions réelles disent où les places manquent.</p><p><span class="bouton">Voir l'espace direction</span></p></div>
+  <div>
+    <div class="chiffres"><div><b>81&nbsp;%</b>des places prises à l'automne 2026</div><div><b>115</b>groupes complets, avec liste d'attente</div><div><b>44</b>programmes où un cours obligatoire n'a plus une place</div></div>
+    <table>
+      <tr><th>Cours, M. Sc. intelligence d'affaires</th><th class="n">Inscrits</th><th class="n">Places</th><th>Remplissage</th><th></th></tr>
+      <tr><td><strong>60401</strong> Regards croisés</td><td class="n">318</td><td class="n">360</td><td><div class="jauge"><i style="width:88%"></i></div></td><td>88 %</td></tr>
+      <tr><td><strong>60619</strong> Analyse et inférence statistique</td><td class="n">53</td><td class="n">60</td><td><div class="jauge"><i style="width:88%"></i></div></td><td>88 %</td></tr>
+      <tr><td><strong>60600</strong> Techniques d'exploitation de données</td><td class="n">26</td><td class="n">35</td><td><div class="jauge"><i style="width:74%"></i></div></td><td>74 %</td></tr>
+      <tr><td><strong>60711</strong> Applications d'intelligence artificielle</td><td class="n"></td><td class="n"></td><td><div class="jauge"><i style="width:100%;background:#b3261e"></i></div></td><td class="complet">Complet</td></tr>
+    </table>
+  </div>
+</section>
+<footer><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#fff"/><circle cx="48" cy="10" r="6" fill="#ffb25e"/></svg> Credo</div><span>Vos cours, dans le bon ordre.</span><span>Outil indépendant, non affilié à une école.</span></footer>
+</body></html>

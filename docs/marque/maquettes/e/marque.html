@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credo, direction E : planche de marque</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="e.css">
+<style>
+body { padding: 56px 64px 64px; }
+.haut { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+.haut h1 { font-size: 64px; }
+.grille { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+.grille > section { border-radius: 12px; padding: 28px; background: var(--pale); }
+h2 { font: 700 14px/1 var(--texte); letter-spacing: 0; margin-bottom: 22px; font-variation-settings: normal; }
+.logos { grid-column: span 7; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; background: none !important; padding: 0 !important; }
+.logos > div { border-radius: 12px; height: 250px; display: grid; place-items: center; position: relative; }
+.logos .logo { font-size: 58px; gap: 20px; } .logos .logo svg { width: 68px; height: 68px; }
+.logos small { position: absolute; left: 20px; bottom: 16px; font-size: 13px; }
+.signe { grid-column: span 5; display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: center; }
+.tailles { display: flex; align-items: flex-end; gap: 22px; margin-top: 18px; }
+.couleurs { grid-column: span 7; }
+.pal { display: grid; grid-template-columns: 2fr 1.3fr 1.5fr 1.1fr 1.1fr; gap: 6px; }
+.pal div { border-radius: var(--rayon); height: 170px; padding: 14px; font-size: 13px; display: flex; flex-direction: column; justify-content: flex-end; }
+.pal b { font-size: 15px; }
+.typo { grid-column: span 5; background: var(--prune) !important; color: var(--blanc); }
+.typo .grand { font: 400 92px/1 var(--titre); letter-spacing: -0.02em; white-space: nowrap; }
+.comp { grid-column: span 7; }
+.rang { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+.etats { display: grid; grid-template-columns: repeat(3, 150px); gap: 6px; }
+.etats div { border-radius: var(--rayon); height: 78px; padding: 12px; font-weight: 700; font-size: 14px; display: flex; align-items: flex-end; background: var(--blanc); }
+.voix { grid-column: span 5; }
+.voix table td { padding: 12px 12px 12px 0; font-size: 15px; vertical-align: top; }
+.voix th { padding-bottom: 10px; }
+.non { grid-column: span 12; background: var(--encre) !important; color: var(--blanc); display: grid; grid-template-columns: 220px 1fr; gap: 28px; }
+.non ul { columns: 3; column-gap: 40px; padding-left: 18px; font-size: 15px; }
+.non li { margin-bottom: 6px; }
+</style></head>
+<body>
+<div class="haut"><h1>Credo, la marque en une page</h1><p style="max-width:420px">Un degré est une marche et un grade. Le signe, les motifs et le ton en découlent : on monte, une session après l'autre.</p></div>
+<div class="grille">
+  <section class="logos">
+    <div style="background:var(--blanc);box-shadow:inset 0 0 0 1.5px var(--filet)"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#35173f"/><circle cx="48" cy="10" r="6" fill="#ffb25e"/></svg> Credo</div><small>Principal</small></div>
+    <div style="background:var(--prune);color:white"><div class="logo" style="font-size:44px;gap:14px"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V44h16V32h16V20h16v36z" fill="#fff"/><circle cx="48" cy="10" r="6" fill="#ffb25e"/></svg> Credo</div><small>Sur prune</small></div>
+    <div style="background:var(--encre);color:white"><div class="logo" style="font-size:44px;gap:14px"><svg viewBox="0 0 64 64" style="width:52px;height:52px"><path d="M8 56V44h16V32h16V20h16v36z" fill="#fff"/><circle cx="48" cy="10" r="6" fill="#fff"/></svg> Credo</div><small>Une couleur</small></div>
+  </section>
+  <section class="signe">
+    <svg viewBox="0 0 64 64" width="200" height="200"><path d="M8 56V44h16V32h16V20h16v36z" fill="#35173f"/><circle cx="48" cy="10" r="6" fill="#ffb25e"/></svg>
+    <div><h2>Le signe</h2><p>Trois marches qui montent vers un point. Les marches sont les sessions, le point est le diplôme.</p>
+      <div class="tailles"><svg viewBox="0 0 64 64" width="64" height="64"><path d="M8 56V44h16V32h16V20h16v36z" fill="#35173f"/><circle cx="48" cy="10" r="6" fill="#ffb25e"/></svg><svg viewBox="0 0 64 64" width="32" height="32"><path d="M8 56V44h16V32h16V20h16v36z" fill="#35173f"/><circle cx="48" cy="10" r="6" fill="#ffb25e"/></svg><svg viewBox="0 0 64 64" width="16" height="16"><path d="M8 56V44h16V32h16V20h16v36z" fill="#35173f"/><circle cx="48" cy="10" r="6" fill="#ffb25e"/></svg><span style="font-size:13px;color:var(--gris)">64, 32 et 16 px</span></div></div>
+  </section>
+  <section class="couleurs"><h2>Couleur : prune et abricot</h2>
+    <div class="pal">
+      <div style="background:var(--prune);color:white"><b>Prune</b>#35173F · la marque, en aplats<br>Blanc dessus : contraste 15,6</div>
+      <div style="background:var(--encre);color:white"><b>Encre</b>#1C1024 · texte<br>Sur blanc : 18,3</div>
+      <div style="background:var(--abricot)"><b>Abricot</b>#FFB25E · l'action, le cours une fois l'an<br>Encre dessus : 10,3</div>
+      <div style="background:var(--pale-fort)"><b>Lilas</b>#E0CFEA</div>
+      <div style="background:var(--blanc)"><b>Pâle, blanc</b>#F3ECF7</div>
+    </div>
+  </section>
+  <section class="typo"><h2>Typographie</h2><p class="grand">Hiver 2027</p><p style="margin-top:18px;color:var(--pale)">Titres en Hedvig Letters Serif, graisse normale, jamais en capitales. Texte en Hanken Grotesk, chiffres alignés : 60701, 318 sur 360, 88 %.</p></section>
+  <section class="comp"><h2>Composants</h2>
+    <div class="rang"><span class="bouton">Voir mes horaires</span><span class="bouton clair">Déposer mon relevé</span><span class="bouton contour">Modifier mes réponses</span><span class="lien">Continuer sans relevé</span></div>
+    <div class="rang"><div class="bloc" style="width:170px"><b>60701</b>Technologies de l'IA</div><div class="bloc pale" style="width:170px"><b>60619</b>Inférence statistique</div><div class="bloc jaune" style="width:170px"><b>60105</b>Une fois l'an</div></div>
+    <div class="etats"><div>Libre</div><div style="background:var(--pale-fort)">À éviter</div><div style="background:var(--encre);color:white">Indisponible</div></div>
+    <div class="alerte" style="margin-top:20px;max-width:560px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="3" fill="none" stroke="#1c1024" stroke-width="2"/><path d="M6 2v4M14 2v4M10 9v4h3" fill="none" stroke="#1c1024" stroke-width="2" stroke-linecap="round"/></svg><span>60105 n'est offert qu'à l'hiver. Le reporter, c'est attendre un an.</span></div>
+  </section>
+  <section class="voix"><h2>Une voix, deux registres</h2>
+    <table><tr><th>À l'étudiant</th><th>À l'école</th></tr>
+    <tr><td>Ce cours ne revient qu'à l'hiver. Le reporter, c'est attendre un an.</td><td>44 programmes avaient un cours obligatoire complet à l'automne 2026.</td></tr>
+    <tr><td>Aucun horaire ne tient avec quatre cours le soir. Essayez trois.</td><td>105 groupes sur 953 étaient remplis à moins de 50 %.</td></tr>
+    <tr><td>Lu une fois, jamais conservé.</td><td>Aucune donnée d'étudiant n'est gardée.</td></tr></table>
+  </section>
+  <section class="non"><h2 style="color:var(--abricot)">Ce qu'on ne fait jamais</h2><ul><li>Un dégradé, du verre dépoli, une ombre décorative.</li><li>L'abricot en fond de page ou en texte courant.</li><li>Une carte dans une carte.</li><li>Un titre en gras, en capitales ou en italique.</li><li>Une étiquette en capitales au-dessus d'un titre.</li><li>Un état de la semaine dit par la couleur seule.</li><li>Le signe étiré, tourné ou enfermé dans un cadre.</li><li>« Simplifiez », « optimisez », un superlatif.</li><li>Le logo ou les couleurs d'une école.</li></ul></section>
+</div>
+</body></html>
