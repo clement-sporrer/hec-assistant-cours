@@ -32,6 +32,8 @@ export interface CreditsBilan {
 
 export interface BilanProgramme {
   version: string;
+  // Faux quand l'étudiant a été admis une autre année : un cours « à faire » ici peut ne pas l'être dans sa grille.
+  est_version_admission: boolean;
   // null quand le programme ne publie pas son total.
   credits: CreditsBilan | null;
   blocs: BlocProgression[];

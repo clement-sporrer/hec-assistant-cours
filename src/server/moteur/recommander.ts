@@ -32,10 +32,14 @@ const AVERTISSEMENT_GROUPES = `Numéros de groupe provisoires : vérifiez-les da
 const AVERTISSEMENT_CREDITS = `Crédits par cours absents de la base : ${CREDITS_PAR_COURS_PRESUMES} crédits supposés pour calculer ce qui reste à faire dans chaque bloc.`;
 // Les exigences lues (classeur ou pages de hec.ca) sont celles d'une version du programme : un étudiant admis
 // une autre année suit la structure de son année d'admission, qui peut différer.
+// Vrai quand la version connue (« 2026-2027 ») commence l'année où l'étudiant a été admis.
+export const estVersionDeLAdmission = (version: string, anneeAdmission: number | null): boolean =>
+  anneeAdmission !== null && version.startsWith(String(anneeAdmission));
+
 export function avertissementVersion(version: string, anneeAdmission: number | null): string {
   if (anneeAdmission === null)
     return `Exigences de la version ${version} du programme. Admis une autre année ? Votre structure peut différer : vérifiez-la dans ${ECOLE.portail}.`;
-  if (version.startsWith(String(anneeAdmission)))
+  if (estVersionDeLAdmission(version, anneeAdmission))
     return `Exigences de la version ${version} du programme, celle de votre année d'admission.`;
   return `Admis en ${anneeAdmission}, vous suivez la structure de votre année d'admission ; seule la version ${version} est connue ici. Vérifiez votre structure dans ${ECOLE.portail}.`;
 }

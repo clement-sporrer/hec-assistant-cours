@@ -21,6 +21,14 @@ describe("bilan du programme (où j'en suis)", () => {
     expect(bilan.obligatoires_restants.map((c) => c.code)).not.toContain("10002");
   });
 
+  it("dit si les exigences sont celles de l'année d'admission", () => {
+    const bilanDe = (annee_admission: number | null) =>
+      construireBilanProgramme(catalogueTest(), [], profilTest({ annee_admission }));
+    expect(bilanDe(2025).est_version_admission).toBe(true);
+    expect(bilanDe(2024).est_version_admission).toBe(false);
+    expect(bilanDe(null).est_version_admission).toBe(false);
+  });
+
   it("signale les cours donnés une seule saison", () => {
     const bilan = construireBilanProgramme(catalogueTest(), [], profilTest());
     expect(bilan.rares).toEqual([
