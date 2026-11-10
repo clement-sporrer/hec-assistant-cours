@@ -59,17 +59,18 @@ const coursDuProgrammeSchema = z.object({
 export interface CoursDuProgramme {
   id: string;
   titre: string;
+  type: string | null;
   codes: string[];
 }
 let coursParProgramme: Promise<CoursDuProgramme[]> | null = null;
 
 export function listerCoursParProgramme(): Promise<CoursDuProgramme[]> {
   coursParProgramme ??= Promise.all(
-    listerProgrammesOfficiels().map(async ({ id }) => {
+    listerProgrammesOfficiels().map(async ({ id, type }) => {
       const lire = fichiers[cheminDe(id)];
       const valide = coursDuProgrammeSchema.safeParse(lire ? await lire() : undefined);
       if (!valide.success) throw new ErreurProgramme(`Programme ${id} illisible.`);
-      return { id, titre: valide.data.titre, codes: valide.data.cours.map((c) => c.code) };
+      return { id, titre: valide.data.titre, type, codes: valide.data.cours.map((c) => c.code) };
     }),
   ).catch((erreur: unknown) => {
     coursParProgramme = null;

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { listerCoursParProgramme } from "@/server/catalogue/programmes/charger-programme.server";
 import { extraireTexte } from "@/server/releve/extraire-texte.server";
 import { pdfDeTest } from "@/test/releve/pdf-de-test";
+import { lignesReleveHec, RELEVE_MSC_IA } from "@/test/releve/releve-hec-anonyme";
 import {
   admissionDuReleve,
   programmeDuReleve,
@@ -13,16 +14,19 @@ import {
 const PROGRAMMES: ProgrammeCandidat[] = [
   {
     id: "maitrise-ia",
+    type: "maitrise",
     titre: "Maîtrise en gestion (M. Sc.) – intelligence d’affaires",
     codes: ["60600", "60602", "60602A", "60701"],
   },
   {
     id: "dess-ia",
+    type: "dess",
     titre: "D.E.S.S. en gestion – intelligence d’affaires",
     codes: ["60600", "60602", "60701"],
   },
   {
     id: "maitrise-finance",
+    type: "maitrise",
     titre: "Maîtrise en gestion (M. Sc.) – finance",
     codes: ["60600", "60201"],
   },
@@ -99,5 +103,42 @@ describe.skipIf(!aLesProgrammes)("relevé face aux programmes publiés", () => {
     const texte = await extraireTexte(pdfDeTest(LIGNES.filter((l) => !l.startsWith("Maitrise"))));
     const dossier = reconnaitreDossier(texte, await listerCoursParProgramme());
     expect(dossier.candidats.length).toBeGreaterThan(0);
+  });
+});
+
+describe.skipIf(!aLesProgrammes)("relevé non officiel de HEC, format réel", () => {
+  const lire = async (lignes: string[]) =>
+    reconnaitreDossier(await extraireTexte(pdfDeTest(lignes)), await listerCoursParProgramme());
+
+  it("lit le programme écrit sur le relevé, pas un programme voisin aux mêmes cours", async () => {
+    const dossier = await lire(RELEVE_MSC_IA);
+    expect(dossier.programme).toBe("maitrise-intelligence-affaires");
+    expect(dossier.annee_admission).toBe(2026);
+    expect(dossier.saison_entree).toBe("automne");
+  });
+
+  it("distingue le D.E.S.S. de la maîtrise du même nom", async () => {
+    const dossier = await lire(
+      lignesReleveHec("D.E.S.S. Intelligence d'affaires", {
+        "Hiver 2026": ["MATH 60602 Analyse 3.0 A"],
+      }),
+    );
+    expect(dossier.programme).toBe("dess-gestion-intelligence-affaires");
+    expect(dossier.saison_entree).toBe("hiver");
+  });
+
+  it("retient le programme en cours et son premier trimestre après un changement de programme", async () => {
+    const lignes = [
+      ...lignesReleveHec("D.E.S.S. Intelligence d'affaires", {
+        "Automne 2024": ["MATH 60602 Analyse 3.0 A"],
+      }),
+      ...lignesReleveHec("M.Sc. Intelligence d'affaires", {
+        "Automne 2025": ["MATH 60619 Analyse 3.0 A"],
+        "Hiver 2026": ["MATH 60600 Techniques 3.0 **"],
+      }),
+    ];
+    const dossier = await lire(lignes);
+    expect(dossier.programme).toBe("maitrise-intelligence-affaires");
+    expect(dossier.annee_admission).toBe(2025);
   });
 });
