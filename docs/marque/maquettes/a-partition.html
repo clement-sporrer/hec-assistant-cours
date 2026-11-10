@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credo, maquette A : Partition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bleu: #1f2bd6; --encre: #0d0e1a; --papier: #ffffff; --ligne: rgba(255,255,255,.55); --pale: #e9ebff; --note: #ffd84a; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1440px; background: var(--papier); color: var(--encre); font: 400 17px/1.5 "Hanken Grotesk", sans-serif; }
+::selection { background: var(--note); color: var(--encre); }
+.titre { font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "wdth" 82; font-weight: 300; letter-spacing: -0.03em; line-height: .98; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 64px; background: var(--bleu); color: white; }
+nav ul { display: flex; gap: 36px; list-style: none; padding: 0; font-weight: 500; font-size: 15px; }
+.logo { display: flex; align-items: flex-end; font-family: "Bricolage Grotesque"; font-variation-settings: "wdth" 80; font-weight: 800; font-size: 44px; letter-spacing: -0.04em; line-height: 1; color: white; }
+.logo svg { margin: 0 0 -3px -1px; }
+.hero { background: var(--bleu); color: white; padding: 40px 64px 0; position: relative; overflow: hidden; }
+.hero h1 { font-size: 132px; max-width: 1000px; }
+.hero h1 b { font-weight: 800; }
+.hero p { font-size: 22px; max-width: 520px; margin: 28px 0 32px; color: var(--pale); }
+.bouton { display: inline-block; background: var(--note); color: var(--encre); font-weight: 700; padding: 18px 30px; border-radius: 4px; font-size: 18px; }
+.lien { margin-left: 28px; color: white; text-decoration: underline; text-underline-offset: 5px; font-weight: 500; }
+.portee { margin: 64px -64px 0; padding: 0 64px 56px; }
+.portee svg { display: block; width: 100%; height: auto; }
+.registre { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; border-bottom: 1px solid var(--encre); }
+.registre > div { padding: 40px 32px 40px 64px; border-right: 1px solid var(--encre); }
+.registre > div + div { padding-left: 32px; }
+.registre > div:last-child { border-right: 0; }
+.registre h2 { font-size: 34px; }
+.registre b { display: block; font-family: "Bricolage Grotesque"; font-variation-settings: "wdth" 78; font-weight: 800; font-size: 84px; line-height: 1; letter-spacing: -0.03em; color: var(--bleu); font-variant-numeric: tabular-nums; }
+.registre span { display: block; margin-top: 10px; font-size: 15px; }
+.systeme { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+.systeme > section { padding: 48px 32px 56px 64px; border-right: 1px solid var(--encre); }
+.systeme > section + section { padding-left: 32px; }
+.systeme > section:last-child { border-right: 0; }
+.systeme h3 { font: 700 13px/1 "Hanken Grotesk"; margin-bottom: 24px; }
+.couleurs { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; height: 150px; }
+.couleurs div { padding: 12px; font-size: 12px; display: flex; align-items: flex-end; }
+.spec { font-size: 76px; }
+.etats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+.etats div { border: 1.5px solid var(--encre); border-radius: 4px; padding: 14px; font-weight: 700; font-size: 14px; height: 84px; display: flex; align-items: flex-end; }
+</style>
+</head>
+<body>
+<!--
+THESIS : la semaine est une portée, cinq jours pour cinq lignes ; un horaire se lit comme une mesure. Refuse la page SaaS à cartes et le bleu marine.
+OWN-WORLD : bleu outremer en aplat, papier blanc, encre noire, une seule note jaune pour ce qui compte ; Bricolage Grotesque étroite, légère puis très grasse ; un rayon de 4 px ; aucun ombrage.
+STORY : l'étudiant voit sa semaine écrite, comprend qu'elle tient, dépose son relevé.
+FIRST VIEWPORT : aplat outremer, titre de 132 px, et sous lui la portée de la semaine avec les trois cours d'un horaire réel.
+SIGNATURE : les cours tombent sur leur ligne comme des notes, dans l'ordre.
+-->
+<nav>
+  <div class="logo" aria-label="Credo"><span>cred</span><svg width="46" height="52" viewBox="0 0 46 52" aria-hidden="true"><ellipse cx="18" cy="37" rx="15" ry="11" transform="rotate(-22 18 37)" fill="#ffd84a"/><path d="M32 33V3" stroke="#ffd84a" stroke-width="3.4" stroke-linecap="round"/></svg></div>
+  <ul><li>Étudiants</li><li>Écoles</li><li>Comment ça marche</li><li>Espace direction</li></ul>
+</nav>
+<header class="hero">
+  <h1 class="titre">Votre session, <b>en&nbsp;mesure.</b></h1>
+  <p>Déposez votre relevé. Credo écrit jusqu'à trois horaires qui tiennent, et dit pourquoi chaque cours y est.</p>
+  <a class="bouton">Déposer mon relevé</a><a class="lien">Continuer sans relevé</a>
+  <div class="portee">
+    <svg viewBox="0 0 1440 360" role="img" aria-label="Horaire A, hiver 2027 : trois cours sur la portée de la semaine">
+      <g font-family="Hanken Grotesk" font-size="14" fill="#e9ebff">
+        <text x="64" y="64">Lun</text><text x="64" y="124">Mar</text><text x="64" y="184">Mer</text><text x="64" y="244">Jeu</text><text x="64" y="304">Ven</text>
+        <text x="150" y="340">8 h</text><text x="508" y="340">12 h</text><text x="866" y="340">16 h</text><text x="1224" y="340">20 h</text>
+      </g>
+      <g stroke="rgba(255,255,255,.55)" stroke-width="1.5"><path d="M120 60H1376M120 120H1376M120 180H1376M120 240H1376M120 300H1376"/></g>
+      <g stroke="rgba(255,255,255,.3)" stroke-width="1"><path d="M508 40V320M866 40V320M1224 40V320"/></g>
+      <path d="M150 40V320" stroke="white" stroke-width="4"/><path d="M1376 40V320" stroke="white" stroke-width="4"/>
+      <g font-family="Bricolage Grotesque" font-weight="800" font-size="26" style="font-variation-settings:'wdth' 80">
+        <rect x="508" y="36" width="268" height="48" rx="24" fill="white"/><text x="532" y="69" fill="#0d0e1a">60701</text><text x="620" y="68" font-family="Hanken Grotesk" font-weight="500" font-size="15" fill="#0d0e1a">Technologies de l'IA</text>
+        <rect x="821" y="96" width="268" height="48" rx="24" fill="white"/><text x="845" y="129" fill="#0d0e1a">60619</text><text x="933" y="128" font-family="Hanken Grotesk" font-weight="500" font-size="15" fill="#0d0e1a">Inférence statistique</text>
+        <rect x="508" y="216" width="268" height="48" rx="24" fill="#ffd84a"/><text x="532" y="249" fill="#0d0e1a">60105</text><text x="620" y="248" font-family="Hanken Grotesk" font-weight="700" font-size="15" fill="#0d0e1a">Une fois l'an</text>
+      </g>
+    </svg>
+  </div>
+</header>
+<section class="registre">
+  <div><h2 class="titre">Ce que l'école lit, avant l'inscription.</h2></div>
+  <div><b>81&nbsp;%</b><span>des places prises à l'automne 2026</span></div>
+  <div><b>115</b><span>groupes complets, avec liste d'attente</span></div>
+  <div><b>44</b><span>programmes où un cours obligatoire n'a plus une place</span></div>
+</section>
+<div class="systeme">
+  <section><h3>Couleur</h3><div class="couleurs"><div style="background:#1f2bd6;color:white">Outremer #1F2BD6</div><div style="background:#0d0e1a;color:white">Encre</div><div style="background:#ffd84a">Note</div><div style="background:#e9ebff">Pâle</div></div></section>
+  <section><h3>Typographie</h3><p class="titre spec">Hiver <b style="font-weight:800">2027</b></p><p style="margin-top:14px">Bricolage Grotesque, étroite, de 300 à 800. Texte en Hanken Grotesk. Ce cours ne revient qu'à l'hiver : le reporter, c'est attendre un an.</p></section>
+  <section><h3>États de la semaine</h3><div class="etats"><div>Libre</div><div style="background:#ffd84a">À éviter</div><div style="background:#0d0e1a;color:white">Indisponible</div></div><p style="margin-top:22px"><a class="bouton" style="background:#1f2bd6;color:white">Voir mes horaires</a></p></section>
+</div>
+</body>
+</html>
