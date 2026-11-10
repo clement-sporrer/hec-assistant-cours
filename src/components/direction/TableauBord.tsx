@@ -3,6 +3,7 @@ import { DUREE_CONSERVATION_MOIS } from "@/domain/statistiques";
 import { OPTIONS_PERIODE } from "@/data/direction";
 import { useStatistiques } from "@/hooks/use-statistiques";
 import { pluriel } from "@/lib/scenario-affichage";
+import { formaterDuree } from "@/lib/duree-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { BandeauIndicateurs, Classement, Indicateur } from "@/components/direction/Indicateurs";
@@ -43,6 +44,15 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
           libelle="Horaire incomplet"
           valeur={`${part(s.incompletes, s.total)} %`}
           detail="Moins de cours que demandé"
+        />
+        <Indicateur
+          libelle="Arrivée au premier horaire"
+          valeur={
+            s.duree_premier_horaire_mediane_s === null
+              ? "Indisponible"
+              : formaterDuree(s.duree_premier_horaire_mediane_s)
+          }
+          detail={`Médiane sur ${pluriel(s.duree_premier_horaire_mesures, "première visite", "premières visites")}`}
         />
       </BandeauIndicateurs>
       <div className="grid gap-6 lg:grid-cols-2">

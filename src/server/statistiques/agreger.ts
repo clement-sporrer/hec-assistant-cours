@@ -5,6 +5,7 @@ import type {
   StatistiquesRecherches,
   TraceRecherche,
 } from "@/domain/statistiques";
+import { estDureePremierHoraireValide } from "@/domain/statistiques";
 import { libelleProgramme } from "@/data/programmes";
 import { libelleSession } from "@/data/sessions";
 
@@ -30,6 +31,22 @@ export const aEviteUnPrealable = (t: TraceRecherche) => t.cours_retenus_par_regl
 export const estIncomplete = (t: TraceRecherche) =>
   t.statut === "scenarios_disponibles" && t.nombre_cours_obtenus < t.nombre_cours_demandes;
 
+// Médiane d'une liste de secondes ; null si vide. Moyenne des deux valeurs du milieu sur un compte pair,
+// arrondie par formaterDuree à l'affichage plutôt qu'ici.
+export function mediane(valeurs: number[]): number | null {
+  if (valeurs.length === 0) return null;
+  const triees = [...valeurs].sort((a, b) => a - b);
+  const milieu = Math.floor(triees.length / 2);
+  return triees.length % 2 === 1 ? triees[milieu]! : (triees[milieu - 1]! + triees[milieu]!) / 2;
+}
+
+// Durées valides de la période : jamais corrigées, les mesures hors bornes sont simplement écartées, même si
+// elles ne devraient plus apparaître une fois la contrainte de la base en place.
+const dureesPremierHoraire = (traces: TraceRecherche[]): number[] =>
+  traces
+    .map((t) => t.duree_premier_horaire_s)
+    .filter((d): d is number => d !== null && estDureePremierHoraireValide(d));
+
 // Statistiques du tableau de bord à partir des traces de la période.
 // titres : code -> titre du cours, pour que la direction lise « 60105 Analyse… » plutôt qu'un code seul.
 export function agregerTraces(
@@ -43,6 +60,7 @@ export function agregerTraces(
   profils: ProfilCree[] | null = [],
 ): StatistiquesRecherches {
   const nommer = nommerCours(titres);
+  const durees = dureesPremierHoraire(traces);
   return {
     jours,
     total: traces.length,
@@ -51,6 +69,8 @@ export function agregerTraces(
     scenarios_gardes: gardes.length,
     profils_crees: profils?.length ?? null,
     prealables_evites: traces.filter(aEviteUnPrealable).length,
+    duree_premier_horaire_mediane_s: mediane(durees),
+    duree_premier_horaire_mesures: durees.length,
     par_programme: classer(
       traces.map((t) => libelleProgramme(t.programme, programmes.get(t.programme))),
     ),

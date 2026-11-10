@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/recommandation";
 import { ACCROCHE } from "@/data/produit";
+import { noterArriveeBienvenue } from "@/lib/mesure-premier-horaire";
 import { champsManquants, type Brouillon } from "@/components/assistant/etapes/brouillon";
 import { ChampAdmission } from "@/components/dossier/ChampAdmission";
 import { ChampCoursFaits } from "@/components/dossier/ChampCoursFaits";
@@ -66,6 +67,11 @@ export function Bienvenue({
         : [];
   const conteneur = useFocusTitre<HTMLDivElement>(question);
   const estDerniere = question === DERNIERE;
+
+  // Première visite sur cet appareil (dans cet onglet) : le départ de la mesure « arrivée → premier horaire ».
+  useEffect(() => {
+    noterArriveeBienvenue();
+  }, []);
 
   // Le relevé lu, on ne pose que les questions auxquelles il n'a pas répondu.
   const recevoirDossier = (dossier: DossierLu) => {
