@@ -2,6 +2,24 @@
 
 Complète `docs/recherche-client-universite-2026-11-02.md`. Trois recherches web le 9 nov., plus un calcul sur nos propres données. Chaque chiffre porte sa source et sa fiabilité. Ce qui n'a pas été trouvé est dit : ne pas le remplacer par une estimation au moment du pitch.
 
+## Le gain de l'école, en trois lignes
+
+Ce que disent les one-pagers. Chaque montant est un constat compté multiplié par une hypothèse nommée.
+
+| Gain                      | Constat (compté, 2 nov. 2026)                                                    | Hypothèse                                                                                   | Montant                                                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Ouvrir les bons groupes   | 105 groupes remplis à moins de 50 % à l'automne 2026                             | 11 500 $ d'enseignement par groupe (charge de cours, Université Laval)                      | 105 × 11 500 = environ 1,2 M$ par session dans des groupes à moitié vides ; un sur dix évité = environ 120 000 $ par session |
+| Diplômer à temps          | 163 obligatoires sur 727 offerts une seule session par an, 76 programmes sur 139 | Une session de retard coûte 24 800 $ à l'étudiant (salaire et frais)                        | 100 étudiants qui évitent une session perdue = environ 2,5 M$, gardés par les étudiants                                      |
+| Décharger le registrariat | Chaque cours proposé porte sa raison                                             | 46 $ l'heure, 20 minutes par demande (NACADA : 67 % des rendez-vous durent 15 à 30 minutes) | 1 000 demandes évitées = 333 heures = environ 15 000 $                                                                       |
+
+À dire avec ces chiffres :
+
+- Le 1,2 M$ n'est pas une économie : c'est l'enseignement engagé dans des groupes à moitié vides. L'économie est la part qu'on évite, et « un sur dix » est une hypothèse.
+- Le 2,5 M$ est gagné par les étudiants, pas par l'école. Pour l'école, c'est de la réputation et du classement.
+- Le nombre de demandes au registrariat manque toujours : on attend la réponse de notre contact à HEC.
+
+Branchement, tel que présenté : Credo lit l'offre de cours lui-même (recherche de cours du portail, comme aujourd'hui) ou par une connexion en lecture seule à la base de l'école. Pas d'export à déposer. Installé chez l'école : aucun modèle de langage, aucune donnée qui sort.
+
 ## 1. Offre de cours : le seul chiffre qui vient de HEC même
 
 Calculé par `python3 scripts/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026` (photo de HEC en ligne du 2 nov. 2026, session d'automne 2026 en cours).
