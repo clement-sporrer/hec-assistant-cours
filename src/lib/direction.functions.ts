@@ -18,13 +18,6 @@ import {
   type StatistiquesRecherches,
 } from "@/domain/statistiques";
 import {
-  csvHorairesSchema,
-  publicationHorairesSchema,
-  SESSION_ID,
-  type ApercuHoraires,
-  type SessionImportee,
-} from "@/domain/horaires";
-import {
   chargerCatalogue,
   groupesOfficiels,
   prealablesOfficiels,
@@ -58,19 +51,7 @@ import {
   lireRegles,
   modifierRegles,
 } from "@/server/regles/depot-regles.server";
-import { chargerCatalogueActuel } from "@/server/catalogue/catalogue-actuel.server";
-import {
-  construireApercu,
-  sessionsAvecGroupes,
-  versSessionsImportees,
-} from "@/server/horaires/apercu";
-import {
-  depotHoraires,
-  ErreurDepotHoraires,
-  EST_HORAIRES_EN_MEMOIRE,
-  lireHorairesImportes,
-} from "@/server/horaires/depot-horaires.server";
-import { lireHorairesHec } from "@/server/horaires/lire-horaires-hec";
+import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { agregerTraces } from "@/server/statistiques/agreger";
 import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { depotTraces, limiteConservation } from "@/server/statistiques/depot-traces.server";
@@ -330,82 +311,5 @@ export const obtenirRapportSession = createServerFn({ method: "GET" })
         console.error(`Lecture des traces impossible : ${String(erreur)}`);
         throw new ErreurStatistiques("Rapport momentanément indisponible.");
       }
-    }),
-  );
-
-// Une session importée résumée pour l'espace direction (sans la liste des groupes).
-export interface SessionPubliee {
-  session_id: string;
-  nombre_groupes: number;
-  importe_le: string;
-}
-
-export interface EtatHoraires {
-  publiees: SessionPubliee[];
-  estEnMemoire: boolean;
-}
-
-const resumerPubliees = (sessions: SessionImportee[]): EtatHoraires => ({
-  publiees: sessions.map((s) => ({
-    session_id: s.session_id,
-    nombre_groupes: s.groupes.length,
-    importe_le: s.importe_le,
-  })),
-  estEnMemoire: EST_HORAIRES_EN_MEMOIRE,
-});
-
-function lireExport(csv: string) {
-  const chargement = chargerCatalogue();
-  if (!chargement.estDisponible) throw new ErreurRegle(chargement.raison);
-  return lireHorairesHec(csv, new Set(chargement.catalogue.cours.map((c) => c.code)));
-}
-
-async function ecrireHoraires(action: () => Promise<void>) {
-  try {
-    await action();
-  } catch (erreur) {
-    console.error(`Écriture des horaires impossible : ${String(erreur)}`);
-    throw new ErreurDepotHoraires("Enregistrement des horaires impossible. Réessayez.");
-  }
-}
-
-export const obtenirEtatHoraires = createServerFn({ method: "GET" }).handler(
-  async (): Promise<Resultat<EtatHoraires>> =>
-    executerPourDirection(async () => resumerPubliees(await lireHorairesImportes())),
-);
-
-export const previsualiserHoraires = createServerFn({ method: "POST" })
-  .validator((d: unknown) => csvHorairesSchema.parse(d))
-  .handler(async ({ data }): Promise<Resultat<ApercuHoraires>> =>
-    executerPourDirection(async () => {
-      const chargement = await chargerCatalogueActuel();
-      if (!chargement.estDisponible) throw new ErreurRegle(chargement.raison);
-      return construireApercu(lireExport(data.csv), chargement.catalogue);
-    }),
-  );
-
-export const publierHoraires = createServerFn({ method: "POST" })
-  .validator((d: unknown) => publicationHorairesSchema.parse(d))
-  .handler(async ({ data }): Promise<Resultat<EtatHoraires>> =>
-    executerPourDirection(async () => {
-      // Le fichier est relu côté serveur : rien de ce que le navigateur a calculé n'est publié tel quel.
-      const lus = lireExport(data.csv);
-      const lisibles = new Set(sessionsAvecGroupes(lus));
-      const absente = data.sessions.find((id) => !lisibles.has(id));
-      if (absente)
-        throw new ErreurRegle(`La session ${absente} n'a aucun horaire lisible dans ce fichier.`);
-      await ecrireHoraires(() =>
-        depotHoraires.publier(versSessionsImportees(lus, data.sessions, new Date())),
-      );
-      return resumerPubliees(await lireHorairesImportes());
-    }),
-  );
-
-export const retirerHoraires = createServerFn({ method: "POST" })
-  .validator((d: unknown) => z.object({ session_id: SESSION_ID }).parse(d))
-  .handler(async ({ data }): Promise<Resultat<EtatHoraires>> =>
-    executerPourDirection(async () => {
-      await ecrireHoraires(() => depotHoraires.retirer(data.session_id));
-      return resumerPubliees(await lireHorairesImportes());
     }),
   );

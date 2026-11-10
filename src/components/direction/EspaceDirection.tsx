@@ -4,7 +4,6 @@ import type { EspaceDirection as Espace } from "@/lib/direction.functions";
 import { SECTIONS_DIRECTION, type SectionDirection } from "@/data/direction";
 import { RapportSession } from "@/components/direction/RapportSession";
 import { SectionConseils } from "@/components/direction/SectionConseils";
-import { SectionHoraires } from "@/components/direction/SectionHoraires";
 import { SectionRemplissage } from "@/components/direction/SectionRemplissage";
 import { SectionRegles } from "@/components/direction/SectionRegles";
 import { TableauBord } from "@/components/direction/TableauBord";
@@ -43,7 +42,6 @@ export function EspaceDirection({
       {section === "tableau" && <TableauBord />}
       {section === "inscriptions" && <SectionRemplissage programmes={espace.programmes} />}
       {section === "rapport" && <RapportSession />}
-      {section === "horaires" && <SectionHoraires />}
     </div>
   );
 }
