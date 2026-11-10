@@ -26,12 +26,39 @@ describe("trace anonyme d'une recherche", () => {
       "causes_decisives",
       "cours_proposes",
       "cours_retenus_par_regles",
+      "duree_premier_horaire_s",
       "nombre_cours_demandes",
       "nombre_cours_obtenus",
       "programme",
       "session_cible",
       "statut",
       "survenue_le",
+    ]);
+  });
+
+  it("porte la durée arrivée → premier horaire quand elle est fournie", () => {
+    const requete = requeteTest();
+    const { reponse, coursRetenusParRegles } = recommanderAvecTrace(catalogueTest(), [], requete);
+    const trace = construireTrace(requete, reponse, coursRetenusParRegles, MAINTENANT, 260);
+    expect(trace.duree_premier_horaire_s).toBe(260);
+  });
+
+  it("écarte une durée hors bornes", () => {
+    const requete = requeteTest();
+    const { reponse, coursRetenusParRegles } = recommanderAvecTrace(catalogueTest(), [], requete);
+    const trop_courte = construireTrace(requete, reponse, coursRetenusParRegles, MAINTENANT, 2);
+    const trop_longue = construireTrace(
+      requete,
+      reponse,
+      coursRetenusParRegles,
+      MAINTENANT,
+      100_000,
+    );
+    const absente = construireTrace(requete, reponse, coursRetenusParRegles, MAINTENANT, null);
+    expect([trop_courte, trop_longue, absente].map((t) => t.duree_premier_horaire_s)).toEqual([
+      null,
+      null,
+      null,
     ]);
   });
 
@@ -67,6 +94,7 @@ const trace = (extra: Partial<TraceRecherche>): TraceRecherche => ({
   cours_proposes: [],
   cours_retenus_par_regles: [],
   causes_decisives: [],
+  duree_premier_horaire_s: null,
   ...extra,
 });
 
@@ -133,5 +161,56 @@ describe("adoption et erreurs évitées", () => {
   it("dit le compte des profils indisponible au lieu de compter zéro", () => {
     const stats = agregerTraces([trace({})], 30, new Map(), new Map(), [], null);
     expect(stats.profils_crees).toBeNull();
+  });
+});
+
+describe("médiane de l'arrivée au premier horaire", () => {
+  it("prend la valeur du milieu sur un nombre impair de mesures", () => {
+    const stats = agregerTraces(
+      [
+        trace({ duree_premier_horaire_s: 100 }),
+        trace({ duree_premier_horaire_s: 300 }),
+        trace({ duree_premier_horaire_s: 200 }),
+      ],
+      30,
+    );
+    expect([stats.duree_premier_horaire_mediane_s, stats.duree_premier_horaire_mesures]).toEqual([
+      200, 3,
+    ]);
+  });
+
+  it("moyenne les deux valeurs du milieu sur un nombre pair de mesures", () => {
+    const stats = agregerTraces(
+      [
+        trace({ duree_premier_horaire_s: 100 }),
+        trace({ duree_premier_horaire_s: 200 }),
+        trace({ duree_premier_horaire_s: 300 }),
+        trace({ duree_premier_horaire_s: 400 }),
+      ],
+      30,
+    );
+    expect(stats.duree_premier_horaire_mediane_s).toBe(250);
+  });
+
+  it("n'a pas de médiane sans aucune mesure", () => {
+    const stats = agregerTraces([trace({}), trace({})], 30);
+    expect([stats.duree_premier_horaire_mediane_s, stats.duree_premier_horaire_mesures]).toEqual([
+      null,
+      0,
+    ]);
+  });
+
+  it("écarte les valeurs hors bornes avant de calculer la médiane", () => {
+    const stats = agregerTraces(
+      [
+        trace({ duree_premier_horaire_s: 2 }),
+        trace({ duree_premier_horaire_s: 100_000 }),
+        trace({ duree_premier_horaire_s: 150 }),
+      ],
+      30,
+    );
+    expect([stats.duree_premier_horaire_mediane_s, stats.duree_premier_horaire_mesures]).toEqual([
+      150, 1,
+    ]);
   });
 });

@@ -34,7 +34,20 @@ function depotSupabase(url: string, cle: string): DepotTraces {
   const client = clientSupabase(url, cle);
   return {
     async enregistrer(trace) {
-      await client.appeler(TABLE, { method: "POST", body: JSON.stringify(trace) });
+      const { duree_premier_horaire_s, ...sansDuree } = trace;
+      // La colonne n'écrit que quand la mesure existe : rien à gagner à envoyer une valeur nulle que la
+      // production n'a peut-être pas encore (migration pas appliquée au moment du déploiement).
+      try {
+        await client.appeler(TABLE, {
+          method: "POST",
+          body: JSON.stringify(duree_premier_horaire_s === null ? sansDuree : trace),
+        });
+      } catch (erreur) {
+        if (duree_premier_horaire_s === null) throw erreur;
+        // La colonne peut ne pas encore exister : on retente une seule fois sans elle plutôt que de perdre
+        // toute la trace pour un champ accessoire.
+        await client.appeler(TABLE, { method: "POST", body: JSON.stringify(sansDuree) });
+      }
       // Au-delà de 12 mois, une trace est supprimée.
       const limite = limiteConservation(new Date(trace.survenue_le)).toISOString();
       await client.appeler(`${TABLE}?survenue_le=lt.${encodeURIComponent(limite)}`, {

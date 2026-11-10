@@ -18,6 +18,7 @@ const trace = (extra: Partial<TraceRecherche>): TraceRecherche => ({
   cours_proposes: [],
   cours_retenus_par_regles: [],
   causes_decisives: [],
+  duree_premier_horaire_s: null,
   ...extra,
 });
 

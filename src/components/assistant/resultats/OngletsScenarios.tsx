@@ -8,7 +8,8 @@ import {
 } from "@/lib/scenario-affichage";
 
 // Chaque onglet résume ce qui distingue l'horaire : jours de présence, soirs, et cours qui changent par rapport à A.
-// Empilés sur mobile, côte à côte ailleurs.
+// Toujours trois colonnes, même sur téléphone (texte réduit) ; le détail « avec 60401 » passe sous la rangée,
+// pour l'onglet actif seulement, afin de ne pas pousser le calendrier hors de l'écran.
 export function OngletsScenarios({
   scenarios,
   selection,
@@ -18,58 +19,68 @@ export function OngletsScenarios({
   selection: number;
   onSelection: (i: number) => void;
 }) {
+  const differenceActive = differenceAvecPremier(scenarios, selection);
   return (
-    <div
-      role="tablist"
-      aria-label="Horaires"
-      onKeyDown={surToucheGroupe}
-      className="grid gap-2 sm:grid-cols-3 print:hidden"
-    >
-      {scenarios.map((scenario, i) => {
-        const resume = resumerScenario(scenario);
-        const difference = differenceAvecPremier(scenarios, i);
-        const estChoisi = i === selection;
-        return (
-          <button
-            key={scenario.rang}
-            type="button"
-            role="tab"
-            id={`onglet-${i}`}
-            aria-selected={estChoisi}
-            tabIndex={tabIndexItinerant(i, selection)}
-            aria-controls="scenario-courant"
-            onClick={() => onSelection(i)}
-            className={`rounded-lg border px-4 py-3 text-left transition-colors ${
-              estChoisi
-                ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-actif)]"
-                : "border-border bg-card hover:border-accent"
-            }`}
-          >
-            <span className="flex items-baseline justify-between gap-2">
-              <span className="font-semibold">Horaire {LETTRES[i]}</span>
-              {i === 0 && (
+    <div className="print:hidden">
+      <div
+        role="tablist"
+        aria-label="Horaires"
+        onKeyDown={surToucheGroupe}
+        className="grid grid-cols-3 gap-1.5 sm:gap-2"
+      >
+        {scenarios.map((scenario, i) => {
+          const resume = resumerScenario(scenario);
+          const difference = differenceAvecPremier(scenarios, i);
+          const estChoisi = i === selection;
+          return (
+            <button
+              key={scenario.rang}
+              type="button"
+              role="tab"
+              id={`onglet-${i}`}
+              aria-selected={estChoisi}
+              tabIndex={tabIndexItinerant(i, selection)}
+              aria-controls="scenario-courant"
+              onClick={() => onSelection(i)}
+              className={`rounded-lg border px-2 py-2 text-left transition-colors sm:px-4 sm:py-3 ${
+                estChoisi
+                  ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-actif)]"
+                  : "border-border bg-card hover:border-accent"
+              }`}
+            >
+              <span className="flex items-baseline justify-between gap-1 sm:gap-2">
+                <span className="text-sm font-semibold sm:text-base">
+                  <span className="sm:hidden">{LETTRES[i]}</span>
+                  <span className="hidden sm:inline">Horaire {LETTRES[i]}</span>
+                </span>
+                {i === 0 && (
+                  <span
+                    className={`text-[0.65rem] sm:text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
+                  >
+                    <span className="sm:hidden">Mieux</span>
+                    <span className="hidden sm:inline">Le plus adapté</span>
+                  </span>
+                )}
+              </span>
+              <span
+                className={`mt-1 block text-xs sm:text-sm ${estChoisi ? "text-primary-foreground/80" : "text-muted-foreground"}`}
+              >
+                {resume.joursCourts} · {decrireSoirs(resume.nombreSoirs)}
+              </span>
+              {difference && (
                 <span
-                  className={`text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
+                  className={`chiffres mt-0.5 hidden text-xs sm:block ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
                 >
-                  Le plus adapté
+                  {difference}
                 </span>
               )}
-            </span>
-            <span
-              className={`mt-1 block text-sm ${estChoisi ? "text-primary-foreground/80" : "text-muted-foreground"}`}
-            >
-              {resume.joursCourts} · {decrireSoirs(resume.nombreSoirs)}
-            </span>
-            {difference && (
-              <span
-                className={`chiffres mt-0.5 block text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
-              >
-                {difference}
-              </span>
-            )}
-          </button>
-        );
-      })}
+            </button>
+          );
+        })}
+      </div>
+      {differenceActive && (
+        <p className="chiffres mt-1.5 text-xs text-accent-strong sm:hidden">{differenceActive}</p>
+      )}
     </div>
   );
 }

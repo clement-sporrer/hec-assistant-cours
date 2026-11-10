@@ -45,6 +45,7 @@ const trace = (programme: string, cours_proposes: string[]): TraceRecherche => (
   cours_proposes,
   cours_retenus_par_regles: [],
   causes_decisives: [],
+  duree_premier_horaire_s: null,
 });
 
 describe.skipIf(!aLesProgrammes)("rapport de session, programmes tirés au hasard", () => {
