@@ -4,7 +4,7 @@ Où en est le projet et ce qui reste à faire. Le fonctionnement détaillé et l
 
 ## État
 
-- **Production** : https://hec-assistant-cours.vercel.app, déployée depuis la branche `clement`. Règles, traces anonymes, échecs de connexion et horaires importés dans Supabase (région Canada).
+- **Production** : https://credo-assistant.vercel.app, déployée par Vercel depuis `main` (constaté le 10 nov. 2026). Règles, traces anonymes, échecs de connexion et horaires importés dans Supabase (région Canada).
 - **Interface étudiant** (`/`) :
   - tous les programmes publiés par HEC (153), choisis par recherche, avec leur parcours ; les trois programmes IA restent servis par le classeur ;
   - dossier gardé sur l'appareil (programme, année d'admission, cours faits), exportable dans un fichier ;
