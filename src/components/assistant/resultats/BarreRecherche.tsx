@@ -19,8 +19,8 @@ export function BarreRecherche({
     profil.cheminement
       ? LIBELLE_CHEMINEMENT[profil.cheminement]
       : (profil.parcours ?? libelleProgramme(profil.programme)),
-    pluriel(preferences.nombre_cours.valeur, "cours", "cours"),
-    pluriel(profil.cours_reussis.length, "cours fait", "cours faits"),
+    pluriel(preferences.nombre_cours.valeur, "cours demandé", "cours demandés"),
+    pluriel(profil.cours_reussis.length, "cours déjà fait", "cours déjà faits"),
   ];
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">

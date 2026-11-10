@@ -4,6 +4,7 @@ import { pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { ProgressionBlocs } from "@/components/assistant/resultats/ProgressionBlocs";
 import { BilanCredits } from "@/components/accueil/BilanCredits";
+import { FenetresUniques } from "@/components/accueil/FenetresUniques";
 import { ListeCoursBilan } from "@/components/accueil/ListeCoursBilan";
 import { ConseilsDirection } from "@/components/accueil/ConseilsDirection";
 import { ECOLE } from "@/data/ecole";
@@ -77,6 +78,8 @@ export function Accueil({
           » peut ne pas vous être demandé. Vérifiez votre structure dans {ECOLE.portail}.
         </p>
       )}
+
+      <FenetresUniques rares={bilan.rares} />
 
       <ConseilsDirection programme={programme} />
 
