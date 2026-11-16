@@ -147,7 +147,7 @@ export function Bienvenue({
         {question === RELEVE && (
           <ZoneDepotReleve
             etat={releve.etat}
-            aide="PDF du dossier étudiant. Il donne votre programme, votre année d'admission et vos cours faits. Lu une fois, jamais conservé."
+            aide="Le PDF de votre dossier étudiant. Lu une fois, jamais conservé."
             onFichier={(fichier) => void releve.importer(fichier)}
           />
         )}

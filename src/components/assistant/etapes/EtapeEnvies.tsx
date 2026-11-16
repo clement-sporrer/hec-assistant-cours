@@ -33,10 +33,7 @@ export function EtapeEnvies({
 
   return (
     <div className="space-y-9">
-      <Champ
-        titre="Cours à garder"
-        aide="Facultatif. Ils seront dans chaque horaire ; si c'est impossible, on vous dit pourquoi."
-      >
+      <Champ titre="Cours à garder" aide="Dans chaque horaire ; sinon, on vous dit pourquoi.">
         <ChoixCours
           libelle="Garder un cours"
           coursProposables={coursProposables.filter((c) => !cours_exclus.includes(c.id))}
@@ -46,10 +43,7 @@ export function EtapeEnvies({
         />
       </Champ>
 
-      <Champ
-        titre="Cours à écarter"
-        aide="Facultatif. Ils ne vous seront jamais proposés, ni dans une langue ni dans l'autre."
-      >
+      <Champ titre="Cours à écarter" aide="Jamais proposés, dans aucune langue.">
         <ChoixCours
           libelle="Écarter un cours"
           coursProposables={coursProposables.filter((c) => !cours_imposes.includes(c.id))}
@@ -63,7 +57,7 @@ export function EtapeEnvies({
       {famillesDisponibles.length > 0 && (
         <Champ
           titre="Ce qui vous intéresse"
-          aide="Facultatif. Choisissez une ou plusieurs familles : leurs cours passent en premier, aucun n'est écarté."
+          aide="Leurs cours passent en premier, aucun n'est écarté."
         >
           <div className="flex flex-wrap gap-2">
             {famillesDisponibles.map((f) => (
@@ -87,7 +81,7 @@ export function EtapeEnvies({
 
       <Champ
         titre="Un sujet précis"
-        aide="Facultatif. Écrivez-le comme il vous vient : les cours dont la description s'en rapproche passent aussi en premier."
+        aide="Les cours dont la description s'en rapproche passent en premier."
       >
         <input
           type="text"

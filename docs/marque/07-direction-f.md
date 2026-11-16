@@ -40,3 +40,7 @@ Relevé sur hec.ca avec dembrandt le 10 nov. 2026 : marine `#002855`, bleu `#006
 - Pour : familier à un étudiant de HEC, moins à lire, une action par écran, navigation sous le pouce.
 - Contre : peut passer pour un outil officiel de HEC ; marine et bleu sont la palette de beaucoup d'outils, donc moins reconnaissable ; à revoir pour vendre à une école qui n'est pas bleue.
 - La sobriété et la navigation en bas ne dépendent pas de la couleur : on peut les reprendre dans A en gardant la prune.
+
+## Marque blanche
+
+`maquettes/f/marque-blanche.png` : le même écran aux couleurs de trois écoles (marine, bordeaux, vert). C'est une maquette : le site en ligne n'a qu'un thème. Habiller Credo pour une école revient à changer cinq jetons de `src/styles.css` (`DESIGN.md`, section « Marque blanche »). Pour le pitch : HEC est la preuve, la planche montre que l'outil se livre à toute école.
