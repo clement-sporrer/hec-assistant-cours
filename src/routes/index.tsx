@@ -176,7 +176,7 @@ function Assistant({
           )
         }
       />
-      <main ref={principal} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      <main ref={principal} className="mx-auto max-w-7xl px-4 pb-24 pt-8 sm:px-6 sm:pt-10 md:pb-10">
         {ecran === null && <Attente message="Lecture de votre dossier…" />}
 
         {ecran === "accueil" && profil && (

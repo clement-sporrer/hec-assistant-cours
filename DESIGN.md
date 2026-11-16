@@ -1,71 +1,76 @@
 # Design
 
-Écrit le 10 nov. 2026 depuis le site construit (`src/styles.css`, composants) et non depuis une intention. Vérité produit : `PRODUCT.md`. Raisons et maquettes : `docs/marque/06-direction-e.md`.
+Écrit le 16 nov. 2026 depuis le site construit (`src/styles.css`, composants) et non depuis une intention. Vérité produit : `PRODUCT.md`. Raisons et maquettes : `docs/marque/07-direction-f.md`.
 
-## Direction : « Les degrés »
+## Direction : « L'essentiel »
 
-Un degré est une marche et un grade. Chaque session est une marche vers le diplôme. La marque monte, posément : prune des toges, un abricot pour ce qui compte, des titres à empattements en graisse normale.
+Retenue par vote de l'équipe (quatre voix pour B) face à « Les degrés » (`docs/marque/06-direction-e.md`). L'outil sert à choisir ses cours : ne reste à l'écran que ce qui aide à le faire. Page blanche, marine pour agir et titrer, une seule police, la navigation sous le pouce.
 
-Ce que la direction refuse : le ton magazine (aplats vifs, titres très gras), le bleu marine et turquoise, les cartes dans des cartes, toute métaphore qu'il faut expliquer.
+Ce que la direction refuse : les grands aplats de couleur, une seconde police pour les titres, le texte qui explique ce que l'écran montre déjà, les cartes dans des cartes.
 
 ## Couleur
 
 Jetons dans `:root` de `src/styles.css`, exposés en classes Tailwind par `@theme inline`.
 
-| Jeton                                     | Valeur                | Rôle                                                                   | Contraste           |
-| ----------------------------------------- | --------------------- | ---------------------------------------------------------------------- | ------------------- |
-| `--primary` (prune)                       | `#35173f`             | Aplats de marque, boutons, titres                                      | Blanc dessus : 15,6 |
-| `--prune-vive`                            | `#5a2a6b`             | Survol, jauges, marches en motif, focus, liens                         | Sur blanc : 10,6    |
-| `--abricot`                               | `#ffb25e`             | L'action principale sur aplat prune ; le cours offert une seule saison | Encre dessus : 10,3 |
-| `--foreground` (encre)                    | `#1c1024`             | Texte                                                                  | Sur blanc : 18,3    |
-| `--muted`                                 | `#f7f2fa`             | Fond de page                                                           |                     |
-| `--accent-soft`                           | `#f3ecf7`             | Choix retenu, cases libres                                             |                     |
-| `--lilas`                                 | `#e0cfea`             | Créneau « à éviter », texte secondaire sur prune                       |                     |
-| `--muted-foreground`                      | `#6b5a75`             | Texte secondaire                                                       | Sur blanc : 6,3     |
-| `--warning-soft` / `--warning-foreground` | `#ffe8cc` / `#6a3b08` | Avertissements ordinaires (hypothèse, version du programme)            |                     |
-| `--destructive`                           | `#b3261e`             | Erreurs, cours complet                                                 |                     |
-| `--border`, `--input`                     | `#e2d8ea`, `#94809f`  | Filets ; bord des champs (3:1 sur blanc)                               |                     |
+| Jeton                                     | Valeur                | Rôle                                                     | Contraste           |
+| ----------------------------------------- | --------------------- | -------------------------------------------------------- | ------------------- |
+| `--primary` (marine)                      | `#0b2b5c`             | Boutons, titres, onglet actif                            | Blanc dessus : 13,9 |
+| `--primary-hover`                         | `#14407f`             | Survol des boutons                                       |                     |
+| `--accent`, `--ring` (bleu)               | `#1466c0`             | Liens, jauges, choix retenu, focus                       | Sur blanc : 5,7     |
+| `--ambre`                                 | `#f6c453`             | Le cours offert une seule saison, rien d'autre           | Encre dessus : 10,6 |
+| `--foreground` (encre)                    | `#0f1b2d`             | Texte                                                    | Sur blanc : 17,3    |
+| `--muted`                                 | `#f4f7fb`             | Fond de page                                             |                     |
+| `--accent-soft`                           | `#e8f1fb`             | Choix retenu, cases libres                               |                     |
+| `--eviter`                                | `#cfe0f5`             | Créneau « à éviter »                                     |                     |
+| `--muted-foreground`                      | `#5b6779`             | Texte secondaire                                         | Sur blanc : 5,7     |
+| `--warning-soft` / `--warning-foreground` | `#fdf1cf` / `#4a3600` | Alertes de report et avertissements (hypothèse, version) |                     |
+| `--destructive`                           | `#b3261e`             | Erreurs, cours complet                                   |                     |
+| `--border`, `--input`                     | `#dfe5ee`, `#7f8da3`  | Filets ; bord des champs (3:1 sur blanc)                 |                     |
 
 Règles :
 
-- L'abricot plein n'a que deux emplois : le bouton `btn-abricot` sur un aplat prune, et le cours offert une seule saison (bloc du calendrier, alerte). Un avertissement ordinaire prend `warning-soft`.
-- Les cours du calendrier ont six teintes autour de la prune (`--cours-1` à `--cours-6`). Aucune n'est abricot.
-- Aucun dégradé. Une seule ombre, sous l'élément actif d'un sélecteur (`--shadow-actif`).
-- Les fonds sont teintés de prune, jamais gris ni crème.
+- L'ambre plein n'a qu'un emploi : le bloc du cours offert une seule saison dans le calendrier et sur l'image de partage. Les alertes prennent `warning-soft`.
+- Les cours du calendrier ont six teintes autour du bleu (`--cours-1` à `--cours-6`). Aucune n'est ambre.
+- Aucun aplat de marque, aucun dégradé. Une seule ombre, sous l'élément actif d'un sélecteur (`--shadow-actif`).
+
+## Marque blanche
+
+La couleur d'une école tient dans cinq jetons : `--primary`, `--primary-hover`, `--accent`, `--accent-soft`, `--ring`. Les changer recolore le site sans toucher un composant. Le marine d'origine est voisin de celui de HEC (`#002855` relevé sur hec.ca), pas identique ; le logo de HEC n'apparaît nulle part.
 
 ## Typographie
 
-| Usage                         | Police                            | Règle                                                                                                                                                           |
-| ----------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Titres (`h1`, classe `titre`) | Hedvig Letters Serif              | Graisse normale, la seule qu'elle ait. Jamais en gras, en capitales ni en italique. Une règle hors couche dans `styles.css` passe devant les classes de graisse |
-| Texte, tableaux, boutons      | Hanken Grotesk 400, 500, 600, 700 | Chiffres alignés (`.chiffres`, `time`)                                                                                                                          |
+Une police : Hanken Grotesk 400, 500, 600, 700. Titres (`h1`, classe `titre`) en 700, marine, approche resserrée. Chiffres alignés (`.chiffres`, `time`).
 
-Chargées depuis Google Fonts (`src/routes/__root.tsx`). À héberger chez nous avant un déploiement dans une école.
+Chargée depuis Google Fonts (`src/routes/__root.tsx`). À héberger chez nous avant un déploiement dans une école.
 
 ## Formes
 
-- Rayon de base : 10 px (`--radius`). Boutons en pilule.
+- Rayon de base : 8 px (`--radius`), boutons compris.
 - `surface` : fond blanc, filet, rayon. Jamais une surface dans une surface.
-- Le motif `degres` : trois marches en pied d'un aplat prune, derrière le contenu. Utilisé sur le bilan.
+
+## Navigation
+
+`NavigationEtudiant.tsx` : les quatre lieux de l'étudiant. Sous 768 px, une barre fixée en bas de l'écran, l'onglet actif marqué d'un trait marine ; au-delà, dans l'en-tête. Le contenu garde une marge basse pour ne pas passer sous la barre.
 
 ## Signe et logo
 
-`src/components/mise-en-page/Signe.tsx` : trois marches qui montent vers un point abricot. Les marches prennent la couleur du texte. Fichiers : `docs/marque/logo/`, favicon `public/favicon.svg`.
+`src/components/mise-en-page/Signe.tsx` : trois marches qui montent vers un point. Les marches prennent la couleur du texte, le point celle de l'accent. Fichiers : `docs/marque/logo/`, favicon `public/favicon.svg`.
 
+- Petit : 20 px dans l'en-tête. Il signe, il ne décore pas.
 - Version une couleur : le point prend la couleur des marches.
-- Jamais étiré, tourné ni enfermé dans un cadre (le favicon, sur fond prune, est la seule exception).
-- Le mot « Credo » est composé dans la police des titres ; à vectoriser pour tout usage hors du web.
+- Jamais étiré, tourné ni enfermé dans un cadre (le favicon, sur fond marine, est la seule exception).
+- Le mot « Credo » est du texte en Hanken Grotesk 700 ; à vectoriser pour tout usage hors du web.
 
 ## Composants
 
-| Composant                                         | Où                                      | Note                                                                                                        |
-| ------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `btn-primary`, `btn-secondary`, `btn-abricot`     | `styles.css`                            | Prune sur blanc ; abricot seulement sur prune                                                               |
-| `segment`, `tuile`, `field`                       | `styles.css`                            | Choix retenu : bord prune vive et fond pâle                                                                 |
-| `bloc-cours`, `bloc-cours-rare`, `pastille-cours` | `styles.css`, `CalendrierSemaine.tsx`   | Le cours une fois l'an est abricot                                                                          |
-| Grille de la semaine                              | `GrilleSemaine.tsx`                     | Libre, à éviter (lilas), indisponible (encre) ; chaque état est écrit                                       |
-| Alerte de report                                  | `ListeCours.tsx`, `FenetresUniques.tsx` | Abricot plein, icône, phrase                                                                                |
-| Image de partage                                  | `src/lib/image-horaire.ts`              | Bandeau prune, signe ; titre en empattements du système, car une image n'a pas accès aux polices de la page |
+| Composant                                         | Où                                      | Note                                                                      |
+| ------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------- |
+| `btn-primary`, `btn-secondary`                    | `styles.css`                            | Marine plein ; blanc à filet                                              |
+| `segment`, `tuile`, `field`                       | `styles.css`                            | Choix retenu : bord bleu et fond pâle                                     |
+| `bloc-cours`, `bloc-cours-rare`, `pastille-cours` | `styles.css`, `CalendrierSemaine.tsx`   | Le cours une fois l'an est ambre                                          |
+| Grille de la semaine                              | `GrilleSemaine.tsx`                     | Libre, à éviter (bleu pâle), indisponible (encre) ; chaque état est écrit |
+| Alerte de report                                  | `ListeCours.tsx`, `FenetresUniques.tsx` | Fond ambre pâle, icône, phrase                                            |
+| Image de partage                                  | `src/lib/image-horaire.ts`              | Bandeau marine, signe : la couleur de marque vit surtout ici              |
 
 ## Voix
 
@@ -73,4 +78,4 @@ Deux registres, une marque : `docs/marque/03-identite.md`. Glossaire : `docs/pro
 
 ## Documents
 
-One-pagers : `docs/one-pagers/page.css` porte la même palette et les mêmes polices.
+One-pagers : `docs/one-pagers/page.css` porte la même palette et la même police.

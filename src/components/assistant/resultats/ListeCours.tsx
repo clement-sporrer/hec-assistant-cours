@@ -13,7 +13,7 @@ function RepereObligatoire({ categorie }: { categorie: string }) {
 function AlerteReport({ alerte }: { alerte: string | null }) {
   if (!alerte) return null;
   return (
-    <p className="flex items-start gap-2 rounded-lg bg-abricot px-3 py-2 text-sm font-semibold text-foreground">
+    <p className="flex items-start gap-2 rounded-lg bg-warning-soft px-3 py-2 text-sm font-semibold text-foreground">
       <CalendarClock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {alerte}
     </p>
   );

@@ -47,15 +47,19 @@ export function Accueil({
 
   return (
     <div className="mx-auto max-w-2xl space-y-10">
-      <header className="degres space-y-6 rounded-2xl bg-primary px-6 pb-20 pt-8 text-primary-foreground sm:px-8">
-        <h1 className="text-3xl sm:text-5xl">{phraseEtat(bilan.credits, parcours)}</h1>
+      <header className="space-y-5">
+        <h1 className="text-3xl text-primary sm:text-4xl">{phraseEtat(bilan.credits, parcours)}</h1>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <button type="button" className="btn-abricot" onClick={onPreparer}>
+          <button type="button" className="btn-primary" onClick={onPreparer}>
             Préparer {sessionAvecArticle(sessionAPreparer)}
           </button>
-          <p className="text-sm text-lilas">
+          <p className="text-sm text-muted-foreground">
             {titreProgramme} · exigences {bilan.version} ·{" "}
-            <button type="button" className="font-semibold underline" onClick={onModifierDossier}>
+            <button
+              type="button"
+              className="font-semibold text-accent-strong"
+              onClick={onModifierDossier}
+            >
               Modifier mon dossier
             </button>
           </p>

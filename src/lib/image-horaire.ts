@@ -20,15 +20,14 @@ const COURS_EN_LEGENDE_MAX = 6;
 const TITRE_LEGENDE_MAX = 52;
 // Teintes des cours : les mêmes que --cours-1 à --cours-6 de styles.css. Couleurs de la marque en dur :
 // l'image est dessinée hors de la page, sans accès à ses variables ni à ses polices.
-const TEINTES = [320, 280, 355, 235, 175, 130];
-const PRUNE = "#35173f";
-const ABRICOT = "#ffb25e";
-const ENCRE = "#1c1024";
-const ENCRE_DOUCE = "#6b5a75";
-const TRAIT = "#e2d8ea";
+const TEINTES = [255, 215, 290, 185, 150, 330];
+const MARINE = "#0b2b5c";
+const AMBRE = "#f6c453";
+const CIEL = "#cfe0f5";
+const ENCRE = "#0f1b2d";
+const ENCRE_DOUCE = "#5b6779";
+const TRAIT = "#dfe5ee";
 const POLICE = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
-// Les polices de la page ne se chargent pas dans une image : un titre à empattements du système en tient lieu.
-const POLICE_TITRE = "Georgia, 'Times New Roman', serif";
 
 const enHeures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
 
@@ -42,13 +41,13 @@ const texte = (
   x: number,
   y: number,
   contenu: string,
-  { taille = 28, graisse = 400, couleur = ENCRE, ancre = "start", police = POLICE } = {},
+  { taille = 28, graisse = 400, couleur = ENCRE, ancre = "start" } = {},
 ) =>
-  `<text x="${x}" y="${y}" font-family="${police}" font-size="${taille}" font-weight="${graisse}" fill="${couleur}" text-anchor="${ancre}">${echapper(contenu)}</text>`;
+  `<text x="${x}" y="${y}" font-family="${POLICE}" font-size="${taille}" font-weight="${graisse}" fill="${couleur}" text-anchor="${ancre}">${echapper(contenu)}</text>`;
 
 // Le signe de Credo (trois marches vers un point), posé dans le bandeau.
 const signe = (x: number, y: number, taille: number) =>
-  `<g transform="translate(${x} ${y}) scale(${taille / 64})"><path d="M8 56V44h16V32h16V20h16v36z" fill="white"/><circle cx="48" cy="10" r="6" fill="${ABRICOT}"/></g>`;
+  `<g transform="translate(${x} ${y}) scale(${taille / 64})"><path d="M8 56V44h16V32h16V20h16v36z" fill="white"/><circle cx="48" cy="10" r="6" fill="${CIEL}"/></g>`;
 
 export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: string): string {
   const seances = scenario.cours.flatMap((c) => c.seances);
@@ -88,10 +87,10 @@ export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: s
         const haut = y(enHeures(s.debut));
         const hauteur = y(enHeures(s.fin)) - haut;
         const x = xJour(s.jour_iso) + 6;
-        // Le cours offert une seule saison est abricot, comme à l'écran.
+        // Le cours offert une seule saison est ambre, comme à l'écran.
         const estRare = c.alerte_report !== null;
-        const fond = estRare ? ABRICOT : `oklch(0.94 0.045 ${teinte})`;
-        const bord = estRare ? ABRICOT : `oklch(0.82 0.08 ${teinte})`;
+        const fond = estRare ? AMBRE : `oklch(0.94 0.045 ${teinte})`;
+        const bord = estRare ? AMBRE : `oklch(0.82 0.08 ${teinte})`;
         const encre = estRare ? ENCRE : `oklch(0.3 0.09 ${teinte})`;
         return (
           `<rect x="${x}" y="${haut}" width="${largeurJour - 12}" height="${hauteur}" rx="14" fill="${fond}" stroke="${bord}" stroke-width="2"/>` +
@@ -114,15 +113,15 @@ export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: s
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGEUR_IMAGE}" height="${HAUTEUR_IMAGE}" viewBox="0 0 ${LARGEUR_IMAGE} ${HAUTEUR_IMAGE}" font-family="${POLICE}">`,
     `<rect width="${LARGEUR_IMAGE}" height="${HAUTEUR_IMAGE}" fill="white"/>`,
-    `<rect width="${LARGEUR_IMAGE}" height="${HAUT_BANDEAU}" fill="${PRUNE}"/>`,
+    `<rect width="${LARGEUR_IMAGE}" height="${HAUT_BANDEAU}" fill="${MARINE}"/>`,
     texte(MARGE, 104, `Mon horaire, ${libelleSession}`, {
       taille: 58,
+      graisse: 700,
       couleur: "white",
-      police: POLICE_TITRE,
     }),
     texte(MARGE, 152, `${scenario.cours.length} cours, fait avec ${NOM_PRODUIT}`, {
       taille: 28,
-      couleur: "#e0cfea",
+      couleur: CIEL,
     }),
     signe(LARGEUR_IMAGE - MARGE - 72, 54, 72),
     ...grille,

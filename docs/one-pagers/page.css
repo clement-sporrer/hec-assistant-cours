@@ -1,16 +1,14 @@
-/* Une page A4 par public, aux couleurs de Credo (direction « Les degrés ») : prune, abricot, titres à empattements. */
-@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Hedvig+Letters+Serif:opsz@12..24&display=swap");
+/* Une page A4 par public, aux couleurs de Credo (direction « L'essentiel ») : marine, bleu, une seule police. */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap");
 :root {
-  --encre: #1c1024;
-  --prune: #35173f;
-  --texte: #2d2036;
-  --doux: #6b5a75;
-  --accent: #5a2a6b;
-  --accent-fond: #f3ecf7;
-  --trait: #e2d8ea;
-  --alerte-fond: #ffe8cc;
-  --abricot: #ffb25e;
-  --titre: "Hedvig Letters Serif", Georgia, serif;
+  --encre: #0f1b2d;
+  --marine: #0b2b5c;
+  --texte: #1f2b3d;
+  --doux: #5b6779;
+  --accent: #1466c0;
+  --accent-fond: #e8f1fb;
+  --trait: #dfe5ee;
+  --alerte-fond: #fdf1cf;
 }
 * { box-sizing: border-box; margin: 0; }
 @page { size: A4; margin: 0; }
@@ -21,32 +19,32 @@ body {
   font: 9.5pt/1.4 "Hanken Grotesk", system-ui, sans-serif;
   display: flex; flex-direction: column; gap: 4.6mm;
 }
-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--prune); padding-bottom: 3mm; }
-.marque { font: 400 17pt/1 var(--titre); color: var(--prune); letter-spacing: -0.01em; display: flex; align-items: center; gap: 2.2mm; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--marine); padding-bottom: 3mm; }
+.marque { font: 700 17pt/1 "Hanken Grotesk", system-ui, sans-serif; color: var(--marine); letter-spacing: -0.01em; display: flex; align-items: center; gap: 2.2mm; }
 .marque::before { content: ""; width: 6.5mm; height: 6.5mm; background: url("../marque/logo/credo-signe.svg") center / contain no-repeat; }
 .public { font-size: 9.5pt; font-weight: 600; color: var(--accent); }
-h1 { font: 400 23pt/1.1 var(--titre); color: var(--prune); letter-spacing: -0.015em; max-width: 168mm; }
+h1 { font: 700 23pt/1.1 "Hanken Grotesk", system-ui, sans-serif; color: var(--marine); letter-spacing: -0.02em; max-width: 168mm; }
 .chapeau { font-size: 11pt; color: var(--texte); max-width: 160mm; }
-h2 { font: 400 12.5pt/1.2 var(--titre); color: var(--prune); margin-bottom: 2.2mm; }
+h2 { font: 700 12.5pt/1.2 "Hanken Grotesk", system-ui, sans-serif; color: var(--marine); margin-bottom: 2.2mm; }
 .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
 .chiffre { background: var(--accent-fond); border-radius: 3mm; padding: 3.6mm; }
-.chiffre b { display: block; font: 400 19pt/1 var(--titre); color: var(--prune); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.chiffre b { display: block; font: 700 19pt/1 "Hanken Grotesk", system-ui, sans-serif; color: var(--marine); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .chiffre span { display: block; margin-top: 1.5mm; font-size: 9pt; }
 .chiffre small { display: block; margin-top: 1.5mm; font-size: 7.5pt; color: var(--doux); }
 .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
 ul, ol { padding-left: 4.5mm; }
 li { margin-bottom: 1mm; }
-li b, p b { color: var(--prune); }
+li b, p b { color: var(--marine); }
 .etapes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; counter-reset: etape; }
 .etapes li { counter-increment: etape; border-top: 2px solid var(--accent); padding-top: 2.5mm; margin: 0; font-size: 9pt; }
-.etapes li::before { content: counter(etape); display: block; font: 400 16pt/1.2 var(--titre); color: var(--prune); }
+.etapes li::before { content: counter(etape); display: block; font: 700 16pt/1.2 "Hanken Grotesk", system-ui, sans-serif; color: var(--marine); }
 .etapes b { display: block; }
 table { width: 100%; border-collapse: collapse; font-size: 9pt; }
 th { text-align: left; font-size: 8.5pt; color: var(--doux); font-weight: 600; }
 th, td { padding: 1.3mm 2mm 1.3mm 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
 .note { background: var(--alerte-fond); border-radius: 3mm; padding: 3mm 4mm; font-size: 9pt; }
-.suite { background: var(--prune); color: white; border-radius: 3mm; padding: 4mm 5mm; display: flex; justify-content: space-between; align-items: center; gap: 6mm; }
-.suite b { font: 400 13pt/1.2 var(--titre); }
+.suite { background: var(--marine); color: white; border-radius: 3mm; padding: 4mm 5mm; display: flex; justify-content: space-between; align-items: center; gap: 6mm; }
+.suite b { font: 700 13pt/1.2 "Hanken Grotesk", system-ui, sans-serif; }
 .suite span { font-size: 9.5pt; opacity: 0.85; white-space: nowrap; }
 footer { margin-top: auto; font-size: 7.5pt; color: var(--doux); border-top: 1px solid var(--trait); padding-top: 2.5mm; }
 @media print { html { background: white; } }

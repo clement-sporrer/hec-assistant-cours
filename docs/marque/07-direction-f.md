@@ -2,21 +2,21 @@
 
 Proposition faite à la demande d'un coéquipier, pour la comparer à la direction E (`06-direction-e.md`), en ligne aujourd'hui. Sa consigne : rester dans une couleur qui rappelle celle de HEC et ne pas saturer l'interface d'informations (logo, texte), pour que l'étudiant navigue facilement.
 
-Dans la comparaison, E est l'**option A** et F l'**option B**. Planches dans `maquettes/f/`, comparaison côte à côte dans `maquettes/comparaison.png`. Rien n'est appliqué au site tant que l'équipe n'a pas choisi.
+Dans la comparaison, E est l'**option A** et F l'**option B**. Planches dans `maquettes/f/`, comparaison côte à côte dans `maquettes/comparaison.png`. Résultat : l'équipe a voté B (quatre voix). Appliquée au site, à l'image de partage et aux one-pagers le 16 nov. 2026 ; règles dans `DESIGN.md`.
 
 ## Ce qui change par rapport à E
 
-| Élément                | Option A (E)                             | Option B (F)                                         |
-| ---------------------- | ---------------------------------------- | ---------------------------------------------------- |
-| Couleur de marque      | Prune `#35173F`                          | Marine `#0B2B5C`                                     |
-| Accent                 | Abricot `#FFB25E`, action et cours rare  | Bleu `#1466C0` pour les liens et les jauges          |
-| Cours offert une fois l'an | Abricot                              | Ambre `#F6C453`, seule couleur chaude de la page     |
-| Fonds                  | Aplat prune en tête, lilas               | Blanc partout, ciel `#E8F1FB` pour la section école  |
-| Titres                 | Hedvig Letters Serif                     | Hanken Grotesk 700, la police du texte               |
-| Logo                   | 36 px sur prune                          | 22 px sur blanc                                      |
-| Texte de l'accueil     | 285 mots                                 | 109 mots                                             |
-| Navigation, téléphone  | Quatre onglets en haut                   | Quatre onglets en bas, sous le pouce                 |
-| Boutons                | Pilule                                   | Rectangle, rayon de 8 px                             |
+| Élément                    | Option A (E)                            | Option B (F)                                        |
+| -------------------------- | --------------------------------------- | --------------------------------------------------- |
+| Couleur de marque          | Prune `#35173F`                         | Marine `#0B2B5C`                                    |
+| Accent                     | Abricot `#FFB25E`, action et cours rare | Bleu `#1466C0` pour les liens et les jauges         |
+| Cours offert une fois l'an | Abricot                                 | Ambre `#F6C453`, seule couleur chaude de la page    |
+| Fonds                      | Aplat prune en tête, lilas              | Blanc partout, ciel `#E8F1FB` pour la section école |
+| Titres                     | Hedvig Letters Serif                    | Hanken Grotesk 700, la police du texte              |
+| Logo                       | 36 px sur prune                         | 22 px sur blanc                                     |
+| Texte de l'accueil         | 285 mots                                | 109 mots                                            |
+| Navigation, téléphone      | Quatre onglets en haut                  | Quatre onglets en bas, sous le pouce                |
+| Boutons                    | Pilule                                  | Rectangle, rayon de 8 px                            |
 
 Ce qui est gardé : le signe des degrés, le titre « Votre session, sans conflit d'horaire. », le vrai horaire comme première image, les chiffres et les écrans.
 
@@ -26,14 +26,14 @@ Relevé sur hec.ca avec dembrandt le 10 nov. 2026 : marine `#002855`, bleu `#006
 
 ## Contrastes mesurés (WCAG, texte courant : 4,5 au moins)
 
-| Paire                     | Rapport |
-| ------------------------- | ------- |
-| Blanc sur marine          | 13,9    |
-| Encre sur blanc           | 17,3    |
-| Bleu sur blanc            | 5,7     |
-| Gris de texte sur blanc   | 5,7     |
-| Gris de texte sur ciel    | 5,0     |
-| Encre sur ambre           | 10,6    |
+| Paire                   | Rapport |
+| ----------------------- | ------- |
+| Blanc sur marine        | 13,9    |
+| Encre sur blanc         | 17,3    |
+| Bleu sur blanc          | 5,7     |
+| Gris de texte sur blanc | 5,7     |
+| Gris de texte sur ciel  | 5,0     |
+| Encre sur ambre         | 10,6    |
 
 ## Pour et contre
 

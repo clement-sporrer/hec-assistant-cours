@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" role="img" aria-label="Credo">
-  <!-- Le mot demande la police Hedvig Letters Serif (OFL). À vectoriser avant diffusion hors du web. -->
-  <path d="M8 56V44h16V32h16V20h16v36z" fill="#35173F"/>
-  <circle cx="48" cy="10" r="6" fill="#FFB25E"/>
-  <text x="76" y="52" font-family="Hedvig Letters Serif" font-size="52" letter-spacing="-1" fill="#1C1024">Credo</text>
+  <!-- Le mot demande la police Hanken Grotesk 700 (OFL). À vectoriser avant diffusion hors du web. -->
+  <path d="M8 56V44h16V32h16V20h16v36z" fill="#0B2B5C"/>
+  <circle cx="48" cy="10" r="6" fill="#1466C0"/>
+  <text x="76" y="52" font-family="Hanken Grotesk" font-weight="700" font-size="50" letter-spacing="-1" fill="#0B2B5C">Credo</text>
 </svg>
