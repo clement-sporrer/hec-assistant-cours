@@ -96,6 +96,14 @@
   --ring: var(--accent);
   /* Une seule ombre, réservée à l'élément actif (onglet ou segment choisi) : le reste est à plat. */
   --shadow-actif: 0 1px 2px rgb(11 43 92 / 8%), 0 4px 12px -6px rgb(11 43 92 / 22%);
+  /* Une barre qui flotte au-dessus du contenu (action fixée en bas) : l'ombre monte, le contenu passe dessous. */
+  --shadow-flottant: 0 -1px 0 var(--border), 0 -12px 24px -16px rgb(11 43 92 / 30%);
+  /* Une seule courbe pour tout ce qui bouge : départ vif, arrivée douce. */
+  --sortie: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Un ressort à peine rebondi, réservé à ce qu'un geste vient de lâcher (le calendrier glissé de côté). */
+  --ressort: linear(0, 0.19 6%, 0.56 15%, 0.86 26%, 1.01 38%, 1.04 48%, 1.02 62%, 1 100%);
+  /* Hauteur de la barre de navigation du téléphone : ce qui se fixe en bas se pose au-dessus d'elle. */
+  --hauteur-navigation: 3.5rem;
   /* Une teinte par cours dans le calendrier, autour du bleu ; l'ambre est réservé au cours une fois l'an. */
   --cours-1: 255;
   --cours-2: 215;
@@ -115,9 +123,14 @@
   font-weight: 600;
   background: var(--primary);
   color: var(--primary-foreground);
-  transition: background 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.1s var(--sortie);
   &:hover:not(:disabled) {
     background: var(--primary-hover);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.97);
   }
   &:disabled {
     opacity: 0.55;
@@ -136,9 +149,16 @@
   border: 1px solid var(--border);
   background: var(--background);
   color: var(--primary);
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.1s var(--sortie);
   &:hover:not(:disabled) {
     background: var(--muted);
     border-color: var(--accent);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.97);
   }
   &:disabled {
     opacity: 0.55;
@@ -233,6 +253,73 @@
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--ambre) 60%, var(--foreground));
 }
 
+/* Créneau où l'étudiant n'est pas disponible, derrière les cours du calendrier : hachuré, jamais un aplat. */
+@utility bande-indisponible {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--foreground) 16%, transparent) 0 1px,
+    transparent 1px 7px
+  );
+  background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+/* Un bloc de cours se pose dans la semaine : le seul mouvement appuyé de l'outil, au moment où l'horaire arrive. */
+@utility bloc-pose {
+  transition:
+    transform 0.1s var(--sortie),
+    filter 0.15s;
+  &:enabled {
+    cursor: pointer;
+  }
+  &:enabled:hover {
+    filter: brightness(0.96);
+  }
+  &:enabled:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    animation: poser 0.42s var(--sortie) both;
+    animation-delay: var(--delai, 0ms);
+  }
+  @media print {
+    animation: none;
+  }
+}
+/* Un écran qui arrive : il monte de quelques pixels, une fois. */
+@utility entree {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: entrer 0.32s var(--sortie) both;
+  }
+}
+/* L'action de l'écran, fixée en bas : au téléphone au-dessus de la navigation, sous le pouce. */
+@utility barre-action {
+  position: sticky;
+  bottom: calc(var(--hauteur-navigation) + env(safe-area-inset-bottom));
+  z-index: 20;
+  background: color-mix(in oklab, var(--card) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--shadow-flottant);
+  @media (width >= 48rem) {
+    bottom: 0;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--card);
+    backdrop-filter: none;
+  }
+}
+
+@keyframes poser {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+}
+@keyframes entrer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -279,6 +366,11 @@ h1,
 .titre {
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+/* Une ligne de texte courant ne dépasse pas ce qu'on lit d'un trait. */
+.mesure {
+  max-width: 68ch;
 }
 
 /* Impression : une page lettre US (format nord-américain), marges d'un demi-pouce.

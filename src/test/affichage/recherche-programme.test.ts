@@ -26,6 +26,14 @@ describe("recherche d'un programme", () => {
     ]);
   });
 
+  it("trouve un titre à apostrophe courbe quand on tape l'apostrophe droite, et l'inverse", () => {
+    const courbe = [
+      programme("msc-ia", "Maîtrise \u2013 intelligence d\u2019affaires", "maitrise"),
+    ];
+    expect(chercherProgrammes(courbe, "intelligence d'affaires", 10)).toHaveLength(1);
+    expect(chercherProgrammes(PROGRAMMES, "intelligence d\u2019affaires", 10)).toHaveLength(1);
+  });
+
   it("montre les maîtrises avant les certificats", () => {
     expect(chercherProgrammes(PROGRAMMES, "finance", 10).map((p) => p.id)).toEqual([
       "msc-fin",

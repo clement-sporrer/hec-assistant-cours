@@ -23,13 +23,21 @@ export function BarreRecherche({
     pluriel(profil.cours_reussis.length, "cours déjà fait", "cours déjà faits"),
   ];
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex items-start justify-between gap-x-4 sm:items-end">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-primary">Vos horaires</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{morceaux.join(" · ")}</p>
+        <h1 className="text-[1.75rem] text-primary sm:text-4xl">Vos horaires</h1>
+        <p className="mt-1.5 text-sm text-muted-foreground sm:mt-2">{morceaux.join(" · ")}</p>
       </div>
-      <button type="button" className="btn-secondary print:hidden" onClick={onModifier}>
-        <Pencil className="h-4 w-4" /> Modifier mes réponses
+      <button
+        type="button"
+        className="btn-secondary min-h-11 shrink-0 print:hidden"
+        onClick={onModifier}
+        aria-label="Modifier mes réponses"
+      >
+        <Pencil className="h-4 w-4" aria-hidden />
+        <span>
+          Modifier<span className="hidden sm:inline"> mes réponses</span>
+        </span>
       </button>
     </div>
   );

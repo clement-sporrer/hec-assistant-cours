@@ -23,6 +23,24 @@ const QUESTIONS = [
 const [RELEVE, PROGRAMME, ADMISSION, COURS] = [0, 1, 2, 3];
 const DERNIERE = COURS;
 
+// Où on en est dans les questions : une barre par question, pleine jusqu'à celle en cours.
+function Avancement({ etape, total }: { etape: number; total: number }) {
+  return (
+    <div
+      role="img"
+      aria-label={`Question ${etape + 1} sur ${total}`}
+      className="grid auto-cols-fr grid-flow-col gap-1.5"
+    >
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={`h-1 rounded-full transition-colors duration-300 ${i <= etape ? "bg-accent" : "bg-border"}`}
+        />
+      ))}
+    </div>
+  );
+}
+
 // Un nouveau relevé remplace le dossier en cours : rien d'un essai précédent ne s'y mêle.
 const DOSSIER_VIDE: Partial<Brouillon> = {
   cheminement: null,
@@ -108,9 +126,9 @@ export function Bienvenue({
   return (
     <div ref={conteneur} className="mx-auto max-w-2xl space-y-8">
       {question === RELEVE && (
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">{ACCROCHE}</h1>
-          <p className="text-lg text-muted-foreground">
+        <div className="entree space-y-3">
+          <h1 className="text-4xl text-primary sm:text-5xl">{ACCROCHE}</h1>
+          <p className="mesure text-lg text-muted-foreground">
             Votre relevé, puis votre bilan : les crédits faits et ce qu'il vous reste. Sans relevé,
             trois questions. Vos réponses restent sur cet appareil.
           </p>
@@ -118,17 +136,17 @@ export function Bienvenue({
       )}
 
       <form
-        className="surface space-y-8 p-6 sm:p-8"
+        className="surface space-y-8 p-5 sm:p-8"
         onSubmit={(e) => {
           e.preventDefault();
           if (manque.length === 0) void avancer();
         }}
       >
-        <header className="space-y-1">
-          <p className="chiffres text-sm text-muted-foreground">
-            Question {question + 1} sur {QUESTIONS.length}
-          </p>
-          <h2 className="titre text-3xl text-primary">{QUESTIONS[question]}</h2>
+        <header className="space-y-5">
+          <Avancement etape={question} total={QUESTIONS.length} />
+          <h2 key={question} className="titre entree text-2xl text-primary sm:text-3xl">
+            {QUESTIONS[question]}
+          </h2>
         </header>
 
         {lu && question > RELEVE && (
@@ -218,7 +236,11 @@ export function Bienvenue({
                 Choisissez {manque.join(" et ")}.
               </span>
             )}
-            <button type="submit" className="btn-primary" disabled={manque.length > 0}>
+            <button
+              type="submit"
+              className="btn-primary w-full sm:w-auto"
+              disabled={manque.length > 0}
+            >
               {estDerniere
                 ? "Voir mon bilan"
                 : question === RELEVE

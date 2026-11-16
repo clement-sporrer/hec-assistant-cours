@@ -39,14 +39,14 @@ export function ExportScenario({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 print:hidden">
+    <div className="contents print:hidden">
       <button type="button" className="btn-secondary" onClick={() => void copier()}>
         {etat === "copie" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-        {etat === "copie" ? "Liste copiée" : "Copier la liste des cours"}
+        {etat === "copie" ? "Liste copiée" : "Copier la liste"}
       </button>
       <ChoixImpression estPrepare={estImpressionPrete} onImprimer={onImprimer} />
       {etat === "echec" && (
-        <label className="block w-full space-y-1 text-sm text-warning-foreground">
+        <label className="order-last block basis-full space-y-1 text-sm text-warning-foreground">
           <span role="alert">Copie refusée par le navigateur : copiez la liste ci-dessous.</span>
           <textarea
             readOnly

@@ -43,10 +43,12 @@ function IconeCase({ etat }: { etat: EtatCase }) {
 
 function Legende() {
   return (
-    <ul className="space-y-2 text-sm text-muted-foreground">
+    <ul className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-3 sm:gap-4">
       {(["libre", "a_eviter", "indisponible"] as const).map((etat) => (
-        <li key={etat} className="flex items-center gap-2">
-          <span className={`grid h-5 w-5 place-items-center rounded-md border ${STYLE_CASE[etat]}`}>
+        <li key={etat} className="flex items-start gap-2">
+          <span
+            className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border ${STYLE_CASE[etat]}`}
+          >
             <IconeCase etat={etat} />
           </span>
           <span>
@@ -68,24 +70,25 @@ export function GrilleSemaine({
   onChange: (p: Plage[]) => void;
 }) {
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-[auto_repeat(5,minmax(0,1fr))] gap-1.5 sm:gap-2">
+    <div className="space-y-5">
+      <div className="grid grid-cols-[auto_repeat(5,minmax(0,1fr))] gap-1 sm:gap-2">
         <span />
         {JOURS_OUVRES.map((j) => (
           <span
             key={j.iso}
-            className="pb-1 text-center text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            className="pb-1 text-center text-[0.8125rem] font-semibold text-primary"
           >
-            <abbr title={j.long} className="no-underline">
-              {j.court}
-            </abbr>
+            <span className="sm:hidden">{j.court}</span>
+            <span className="hidden sm:inline">{j.long}</span>
           </span>
         ))}
         {CRENEAUX.map((creneau) => (
           <div key={creneau.id} className="contents">
-            <span className="flex flex-col justify-center pr-1 text-xs sm:pr-2">
+            <span className="flex max-w-14 flex-col justify-center pr-1 text-[0.6875rem] leading-tight sm:max-w-none sm:pr-3 sm:text-sm">
               <span className="font-semibold text-foreground">{creneau.libelle}</span>
-              <span className="hidden text-muted-foreground sm:block">{creneau.horaire}</span>
+              <span className="hidden text-xs text-muted-foreground sm:block">
+                {creneau.horaire}
+              </span>
             </span>
             {JOURS_OUVRES.map((jour) => {
               const etat = etatCase(plages, jour.iso, creneau);
@@ -97,7 +100,7 @@ export function GrilleSemaine({
                   onClick={() =>
                     onChange(definirCase(plages, jour.iso, creneau, ETAT_SUIVANT[etat]))
                   }
-                  className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg border text-xs font-semibold transition-colors sm:h-14 ${STYLE_CASE[etat]}`}
+                  className={`flex h-14 flex-col items-center justify-center gap-0.5 rounded-lg border text-xs font-semibold transition-[background,border-color,transform] duration-100 active:scale-[0.94] sm:h-16 ${STYLE_CASE[etat]}`}
                 >
                   <IconeCase etat={etat} />
                   <span className="hidden sm:block">{MOT_CASE[etat]}</span>

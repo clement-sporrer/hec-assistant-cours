@@ -8,7 +8,6 @@ import { useReferentiel } from "@/hooks/use-referentiel";
 import { useRecherche } from "@/hooks/use-recherche";
 import { EnTete } from "@/components/assistant/EnTete";
 import { NavigationEtudiant } from "@/components/mise-en-page/NavigationEtudiant";
-import { sessionAvecArticle } from "@/lib/phrase-etat";
 import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
 import { Attente } from "@/components/assistant/etat/Attente";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
@@ -59,7 +58,7 @@ function Index() {
   const { referentiel: resultat, programmes } = Route.useLoaderData();
   if (!resultat.estDisponible) {
     return (
-      <div className="min-h-screen bg-muted">
+      <div className="min-h-screen bg-background">
         <EnTete sousTitre={ACCROCHE} />
         <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
           <BanniereEchec echec={{ titre: "Service non configuré", detail: resultat.raison }} />
@@ -157,19 +156,15 @@ function Assistant({
   }, [ecran]);
   const principal = useFocusTitre<HTMLElement>(ecran);
 
-  const aCommence = recherche.requete !== null || profil !== null;
-
   return (
-    <div className="min-h-screen bg-muted">
+    <div className="min-h-screen bg-background">
       <EnTete
         sousTitre={ACCROCHE}
-        onRecommencer={aCommence && ecran !== "bienvenue" ? recommencer : undefined}
         navigation={
           profil &&
           ecran !== "bienvenue" && (
             <NavigationEtudiant
               actif={ecran}
-              libellePreparer={`Préparer ${sessionAvecArticle(brouillon.session_cible ?? SESSION_DEPART_PAR_DEFAUT)}`}
               estResultatsDisponibles={recherche.requete !== null}
               onAller={(lieu) => (lieu === "saisie" ? ouvrirPreparation() : setEcran(lieu))}
             />

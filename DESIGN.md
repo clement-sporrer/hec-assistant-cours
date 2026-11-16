@@ -48,9 +48,37 @@ Servie par le site (`public/fonts/`, deux fichiers variables, licence OFL) et d�
 - Rayon de base : 8 px (`--radius`), boutons compris.
 - `surface` : fond blanc, filet, rayon. Jamais une surface dans une surface.
 
+## La semaine, pièce maîtresse
+
+Recomposition du 16 nov. 2026, après un audit du parcours (20/40 à la grille de Nielsen, `.impeccable/critique/`). L'identité ne change pas ; la composition, si.
+
+- **Horaires** : le calendrier vient en premier, cadré sur les heures de cours (`plageCadree`, six heures au moins) et non plus sur 8 h à 22 h. Derrière les blocs, ce que l'étudiant a dit de sa semaine : hachures pour « indisponible », bleu pâle pour « à éviter ». L'image de partage garde la journée entière.
+- **Une raison par cours** : sa place dans le programme est toujours écrite (« Obligatoire de la spécialisation »), puis ce qui le distingue ; au-delà de deux, au clic.
+- **L'action fixée en bas** (`barre-action`) : « C'est mon choix » sur l'écran des horaires, « Voir mes horaires » sur celui de la semaine. Au téléphone, elle se pose au-dessus de la navigation. Partager, copier et imprimer viennent après le choix, sous la liste ; le partage montre l'image avant de l'envoyer.
+- **Votre semaine** : un écran, une question. La session et le nombre de cours arrivent remplis, sur une ligne ; les précisions rares sont dans « Affiner ». Cases de 54 px au téléphone.
+- **Bilan** : une jauge épaisse pour le diplôme entier, puis les deux lignes de crédits.
+- **Dossier** : une barre d'avancement à la place de « Question 1 sur 4 ».
+
+## Mouvement
+
+Une courbe (`--sortie`), trois gestes, rien d'autre.
+
+- Tout bouton répond à l'appui (`scale(0.97)`, 100 ms).
+- Un écran qui arrive monte de 8 px (`entree`, 320 ms).
+- Les blocs de cours se posent dans la semaine l'un après l'autre (`bloc-pose`), à l'arrivée d'un horaire et à chaque changement entre A, B et C. C'est le seul mouvement appuyé.
+
+`prefers-reduced-motion` coupe les entrées ; `prefers-reduced-transparency` rend la barre d'action opaque.
+
 ## Navigation
 
-`NavigationEtudiant.tsx` : les quatre lieux de l'étudiant. Sous 768 px, une barre fixée en bas de l'écran, l'onglet actif marqué d'un trait marine ; au-delà, dans l'en-tête. Le contenu garde une marge basse pour ne pas passer sous la barre.
+`NavigationEtudiant.tsx` : le parcours est une suite de trois étapes, toujours visibles et dans cet ordre : Dossier, Semaine, Horaires. Mêmes noms sur téléphone et sur ordinateur. « Horaires » reste éteint tant qu'aucune recherche n'est lancée. Modifier son dossier, c'est rester à l'étape Dossier ; effacer le dossier se fait là, plus par une icône dans l'en-tête.
+
+- Sous 768 px : barre d'onglets fixée en bas, icône et libellé, l'étape en cours sur une pastille bleu pâle. Translucide, le contenu passe dessous.
+- Au-delà : un fil dans l'en-tête, les étapes séparées par un chevron.
+
+Sur l'écran des horaires, glisser le calendrier de côté passe à l'horaire voisin (`use-glissement.ts`, `lib/glissement.ts`) : il suit le doigt, résiste aux bords, et l'élan du geste décide au lâcher. Les onglets A, B, C restent le chemin au clavier et à la souris.
+
+La page est blanche ; l'horaire n'est plus dans une carte. Les filets séparent, les cartes sont réservées à ce qui est autonome (le formulaire du dossier, la progression).
 
 ## Signe et logo
 

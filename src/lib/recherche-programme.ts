@@ -3,10 +3,14 @@ import { ORDRE_TYPES_PROGRAMME } from "@/data/programmes";
 
 // Filtre d'affichage seulement : quels programmes montrer pour ce que l'étudiant tape.
 
+// Les titres publiés portent l'apostrophe courbe, le clavier tape la droite : les deux se valent.
+const APOSTROPHES = /[\u2019\u2018\u02BC`]/g;
+
 const sansAccents = (texte: string) =>
   texte
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
+    .replace(APOSTROPHES, "'")
     .toLowerCase();
 
 const rangDuType = (type: string | null) => {

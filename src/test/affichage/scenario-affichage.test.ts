@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CoursPropose, Scenario } from "@/domain/recommandation";
-import { differenceAvecPremier, plageHoraire } from "@/lib/scenario-affichage";
+import { differenceAvecPremier, plageCadree, plageHoraire } from "@/lib/scenario-affichage";
 
 const cours = (code: string): CoursPropose => ({
   id: `C_${code}`,
@@ -58,5 +58,28 @@ describe("plage d'heures du calendrier", () => {
 
   it("s'élargit pour une séance hors de la journée, arrondie aux repères pairs", () => {
     expect(plageHoraire([{ debut: "07:00", fin: "22:30" }])).toEqual({ debut: 6, fin: 24 });
+  });
+});
+
+describe("plage du calendrier à l'écran, cadrée sur les cours", () => {
+  it("commence et finit aux repères pairs qui entourent les cours", () => {
+    expect(
+      plageCadree([
+        { debut: "08:30", fin: "11:30" },
+        { debut: "15:30", fin: "18:30" },
+      ]),
+    ).toEqual({ debut: 8, fin: 20 });
+  });
+
+  it("garde au moins six heures autour d'un seul cours", () => {
+    expect(plageCadree([{ debut: "12:00", fin: "15:00" }])).toEqual({ debut: 12, fin: 18 });
+  });
+
+  it("élargit vers le matin quand le cours finit le soir", () => {
+    expect(plageCadree([{ debut: "18:45", fin: "21:45" }])).toEqual({ debut: 16, fin: 22 });
+  });
+
+  it("montre la journée de cours sans séance", () => {
+    expect(plageCadree([])).toEqual({ debut: 8, fin: 22 });
   });
 });

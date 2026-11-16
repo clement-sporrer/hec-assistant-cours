@@ -5,7 +5,8 @@ import type { Referentiel } from "@/domain/recommandation";
 import { champsManquantsSession, type Brouillon } from "@/components/assistant/etapes/brouillon";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
-import { sessionAvecArticle } from "@/lib/phrase-etat";
+import { libelleSession } from "@/data/sessions";
+import { PrecisionsNombre } from "@/components/assistant/etapes/PrecisionsNombre";
 import { coursDuProgramme, uneLigneParCours, varianteAnglaise } from "@/lib/cours-du-programme";
 
 const CATEGORIE_PREPARATION = "preparation";
@@ -41,10 +42,12 @@ const aDesEnvies = (p: Preferences) =>
   (p.interets.familles ?? []).length > 0 ||
   (p.interets.texte ?? "").trim() !== "" ||
   p.priorite !== "obligatoires" ||
-  p.langues.length < 2;
+  p.langues.length < 2 ||
+  p.nombre_obligatoires !== null ||
+  p.nombre_cours.imperatif;
 
-// Préparer une session sur un seul écran : la session, le nombre de cours, la semaine ; le reste est replié dans
-// « Affiner ». Le dossier se modifie ailleurs (« Mon dossier »).
+// Préparer une session : un écran, une question, la semaine. La session et le nombre de cours sont préremplis ;
+// le reste est replié dans « Affiner ». Le dossier se modifie ailleurs (« Mon dossier »).
 export function PreparerSession({
   referentiel,
   brouillon,
@@ -69,60 +72,66 @@ export function PreparerSession({
 
   return (
     <form
-      className="mx-auto max-w-3xl space-y-8"
+      className="entree mx-auto max-w-3xl space-y-7"
       onSubmit={(e) => {
         e.preventDefault();
         if (manque.length === 0) soumettre();
       }}
     >
-      <h1 className="text-3xl font-bold tracking-tight text-primary">
-        {brouillon.session_cible
-          ? `Préparer ${sessionAvecArticle(brouillon.session_cible)}`
-          : "Préparer une session"}
-      </h1>
+      <header className="space-y-2">
+        <h1 className="text-3xl text-primary sm:text-4xl">
+          {brouillon.session_cible
+            ? `Votre semaine, ${libelleSession(brouillon.session_cible).toLowerCase()}`
+            : "Votre semaine"}
+        </h1>
+        <p className="mesure text-muted-foreground">
+          Touchez une plage : une fois pour l'éviter, deux pour la bloquer. Credo place vos cours
+          dans le reste.
+        </p>
+      </header>
 
-      <div className="surface space-y-9 p-6 sm:p-8">
-        <EtapeSemaine
-          sessions={referentiel.sessions}
-          sessionCible={brouillon.session_cible}
-          setSessionCible={(session_cible) => set({ session_cible })}
-          preferences={brouillon.preferences}
-          setPreferences={setPreferences}
-        />
+      <EtapeSemaine
+        sessions={referentiel.sessions}
+        sessionCible={brouillon.session_cible}
+        setSessionCible={(session_cible) => set({ session_cible })}
+        preferences={brouillon.preferences}
+        setPreferences={setPreferences}
+      />
 
-        <details
-          className="group rounded-xl border-2 border-accent bg-accent-soft open:bg-card"
-          open={aDesEnvies(brouillon.preferences)}
-        >
-          <summary className="flex cursor-pointer list-none items-center gap-4 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
-            <SlidersHorizontal className="h-5 w-5 shrink-0 text-accent-strong" aria-hidden />
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold text-primary">Affiner</span>
-              <span className="block text-sm text-muted-foreground">
-                Facultatif : garder ou écarter un cours, vos intérêts, la langue.
-              </span>
+      <details className="group border-y border-border" open={aDesEnvies(brouillon.preferences)}>
+        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
+          <SlidersHorizontal className="h-5 w-5 shrink-0 text-accent-strong" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-primary">Affiner</span>
+            <span className="block text-sm text-muted-foreground">
+              Facultatif : garder ou écarter un cours, vos intérêts, la langue.
             </span>
-            <ChevronDown
-              className="h-5 w-5 shrink-0 text-accent-strong transition-transform group-open:rotate-180"
-              aria-hidden
-            />
-          </summary>
-          <div className="border-t border-border p-4 sm:p-5">
-            <EtapeEnvies
-              famillesDisponibles={referentiel.familles}
-              coursProposables={proposables}
-              preferences={brouillon.preferences}
-              setPreferences={setPreferences}
-            />
-          </div>
-        </details>
-      </div>
+          </span>
+          <ChevronDown
+            className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+            aria-hidden
+          />
+        </summary>
+        <div className="space-y-9 pb-7 pt-3">
+          <PrecisionsNombre preferences={brouillon.preferences} setPreferences={setPreferences} />
+          <EtapeEnvies
+            famillesDisponibles={referentiel.familles}
+            coursProposables={proposables}
+            preferences={brouillon.preferences}
+            setPreferences={setPreferences}
+          />
+        </div>
+      </details>
 
-      <div className="flex flex-wrap items-center justify-end gap-3">
+      <div className="barre-action -mx-4 flex flex-wrap items-center justify-end gap-x-4 gap-y-2 px-4 py-3 sm:mx-0 sm:rounded-lg sm:px-0 sm:shadow-none sm:backdrop-filter-none md:static md:bg-transparent">
         {manque.length > 0 && (
           <span className="text-sm text-muted-foreground">Choisissez {manque.join(" et ")}.</span>
         )}
-        <button type="submit" className="btn-primary" disabled={manque.length > 0 || estOccupe}>
+        <button
+          type="submit"
+          className="btn-primary w-full sm:w-auto"
+          disabled={manque.length > 0 || estOccupe}
+        >
           Voir mes horaires
         </button>
       </div>

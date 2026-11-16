@@ -26,7 +26,7 @@ export function OngletsScenarios({
         role="tablist"
         aria-label="Horaires"
         onKeyDown={surToucheGroupe}
-        className="grid grid-cols-3 gap-1.5 sm:gap-2"
+        className="grid grid-cols-3 gap-1 rounded-xl border border-border bg-card p-1"
       >
         {scenarios.map((scenario, i) => {
           const resume = resumerScenario(scenario);
@@ -42,10 +42,10 @@ export function OngletsScenarios({
               tabIndex={tabIndexItinerant(i, selection)}
               aria-controls="scenario-courant"
               onClick={() => onSelection(i)}
-              className={`rounded-lg border px-2 py-2 text-left transition-colors sm:px-4 sm:py-3 ${
+              className={`min-h-14 rounded-lg px-2.5 py-2 text-left transition-[background,color,transform] duration-150 active:scale-[0.98] sm:px-4 sm:py-3 ${
                 estChoisi
-                  ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-actif)]"
-                  : "border-border bg-card hover:border-accent"
+                  ? "bg-primary text-primary-foreground shadow-[var(--shadow-actif)]"
+                  : "hover:bg-muted"
               }`}
             >
               <span className="flex items-baseline justify-between gap-1 sm:gap-2">

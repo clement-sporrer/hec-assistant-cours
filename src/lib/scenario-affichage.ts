@@ -56,6 +56,25 @@ export function plageHoraire(seances: { debut: string; fin: string }[]) {
   };
 }
 
+// Plage du calendrier à l'écran : cadrée sur les cours, pour qu'ils occupent la semaine au lieu de flotter
+// dans une journée vide. Arrondie aux repères pairs, jamais moins de DUREE_MIN_CADREE heures ; sans séance,
+// la journée de cours habituelle.
+const DUREE_MIN_CADREE = 6;
+export function plageCadree(seances: { debut: string; fin: string }[]) {
+  if (seances.length === 0) return { debut: HEURE_MIN_GRILLE, fin: HEURE_MAX_GRILLE };
+  const heures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
+  const debut =
+    Math.floor(Math.min(...seances.map((s) => heures(s.debut))) / PAS_REPERES) * PAS_REPERES;
+  const fin = Math.ceil(Math.max(...seances.map((s) => heures(s.fin))) / PAS_REPERES) * PAS_REPERES;
+  const manque = Math.max(0, DUREE_MIN_CADREE - (fin - debut));
+  // Le manque s'ajoute après la dernière séance, puis avant la première si la journée est déjà pleine.
+  const finElargie = Math.min(HEURE_MAX_GRILLE, fin + manque);
+  return {
+    debut: debut - Math.max(0, manque - (finElargie - fin)),
+    fin: Math.max(fin, finElargie),
+  };
+}
+
 // Une teinte par cours, cyclique sur les variables --cours-1 à --cours-6 de styles.css.
 const NOMBRE_TEINTES = 6;
 export const teinteCours = (index: number) => `var(--cours-${(index % NOMBRE_TEINTES) + 1})`;
