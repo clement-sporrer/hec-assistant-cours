@@ -1,0 +1,33 @@
+/* Credo, direction F « L'essentiel ». Marine et bleu proches de ceux de HEC, page blanche, une seule police.
+   La couleur sert à agir et à se repérer, jamais à décorer. */
+:root {
+  --marine: #0b2b5c; --bleu: #1466c0; --ciel: #e8f1fb; --ciel-fort: #cfe0f5; --encre: #0f1b2d; --blanc: #ffffff;
+  --gris: #5b6779; --filet: #dfe5ee; --ambre: #f6c453; --ambre-pale: #fdf1cf; --rouge: #b3261e;
+  --rayon: 8px;
+  --texte: "Hanken Grotesk", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { width: 1440px; background: var(--blanc); color: var(--encre); font: 400 17px/1.5 var(--texte); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; color: var(--marine); text-wrap: balance; }
+.logo { display: flex; align-items: center; gap: 8px; font: 700 20px/1 var(--texte); letter-spacing: -0.01em; color: var(--marine); }
+.logo svg { width: 22px; height: 22px; display: block; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; font: 600 17px/1 var(--texte); padding: 17px 26px; border-radius: var(--rayon); background: var(--marine); color: var(--blanc); }
+.bouton.second { background: var(--blanc); color: var(--marine); box-shadow: inset 0 0 0 1.5px var(--ciel-fort); }
+.lien { font-weight: 600; color: var(--bleu); }
+.bloc { border-radius: var(--rayon); padding: 10px 12px; font-size: 13px; line-height: 1.25; background: var(--marine); color: var(--blanc); }
+.bloc b { display: block; font: 700 17px/1 var(--texte); margin-bottom: 5px; }
+.bloc.clair { background: var(--ciel-fort); color: var(--marine); }
+.bloc.rare { background: var(--ambre); color: var(--encre); }
+.semaine { display: grid; grid-template-columns: 44px repeat(5, 1fr); grid-template-rows: 28px repeat(4, 86px); gap: 6px; }
+.semaine > .jour { font: 600 13px/28px var(--texte); color: var(--gris); text-align: center; }
+.semaine > .heure { font: 500 12px/1.2 var(--texte); color: var(--gris); padding-top: 4px; }
+.semaine > .case { border-radius: var(--rayon); background: #f4f7fb; }
+.alerte { display: flex; gap: 10px; align-items: center; background: var(--ambre-pale); border-radius: var(--rayon); padding: 12px 14px; font-weight: 600; font-size: 15px; }
+.alerte i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ambre); box-shadow: 0 0 0 1.5px var(--encre); }
+table { border-collapse: collapse; width: 100%; }
+th { font: 600 13px/1 var(--texte); color: var(--gris); text-align: left; padding: 0 16px 12px 0; }
+td { padding: 13px 16px 13px 0; border-top: 1px solid var(--filet); vertical-align: middle; }
+td.n, th.n { text-align: right; }
+.jauge { width: 160px; height: 6px; border-radius: 3px; background: var(--ciel-fort); overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--bleu); }
+.complet { font-weight: 700; color: var(--rouge); }

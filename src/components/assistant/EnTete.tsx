@@ -17,14 +17,14 @@ export function EnTete({
     <header className="border-b border-border bg-card print:hidden">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 sm:px-6">
         <div className="flex items-baseline gap-3 py-3">
-          <p className="titre flex items-center gap-2 text-2xl text-primary">
-            <Signe className="h-6 w-6 self-center" />
+          <p className="titre flex items-center gap-2 text-xl text-primary">
+            <Signe className="h-5 w-5 self-center" />
             {NOM_PRODUIT}
           </p>
           <p className="hidden text-xs text-muted-foreground lg:block">{sousTitre}</p>
         </div>
         {(navigation || onRecommencer) && (
-          <div className="order-last flex w-full min-w-0 items-center justify-between gap-2 md:order-none md:w-auto">
+          <div className="flex min-w-0 items-center gap-2">
             {navigation}
             {onRecommencer && (
               <button
