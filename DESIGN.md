@@ -21,7 +21,7 @@ Jetons dans `:root` de `src/styles.css`, exposés en classes Tailwind par `@them
 | `--foreground` (encre)                    | `#0f1b2d`             | Texte                                                    | Sur blanc : 17,3    |
 | `--muted`                                 | `#f4f7fb`             | Fond de page                                             |                     |
 | `--accent-soft`                           | `#e8f1fb`             | Choix retenu, cases libres                               |                     |
-| `--eviter`                                | `#cfe0f5`             | Créneau « à éviter »                                     |                     |
+| `--eviter`                                | accent à 22 %         | Créneau « à éviter »                                     |                     |
 | `--muted-foreground`                      | `#5b6779`             | Texte secondaire                                         | Sur blanc : 5,7     |
 | `--warning-soft` / `--warning-foreground` | `#fdf1cf` / `#4a3600` | Alertes de report et avertissements (hypothèse, version) |                     |
 | `--destructive`                           | `#b3261e`             | Erreurs, cours complet                                   |                     |
@@ -35,13 +35,13 @@ Règles :
 
 ## Marque blanche
 
-La couleur d'une école tient dans cinq jetons : `--primary`, `--primary-hover`, `--accent`, `--accent-soft`, `--ring`. Les changer recolore le site sans toucher un composant. Le marine d'origine est voisin de celui de HEC (`#002855` relevé sur hec.ca), pas identique ; le logo de HEC n'apparaît nulle part.
+La couleur d'une école tient dans quatre jetons : `--primary`, `--primary-hover`, `--accent`, `--accent-soft`. Focus, bords et créneau « à éviter » en découlent. Les thèmes sont des données (`src/data/themes.ts` : marine, bordeaux, vert) ; un test vérifie le contraste de chacun. `?theme=bordeaux` dans l'adresse habille le site pour une démonstration. L'image de partage reste marine. Le marine d'origine est voisin de celui de HEC (`#002855` relevé sur hec.ca), pas identique ; le logo de HEC n'apparaît nulle part.
 
 ## Typographie
 
 Une police : Hanken Grotesk 400, 500, 600, 700. Titres (`h1`, classe `titre`) en 700, marine, approche resserrée. Chiffres alignés (`.chiffres`, `time`).
 
-Chargée depuis Google Fonts (`src/routes/__root.tsx`). À héberger chez nous avant un déploiement dans une école.
+Servie par le site (`public/fonts/`, deux fichiers variables, licence OFL) et déclarée dans `styles.css` : aucune requête vers un tiers.
 
 ## Formes
 
@@ -59,7 +59,7 @@ Chargée depuis Google Fonts (`src/routes/__root.tsx`). À héberger chez nous a
 - Petit : 20 px dans l'en-tête. Il signe, il ne décore pas.
 - Version une couleur : le point prend la couleur des marches.
 - Jamais étiré, tourné ni enfermé dans un cadre (le favicon, sur fond marine, est la seule exception).
-- Le mot « Credo » est du texte en Hanken Grotesk 700 ; à vectoriser pour tout usage hors du web.
+- `credo-logo.svg` : le mot « Credo » est tracé en courbes depuis Hanken Grotesk 700, aucune police à installer.
 
 ## Composants
 

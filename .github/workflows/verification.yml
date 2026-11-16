@@ -1,0 +1,45 @@
+# À chaque push et à chaque demande de fusion : le code passe ses contrôles, et les migrations
+# s'appliquent sur une base Postgres vide (même version majeure qu'en production).
+name: Vérification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    name: Lint, tests, build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run test
+      - run: bun run build
+
+  migrations:
+    name: Migrations rejouées sur une base vide
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: integration-continue
+          POSTGRES_DB: credo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: supabase/rejouer-migrations.sh "postgres://postgres:integration-continue@localhost:5432/credo"

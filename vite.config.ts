@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 const PORT_DEV = 8080;
 
-// En-têtes de sécurité sur toutes les réponses. Pas de CSP pour l'instant : le rendu serveur injecte des scripts en ligne.
+// En-têtes de sécurité sur toutes les réponses. La CSP, qui porte un nonce par page, est posée dans src/start.ts.
 const EN_TETES_SECURITE = {
   "x-frame-options": "DENY",
   "x-content-type-options": "nosniff",

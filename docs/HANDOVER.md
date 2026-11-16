@@ -1,4 +1,4 @@
-# Passation (mise à jour le 10 nov. 2026)
+# Passation (mise à jour le 16 nov. 2026)
 
 Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : README. Index des documents : `docs/LISEZ-MOI.md`.
 
@@ -25,9 +25,9 @@ Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : RE
 2. **Obtenir les réponses de HEC** : demandes au registrariat par session, diplomation en 2 ans, délai d'ouverture d'un groupe (`docs/produit/recherche-client-universite-2026-11-02.md`).
 3. **Contrôle à la main de 15 groupes** dans HEC en ligne (`docs/fiche-donnees.md`).
 4. **Sondage de temps** auprès des étudiants : temps pour bâtir un horaire sans l'outil.
-5. **Identité visuelle** : direction « L'essentiel » votée par l'équipe et appliquée le 16 nov. (`DESIGN.md`). Restent le deck, la police à héberger, le logo à vectoriser. Planche de marque blanche faite (`docs/marque/maquettes/f/marque-blanche.png`) ; le choix du thème par école dans le site reste à faire.
+5. **Identité visuelle** : direction « L'essentiel » appliquée le 16 nov. (`DESIGN.md`), police servie par le site, logo en courbes, thème par école (`?theme=bordeaux`). Reste le deck.
 6. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
-7. Vérifier le rendu imprimé d'un horaire.
+7. Rendu imprimé d'un horaire : mise en page vérifiée le 16 nov. avec les règles d'impression (une page lettre) ; reste un essai sur une vraie imprimante.
 
 Dette technique : `docs/dette-technique.md`.
 

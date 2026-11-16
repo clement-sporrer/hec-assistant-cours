@@ -5,8 +5,32 @@
  * Jetons de design de Credo, direction « L'essentiel » (docs/marque/07-direction-f.md, DESIGN.md).
  * Couleurs dans :root, exposées en classes Tailwind par @theme inline (--color-primary -> bg-primary, text-primary).
  * Ajouter une couleur = une variable ici + une ligne dans @theme.
- * Marque blanche : la couleur d'une école tient dans --primary, --primary-hover, --accent, --accent-soft et --ring.
+ * Marque blanche : la couleur d'une école tient dans --primary, --primary-hover, --accent et --accent-soft
+ * (src/data/themes.ts) ; les autres jetons de couleur de marque en découlent.
  */
+
+/* Hanken Grotesk (licence OFL), servie par le site : aucune requête vers un tiers. Fichiers variables, 400 à 700. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -58,18 +82,18 @@
   --accent: #1466c0;
   --accent-foreground: #ffffff;
   --accent-soft: #e8f1fb;
-  --accent-strong: #1466c0;
+  --accent-strong: var(--accent);
   --warning-soft: #fdf1cf;
   --warning-foreground: #4a3600;
   --indispo: #0f1b2d;
   --indispo-foreground: #ffffff;
-  --eviter: #cfe0f5;
+  --eviter: color-mix(in oklab, var(--accent) 22%, white);
   --eviter-bord: #f6c453;
   --destructive: #b3261e;
   --border: #dfe5ee;
   /* Bord des champs et des choix : 3:1 sur blanc (WCAG 1.4.11), le seul repère d'un champ sur fond identique. */
   --input: #7f8da3;
-  --ring: #1466c0;
+  --ring: var(--accent);
   /* Une seule ombre, réservée à l'élément actif (onglet ou segment choisi) : le reste est à plat. */
   --shadow-actif: 0 1px 2px rgb(11 43 92 / 8%), 0 4px 12px -6px rgb(11 43 92 / 22%);
   /* Une teinte par cours dans le calendrier, autour du bleu ; l'ambre est réservé au cours une fois l'an. */
@@ -201,6 +225,12 @@
 @utility pastille-cours {
   --teinte: var(--cours-1);
   background: oklch(0.6 0.12 var(--teinte));
+}
+
+/* La pastille du cours offert une seule saison : ambre, comme son bloc dans le calendrier. */
+@utility pastille-cours-rare {
+  background: var(--ambre);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ambre) 60%, var(--foreground));
 }
 
 @layer base {

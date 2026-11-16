@@ -96,7 +96,7 @@ export function ListeCours({
         <li key={c.id} className="flex flex-wrap gap-3 py-4 first:pt-0 last:pb-0 sm:flex-nowrap">
           <span
             aria-hidden
-            className="pastille-cours mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
+            className={`${c.alerte_report ? "pastille-cours-rare" : "pastille-cours"} mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full`}
             style={{ ["--teinte" as string]: teinteCours(index) }}
           />
           <div className="min-w-0 flex-1 space-y-1.5">
