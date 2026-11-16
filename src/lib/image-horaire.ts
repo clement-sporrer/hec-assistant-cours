@@ -103,8 +103,10 @@ export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: s
   const legende = scenario.cours.slice(0, COURS_EN_LEGENDE_MAX).flatMap((c, index) => {
     const ligne = HAUT_LEGENDE + index * PAS_LEGENDE;
     const teinte = TEINTES[index % TEINTES.length]!;
+    // La pastille reprend la couleur du bloc : ambre pour le cours offert une seule saison.
+    const pastille = c.alerte_report !== null ? AMBRE : `oklch(0.6 0.12 ${teinte})`;
     return [
-      `<circle cx="${MARGE + 12}" cy="${ligne - 9}" r="12" fill="oklch(0.6 0.12 ${teinte})"/>`,
+      `<circle cx="${MARGE + 12}" cy="${ligne - 9}" r="12" fill="${pastille}"/>`,
       texte(MARGE + 40, ligne, c.code, { graisse: 700 }),
       texte(MARGE + 150, ligne, couper(c.titre, TITRE_LEGENDE_MAX), { taille: 26 }),
     ];

@@ -39,6 +39,12 @@ describe("image de l'horaire", () => {
     expect(svg).toContain(LIEN);
   });
 
+  it("donne au cours offert une seule saison la même couleur dans la grille et la légende", () => {
+    const rare = { ...cours("60105", "Rare", 4), alerte_report: "Offert seulement à l'hiver" };
+    const image = horaireEnSvg({ ...SCENARIO, cours: [rare] }, "hiver 2027", LIEN);
+    expect(image.match(/fill="#f6c453"/g)).toHaveLength(2);
+  });
+
   it("échappe les titres : un titre ne casse pas l'image", () => {
     expect(svg).toContain("Data mining &amp; &lt;analyse&gt;");
     expect(svg).not.toContain("<analyse>");

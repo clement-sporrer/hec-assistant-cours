@@ -58,7 +58,7 @@ export function EtapeSemaine({
 
       <Champ
         titre="Combien de cours cette session ?"
-        aide="Un cours de 3 crédits, c'est une séance de 3 heures par semaine, souvent deux en été."
+        aide="Un cours de 3 crédits : 3 heures par semaine."
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <Compteur
@@ -91,7 +91,7 @@ export function EtapeSemaine({
         <div className="max-w-md pt-1">
           <Interrupteur
             libelle="Exactement ce nombre, pas moins"
-            aide="Sinon, Credo peut en proposer moins si votre semaine ne permet pas plus, et vous dit pourquoi."
+            aide="Sinon, Credo peut en proposer moins et dit pourquoi."
             valeur={nombre_cours.imperatif}
             onChange={(imperatif) =>
               setPreferences({ nombre_cours: { ...nombre_cours, imperatif } })
@@ -102,7 +102,7 @@ export function EtapeSemaine({
 
       <Champ
         titre="Sur quelles plages souhaitez-vous suivre vos cours ?"
-        aide="Tout est libre au départ : ne marquez que ce qui vous gêne. Un clic sur un créneau : à éviter. Deux clics : indisponible. Trois : de nouveau libre."
+        aide="Un clic : à éviter. Deux : indisponible. Trois : libre."
       >
         <GrilleSemaine
           plages={preferences.plages_interdites}

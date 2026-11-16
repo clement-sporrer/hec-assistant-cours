@@ -97,12 +97,9 @@ export function PreparerSession({
           <summary className="flex cursor-pointer list-none items-center gap-4 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
             <SlidersHorizontal className="h-5 w-5 shrink-0 text-accent-strong" aria-hidden />
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold text-primary">
-                Affiner : un cours à garder, un cours à écarter, vos intérêts
-              </span>
+              <span className="block font-semibold text-primary">Affiner</span>
               <span className="block text-sm text-muted-foreground">
-                Facultatif. C'est ici que vous dites « pas ce cours cette session » ou « plutôt en
-                anglais ».
+                Facultatif : garder ou écarter un cours, vos intérêts, la langue.
               </span>
             </span>
             <ChevronDown
