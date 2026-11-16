@@ -1,13 +1,15 @@
 import { Ban, CalendarClock, Clock, Pin } from "lucide-react";
 import type { CoursPropose } from "@/domain/recommandation";
-import { estCategorieObligatoire, jourLabel, LIBELLE_LANGUE } from "@/data/libelles";
+import {
+  estCategorieObligatoire,
+  jourLabel,
+  libelleCategorie,
+  LIBELLE_LANGUE,
+} from "@/data/libelles";
 import { teinteCours } from "@/lib/scenario-affichage";
 
-// Un seul repère par cours, et seulement s'il est obligatoire : la catégorie d'une option n'aide pas à choisir.
-function RepereObligatoire({ categorie }: { categorie: string }) {
-  if (!estCategorieObligatoire(categorie)) return null;
-  return <span className="text-xs font-semibold text-accent-strong">Obligatoire</span>;
-}
+// Combien de raisons se lisent sans geste : la place du cours dans le programme, puis celle qui le distingue.
+const RAISONS_VISIBLES = 2;
 
 // Le seul signal qui change une diplomation : ce cours ne revient que dans un an. Il passe avant les raisons.
 function AlerteReport({ alerte }: { alerte: string | null }) {
@@ -28,6 +30,10 @@ export interface ActionsCours {
   onEcarter: (id: string) => void;
 }
 
+// Cible de 44 px au doigt, plus basse à la souris.
+const BOUTON_COURS =
+  "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-transparent px-3 text-[0.8125rem] font-semibold text-muted-foreground transition-[background,color,transform] duration-100 hover:bg-muted hover:text-primary active:scale-[0.97] disabled:opacity-50 sm:min-h-9";
+
 function BoutonsCours({ id, code, actions }: { id: string; code: string; actions: ActionsCours }) {
   const estGarde = actions.estGarde(id);
   return (
@@ -39,7 +45,7 @@ function BoutonsCours({ id, code, actions }: { id: string; code: string; actions
         onClick={() => actions.onGarder(id)}
         title={estGarde ? "Ne plus garder ce cours" : "Garder ce cours dans chaque horaire"}
         aria-label={estGarde ? `Ne plus garder ${code}` : `Garder ${code}`}
-        className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong disabled:opacity-50"
+        className={`${BOUTON_COURS} aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong`}
       >
         <Pin className="h-3.5 w-3.5" aria-hidden /> {estGarde ? "Gardé" : "Garder"}
       </button>
@@ -49,7 +55,7 @@ function BoutonsCours({ id, code, actions }: { id: string; code: string; actions
         onClick={() => actions.onEcarter(id)}
         title="Ne plus me proposer ce cours"
         aria-label={`Écarter ${code}`}
-        className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted disabled:opacity-50"
+        className={BOUTON_COURS}
       >
         <Ban className="h-3.5 w-3.5" aria-hidden /> Écarter
       </button>
@@ -57,13 +63,25 @@ function BoutonsCours({ id, code, actions }: { id: string; code: string; actions
   );
 }
 
-// Une raison principale, lisible d'un coup d'œil ; les autres au clic.
-function Raisons({ raisons }: { raisons: string[] }) {
-  const [principale, ...autres] = raisons;
-  if (!principale) return null;
+// Pourquoi ce cours : d'abord sa place dans le programme, toujours dite, puis ce qui le distingue ; le reste au clic.
+function Raisons({ categorie, raisons }: { categorie: string; raisons: string[] }) {
+  const toutes = [libelleCategorie(categorie), ...raisons];
+  const visibles = toutes.slice(0, RAISONS_VISIBLES);
+  const autres = toutes.slice(RAISONS_VISIBLES);
   return (
-    <div className="text-sm text-accent-strong">
-      <p>{principale}</p>
+    <div className="mesure text-sm">
+      {visibles.map((raison, i) => (
+        <p
+          key={raison}
+          className={
+            i === 0 && estCategorieObligatoire(categorie)
+              ? "font-semibold text-accent-strong"
+              : "text-foreground"
+          }
+        >
+          {raison}
+        </p>
+      ))}
       {autres.length > 0 && (
         <details className="mt-1 text-muted-foreground">
           <summary className="cursor-pointer text-xs">
@@ -93,7 +111,7 @@ export function ListeCours({
   return (
     <ul className="divide-y divide-border">
       {cours.map((c, index) => (
-        <li key={c.id} className="flex flex-wrap gap-3 py-4 first:pt-0 last:pb-0 sm:flex-nowrap">
+        <li key={c.id} className="flex flex-wrap gap-3 py-5 first:pt-0 last:pb-0 sm:flex-nowrap">
           <span
             aria-hidden
             className={`${c.alerte_report ? "pastille-cours-rare" : "pastille-cours"} mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full`}
@@ -104,13 +122,12 @@ export function ListeCours({
               <button
                 type="button"
                 onClick={() => onOuvrir(c)}
-                className="text-left font-semibold underline-offset-4 hover:underline"
+                className="text-left text-base font-semibold leading-snug underline-offset-4 hover:underline"
                 aria-label={`Fiche du cours ${c.code} ${c.titre}`}
               >
                 <span className="chiffres text-primary">{c.code}</span>{" "}
                 <span className="text-foreground">{c.titre}</span>
               </button>
-              <RepereObligatoire categorie={c.categorie} />
             </div>
             <p className="chiffres text-sm text-muted-foreground">
               {c.seances.map((s) => `${jourLabel(s.jour_iso)} ${s.debut} à ${s.fin}`).join(", ")}
@@ -119,7 +136,7 @@ export function ListeCours({
               {c.langue && ` · ${LIBELLE_LANGUE[c.langue]}`}
             </p>
             <AlerteReport alerte={c.alerte_report} />
-            <Raisons raisons={c.raisons} />
+            <Raisons categorie={c.categorie} raisons={c.raisons} />
             {c.remarques.map((r) => (
               <p key={r} className="flex items-center gap-1.5 text-xs text-warning-foreground">
                 <Clock className="h-3.5 w-3.5" aria-hidden /> {r}

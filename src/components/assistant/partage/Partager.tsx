@@ -1,4 +1,4 @@
-import { Copy, Download, Share2 } from "lucide-react";
+import { Copy, Download, Share2, X } from "lucide-react";
 import type { Scenario } from "@/domain/recommandation";
 import { horaireEnSvg } from "@/lib/image-horaire";
 import { CANAUX, LIBELLE_CANAL, lienDuCanal, texteDuPartage, titreDuPartage } from "@/lib/partage";
@@ -18,64 +18,74 @@ export function Partager({
 }) {
   const titre = titreDuPartage(libelleSession);
   const message = texteDuPartage(scenario, libelleSession, lien);
-  const partage = usePartage(horaireEnSvg(scenario, libelleSession, lien), titre, message);
+  const svg = horaireEnSvg(scenario, libelleSession, lien);
+  const partage = usePartage(svg, titre, message);
   const { etat } = partage;
 
+  // « contents » : le bouton se range avec les autres actions de l'horaire, le panneau prend la ligne suivante.
   return (
-    <div className="space-y-3 print:hidden">
-      <button type="button" className="btn-primary" onClick={() => void partage.partager()}>
-        <Share2 className="h-4 w-4" aria-hidden /> Partager mon horaire
+    <div className="contents print:hidden">
+      <button
+        type="button"
+        className="btn-secondary"
+        aria-expanded={etat.etape === "ouvert"}
+        onClick={() => void partage.partager()}
+      >
+        <Share2 className="h-4 w-4" aria-hidden /> Partager
       </button>
       {etat.etape === "ouvert" && (
         <div
           role="group"
           aria-label="Moyens de partage"
-          className="space-y-3 rounded-xl border border-border bg-card p-4"
+          className="entree order-last grid basis-full gap-5 border-t border-border pt-5 sm:grid-cols-[minmax(0,15rem)_1fr]"
         >
-          <p className="text-sm text-muted-foreground">
-            L'image de votre horaire, avec le lien de l'outil. Téléchargez-la ou copiez-la, puis
-            envoyez-la où vous voulez (Instagram compris).
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => void partage.telecharger()}
-            >
-              <Download className="h-4 w-4" aria-hidden /> Télécharger l'image
-            </button>
-            <button type="button" className="btn-secondary" onClick={() => void partage.copier()}>
-              <Copy className="h-4 w-4" aria-hidden /> Copier l'image
-            </button>
-            {CANAUX.map((canal) => (
-              <a
-                key={canal}
+          <img
+            src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
+            alt="Aperçu de l'image de votre horaire"
+            className="w-full rounded-lg border border-border"
+          />
+          <div className="space-y-4">
+            <p className="mesure text-sm text-muted-foreground">
+              Voici l'image qui part, avec le lien de l'outil. Téléchargez-la ou copiez-la, puis
+              envoyez-la où vous voulez.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
                 className="btn-secondary"
-                href={lienDuCanal(canal, titre, message)}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => partage.compter(canal)}
+                onClick={() => void partage.telecharger()}
               >
-                {LIBELLE_CANAL[canal]}
-              </a>
-            ))}
+                <Download className="h-4 w-4" aria-hidden /> Télécharger
+              </button>
+              <button type="button" className="btn-secondary" onClick={() => void partage.copier()}>
+                <Copy className="h-4 w-4" aria-hidden /> Copier l'image
+              </button>
+              {CANAUX.map((canal) => (
+                <a
+                  key={canal}
+                  className="btn-secondary"
+                  href={lienDuCanal(canal, titre, message)}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => partage.compter(canal)}
+                >
+                  {LIBELLE_CANAL[canal]}
+                </a>
+              ))}
+            </div>
+            <button type="button" className="btn-secondary" onClick={partage.fermer}>
+              <X className="h-4 w-4" aria-hidden /> Fermer
+            </button>
           </div>
-          <button
-            type="button"
-            className="text-sm font-semibold text-muted-foreground underline"
-            onClick={partage.fermer}
-          >
-            Fermer
-          </button>
         </div>
       )}
       {etat.etape === "fait" && (
-        <p role="status" className="text-sm text-accent-strong">
+        <p role="status" className="order-last basis-full text-sm text-accent-strong">
           {etat.message}
         </p>
       )}
       {etat.etape === "echec" && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="order-last basis-full text-sm text-destructive">
           {etat.message}
         </p>
       )}

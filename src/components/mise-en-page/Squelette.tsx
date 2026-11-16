@@ -1,6 +1,7 @@
 // La forme de ce qui arrive, à la place d'une phrase « Calcul… » : l'œil sait déjà où lire.
 // L'animation s'arrête quand le système demande moins de mouvement.
-const BARRE = "rounded bg-muted motion-safe:animate-pulse";
+// Plus foncée que le fond de page : une barre de la couleur du fond ne se voit pas.
+const BARRE = "rounded-md bg-border motion-safe:animate-pulse";
 
 export function Squelette({ message, lignes = 4 }: { message: string; lignes?: number }) {
   return (

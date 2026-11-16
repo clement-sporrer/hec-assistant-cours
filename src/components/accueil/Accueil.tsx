@@ -1,4 +1,4 @@
-import type { BilanProgramme } from "@/domain/bilan";
+import type { BilanProgramme, CreditsBilan } from "@/domain/bilan";
 import { phraseEtat, sessionAvecArticle } from "@/lib/phrase-etat";
 import { pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
@@ -9,6 +9,28 @@ import { ListeCoursBilan } from "@/components/accueil/ListeCoursBilan";
 import { ConseilsDirection } from "@/components/accueil/ConseilsDirection";
 import { ECOLE } from "@/data/ecole";
 import { Squelette } from "@/components/mise-en-page/Squelette";
+
+// Le diplôme en une ligne : ce qui est fait, sur le total. La seule jauge épaisse de l'outil.
+function JaugeDiplome({ credits }: { credits: CreditsBilan }) {
+  const part = credits.total === 0 ? 0 : Math.min(100, (credits.faits / credits.total) * 100);
+  return (
+    <div className="space-y-2">
+      <div
+        role="img"
+        aria-label={`${credits.faits} crédits faits sur ${credits.total}`}
+        className="h-3 overflow-hidden rounded-full bg-border"
+      >
+        <div className="h-full rounded-full bg-accent" style={{ width: `${part}%` }} />
+      </div>
+      <p className="chiffres flex justify-between text-sm text-muted-foreground">
+        <span>
+          <span className="font-semibold text-foreground">{credits.faits}</span> crédits faits
+        </span>
+        <span>{credits.total} au total</span>
+      </p>
+    </div>
+  );
+}
 
 // « Où j'en suis » : une phrase d'état, une action, puis les crédits faits face aux crédits requis.
 // Rien n'y estime les sessions à venir. Tout vient du moteur ; cette page met en forme.
@@ -46,14 +68,17 @@ export function Accueil({
     );
 
   return (
-    <div className="mx-auto max-w-2xl space-y-10">
-      <header className="space-y-5">
-        <h1 className="text-3xl text-primary sm:text-4xl">{phraseEtat(bilan.credits, parcours)}</h1>
+    <div className="entree mx-auto max-w-2xl space-y-10">
+      <header className="space-y-6">
+        <h1 className="text-[1.75rem] text-primary sm:text-4xl">
+          {phraseEtat(bilan.credits, parcours)}
+        </h1>
+        {bilan.credits && <JaugeDiplome credits={bilan.credits} />}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <button type="button" className="btn-primary" onClick={onPreparer}>
+          <button type="button" className="btn-primary w-full sm:w-auto" onClick={onPreparer}>
             Préparer {sessionAvecArticle(sessionAPreparer)}
           </button>
-          <p className="text-sm text-muted-foreground">
+          <p className="mesure text-sm text-muted-foreground">
             {titreProgramme} · exigences {bilan.version} ·{" "}
             <button
               type="button"
@@ -69,7 +94,7 @@ export function Accueil({
       {!bilan.est_version_admission && (
         <p
           role="status"
-          className="rounded-lg bg-warning-soft px-4 py-3 text-sm text-warning-foreground"
+          className="mesure rounded-lg bg-warning-soft px-4 py-3 text-sm text-warning-foreground"
         >
           <span className="font-semibold">Ce bilan suit les exigences {bilan.version}.</span> Vous
           avez été admis une autre année : votre grille peut différer, et un cours affiché « à faire

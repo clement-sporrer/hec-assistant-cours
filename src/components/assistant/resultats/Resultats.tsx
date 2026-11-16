@@ -12,11 +12,15 @@ import { LETTRES, pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AucuneSolution } from "@/components/assistant/resultats/AucuneSolution";
 import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche";
-import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
+import {
+  CalendrierSemaine,
+  LegendeSemaine,
+} from "@/components/assistant/resultats/CalendrierSemaine";
 import { Partager } from "@/components/assistant/partage/Partager";
 import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
 import { FicheCours } from "@/components/assistant/resultats/FicheCours";
 import { useAjustementHoraire } from "@/hooks/use-ajustement-horaire";
+import { useGlissement } from "@/hooks/use-glissement";
 import { useImpression } from "@/hooks/use-impression";
 import { ImpressionHoraire } from "@/components/assistant/impression/ImpressionHoraire";
 import { GarderScenario } from "@/components/assistant/resultats/GarderScenario";
@@ -88,6 +92,7 @@ export function Resultats({
   const indice = Math.min(selection, Math.max(scenarios.length - 1, 0));
   const scenario = scenarios[indice];
   const impression = useImpression(scenario?.cours.map((c) => c.code) ?? []);
+  const glissement = useGlissement(indice, scenarios.length, setSelection);
   const ouvrir = (c: CoursPropose) => {
     ajustement.effacerErreur();
     setIdCoursOuvert(c.id);
@@ -171,15 +176,21 @@ export function Resultats({
             id="scenario-courant"
             role="tabpanel"
             aria-labelledby={`onglet-${selection}`}
-            className="surface space-y-8 p-4 sm:p-6"
+            className="entree space-y-8"
           >
             <h2 className="sr-only">Horaire {LETTRES[selection]}</h2>
-            <Partager
-              scenario={scenario}
-              libelleSession={reponse.session.libelle.toLowerCase()}
-              lien={typeof window === "undefined" ? "" : window.location.origin}
-            />
-            <CalendrierSemaine cours={scenario.cours} onOuvrir={ouvrir} />
+            {/* La clé rejoue la pose des blocs à chaque horaire : on voit la semaine changer. */}
+            <div key={scenario.rang} className="touch-pan-y space-y-3" {...glissement}>
+              <CalendrierSemaine
+                cours={scenario.cours}
+                plages={requete.preferences.plages_interdites}
+                onOuvrir={ouvrir}
+              />
+              <LegendeSemaine
+                cours={scenario.cours}
+                plages={requete.preferences.plages_interdites}
+              />
+            </div>
             <ListeCours
               cours={scenario.cours}
               onOuvrir={ouvrir}
@@ -197,7 +208,12 @@ export function Resultats({
                 </button>
               </p>
             )}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-start gap-2 border-t border-border pt-6">
+              <Partager
+                scenario={scenario}
+                libelleSession={reponse.session.libelle.toLowerCase()}
+                lien={typeof window === "undefined" ? "" : window.location.origin}
+              />
               <ExportScenario
                 scenario={scenario}
                 lettre={lettre}
@@ -205,14 +221,20 @@ export function Resultats({
                 estImpressionPrete={!impression.estEnPreparation}
                 onImprimer={impression.imprimer}
               />
-              <GarderScenario
-                key={JSON.stringify(requete)}
-                programme={requete.profil.programme}
-                sessionCible={requete.session_cible}
-                rang={scenario.rang}
-                lettre={lettre}
-              />
             </div>
+            <GarderScenario
+              key={JSON.stringify(requete)}
+              programme={requete.profil.programme}
+              sessionCible={requete.session_cible}
+              rang={scenario.rang}
+              lettre={lettre}
+              resume={[
+                pluriel(scenario.cours.length, "cours", "cours"),
+                ...(scenario.credits_total === null
+                  ? []
+                  : [pluriel(scenario.credits_total, "crédit")]),
+              ].join(" · ")}
+            />
           </section>
           {encart(scenario.credits_par_bloc, lettre)}
         </div>

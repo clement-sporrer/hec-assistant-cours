@@ -25,9 +25,10 @@ Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : RE
 2. **Obtenir les réponses de HEC** : demandes au registrariat par session, diplomation en 2 ans, délai d'ouverture d'un groupe (`docs/produit/recherche-client-universite-2026-11-02.md`).
 3. **Contrôle à la main de 15 groupes** dans HEC en ligne (`docs/fiche-donnees.md`).
 4. **Sondage de temps** auprès des étudiants : temps pour bâtir un horaire sans l'outil.
-5. **Identité visuelle** : direction « L'essentiel » appliquée le 16 nov. (`DESIGN.md`), police servie par le site, logo en courbes, thème par école (`?theme=bordeaux`). Reste le deck.
-6. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
-7. Rendu imprimé d'un horaire : mise en page vérifiée le 16 nov. avec les règles d'impression (une page lettre) ; reste un essai sur une vraie imprimante.
+5. **Parcours étudiant recomposé le 16 nov.** (`DESIGN.md`, « La semaine, pièce maîtresse ») : calendrier cadré sur les cours, limites de l'étudiant visibles dans la semaine, raison écrite par cours, action fixée en bas, écran « Votre semaine ». Reste : `/direction`, et vérifier à la main le signalement de cases « cours faits » perdues en allant au bilan (vu par un examen automatisé, non reproduit).
+6. **Identité visuelle** : direction « L'essentiel » appliquée le 16 nov. (`DESIGN.md`), police servie par le site, logo en courbes, thème par école (`?theme=bordeaux`). Reste le deck.
+7. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
+8. Rendu imprimé d'un horaire : mise en page vérifiée le 16 nov. avec les règles d'impression (une page lettre) ; reste un essai sur une vraie imprimante.
 
 Dette technique : `docs/dette-technique.md`.
 

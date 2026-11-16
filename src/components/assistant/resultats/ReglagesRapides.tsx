@@ -37,7 +37,7 @@ function Pastilles({
           disabled={estOccupe}
           onClick={() => onRetirer(id)}
           aria-label={`${libelleAction} ${code(id)}`}
-          className="chiffres inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 hover:bg-muted"
+          className="chiffres inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 font-semibold transition-transform duration-100 hover:bg-muted active:scale-[0.97]"
         >
           {code(id)} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
         </button>
@@ -64,7 +64,7 @@ export function ReglagesRapides({ preferences, cours, estOccupe, onChanger }: Pr
   return (
     <section
       aria-label="Ajuster sans tout recommencer"
-      className="surface flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 print:hidden"
+      className="flex flex-wrap items-center gap-x-6 gap-y-3 print:hidden"
     >
       <div className="flex items-center gap-3 text-sm">
         <span className="text-muted-foreground">Nombre de cours</span>

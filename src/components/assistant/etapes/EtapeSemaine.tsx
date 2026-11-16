@@ -1,13 +1,11 @@
 import { NOMBRE_COURS_MAX, NOMBRE_COURS_MIN, type Preferences } from "@/domain/preferences";
 import type { SessionReferentiel } from "@/domain/recommandation";
-import { Champ } from "@/components/assistant/etapes/Champ";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { Compteur } from "@/components/assistant/champs/Compteur";
 import { GrilleSemaine } from "@/components/assistant/champs/GrilleSemaine";
-import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
 import { ECOLE } from "@/data/ecole";
 
-// « Hiver 2027 et Été 2027 : horaire officiel… » : l'étudiant sait avant de choisir si l'horaire est sûr.
+// « Hiver 2027 et Été 2027 : horaire officiel… » : l'étudiant sait avant de chercher si l'horaire est sûr.
 function provenanceDesHoraires(sessions: SessionReferentiel[]): string {
   const officielles = sessions.filter((s) => s.est_horaire_officiel).map((s) => s.libelle);
   const estimees = sessions
@@ -19,11 +17,11 @@ function provenanceDesHoraires(sessions: SessionReferentiel[]): string {
   return [...parties, ...estimees].join(". ") + ".";
 }
 
-const AU_CHOIX = "";
-
 const plafonner = (valeur: number | null, maximum: number) =>
   valeur === null ? null : Math.min(valeur, maximum);
 
+// L'écran tient en une question : la semaine. La session et le nombre de cours arrivent déjà remplis, sur une
+// ligne, et se changent d'un geste.
 export function EtapeSemaine({
   sessions,
   sessionCible,
@@ -46,69 +44,33 @@ export function EtapeSemaine({
     });
 
   return (
-    <div className="space-y-9">
-      <Champ titre="Pour quelle session ?" aide={provenanceDesHoraires(sessions)}>
-        <Segmente
-          label="Session visée"
-          options={sessions.map((s) => ({ valeur: s.id, libelle: s.libelle }))}
-          valeur={sessionCible}
-          onChange={setSessionCible}
-        />
-      </Champ>
-
-      <Champ
-        titre="Combien de cours cette session ?"
-        aide="Un cours de 3 crédits : 3 heures par semaine."
-      >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Compteur
-            label="Nombre de cours"
-            valeur={nombre_cours.valeur}
-            min={NOMBRE_COURS_MIN}
-            max={NOMBRE_COURS_MAX}
-            onChange={changerNombre}
+    <div className="space-y-6">
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Segmente
+            label="Session visée"
+            options={sessions.map((s) => ({ valeur: s.id, libelle: s.libelle }))}
+            valeur={sessionCible}
+            onChange={setSessionCible}
           />
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
-            dont cours obligatoires
-            <select
-              className="field w-auto py-2!"
-              value={nombre_obligatoires ?? AU_CHOIX}
-              onChange={(e) =>
-                setPreferences({
-                  nombre_obligatoires: e.target.value === AU_CHOIX ? null : Number(e.target.value),
-                })
-              }
-            >
-              <option value={AU_CHOIX}>autant que possible</option>
-              {Array.from({ length: nombre_cours.valeur + 1 }, (_, n) => (
-                <option key={n} value={n}>
-                  exactement {n}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <Compteur
+              label="Nombre de cours"
+              valeur={nombre_cours.valeur}
+              min={NOMBRE_COURS_MIN}
+              max={NOMBRE_COURS_MAX}
+              onChange={changerNombre}
+            />
+            cours, 3 heures chacun par semaine
+          </div>
         </div>
-        <div className="max-w-md pt-1">
-          <Interrupteur
-            libelle="Exactement ce nombre, pas moins"
-            aide="Sinon, Credo peut en proposer moins et dit pourquoi."
-            valeur={nombre_cours.imperatif}
-            onChange={(imperatif) =>
-              setPreferences({ nombre_cours: { ...nombre_cours, imperatif } })
-            }
-          />
-        </div>
-      </Champ>
+        <p className="mesure text-xs text-muted-foreground">{provenanceDesHoraires(sessions)}</p>
+      </div>
 
-      <Champ
-        titre="Sur quelles plages souhaitez-vous suivre vos cours ?"
-        aide="Un clic : à éviter. Deux : indisponible. Trois : libre."
-      >
-        <GrilleSemaine
-          plages={preferences.plages_interdites}
-          onChange={(plages_interdites) => setPreferences({ plages_interdites })}
-        />
-      </Champ>
+      <GrilleSemaine
+        plages={preferences.plages_interdites}
+        onChange={(plages_interdites) => setPreferences({ plages_interdites })}
+      />
     </div>
   );
 }
