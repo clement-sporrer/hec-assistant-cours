@@ -1,0 +1,4 @@
+Hanken Grotesk, police variable (graisses 400 à 700), sous-ensembles latin et latin étendu.
+Copyright 2022 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk).
+Licence SIL Open Font License 1.1 : https://openfontlicense.org
+Fichiers repris de Google Fonts (version 12) le 16 nov. 2026.

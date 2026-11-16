@@ -42,6 +42,9 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
   - `etat/` : attente et erreurs.
 - `src/data/creneaux.ts` : les 4 créneaux HEC et les jours ouvrés de la grille.
 - `src/lib/scenario-affichage.ts` : comptes d'affichage d'un scénario (jours, soirs), aucune décision.
+- `src/lib/securite/` et `src/start.ts` : limite de requêtes par adresse sur les fonctions serveur, CSP avec nonce.
+- `src/data/themes.ts` et `src/lib/theme.ts` : couleurs par école (marque blanche), essai par `?theme=`.
+- `supabase/rejouer-migrations.sh` et `.github/workflows/verification.yml` : lint, tests, build et migrations rejouées sur une base vide à chaque push.
 - `src/hooks/` : état et appels serveur des écrans (recherche, import du relevé, espace direction).
 - `src/test/` : tests du moteur (fixture fictive + catalogue réel s'il est présent), du relevé et du routage. Environnement node, pas de DOM simulé.
 - `PRODUCT.md` (vérité produit) et `DESIGN.md` (couleurs, polices, formes, signe) : à lire avant tout travail d'interface. `docs/marque/` : références, marqueurs d'IA à éviter, identité, maquettes, logos.

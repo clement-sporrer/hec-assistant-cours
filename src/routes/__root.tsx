@@ -5,14 +5,16 @@ import {
   Outlet,
   Scripts,
   useRouter,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
+import { themeDeLaRecherche, variablesDuTheme } from "@/lib/theme";
 
-const POLICE =
-  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap";
+// La police est servie par le site (public/fonts, déclarée dans styles.css) ; le fichier latin est préchargé.
+const POLICE_LATINE = "/fonts/hanken-grotesk-latin.woff2";
 
 function PageIntrouvable() {
   return (
@@ -62,9 +64,13 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: POLICE },
+      {
+        rel: "preload",
+        href: POLICE_LATINE,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
@@ -75,8 +81,10 @@ export const Route = createRootRoute({
 });
 
 function Document({ children }: { children: ReactNode }) {
+  // Marque blanche : ?theme=bordeaux habille le site aux couleurs d'une autre école (src/data/themes.ts).
+  const theme = useRouterState({ select: (etat) => themeDeLaRecherche(etat.location.search) });
   return (
-    <html lang="fr">
+    <html lang="fr" style={variablesDuTheme(theme)}>
       <head>
         <HeadContent />
       </head>
