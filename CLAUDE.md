@@ -23,7 +23,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - `src/server/` : code serveur uniquement (import interdit côté client par TanStack Start).
   - `catalogue/` : chargement et validation du catalogue, référentiel exposé à l'interface.
     - `programmes/` : programmes officiels hors intelligence d'affaires, chargés un par un, découpés au parcours de l'étudiant (`catalogue-etudiant.server.ts` choisit entre classeur et programme officiel).
-  - `moteur/` : sessions et horaires, admissibilité, règles de la direction, progression (rareté, parcours affiché), évaluation, options, recherche, orchestration.
+  - `moteur/` : sessions et horaires, admissibilité, règles de la direction, progression (rareté, parcours affiché), évaluation, options, recherche, orchestration, autres cours possibles (`autres-cours.ts`).
   - `regles/` : dépôt des règles de la direction ; table Supabase en production (`supabase/migrations/`), `data/regles/regles-programme.json` en local. `regles-officielles.ts` : préalables publiés par HEC, appliqués d'office s'ils sont sans ambiguïté.
   - `direction/` : session de la direction (code + cookie signé).
   - `horaires/` : lecture de l'export CSV de HEC, aperçu, dépôt des horaires importés et fusion avec le catalogue. Sans écran depuis le 10 nov. (dette n° 22).

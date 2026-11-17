@@ -75,6 +75,18 @@ export interface CoursPropose {
   alerte_report: string | null;
 }
 
+// Un cours qui entre dans un horaire valide sans figurer dans ceux proposés : l'étudiant peut le prendre.
+export interface CoursEchangeable {
+  id: string;
+  code: string;
+  titre: string;
+  categorie: string;
+  langue: Langue | null;
+  // Les séances du cours dans le meilleur horaire où il figure.
+  seances: SeanceProposee[];
+  alerte_report: string | null;
+}
+
 export interface Scenario {
   rang: number;
   score: number;
@@ -133,6 +145,8 @@ export type Reponse =
       programme: Programme;
       cheminement: Cheminement | null;
       scenarios: Scenario[];
+      // Les autres cours qui entrent dans un horaire valide, les mieux classés d'abord.
+      autres_cours: CoursEchangeable[];
       // Pourquoi les scénarios ont moins de cours que demandé ; vide quand le nombre est atteint.
       limites: Blocage[];
       avertissements: string[];

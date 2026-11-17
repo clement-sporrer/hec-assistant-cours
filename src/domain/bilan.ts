@@ -21,6 +21,11 @@ export interface CoursDebloquant extends CoursBilan {
   debloque: CoursBilan[];
 }
 
+export interface CoursFait extends CoursBilan {
+  // Faux quand le cours ne figure pas dans le programme de l'étudiant : il est fait, mais ne compte dans aucun bloc.
+  est_au_programme: boolean;
+}
+
 export interface CreditsBilan {
   total: number;
   faits: number;
@@ -37,6 +42,8 @@ export interface BilanProgramme {
   // null quand le programme ne publie pas son total.
   credits: CreditsBilan | null;
   blocs: BlocProgression[];
+  // Les cours que l'étudiant a déclarés faits et que le catalogue connaît, par numéro de cours.
+  cours_faits: CoursFait[];
   obligatoires_restants: CoursBilan[];
   rares: CoursRare[];
   debloquants: CoursDebloquant[];

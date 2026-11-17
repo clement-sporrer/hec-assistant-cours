@@ -12,6 +12,21 @@ describe("bilan du programme (où j'en suis)", () => {
     expect(bilan.obligatoires_restants.map((c) => c.code).sort()).toEqual(["10002", "60701"]);
   });
 
+  it("nomme les cours déjà faits, par numéro, sans inventer celui que le catalogue ne connaît pas", () => {
+    const bilan = construireBilanProgramme(
+      catalogueTest(),
+      [],
+      profilTest({ cours_reussis: ["C_10002A", "C_INCONNU", "C_10001"] }),
+    );
+    expect(bilan.cours_faits.map((c) => c.code)).toEqual(["10001", "10002A"]);
+    expect(bilan.cours_faits.every((c) => c.est_au_programme)).toBe(true);
+  });
+
+  it("ne liste aucun cours fait pour un dossier vide", () => {
+    const bilan = construireBilanProgramme(catalogueTest(), [], profilTest({ cours_reussis: [] }));
+    expect(bilan.cours_faits).toEqual([]);
+  });
+
   it("compte un cours fait dans sa version anglaise", () => {
     const bilan = construireBilanProgramme(
       catalogueTest(),

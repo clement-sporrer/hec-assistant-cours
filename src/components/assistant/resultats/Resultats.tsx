@@ -11,6 +11,7 @@ import type {
 import { LETTRES, pluriel } from "@/lib/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { AucuneSolution } from "@/components/assistant/resultats/AucuneSolution";
+import { AutresCours } from "@/components/assistant/resultats/AutresCours";
 import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche";
 import {
   CalendrierSemaine,
@@ -151,6 +152,7 @@ export function Resultats({
   const estAjuste = ajustement.ajustes[scenario.rang] !== undefined;
   const coursOuvert = scenario.cours.find((c) => c.id === idCoursOuvert) ?? null;
   const lettre = LETTRES[indice] ?? String(indice + 1);
+  const actions = actionsCours(requete.preferences, estOccupe, onChanger);
   const demandes = requete.preferences.nombre_cours.valeur;
   return (
     <>
@@ -192,10 +194,12 @@ export function Resultats({
                 plages={requete.preferences.plages_interdites}
               />
             </div>
-            <ListeCours
-              cours={scenario.cours}
-              onOuvrir={ouvrir}
-              actions={actionsCours(requete.preferences, estOccupe, onChanger)}
+            <ListeCours cours={scenario.cours} onOuvrir={ouvrir} actions={actions} />
+            <AutresCours
+              cours={reponse.autres_cours}
+              peutPrendre={actions.peutGarder}
+              estOccupe={estOccupe}
+              onPrendre={actions.onGarder}
             />
             {estAjuste && (
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground print:hidden">
