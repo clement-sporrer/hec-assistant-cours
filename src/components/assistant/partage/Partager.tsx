@@ -1,5 +1,8 @@
 import { Copy, Download, Share2, X } from "lucide-react";
+import { useRouterState } from "@tanstack/react-router";
 import type { Scenario } from "@/domain/recommandation";
+import { THEMES } from "@/data/themes";
+import { themeDeLaRecherche } from "@/lib/theme";
 import { horaireEnSvg } from "@/lib/image-horaire";
 import { CANAUX, LIBELLE_CANAL, lienDuCanal, texteDuPartage, titreDuPartage } from "@/lib/partage";
 import { usePartage } from "@/hooks/use-partage";
@@ -18,7 +21,9 @@ export function Partager({
 }) {
   const titre = titreDuPartage(libelleSession);
   const message = texteDuPartage(scenario, libelleSession, lien);
-  const svg = horaireEnSvg(scenario, libelleSession, lien);
+  // Le thème de l'école, lu dans l'adresse comme pour le site : l'image part aux mêmes couleurs.
+  const idTheme = useRouterState({ select: (etat) => themeDeLaRecherche(etat.location.search) });
+  const svg = horaireEnSvg(scenario, libelleSession, lien, THEMES[idTheme]);
   const partage = usePartage(svg, titre, message);
   const { etat } = partage;
 

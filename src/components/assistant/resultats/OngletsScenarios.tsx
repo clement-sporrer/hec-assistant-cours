@@ -55,7 +55,7 @@ export function OngletsScenarios({
                 </span>
                 {i === 0 && (
                   <span
-                    className={`text-[0.65rem] sm:text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
+                    className={`text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
                   >
                     <span className="sm:hidden">Mieux</span>
                     <span className="hidden sm:inline">Le plus adapté</span>

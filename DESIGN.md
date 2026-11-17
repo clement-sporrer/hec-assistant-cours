@@ -35,7 +35,7 @@ Règles :
 
 ## Marque blanche
 
-La couleur d'une école tient dans quatre jetons : `--primary`, `--primary-hover`, `--accent`, `--accent-soft`. Focus, bords et créneau « à éviter » en découlent. Les thèmes sont des données (`src/data/themes.ts` : marine, bordeaux, vert) ; un test vérifie le contraste de chacun. `?theme=bordeaux` dans l'adresse habille le site pour une démonstration. L'image de partage reste marine. Le marine d'origine est voisin de celui de HEC (`#002855` relevé sur hec.ca), pas identique ; le logo de HEC n'apparaît nulle part.
+La couleur d'une école tient dans quatre jetons : `--primary`, `--primary-hover`, `--accent`, `--accent-soft`. Focus, bords et créneau « à éviter » en découlent. Les thèmes sont des données (`src/data/themes.ts` : marine, bordeaux, vert) ; un test vérifie le contraste de chacun. `?theme=bordeaux` dans l'adresse habille le site pour une démonstration. L'image de partage prend la couleur du thème (bandeau et signe). Le marine d'origine est voisin de celui de HEC (`#002855` relevé sur hec.ca), pas identique ; le logo de HEC n'apparaît nulle part.
 
 ## Typographie
 
@@ -59,6 +59,17 @@ Recomposition du 16 nov. 2026, après un audit du parcours (20/40 à la grille d
 - **Bilan** : une jauge épaisse pour le diplôme entier, puis les deux lignes de crédits.
 - **Dossier** : une barre d'avancement à la place de « Question 1 sur 4 ».
 
+## Accessibilité mesurée
+
+Audit du 16 nov. 2026 sur dix écrans à 375 px, corrigé dans la foulée.
+
+- Cible tactile de 44 px sur écran tactile (`--cible-tactile`, appliquée par `@media (pointer: coarse)` aux boutons secondaires, choix segmentés, champs et pastilles) ; à la souris, les contrôles gardent leur hauteur.
+- Texte à 12 px au moins ; champs à 16 px au doigt pour que le téléphone ne zoome pas à la saisie.
+- `scroll-padding-bottom` : un élément qui reçoit le focus ne passe pas sous la barre d'action.
+- Texte à 200 % : aucun débordement sur le bilan, la semaine et les horaires.
+- L'écran des horaires se charge à la demande (`lazy` dans `routes/index.tsx`).
+- Non essayé : lecteur d'écran réel, appareil tactile réel.
+
 ## Mouvement
 
 Une courbe (`--sortie`), trois gestes, rien d'autre.
@@ -80,6 +91,16 @@ Sur l'écran des horaires, glisser le calendrier de côté passe à l'horaire vo
 
 La page est blanche ; l'horaire n'est plus dans une carte. Les filets séparent, les cartes sont réservées à ce qui est autonome (le formulaire du dossier, la progression).
 
+## Espace direction
+
+Recomposé le 16 nov. 2026 pour que le gain se lise avant les tableaux.
+
+- **Menu en deux temps** (`EspaceDirection.tsx`, `data/direction.ts`) : Lire (vue d'ensemble, inscriptions, demande des étudiants, rapport de session), puis Régler (recommandations, règles). Colonne à gauche sur grand écran, rangée défilante au téléphone.
+- **Portée choisie une fois** (`PorteeDirection.tsx`) : toute l'école ou un programme, et la session. Elle tient d'une section à l'autre ; un clic sur un programme dans une liste y descend.
+- **Vue d'ensemble** (`SyntheseEcole.tsx`, `SyntheseProgramme.tsx`, `Constat.tsx`) : une phrase d'état, puis trois constats. Chaque constat est un chiffre en grand continué par sa phrase (« 49 groupes sont remplis à moins de la moitié »), puis ce qu'il coûte ou retarde. Rouge pour ce qui bloque des étudiants, marine pour le reste. Deux listes « où agir d'abord » renvoient au détail.
+- **Un montant porte toujours son hypothèse** : `data/hypotheses-gain.ts` nomme le coût supposé d'un groupe et sa source ; l'écran l'affiche sous le montant, sur fond d'avertissement.
+- Les sommes et les tris de la vue d'ensemble sont dans `lib/synthese-direction.ts`, testés ; aucun calcul dans les composants.
+
 ## Signe et logo
 
 `src/components/mise-en-page/Signe.tsx` : trois marches qui montent vers un point. Les marches prennent la couleur du texte, le point celle de l'accent. Fichiers : `docs/marque/logo/`, favicon `public/favicon.svg`.
@@ -98,7 +119,7 @@ La page est blanche ; l'horaire n'est plus dans une carte. Les filets séparent,
 | `bloc-cours`, `bloc-cours-rare`, `pastille-cours` | `styles.css`, `CalendrierSemaine.tsx`   | Le cours une fois l'an est ambre                                          |
 | Grille de la semaine                              | `GrilleSemaine.tsx`                     | Libre, à éviter (bleu pâle), indisponible (encre) ; chaque état est écrit |
 | Alerte de report                                  | `ListeCours.tsx`, `FenetresUniques.tsx` | Fond ambre pâle, icône, phrase                                            |
-| Image de partage                                  | `src/lib/image-horaire.ts`              | Bandeau marine, signe : la couleur de marque vit surtout ici              |
+| Image de partage                                  | `src/lib/image-horaire.ts`              | Bandeau à la couleur du thème, signe : la marque vit surtout ici          |
 
 ## Voix
 

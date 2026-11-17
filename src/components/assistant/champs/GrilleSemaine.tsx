@@ -84,7 +84,7 @@ export function GrilleSemaine({
         ))}
         {CRENEAUX.map((creneau) => (
           <div key={creneau.id} className="contents">
-            <span className="flex max-w-14 flex-col justify-center pr-1 text-[0.6875rem] leading-tight sm:max-w-none sm:pr-3 sm:text-sm">
+            <span className="flex max-w-14 flex-col justify-center pr-1 text-xs leading-tight sm:max-w-none sm:pr-3 sm:text-sm">
               <span className="font-semibold text-foreground">{creneau.libelle}</span>
               <span className="hidden text-xs text-muted-foreground sm:block">
                 {creneau.horaire}

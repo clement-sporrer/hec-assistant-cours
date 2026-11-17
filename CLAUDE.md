@@ -29,7 +29,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
   - `horaires/` : lecture de l'export CSV de HEC, aperçu, dépôt des horaires importés et fusion avec le catalogue. Sans écran depuis le 10 nov. (dette n° 22).
   - `statistiques/` : trace anonyme de chaque recherche, dépôt (12 mois) et agrégation du tableau de bord ; `remplissage.ts` : inscriptions réelles par cours, par programme et pour l'école, d'après les places publiées ; `contexte-rapport.server.ts` : places et titres du programme d'un rapport de session.
 - `src/lib/direction.functions.ts`, `conseils.functions.ts`, `remplissage.functions.ts` : fonctions serveur de la direction ; chacune vérifie la session.
-- `src/components/direction/` et `src/routes/direction.tsx` : interface direction.
+- `src/components/direction/` et `src/routes/direction.tsx` : interface direction. Vue d'ensemble en constats (`Synthese*.tsx`, sommes dans `src/lib/synthese-direction.ts`, hypothèses de montant dans `src/data/hypotheses-gain.ts`), portée école ou programme commune (`PorteeDirection.tsx`).
 - Catalogue (classeur) et règles du programme (direction) sont séparés : ne jamais remettre de préalable dans le classeur.
 - `src/lib/*.functions.ts` : seuls points d'entrée serveur appelés par l'interface (recommandation, relevé, direction).
 - `src/server/releve/` : lecture du relevé PDF (`unpdf`), reconnaissance des codes de cours, du programme et de l'année d'admission (`reconnaitre-dossier.ts`). Rien n'est stocké.

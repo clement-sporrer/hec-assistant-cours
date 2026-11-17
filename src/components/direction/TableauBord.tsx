@@ -55,6 +55,7 @@ function Contenu({ s }: { s: StatistiquesRecherches }) {
           detail={`Médiane sur ${pluriel(s.duree_premier_horaire_mesures, "première visite", "premières visites")}`}
         />
       </BandeauIndicateurs>
+      <h2 className="sr-only">Classements</h2>
       <div className="grid gap-6 lg:grid-cols-2">
         <Classement
           titre="Cours les plus proposés"
