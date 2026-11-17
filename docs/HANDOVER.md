@@ -25,10 +25,11 @@ Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : RE
 2. **Obtenir les réponses de HEC** : demandes au registrariat par session, diplomation en 2 ans, délai d'ouverture d'un groupe (`docs/produit/recherche-client-universite-2026-11-02.md`).
 3. **Contrôle à la main de 15 groupes** dans HEC en ligne (`docs/fiche-donnees.md`).
 4. **Sondage de temps** auprès des étudiants : temps pour bâtir un horaire sans l'outil.
-5. **Parcours étudiant recomposé le 16 nov.** (`DESIGN.md`, « La semaine, pièce maîtresse ») : calendrier cadré sur les cours, limites de l'étudiant visibles dans la semaine, raison écrite par cours, action fixée en bas, écran « Votre semaine ». Espace direction recomposé le même jour : vue d'ensemble en constats, menu Lire puis Régler, portée école ou programme commune (`DESIGN.md`, « Espace direction »). Reste : l'intérieur des sections demande, rapport, recommandations et règles, et vérifier à la main le signalement de cases « cours faits » perdues en allant au bilan (vu par un examen automatisé, non reproduit).
-6. **Identité visuelle** : direction « L'essentiel » appliquée le 16 nov. (`DESIGN.md`), police servie par le site, logo en courbes, thème par école (`?theme=bordeaux`). Reste le deck.
-7. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
-8. Rendu imprimé d'un horaire : mise en page vérifiée le 16 nov. avec les règles d'impression (une page lettre) ; reste un essai sur une vraie imprimante.
+5. **Chat sur l'horaire** (16 nov.) : écrit, testé, éteint tant que `MISTRAL_API_KEY` n'est pas posée dans Vercel. À faire : créer la clé, l'ajouter, poser une vraie question en production. Il ne traduit pas encore une demande en préférences (« rien le vendredi ») : il répond seulement.
+6. **Parcours étudiant recomposé le 16 nov.** (`DESIGN.md`, « La semaine, pièce maîtresse ») : calendrier cadré sur les cours, limites de l'étudiant visibles dans la semaine, raison écrite par cours, action fixée en bas, écran « Votre semaine ». Espace direction recomposé le même jour : vue d'ensemble en constats, menu Lire puis Régler, portée école ou programme commune (`DESIGN.md`, « Espace direction »). Reste : l'intérieur des sections demande, rapport, recommandations et règles, et vérifier à la main le signalement de cases « cours faits » perdues en allant au bilan (vu par un examen automatisé, non reproduit).
+7. **Identité visuelle** : direction « L'essentiel » appliquée le 16 nov. (`DESIGN.md`), police servie par le site, logo en courbes, thème par école (`?theme=bordeaux`). Reste le deck.
+8. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
+9. Rendu imprimé d'un horaire : mise en page vérifiée le 16 nov. avec les règles d'impression (une page lettre) ; reste un essai sur une vraie imprimante.
 
 Dette technique : `docs/dette-technique.md`.
 

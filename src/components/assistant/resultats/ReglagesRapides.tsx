@@ -67,7 +67,7 @@ export function ReglagesRapides({ preferences, cours, estOccupe, onChanger }: Pr
       className="flex flex-wrap items-center gap-x-6 gap-y-3 print:hidden"
     >
       <div className="flex items-center gap-3 text-sm">
-        <span className="text-muted-foreground">Nombre de cours</span>
+        <span className="text-muted-foreground">Cours</span>
         <Compteur
           label="Nombre de cours"
           valeur={nombre_cours.valeur}
