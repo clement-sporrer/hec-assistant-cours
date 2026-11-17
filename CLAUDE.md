@@ -33,6 +33,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 - Catalogue (classeur) et règles du programme (direction) sont séparés : ne jamais remettre de préalable dans le classeur.
 - `src/lib/*.functions.ts` : seuls points d'entrée serveur appelés par l'interface (recommandation, relevé, direction).
 - `src/server/releve/` : lecture du relevé PDF (`unpdf`), reconnaissance des codes de cours, du programme et de l'année d'admission (`reconnaitre-dossier.ts`). Rien n'est stocké.
+- `src/domain/chat.ts`, `src/server/chat/`, `src/lib/chat.functions.ts`, `src/components/assistant/chat/` : chat facultatif sur l'horaire affiché (API de Mistral, clé `MISTRAL_API_KEY`). Il reçoit la question et les cours affichés, jamais le dossier ; il explique, il ne choisit rien.
 - `src/lib/image-horaire.ts` et `src/lib/partage.ts` : image SVG d'un scénario et liens d'envoi, mise en forme seulement.
 - `src/components/assistant/` : présentation seulement.
   - `etapes/` : l'écran « Votre semaine » (session, nombre de cours, grille), « Affiner » (précisions, envies) et brouillon du formulaire.
@@ -59,7 +60,7 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 
 - Aucune logique de recommandation dans le navigateur : tout vient du moteur serveur (`src/server/moteur/`).
 - Le moteur n'invente rien : une donnée absente de la BD reste null et l'interface le dit. Toute hypothèse (crédits présumés, horaire repris d'une session antérieure) est nommée dans une constante et affichée en avertissement.
-- Chaque choix du moteur porte sa raison ; pas de LLM dans la décision.
+- Chaque choix du moteur porte sa raison ; pas de LLM dans la décision. Le chat n'envoie au modèle ni le dossier ni le relevé, et rien n'y est journalisé.
 - Toute nouvelle règle du moteur arrive avec son test.
 - Indisponibilités, langues non cochées et règles de la direction sont des filtres stricts, jamais assouplis ni transformés en pénalité.
 - Toute fonction serveur de la direction vérifie la session dans son handler.
@@ -69,4 +70,4 @@ Assistant de recommandation de cours pour les étudiants de la M. Sc. en intelli
 
 ## Prochaines étapes
 
-Voir `docs/HANDOVER.md` (à faire, chat LLM, pistes) et le README (décisions verrouillées).
+Voir `docs/HANDOVER.md` (à faire, pistes) et le README (décisions verrouillées).

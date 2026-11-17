@@ -59,6 +59,13 @@ Recomposition du 16 nov. 2026, après un audit du parcours (20/40 à la grille d
 - **Bilan** : une jauge épaisse pour le diplôme entier, puis les deux lignes de crédits.
 - **Dossier** : une barre d'avancement à la place de « Question 1 sur 4 ».
 
+## Feuille et chat
+
+- **Feuille** (`mise-en-page/Feuille.tsx`) : ce qui s'ouvre par-dessus l'écran sans le quitter. Au téléphone elle monte du bas, se tire vers le bas pour se fermer (l'élan du geste décide, `use-tirer-pour-fermer.ts`) ; sur grand écran, une fenêtre au centre. La fiche d'un cours et le chat y vivent.
+- **Chat** (`assistant/chat/ChatHoraire.tsx`) : un bouton « Poser une question » parmi les actions de l'horaire, présent seulement si l'école l'a branché. Trois questions proposées à l'ouverture, bulles marine pour l'étudiant et grises pour la réponse, et sous le champ ce qui part au modèle et ce qui n'y part pas.
+- **Haut de l'écran des horaires** : une rangée. Le titre, le rappel de la demande avec son lien « Modifier », et le nombre de cours à côté.
+- **Raison d'un cours** : sa place dans le programme en gris, sans insister ; pour en savoir plus, le chat.
+
 ## Accessibilité mesurée
 
 Audit du 16 nov. 2026 sur dix écrans à 375 px, corrigé dans la foulée.

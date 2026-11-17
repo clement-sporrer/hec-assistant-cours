@@ -16,10 +16,12 @@ import {
   CalendrierSemaine,
   LegendeSemaine,
 } from "@/components/assistant/resultats/CalendrierSemaine";
+import { ChatHoraire } from "@/components/assistant/chat/ChatHoraire";
 import { Partager } from "@/components/assistant/partage/Partager";
 import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
 import { FicheCours } from "@/components/assistant/resultats/FicheCours";
 import { useAjustementHoraire } from "@/hooks/use-ajustement-horaire";
+import { useChatDisponible } from "@/hooks/use-chat-horaire";
 import { useGlissement } from "@/hooks/use-glissement";
 import { useImpression } from "@/hooks/use-impression";
 import { ImpressionHoraire } from "@/components/assistant/impression/ImpressionHoraire";
@@ -93,6 +95,7 @@ export function Resultats({
   const scenario = scenarios[indice];
   const impression = useImpression(scenario?.cours.map((c) => c.code) ?? []);
   const glissement = useGlissement(indice, scenarios.length, setSelection);
+  const estChatDisponible = useChatDisponible();
   const ouvrir = (c: CoursPropose) => {
     ajustement.effacerErreur();
     setIdCoursOuvert(c.id);
@@ -130,8 +133,7 @@ export function Resultats({
   if (reponse.statut === "aucune_solution")
     return (
       <div className="space-y-6 transition-opacity aria-busy:opacity-60" aria-busy={estOccupe}>
-        <BarreRecherche requete={requete} onModifier={onModifier} />
-        {reglages}
+        <BarreRecherche requete={requete} onModifier={onModifier} reglages={reglages} />
         <div className={grille}>
           <AucuneSolution
             blocages={reponse.blocages}
@@ -156,8 +158,7 @@ export function Resultats({
         className="space-y-6 transition-opacity aria-busy:opacity-60 print:hidden"
         aria-busy={estOccupe}
       >
-        <BarreRecherche requete={requete} onModifier={onModifier} />
-        {reglages}
+        <BarreRecherche requete={requete} onModifier={onModifier} reglages={reglages} />
         {scenario.cours.length < demandes && (
           <details className="surface p-4 text-sm">
             <summary className="flex cursor-pointer items-center gap-2 text-warning-foreground">
@@ -214,6 +215,14 @@ export function Resultats({
                 libelleSession={reponse.session.libelle.toLowerCase()}
                 lien={typeof window === "undefined" ? "" : window.location.origin}
               />
+              {estChatDisponible && (
+                <ChatHoraire
+                  key={scenario.rang}
+                  session={reponse.session.libelle}
+                  lettre={lettre}
+                  cours={scenario.cours}
+                />
+              )}
               <ExportScenario
                 scenario={scenario}
                 lettre={lettre}

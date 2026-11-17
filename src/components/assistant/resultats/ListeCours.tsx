@@ -1,11 +1,6 @@
 import { Ban, CalendarClock, Clock, Pin } from "lucide-react";
 import type { CoursPropose } from "@/domain/recommandation";
-import {
-  estCategorieObligatoire,
-  jourLabel,
-  libelleCategorie,
-  LIBELLE_LANGUE,
-} from "@/data/libelles";
+import { jourLabel, libelleCategorie, LIBELLE_LANGUE } from "@/data/libelles";
 import { teinteCours } from "@/lib/scenario-affichage";
 
 // Combien de raisons se lisent sans geste : la place du cours dans le programme, puis celle qui le distingue.
@@ -63,7 +58,8 @@ function BoutonsCours({ id, code, actions }: { id: string; code: string; actions
   );
 }
 
-// Pourquoi ce cours : d'abord sa place dans le programme, toujours dite, puis ce qui le distingue ; le reste au clic.
+// Pourquoi ce cours : sa place dans le programme, dite sans insister, puis ce qui le distingue ; le reste au clic.
+// Pour aller plus loin, l'étudiant interroge l'horaire dans le chat.
 function Raisons({ categorie, raisons }: { categorie: string; raisons: string[] }) {
   const toutes = [libelleCategorie(categorie), ...raisons];
   const visibles = toutes.slice(0, RAISONS_VISIBLES);
@@ -71,14 +67,7 @@ function Raisons({ categorie, raisons }: { categorie: string; raisons: string[] 
   return (
     <div className="mesure text-sm">
       {visibles.map((raison, i) => (
-        <p
-          key={raison}
-          className={
-            i === 0 && estCategorieObligatoire(categorie)
-              ? "font-semibold text-accent-strong"
-              : "text-foreground"
-          }
-        >
+        <p key={raison} className={i === 0 ? "text-muted-foreground" : "text-foreground"}>
           {raison}
         </p>
       ))}

@@ -53,6 +53,8 @@ Espace direction : définir deux variables d'environnement avant `bun run dev`, 
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `DIRECTION_CODE`                      | Code d'accès partagé de la direction                                                                               |
 | `DIRECTION_SECRET`                    | Clé de signature des sessions, 32 caractères minimum (ex. `openssl rand -hex 32`)                                  |
+| `MISTRAL_API_KEY`                     | Facultatif : active le chat de l'écran des horaires (API de Mistral). Sans elle, le chat n'apparaît pas            |
+| `MISTRAL_MODELE`                      | Facultatif : modèle du chat, `mistral-small-latest` par défaut                                                     |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Production : base Supabase où vivent les règles. URL du projet et clé secrète (`sb_secret_...`), serveur seulement |
 
 Vérifications : `bun run lint` · `bun run test` · `bun run build`
@@ -248,7 +250,7 @@ Le problème est une sélection sous contraintes, pas une tâche de langage. Un 
 - **Reproductible et testable.** Même entrée, même sortie. Chaque règle a son test dans `src/test/moteur/`.
 - **Réglable par le programme.** Les poids sont des constantes nommées (`src/server/moteur/evaluation.ts`) et les règles se modifient dans `/direction`, sans réentraîner quoi que ce soit.
 - **Honnête sur ses limites.** Aucune donnée inventée. Les hypothèses (crédits présumés, horaires repris d'une session antérieure) sont affichées à l'étudiant.
-- **Sans coût par requête.** Pas d'appel à un LLM, pas de serveur N8N, pas de tunnel.
+- **Sans coût par recherche.** Le moteur n'appelle aucun LLM ; pas de serveur N8N, pas de tunnel. Seul le chat, facultatif, appelle un modèle, une fois par question posée.
 
 ### Modèles écartés
 
@@ -345,4 +347,4 @@ Le MVP sert à la démonstration en cours. Avant de l'ouvrir à de vrais étudia
 | Secrets                | Variables d'environnement Vercel                                                                                                                                                                                       | Inchangé, avec rotation de `DIRECTION_SECRET` et un code distinct par environnement                                                  |
 | Hébergement            | Vercel, région par défaut                                                                                                                                                                                              | Région au Canada, conforme à la Loi 25 du Québec pour toute donnée personnelle                                                       |
 | Abus                   | 5 essais de connexion par 15 min ; 600 appels par minute et par adresse sur les fonctions serveur (en mémoire, par instance) ; CSP avec nonce, aucune origine tierce                                                   |
-| Chat LLM (à venir)     | Non déployé                                                                                                                                                                                                            | Aucune donnée de relevé envoyée au modèle, seulement les codes de cours et les résultats du moteur                                   |
+| Chat LLM               | Facultatif, éteint sans `MISTRAL_API_KEY`. Appel direct à l'API de Mistral depuis le serveur, sans bibliothèque. 12 questions par minute et par adresse                                                                | Le modèle reçoit la question et les cours de l'horaire affiché, jamais le dossier ni le relevé. Rien n'est journalisé                |

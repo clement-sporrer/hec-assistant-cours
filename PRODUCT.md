@@ -20,7 +20,7 @@ Credo propose à chaque étudiant jusqu'à trois horaires sans conflit, conforme
 
 ## Positioning
 
-Un moteur de règles, pas un modèle qui devine : même demande, même réponse, une raison vérifiable par cours, aucun appel à un modèle de langage. Les indisponibilités et les règles du programme ne sont jamais assouplies. Aucune donnée d'étudiant n'est conservée : le dossier reste sur son appareil, le relevé est lu puis oublié.
+Un moteur de règles, pas un modèle qui devine : même demande, même réponse, une raison vérifiable par cours, aucun modèle de langage dans le choix des cours. Un chat facultatif, branché à un modèle hébergé en Europe, répond aux questions sur l'horaire affiché : il explique, il ne décide pas, et l'école peut le laisser éteint. Les indisponibilités et les règles du programme ne sont jamais assouplies. Aucune donnée d'étudiant n'est conservée : le dossier reste sur son appareil, le relevé est lu puis oublié.
 
 ## Operating Context
 

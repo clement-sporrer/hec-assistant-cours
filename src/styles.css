@@ -323,6 +323,34 @@
   }
 }
 
+/* Une feuille monte du bas au téléphone ; sur grand écran elle apparaît à sa place. */
+@utility feuille {
+  box-shadow: 0 -8px 40px -12px rgb(11 43 92 / 35%);
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: monter 0.36s var(--sortie) both;
+    }
+    &[open]::backdrop {
+      animation: voiler 0.24s ease-out both;
+    }
+    @media (width >= 40rem) {
+      &[open] {
+        animation: entrer 0.24s var(--sortie) both;
+      }
+    }
+  }
+}
+
+@keyframes monter {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes voiler {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes poser {
   from {
     opacity: 0;
