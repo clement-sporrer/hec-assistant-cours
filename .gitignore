@@ -19,11 +19,12 @@ node_modules/
 # Build
 dist/
 .output/
-.vinxi/
 *.log
 .wrangler/
 
 # Python
 __pycache__/
 .tanstack/
+# Dossier de travail de l'outil de revue de design
+.impeccable/
 .vercel

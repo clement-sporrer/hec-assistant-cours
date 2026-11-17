@@ -11,7 +11,7 @@ function Message({ etat }: { etat: EtatImport }) {
     );
   if (etat.etape === "lu")
     return (
-      <p role="status" className="flex items-center gap-2 text-sm text-accent-strong">
+      <p role="status" className="flex items-center gap-2 text-sm text-accent">
         <CheckCircle2 className="h-4 w-4" aria-hidden />
         {etat.nombreCours === 0
           ? "Aucun cours du programme reconnu dans ce relevé. Cochez-les avec l’option ci-dessous."
@@ -72,7 +72,7 @@ export function ZoneDepotReleve({
           estSurvole ? "border-accent bg-accent-soft" : "border-input bg-card hover:border-accent"
         }`}
       >
-        <FileUp className="h-5 w-5 shrink-0 text-accent-strong" aria-hidden />
+        <FileUp className="h-5 w-5 shrink-0 text-accent" aria-hidden />
         <span>
           <span className="block font-semibold text-primary">Importer mon relevé de notes</span>
           <span className="block text-sm text-muted-foreground">{aide}</span>

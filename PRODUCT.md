@@ -43,7 +43,7 @@ Un moteur de règles, pas un modèle qui devine : même demande, même réponse,
 - Une marque, deux registres : vivant et direct côté étudiant, précis et chiffré côté école.
 - Voix établie : un conseiller pédagogique qui connaît le règlement et va droit au but. Phrases courtes, pas de superlatif, pas de tiret cadratin.
 - Nom actuel : Credo (de « crédit »). Signature actuelle : « Vos cours, dans le bon ordre. » Les deux sont ouverts à révision (décision du 10 nov. 2026).
-- Aucun logo, aucune typographie ni couleur n'est encore engagé : l'habillage actuel est provisoire.
+- Habillage engagé : direction « L'essentiel » (marine, Hanken Grotesk, signe à trois marches), votée le 10 nov. 2026 et appliquée le 16. Règles dans `DESIGN.md`.
 
 ## Evidence on Hand
 

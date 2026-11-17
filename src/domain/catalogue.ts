@@ -96,7 +96,6 @@ export const catalogueSchema = z.object({
 export type Catalogue = z.infer<typeof catalogueSchema>;
 export type Cours = z.infer<typeof coursSchema>;
 export type Groupe = z.infer<typeof groupeSchema>;
-export type Seance = z.infer<typeof seanceSchema>;
 export type Bloc = z.infer<typeof blocSchema>;
 
 // Dans un programme tiré des pages officielles, chaque bloc a sa propre catégorie (« option_specialisation:finance »)

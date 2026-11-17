@@ -1,4 +1,4 @@
-import { brouillonSchema, type Brouillon } from "@/components/assistant/etapes/brouillon";
+import { brouillonSchema, type Brouillon } from "@/lib/brouillon";
 
 // Le dossier dans un fichier que l'étudiant garde lui-même, pour changer d'appareil : codes de cours et préférences,
 // jamais le relevé. Rien ne passe par le serveur.

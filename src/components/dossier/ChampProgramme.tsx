@@ -1,5 +1,5 @@
 import type { ChoixProgramme as Programme } from "@/domain/programmes";
-import type { Brouillon } from "@/components/assistant/etapes/brouillon";
+import type { Brouillon } from "@/lib/brouillon";
 import { ChoixProgramme } from "@/components/assistant/champs/ChoixProgramme";
 
 // Un autre programme : son parcours, ses réglages et ses cours faits ne valent plus.

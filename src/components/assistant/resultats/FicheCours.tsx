@@ -1,10 +1,10 @@
 import type { CoursPropose } from "@/domain/recommandation";
 import { ECOLE } from "@/data/ecole";
-import { jourLabel } from "@/data/libelles";
 import { useFicheCours } from "@/hooks/use-fiche-cours";
 import { Feuille } from "@/components/mise-en-page/Feuille";
 import { Squelette } from "@/components/mise-en-page/Squelette";
 import { GroupesDuCours } from "@/components/assistant/resultats/GroupesDuCours";
+import { seancesEnTexte } from "@/lib/scenario-texte";
 
 // La fiche d'un cours, ouverte au clic sur le calendrier ou sur son titre : ses groupes cette session (pour
 // changer de séances) et la description publiée par l'école quand elle existe, sinon on le dit.
@@ -41,7 +41,7 @@ export function FicheCours({
       {cours && (
         <div className="space-y-4">
           <p className="chiffres text-sm text-muted-foreground">
-            {cours.seances.map((s) => `${jourLabel(s.jour_iso)} ${s.debut} à ${s.fin}`).join(", ")}
+            {seancesEnTexte(cours.seances)}
             {cours.groupe && ` · groupe ${cours.groupe}`}
             {cours.lieu && ` · ${cours.lieu}`}
           </p>
@@ -56,7 +56,7 @@ export function FicheCours({
             </p>
           )}
           <h3 className="text-sm font-semibold text-foreground">Description</h3>
-          {estChargement && <Squelette message="Chargement de la description…" lignes={4} />}
+          {estChargement && <Squelette message="Chargement de la description…" />}
           {erreur && <p className="text-sm text-warning-foreground">{erreur}</p>}
           {!estChargement && !erreur && fiche && (
             <>

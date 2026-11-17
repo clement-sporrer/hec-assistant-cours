@@ -1,7 +1,6 @@
 // Sections de l'espace direction, en deux temps : lire (ce qu'il faut décider, ce qui s'est passé, ce qui
 // s'annonce, le document à transmettre), puis régler (ce que la direction dit et impose aux étudiants).
 // La vue d'ensemble vient en premier : elle dit le gain avant les tableaux.
-// L'offre de cours est lue directement : aucun horaire n'est à déposer.
 export const SECTIONS_DIRECTION = [
   { id: "synthese", libelle: "Vue d'ensemble", groupe: "Lire" },
   { id: "inscriptions", libelle: "Inscriptions", groupe: "Lire" },

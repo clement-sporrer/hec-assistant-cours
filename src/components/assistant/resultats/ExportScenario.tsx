@@ -3,7 +3,7 @@ import { Check, Copy } from "lucide-react";
 import type { Scenario, SessionResolue } from "@/domain/recommandation";
 import { scenarioEnTexte } from "@/lib/scenario-texte";
 import { ChoixImpression } from "@/components/assistant/impression/ChoixImpression";
-import type { ModeImpression } from "@/components/assistant/impression/ImpressionHoraire";
+import type { ModeImpression } from "@/domain/impression";
 
 const DUREE_CONFIRMATION_MS = 2000;
 
@@ -39,7 +39,7 @@ export function ExportScenario({
   }
 
   return (
-    <div className="contents print:hidden">
+    <div className="contents">
       <button type="button" className="btn-secondary" onClick={() => void copier()}>
         {etat === "copie" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
         {etat === "copie" ? "Liste copiée" : "Copier la liste"}

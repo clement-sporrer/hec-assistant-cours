@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import type { Reponse, Requete } from "@/domain/recommandation";
-import type { Echec } from "@/components/assistant/etat/BanniereEchec";
+import type { Echec } from "@/lib/erreurs";
 import { obtenirScenarios } from "@/lib/recommandation.functions";
 import { dureeDepuisArriveeBienvenue, effacerArriveeBienvenue } from "@/lib/mesure-premier-horaire";
 

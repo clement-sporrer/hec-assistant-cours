@@ -15,7 +15,7 @@ import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 import { analyserAdmissibilite, CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
 import { listerAutresCours } from "@/server/moteur/autres-cours";
 import { construireBilanBlocs, type BilanBlocs } from "@/server/moteur/bilan-blocs";
-import { aUneSolution, calculer } from "@/server/moteur/calcul";
+import { aUneSolution, calculer, type Calcul } from "@/server/moteur/calcul";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { resoudreSession } from "@/server/moteur/horaires";
 import { diagnostiquer } from "@/server/moteur/diagnostic/diagnostiquer";
@@ -170,12 +170,14 @@ function expliquerLimites(
   contexte: ContexteMoteur,
   contexteSansRegles: ContexteMoteur,
   preferences: Preferences,
-  taille: number,
+  calcul: Calcul,
 ) {
-  if (taille >= preferences.nombre_cours.valeur) return [];
+  if (calcul.taille >= preferences.nombre_cours.valeur) return [];
   const exacte = { ...preferences, nombre_cours: { ...preferences.nombre_cours, imperatif: true } };
-  const calcul = calculer(contexte, exacte);
-  return diagnostiquer({ contexte, contexteSansRegles, preferences: exacte, calcul });
+  // La recherche a déjà essayé le nombre demandé sans rien trouver : inutile de la refaire, les options sont
+  // les mêmes. Le diagnostic part de cet échec.
+  const echec: Calcul = { construites: calcul.construites, combinaisons: [], taille: 0 };
+  return diagnostiquer({ contexte, contexteSansRegles, preferences: exacte, calcul: echec });
 }
 
 const contexteEtudiant = (
@@ -284,7 +286,7 @@ export function recommanderAvecTrace(
     cheminement: profil.cheminement,
     scenarios: retenues.map((c, i) => versScenario(c, i + 1, bilan, contexte, preferences)),
     autres_cours: listerAutresCours(calcul.combinaisons, retenues),
-    limites: expliquerLimites(contexte, contexteSansRegles, preferences, calcul.taille),
+    limites: expliquerLimites(contexte, contexteSansRegles, preferences, calcul),
     avertissements: listerAvertissements(contexte, regles, requete, retenues),
     contexte: contexteEtudiant(contexte, bilan, retenues),
   });

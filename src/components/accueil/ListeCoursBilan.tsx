@@ -24,7 +24,7 @@ export function ListeCoursBilan<T extends CoursBilan>({
         <p className="mt-0.5 text-sm text-muted-foreground">{aide}</p>
       </div>
       {cours.length === 0 ? (
-        <p className="text-sm text-accent-strong">{vide}</p>
+        <p className="text-sm text-accent">{vide}</p>
       ) : (
         <ul className="divide-y divide-border text-sm">
           {cours.map((c) => (

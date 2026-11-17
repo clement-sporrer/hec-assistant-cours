@@ -10,13 +10,11 @@ export function useBilan(profil: Profil | null) {
   const obtenir = useServerFn(obtenirBilan);
   const [bilan, setBilan] = useState<BilanProgramme | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [estOccupe, setEstOccupe] = useState(false);
   const cle = profil ? JSON.stringify(profil) : null;
 
   useEffect(() => {
     if (!cle) return;
     let estActuel = true;
-    setEstOccupe(true);
     setErreur(null);
     obtenir({ data: { profil: JSON.parse(cle) as Profil } })
       .then((resultat) => {
@@ -24,12 +22,11 @@ export function useBilan(profil: Profil | null) {
         if (resultat.estDisponible) setBilan(resultat.bilan);
         else setErreur(resultat.raison);
       })
-      .catch(() => estActuel && setErreur(ERREUR_RESEAU))
-      .finally(() => estActuel && setEstOccupe(false));
+      .catch(() => estActuel && setErreur(ERREUR_RESEAU));
     return () => {
       estActuel = false;
     };
   }, [obtenir, cle]);
 
-  return { bilan, erreur, estOccupe };
+  return { bilan, erreur };
 }

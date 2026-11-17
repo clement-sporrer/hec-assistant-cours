@@ -23,7 +23,7 @@ export function RecommandationProgramme({ etapes }: { etapes: EtapeParcours[] | 
                 <li key={c.code} className="flex items-start gap-2">
                   {c.est_fait ? (
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                       aria-label="Fait"
                     />
                   ) : (

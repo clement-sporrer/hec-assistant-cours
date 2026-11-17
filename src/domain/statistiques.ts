@@ -57,8 +57,6 @@ export const requeteMesureeSchema = requeteSchema.extend({
   duree_premier_horaire_s: z.number().int().nullable().optional(),
 });
 
-export type RequeteMesuree = z.infer<typeof requeteMesureeSchema>;
-
 // Clic anonyme « J'ai gardé ce scénario » : la mesure d'adoption. Ni dossier, ni cours, ni identifiant.
 export const RANG_SCENARIO_MAX = 3;
 export const scenarioGardeSaisieSchema = z.object({
@@ -75,7 +73,6 @@ export const profilCreeSchema = profilCreeSaisieSchema.extend({ survenue_le: z.s
 export type ProfilCree = z.infer<typeof profilCreeSchema>;
 
 // Périodes proposées dans le tableau de bord, en jours.
-export const PERIODES_STATISTIQUES = [7, 30, 365] as const;
 export const periodeSchema = z.object({
   jours: z.union([z.literal(7), z.literal(30), z.literal(365)]),
 });

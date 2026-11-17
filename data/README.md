@@ -12,4 +12,4 @@ Données du programme, versionnées pour le MVP présenté en cours (repo privé
 - `clean/catalogue.json` : généré par `bun run catalogue` depuis le classeur de travail, lu par le moteur et intégré au build.
 - `regles/regles-programme.json` : règles de la direction. En local, `/direction` écrit dans ce fichier. En production, les règles vivent dans Supabase ; la migration y insère les mêmes règles de départ.
 
-Avant un déploiement réel, voir « Si l'application est déployée pour de vrai » dans le README.
+Avant un déploiement réel, voir « Si l'application est déployée pour de vrai » dans `docs/decisions.md`.

@@ -4,7 +4,7 @@ import type { ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/recommandation";
 import { ACCROCHE } from "@/data/produit";
 import { noterArriveeBienvenue } from "@/lib/mesure-premier-horaire";
-import { champsManquants, type Brouillon } from "@/components/assistant/etapes/brouillon";
+import { champsManquants, type Brouillon } from "@/lib/brouillon";
 import { ChampAdmission } from "@/components/dossier/ChampAdmission";
 import { ChampCoursFaits } from "@/components/dossier/ChampCoursFaits";
 import { ChampEcole } from "@/components/dossier/ChampEcole";

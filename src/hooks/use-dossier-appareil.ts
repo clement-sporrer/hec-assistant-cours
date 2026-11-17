@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  brouillonInitial,
-  brouillonSchema,
-  type Brouillon,
-} from "@/components/assistant/etapes/brouillon";
+import { brouillonInitial, brouillonSchema, type Brouillon } from "@/lib/brouillon";
 
 // Le dossier vit sur l'appareil de l'étudiant (localStorage) : il survit à la fermeture du navigateur, ne quitte
 // jamais l'appareil et s'efface d'un clic. On n'y garde que des codes de cours et des préférences, jamais le relevé.

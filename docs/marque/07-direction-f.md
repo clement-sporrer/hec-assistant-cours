@@ -1,6 +1,6 @@
 # Direction F : « L'essentiel » (10 nov. 2026)
 
-Proposition faite à la demande d'un coéquipier, pour la comparer à la direction E (`06-direction-e.md`), en ligne aujourd'hui. Sa consigne : rester dans une couleur qui rappelle celle de HEC et ne pas saturer l'interface d'informations (logo, texte), pour que l'étudiant navigue facilement.
+Proposition faite à la demande d'un coéquipier, pour la comparer à la direction E (`../historique/marque/06-direction-e.md`), alors en ligne. Sa consigne : rester dans une couleur qui rappelle celle de HEC et ne pas saturer l'interface d'informations (logo, texte), pour que l'étudiant navigue facilement.
 
 Dans la comparaison, E est l'**option A** et F l'**option B**. Planches dans `maquettes/f/`, comparaison côte à côte dans `maquettes/comparaison.png`. Résultat : l'équipe a voté B (quatre voix). Appliquée au site, à l'image de partage et aux one-pagers le 16 nov. 2026 ; règles dans `DESIGN.md`.
 
@@ -43,4 +43,4 @@ Relevé sur hec.ca avec dembrandt le 10 nov. 2026 : marine `#002855`, bleu `#006
 
 ## Marque blanche
 
-`maquettes/f/marque-blanche.png` : le même écran aux couleurs de trois écoles (marine, bordeaux, vert). C'est une maquette : le site en ligne n'a qu'un thème. Habiller Credo pour une école revient à changer cinq jetons de `src/styles.css` (`DESIGN.md`, section « Marque blanche »). Pour le pitch : HEC est la preuve, la planche montre que l'outil se livre à toute école.
+`maquettes/f/marque-blanche.png` : le même écran aux couleurs de trois écoles (marine, bordeaux, vert). Depuis le 16 nov., le site porte ces trois thèmes (`src/data/themes.ts`, essai par `?theme=bordeaux`). Habiller Credo pour une école revient à changer quatre jetons de `src/styles.css` (`DESIGN.md`, section « Marque blanche »). Pour le pitch : HEC est la preuve, la planche montre que l'outil se livre à toute école.

@@ -2,9 +2,7 @@ import type { CSSProperties } from "react";
 import type { Plage } from "@/domain/preferences";
 import type { CoursPropose } from "@/domain/recommandation";
 import { JOURS_OUVRES } from "@/data/creneaux";
-import { PAS_REPERES, plageCadree, teinteCours } from "@/lib/scenario-affichage";
-
-const enHeures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
+import { enHeures, PAS_REPERES, plageCadree, teinteCours } from "@/lib/scenario-affichage";
 
 // Décalage entre deux blocs qui se posent, pour que la semaine se remplisse de gauche à droite.
 const DELAI_ENTREE_MS = 45;

@@ -1,17 +1,11 @@
 import type { Scenario, SessionResolue } from "@/domain/recommandation";
 import type { FicheCours } from "@/domain/fiche-cours";
 import { ECOLE } from "@/data/ecole";
-import { jourLabel } from "@/data/libelles";
 import { MENTION_SOURCE, NOM_PRODUIT } from "@/data/produit";
 import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
-
-export type ModeImpression = "horaire" | "avec_fiches";
-
-const seancesEnTexte = (c: Scenario["cours"][number]) =>
-  c.seances.map((s) => `${jourLabel(s.jour_iso)} ${s.debut} à ${s.fin}`).join(", ");
-
-const dateDuJour = () =>
-  new Date().toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" });
+import { seancesEnTexte } from "@/lib/scenario-texte";
+import { dateCourte } from "@/lib/dates";
+import type { ModeImpression } from "@/domain/impression";
 
 // Le document imprimé, invisible à l'écran : une page lettre US avec la semaine et le tableau des cours,
 // puis, sur demande, une fiche par cours. Rien d'interactif, rien qui dépende de la largeur de l'écran.
@@ -43,7 +37,7 @@ export function ImpressionHoraire({
           <p className="text-[9.5pt]">{titreProgramme}</p>
         </div>
         <p className="text-right text-[9pt] text-neutral-600">
-          Imprimé le {dateDuJour()}
+          Imprimé le {dateCourte(new Date().toISOString())}
           {scenario.credits_total !== null && (
             <>
               <br />
@@ -72,7 +66,7 @@ export function ImpressionHoraire({
               <td className="py-1.5 pr-3">
                 <span className="chiffres font-bold">{c.code}</span> {c.titre}
               </td>
-              <td className="chiffres py-1.5 pr-3">{seancesEnTexte(c)}</td>
+              <td className="chiffres py-1.5 pr-3">{seancesEnTexte(c.seances)}</td>
               <td className="chiffres py-1.5 pr-3">{c.groupe ?? "à confirmer"}</td>
               <td className="py-1.5">{c.lieu ?? "non publié"}</td>
             </tr>
@@ -98,7 +92,7 @@ export function ImpressionHoraire({
                   <span className="chiffres">{c.code}</span> {c.titre}
                 </h3>
                 <p className="chiffres mb-1.5 text-[9pt] text-neutral-600">
-                  {[seancesEnTexte(c), c.groupe && `groupe ${c.groupe}`, c.lieu]
+                  {[seancesEnTexte(c.seances), c.groupe && `groupe ${c.groupe}`, c.lieu]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>

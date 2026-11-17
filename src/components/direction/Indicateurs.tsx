@@ -43,7 +43,7 @@ export function Indicateur({
 export type TonClassement = "neutre" | "alerte";
 const BARRE: Record<TonClassement, string> = {
   neutre: "bg-accent",
-  alerte: "bg-eviter-bord",
+  alerte: "bg-ambre",
 };
 
 export function Classement({

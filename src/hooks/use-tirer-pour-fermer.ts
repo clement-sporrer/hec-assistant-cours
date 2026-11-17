@@ -1,16 +1,20 @@
 import { useRef, type PointerEvent, type RefObject } from "react";
-import { projeter } from "@/lib/glissement";
+import {
+  garderRecents,
+  projeter,
+  RETOUR_RESSORT,
+  vitesseAuLacher,
+  type PointDuGeste,
+} from "@/lib/glissement";
 
 // Part de la hauteur de la feuille qu'il faut dépasser, élan compris, pour qu'elle se ferme.
 const PART_POUR_FERMER = 0.35;
-const FENETRE_VITESSE_MS = 100;
-const RETOUR = "transform 0.42s var(--ressort)";
 
 // Tirer une feuille vers le bas pour la fermer : elle suit le doigt, et au lâcher l'élan décide. Le geste part
 // de l'en-tête de la feuille, pour ne pas voler le défilement de son contenu. Pour le doigt seulement.
 export function useTirerPourFermer(feuille: RefObject<HTMLElement | null>, onFermer: () => void) {
   const depart = useRef<number | null>(null);
-  const trace = useRef<{ y: number; t: number }[]>([]);
+  const trace = useRef<PointDuGeste[]>([]);
 
   const deplacer = (dy: number, transition: string) => {
     const el = feuille.current;
@@ -23,14 +27,12 @@ export function useTirerPourFermer(feuille: RefObject<HTMLElement | null>, onFer
     onPointerDown: (e: PointerEvent<HTMLElement>) => {
       if (e.pointerType === "mouse") return;
       depart.current = e.clientY;
-      trace.current = [{ y: e.clientY, t: e.timeStamp }];
+      trace.current = [{ position: e.clientY, t: e.timeStamp }];
       e.currentTarget.setPointerCapture(e.pointerId);
     },
     onPointerMove: (e: PointerEvent<HTMLElement>) => {
       if (depart.current === null) return;
-      trace.current = [...trace.current, { y: e.clientY, t: e.timeStamp }].filter(
-        (p) => e.timeStamp - p.t <= FENETRE_VITESSE_MS,
-      );
+      trace.current = garderRecents(trace.current, { position: e.clientY, t: e.timeStamp });
       // La feuille ne monte pas plus haut que sa place : seul le tirage vers le bas la déplace.
       deplacer(Math.max(0, e.clientY - depart.current), "none");
     },
@@ -39,16 +41,14 @@ export function useTirerPourFermer(feuille: RefObject<HTMLElement | null>, onFer
       const el = feuille.current;
       depart.current = null;
       if (origine === null || !el) return;
-      const premier = trace.current[0];
-      const duree = premier ? e.timeStamp - premier.t : 0;
-      const vitesse = premier && duree > 0 ? ((e.clientY - premier.y) / duree) * 1000 : 0;
+      const vitesse = vitesseAuLacher(trace.current, e.clientY, e.timeStamp);
       const arrivee = e.clientY - origine + projeter(vitesse);
-      deplacer(0, RETOUR);
+      deplacer(0, RETOUR_RESSORT);
       if (arrivee > el.offsetHeight * PART_POUR_FERMER) onFermer();
     },
     onPointerCancel: () => {
       depart.current = null;
-      deplacer(0, RETOUR);
+      deplacer(0, RETOUR_RESSORT);
     },
   };
 }

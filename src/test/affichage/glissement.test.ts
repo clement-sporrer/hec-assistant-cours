@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { amortir, indiceApresGlissement, projeter } from "@/lib/glissement";
+import {
+  amortir,
+  garderRecents,
+  indiceApresGlissement,
+  projeter,
+  vitesseAuLacher,
+} from "@/lib/glissement";
 
 const LARGEUR = 300;
 
@@ -37,5 +43,21 @@ describe("élan et résistance", () => {
     expect(amorti).toBeGreaterThan(0);
     expect(amorti).toBeLessThan(100);
     expect(amortir(-100, LARGEUR)).toBeCloseTo(-amorti);
+  });
+});
+
+describe("vitesse du doigt au lâcher", () => {
+  it("mesure la vitesse sur le plus ancien point récent, en pixels par seconde", () => {
+    expect(vitesseAuLacher([{ position: 100, t: 0 }], 150, 50)).toBe(1000);
+  });
+
+  it("vaut zéro sans point ou sans durée", () => {
+    expect(vitesseAuLacher([], 150, 50)).toBe(0);
+    expect(vitesseAuLacher([{ position: 100, t: 50 }], 150, 50)).toBe(0);
+  });
+
+  it("oublie les points plus vieux que la fenêtre de mesure", () => {
+    const trace = garderRecents([{ position: 0, t: 0 }], { position: 80, t: 250 });
+    expect(trace).toEqual([{ position: 80, t: 250 }]);
   });
 });

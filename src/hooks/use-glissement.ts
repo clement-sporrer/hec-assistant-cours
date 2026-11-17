@@ -1,16 +1,15 @@
 import { useRef, type PointerEvent } from "react";
-import { amortir, indiceApresGlissement } from "@/lib/glissement";
+import {
+  amortir,
+  garderRecents,
+  indiceApresGlissement,
+  RETOUR_RESSORT,
+  vitesseAuLacher,
+  type PointDuGeste,
+} from "@/lib/glissement";
 
 // Mouvement à franchir avant de décider si le doigt glisse de côté ou fait défiler la page.
 const SEUIL_INTENTION_PX = 10;
-// Fenêtre sur laquelle la vitesse du doigt est mesurée au lâcher.
-const FENETRE_VITESSE_MS = 100;
-const RETOUR = "transform 0.42s var(--ressort)";
-
-interface Point {
-  x: number;
-  t: number;
-}
 
 // Glisser le calendrier de côté pour passer à l'horaire voisin. Le contenu suit le doigt, résiste aux bords,
 // et au lâcher la vitesse du geste décide. La souris garde le clic sur les blocs : le geste est pour le doigt.
@@ -18,7 +17,7 @@ export function useGlissement(indice: number, nombre: number, onIndice: (i: numb
   const element = useRef<HTMLDivElement>(null);
   const depart = useRef<{ x: number; y: number } | null>(null);
   const estHorizontal = useRef(false);
-  const trace = useRef<Point[]>([]);
+  const trace = useRef<PointDuGeste[]>([]);
 
   const deplacer = (dx: number, transition: string) => {
     const el = element.current;
@@ -31,7 +30,7 @@ export function useGlissement(indice: number, nombre: number, onIndice: (i: numb
     if (e.pointerType === "mouse" || nombre < 2) return;
     depart.current = { x: e.clientX, y: e.clientY };
     estHorizontal.current = false;
-    trace.current = [{ x: e.clientX, t: e.timeStamp }];
+    trace.current = [{ position: e.clientX, t: e.timeStamp }];
   };
 
   const surMouvement = (e: PointerEvent<HTMLDivElement>) => {
@@ -49,9 +48,7 @@ export function useGlissement(indice: number, nombre: number, onIndice: (i: numb
       estHorizontal.current = true;
       el.setPointerCapture(e.pointerId);
     }
-    trace.current = [...trace.current, { x: e.clientX, t: e.timeStamp }].filter(
-      (p) => e.timeStamp - p.t <= FENETRE_VITESSE_MS,
-    );
+    trace.current = garderRecents(trace.current, { position: e.clientX, t: e.timeStamp });
     const estAuBord = (dx > 0 && indice === 0) || (dx < 0 && indice === nombre - 1);
     deplacer(estAuBord ? amortir(dx, el.offsetWidth) : dx, "none");
   };
@@ -61,9 +58,7 @@ export function useGlissement(indice: number, nombre: number, onIndice: (i: numb
     const el = element.current;
     depart.current = null;
     if (!origine || !el || !estHorizontal.current) return;
-    const premier = trace.current[0];
-    const duree = premier ? e.timeStamp - premier.t : 0;
-    const vitesse = premier && duree > 0 ? ((e.clientX - premier.x) / duree) * 1000 : 0;
+    const vitesse = vitesseAuLacher(trace.current, e.clientX, e.timeStamp);
     const vise = indiceApresGlissement(
       e.clientX - origine.x,
       vitesse,
@@ -71,7 +66,7 @@ export function useGlissement(indice: number, nombre: number, onIndice: (i: numb
       indice,
       nombre,
     );
-    deplacer(0, RETOUR);
+    deplacer(0, RETOUR_RESSORT);
     if (vise !== indice) onIndice(vise);
   };
 

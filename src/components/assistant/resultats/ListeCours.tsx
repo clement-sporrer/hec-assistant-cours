@@ -1,7 +1,8 @@
 import { Ban, CalendarClock, Clock, Pin } from "lucide-react";
 import type { CoursPropose } from "@/domain/recommandation";
-import { jourLabel, libelleCategorie, LIBELLE_LANGUE } from "@/data/libelles";
+import { libelleCategorie, LIBELLE_LANGUE } from "@/data/libelles";
 import { teinteCours } from "@/lib/scenario-affichage";
+import { seancesEnTexte } from "@/lib/scenario-texte";
 
 // Combien de raisons se lisent sans geste : la place du cours dans le programme, puis celle qui le distingue.
 const RAISONS_VISIBLES = 2;
@@ -40,7 +41,7 @@ function BoutonsCours({ id, code, actions }: { id: string; code: string; actions
         onClick={() => actions.onGarder(id)}
         title={estGarde ? "Ne plus garder ce cours" : "Garder ce cours dans chaque horaire"}
         aria-label={estGarde ? `Ne plus garder ${code}` : `Garder ${code}`}
-        className={`${BOUTON_COURS} aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong`}
+        className={`${BOUTON_COURS} aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent`}
       >
         <Pin className="h-3.5 w-3.5" aria-hidden /> {estGarde ? "Gardé" : "Garder"}
       </button>
@@ -119,7 +120,7 @@ export function ListeCours({
               </button>
             </div>
             <p className="chiffres text-sm text-muted-foreground">
-              {c.seances.map((s) => `${jourLabel(s.jour_iso)} ${s.debut} à ${s.fin}`).join(", ")}
+              {seancesEnTexte(c.seances)}
               {c.groupe && ` · groupe ${c.groupe}`}
               {c.lieu && ` · ${c.lieu}`}
               {c.langue && ` · ${LIBELLE_LANGUE[c.langue]}`}

@@ -2,9 +2,7 @@ import type { CreditsBilan } from "@/domain/bilan";
 import type { BlocProgression } from "@/domain/recommandation";
 import { lignesBilan, type LigneBilan } from "@/lib/bilan-affichage";
 import { nomActivite } from "@/lib/phrase-etat";
-
-const pourcent = ({ faits, requis }: LigneBilan) =>
-  `${requis === 0 ? 100 : Math.min(100, (faits / requis) * 100)}%`;
+import { largeurJauge } from "@/lib/proportions";
 
 function Ligne({ titre, ligne }: { titre: string; ligne: LigneBilan }) {
   const reste = Math.max(0, ligne.requis - ligne.faits);
@@ -24,7 +22,10 @@ function Ligne({ titre, ligne }: { titre: string; ligne: LigneBilan }) {
         role="img"
         aria-label={`${ligne.faits} crédits faits sur ${ligne.requis}`}
       >
-        <div className="h-full bg-accent-strong" style={{ width: pourcent(ligne) }} />
+        <div
+          className="h-full bg-accent"
+          style={{ width: largeurJauge(ligne.faits, ligne.requis) }}
+        />
       </div>
       <p className="text-sm text-muted-foreground">
         {reste === 0 ? "Fait" : `Reste ${reste} crédits`}

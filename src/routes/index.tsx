@@ -9,7 +9,7 @@ import { useRecherche } from "@/hooks/use-recherche";
 import { EnTete } from "@/components/assistant/EnTete";
 import { NavigationEtudiant } from "@/components/mise-en-page/NavigationEtudiant";
 import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
-import { Attente } from "@/components/assistant/etat/Attente";
+import { SqueletteResultats } from "@/components/mise-en-page/Squelette";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { PreparerSession } from "@/components/assistant/etapes/PreparerSession";
 import {
@@ -18,14 +18,14 @@ import {
   versProfil,
   versRequete,
   type Brouillon,
-} from "@/components/assistant/etapes/brouillon";
+} from "@/lib/brouillon";
 import { useDossierAppareil } from "@/hooks/use-dossier-appareil";
 import { useFocusTitre } from "@/hooks/use-focus-titre";
 import { useCompteProfil } from "@/hooks/use-compte-profil";
 import { useBilan } from "@/hooks/use-bilan";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { Accueil } from "@/components/accueil/Accueil";
-import { ActionsDossier } from "@/components/accueil/ActionsDossier";
+import { ActionsDossier } from "@/components/dossier/ActionsDossier";
 import { Bienvenue } from "@/components/dossier/Bienvenue";
 import { MonDossier } from "@/components/dossier/MonDossier";
 import { ACCROCHE, NOM_PRODUIT } from "@/data/produit";
@@ -179,7 +179,7 @@ function Assistant({
         }
       />
       <main ref={principal} className="mx-auto max-w-7xl px-4 pb-24 pt-8 sm:px-6 sm:pt-10 md:pb-10">
-        {ecran === null && <Attente message="Lecture de votre dossier…" />}
+        {ecran === null && <SqueletteResultats message="Lecture de votre dossier…" />}
 
         {ecran === "accueil" && profil && (
           <Accueil
@@ -230,7 +230,7 @@ function Assistant({
               />
             )}
             {charge.referentiel === null && !charge.erreur && (
-              <Attente message="Chargement des cours du programme…" />
+              <SqueletteResultats message="Chargement des cours du programme…" />
             )}
             {charge.referentiel !== null && (
               <PreparerSession
@@ -252,9 +252,9 @@ function Assistant({
                 onReessayer={() => void recherche.lancer(recherche.requete!)}
               />
             )}
-            {recherche.estOccupe && !recherche.reponse && <Attente />}
+            {recherche.estOccupe && !recherche.reponse && <SqueletteResultats />}
             {recherche.reponse && recherche.requete && (
-              <Suspense fallback={<Attente />}>
+              <Suspense fallback={<SqueletteResultats />}>
                 <Resultats
                   requete={recherche.requete}
                   reponse={recherche.reponse}

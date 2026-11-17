@@ -34,7 +34,7 @@ function CaseCours({
     >
       <span
         aria-hidden
-        className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border ${estCoche ? "border-accent-strong bg-accent-strong text-accent-foreground" : "border-input bg-card"}`}
+        className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border ${estCoche ? "border-accent bg-accent text-accent-foreground" : "border-input bg-card"}`}
       >
         {estCoche && <Check className="h-3.5 w-3.5" />}
       </span>
@@ -92,7 +92,7 @@ export function ListeCoursFaits({
         type="button"
         aria-expanded={estDeplie}
         onClick={() => setEstDeplie((e) => !e)}
-        className="flex items-center gap-1.5 text-sm font-semibold text-accent-strong hover:underline"
+        className="flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
       >
         <ChevronDown
           className={`h-4 w-4 transition-transform ${estDeplie ? "rotate-180" : ""}`}

@@ -71,4 +71,3 @@ export const coursSatisfaisant = (regle: Pick<Regle, "requis" | "alternatives">)
   ...regle.alternatives,
 ];
 export type Regle = z.infer<typeof regleSchema>;
-export type ReglesProgramme = z.infer<typeof reglesProgrammeSchema>;

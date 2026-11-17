@@ -10,8 +10,8 @@ import {
 import type { ChoixProgramme as Choix } from "@/domain/programmes";
 import { PORTEE_IA } from "@/domain/regles";
 import { contientEnveloppe, nettoyerCourriel } from "@/lib/conseils-texte";
-import { useConseilsDirection } from "@/hooks/use-conseils-direction";
-import { useProgrammeDirection } from "@/hooks/use-programme-direction";
+import { useConseilsDirection } from "@/hooks/direction/use-conseils-direction";
+import { useProgrammeDirection } from "@/hooks/direction/use-programme-direction";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { ChoixProgramme } from "@/components/assistant/champs/ChoixProgramme";
 import { CarteConseils } from "@/components/conseils/CarteConseils";
@@ -160,7 +160,7 @@ export function SectionConseils({ programmes }: { programmes: Choix[] }) {
         <BanniereEchec echec={{ titre: "Action refusée", detail: gestion.erreur }} />
       )}
       {!gestion.estCharge && !gestion.erreur && (
-        <Squelette message="Chargement des recommandations…" lignes={4} />
+        <Squelette message="Chargement des recommandations…" />
       )}
       {gestion.estCharge && (
         <Editeur
