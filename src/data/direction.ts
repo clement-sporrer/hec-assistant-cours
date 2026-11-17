@@ -1,13 +1,27 @@
-// Sections de l'espace direction, de ce qui se lit à ce qui se règle : ce qui s'est passé (inscriptions réelles),
-// ce qui s'annonce (demande, rapport à transmettre), puis ce que la direction dit et impose aux étudiants.
+// Sections de l'espace direction, en deux temps : lire (ce qu'il faut décider, ce qui s'est passé, ce qui
+// s'annonce, le document à transmettre), puis régler (ce que la direction dit et impose aux étudiants).
+// La vue d'ensemble vient en premier : elle dit le gain avant les tableaux.
 // L'offre de cours est lue directement : aucun horaire n'est à déposer.
 export const SECTIONS_DIRECTION = [
-  { id: "inscriptions", libelle: "Inscriptions réelles" },
-  { id: "tableau", libelle: "Demande des étudiants" },
-  { id: "rapport", libelle: "Rapport de session" },
-  { id: "conseils", libelle: "Recommandations aux étudiants" },
-  { id: "regles", libelle: "Règles du programme" },
+  { id: "synthese", libelle: "Vue d'ensemble", groupe: "Lire" },
+  { id: "inscriptions", libelle: "Inscriptions", groupe: "Lire" },
+  { id: "tableau", libelle: "Demande des étudiants", groupe: "Lire" },
+  { id: "rapport", libelle: "Rapport de session", groupe: "Lire" },
+  { id: "conseils", libelle: "Recommandations", groupe: "Régler" },
+  { id: "regles", libelle: "Règles du programme", groupe: "Régler" },
 ] as const;
+
+export const GROUPES_DIRECTION = ["Lire", "Régler"] as const;
+
+// Portée d'une lecture : toute l'école, ou un programme.
+export const VUES_DIRECTION = [
+  { valeur: "ecole", libelle: "Toute l'école" },
+  { valeur: "programme", libelle: "Un programme" },
+] as const;
+export type VueDirection = (typeof VUES_DIRECTION)[number]["valeur"];
+
+// Combien de lignes la vue d'ensemble montre avant de renvoyer au détail.
+export const LIGNES_VUE_ENSEMBLE = 6;
 
 // Sessions dont les places ont été relevées, la session en cours d'abord : ses inscriptions sont finales.
 export const SESSIONS_RELEVEES = ["A2026", "H2027", "E2027"] as const;

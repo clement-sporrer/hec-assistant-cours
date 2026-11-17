@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CoursPropose, Scenario } from "@/domain/recommandation";
+import { THEMES } from "@/data/themes";
 import { horaireEnSvg } from "@/lib/image-horaire";
 import { lienDuCanal, texteDuPartage } from "@/lib/partage";
 
@@ -43,6 +44,16 @@ describe("image de l'horaire", () => {
     const rare = { ...cours("60105", "Rare", 4), alerte_report: "Offert seulement à l'hiver" };
     const image = horaireEnSvg({ ...SCENARIO, cours: [rare] }, "hiver 2027", LIEN);
     expect(image.match(/fill="#f6c453"/g)).toHaveLength(2);
+  });
+
+  it("prend la couleur de l'école : le bandeau suit le thème, plus le marine", () => {
+    const image = horaireEnSvg(SCENARIO, "hiver 2027", LIEN, THEMES.bordeaux);
+    expect(image).toContain(`fill="${THEMES.bordeaux.primary}"`);
+    expect(image).not.toContain(THEMES.marine.primary);
+  });
+
+  it("garde le marine sans thème demandé", () => {
+    expect(svg).toContain(`fill="${THEMES.marine.primary}"`);
   });
 
   it("échappe les titres : un titre ne casse pas l'image", () => {

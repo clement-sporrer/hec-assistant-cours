@@ -44,7 +44,7 @@ export function NavigationEtudiant({
                 disabled={estEteint}
                 title={estEteint ? "Après avoir décrit votre semaine" : undefined}
                 onClick={() => onAller(lieu)}
-                className="group flex min-h-[var(--hauteur-navigation)] w-full flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-semibold text-muted-foreground transition-colors duration-150 enabled:hover:text-primary enabled:active:bg-muted disabled:opacity-45 aria-[current=step]:text-primary md:min-h-0 md:w-auto md:flex-row md:gap-2 md:rounded-lg md:px-3 md:py-2 md:text-sm md:aria-[current=step]:bg-accent-soft"
+                className="group flex min-h-[var(--hauteur-navigation)] w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold text-muted-foreground transition-colors duration-150 enabled:hover:text-primary enabled:active:bg-muted disabled:opacity-45 aria-[current=step]:text-primary md:min-h-0 md:w-auto md:flex-row md:gap-2 md:rounded-lg md:px-3 md:py-2 md:text-sm md:aria-[current=step]:bg-accent-soft"
               >
                 <span className="grid h-7 w-14 place-items-center rounded-full transition-colors duration-150 group-aria-[current=step]:bg-accent-soft md:h-auto md:w-auto md:bg-transparent!">
                   <Icone className="h-5 w-5 md:h-4 md:w-4" aria-hidden />

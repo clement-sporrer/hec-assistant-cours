@@ -122,7 +122,7 @@ export function ListeCours({
               <button
                 type="button"
                 onClick={() => onOuvrir(c)}
-                className="text-left text-base font-semibold leading-snug underline-offset-4 hover:underline"
+                className="-my-3 py-3 text-left text-base font-semibold leading-snug underline-offset-4 hover:underline"
                 aria-label={`Fiche du cours ${c.code} ${c.titre}`}
               >
                 <span className="chiffres text-primary">{c.code}</span>{" "}

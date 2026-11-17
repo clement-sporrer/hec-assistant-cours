@@ -61,7 +61,7 @@ export function ActionsDossier({
         Vous avez exporté votre dossier sur un autre appareil ?{" "}
         <button
           type="button"
-          className="font-semibold text-primary underline"
+          className="-my-3 inline-block py-3 font-semibold text-primary underline"
           onClick={() => champ.current?.click()}
         >
           Le reprendre ici

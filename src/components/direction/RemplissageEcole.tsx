@@ -10,16 +10,16 @@ function LigneProgramme({
   onOuvrir,
 }: {
   programme: RemplissageProgramme;
-  onOuvrir: (titre: string) => void;
+  onOuvrir: (id: string) => void;
 }) {
   const taux = programme.places > 0 ? part(programme.inscrits, programme.places) : null;
   return (
     <tr>
-      <td className="py-2 pr-4">
+      <td className="pr-4">
         <button
           type="button"
-          className="text-left font-semibold text-primary underline-offset-4 hover:underline"
-          onClick={() => onOuvrir(programme.titre)}
+          className="block w-full py-3 text-left font-semibold text-primary underline-offset-4 hover:underline"
+          onClick={() => onOuvrir(programme.id)}
         >
           {programme.titre}
         </button>
@@ -48,7 +48,7 @@ export function RemplissageEcole({
   onOuvrirProgramme,
 }: {
   ecole: Ecole;
-  onOuvrirProgramme: (titre: string) => void;
+  onOuvrirProgramme: (id: string) => void;
 }) {
   if (ecole.programmes.length === 0)
     return (

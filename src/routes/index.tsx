@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import type { Preferences } from "@/domain/preferences";
 import type { Referentiel } from "@/domain/recommandation";
@@ -28,8 +28,15 @@ import { Accueil } from "@/components/accueil/Accueil";
 import { ActionsDossier } from "@/components/accueil/ActionsDossier";
 import { Bienvenue } from "@/components/dossier/Bienvenue";
 import { MonDossier } from "@/components/dossier/MonDossier";
-import { Resultats } from "@/components/assistant/resultats/Resultats";
 import { ACCROCHE, NOM_PRODUIT } from "@/data/produit";
+
+// L'écran des horaires (calendrier, fiches, partage, impression) ne se charge qu'après une première recherche :
+// l'arrivée sur le site n'en paie pas le poids.
+const Resultats = lazy(() =>
+  import("@/components/assistant/resultats/Resultats").then((module) => ({
+    default: module.Resultats,
+  })),
+);
 
 const TITRE = `${NOM_PRODUIT} : ${ACCROCHE.toLowerCase()}`;
 const DESCRIPTION =
@@ -247,15 +254,17 @@ function Assistant({
             )}
             {recherche.estOccupe && !recherche.reponse && <Attente />}
             {recherche.reponse && recherche.requete && (
-              <Resultats
-                requete={recherche.requete}
-                reponse={recherche.reponse}
-                cours={referentiel.cours}
-                estOccupe={recherche.estOccupe}
-                onChanger={changer}
-                onModifier={modifier}
-                titreProgramme={choisi?.titre ?? brouillon.programme}
-              />
+              <Suspense fallback={<Attente />}>
+                <Resultats
+                  requete={recherche.requete}
+                  reponse={recherche.reponse}
+                  cours={referentiel.cours}
+                  estOccupe={recherche.estOccupe}
+                  onChanger={changer}
+                  onModifier={modifier}
+                  titreProgramme={choisi?.titre ?? brouillon.programme}
+                />
+              </Suspense>
             )}
           </div>
         )}

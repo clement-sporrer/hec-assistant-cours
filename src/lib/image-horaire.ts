@@ -1,6 +1,7 @@
 import type { Scenario } from "@/domain/recommandation";
 import { JOURS_OUVRES } from "@/data/creneaux";
 import { NOM_PRODUIT } from "@/data/produit";
+import { THEME_PAR_DEFAUT, THEMES, type Theme } from "@/data/themes";
 import { plageHoraire, PAS_REPERES } from "@/lib/scenario-affichage";
 
 // L'horaire en image, à partager : un SVG dessiné depuis le scénario, sans capture d'écran ni bibliothèque.
@@ -18,12 +19,10 @@ const HAUT_LEGENDE = 960;
 const PAS_LEGENDE = 50;
 const COURS_EN_LEGENDE_MAX = 6;
 const TITRE_LEGENDE_MAX = 52;
-// Teintes des cours : les mêmes que --cours-1 à --cours-6 de styles.css. Couleurs de la marque en dur :
-// l'image est dessinée hors de la page, sans accès à ses variables ni à ses polices.
+// Teintes des cours : les mêmes que --cours-1 à --cours-6 de styles.css. L'image est dessinée hors de la page,
+// sans accès à ses variables ni à ses polices : la couleur de l'école lui arrive par le thème, le reste est ici.
 const TEINTES = [255, 215, 290, 185, 150, 330];
-const MARINE = "#0b2b5c";
 const AMBRE = "#f6c453";
-const CIEL = "#cfe0f5";
 const ENCRE = "#0f1b2d";
 const ENCRE_DOUCE = "#5b6779";
 const TRAIT = "#dfe5ee";
@@ -46,10 +45,16 @@ const texte = (
   `<text x="${x}" y="${y}" font-family="${POLICE}" font-size="${taille}" font-weight="${graisse}" fill="${couleur}" text-anchor="${ancre}">${echapper(contenu)}</text>`;
 
 // Le signe de Credo (trois marches vers un point), posé dans le bandeau.
-const signe = (x: number, y: number, taille: number) =>
-  `<g transform="translate(${x} ${y}) scale(${taille / 64})"><path d="M8 56V44h16V32h16V20h16v36z" fill="white"/><circle cx="48" cy="10" r="6" fill="${CIEL}"/></g>`;
+const signe = (x: number, y: number, taille: number, point: string) =>
+  `<g transform="translate(${x} ${y}) scale(${taille / 64})"><path d="M8 56V44h16V32h16V20h16v36z" fill="white"/><circle cx="48" cy="10" r="6" fill="${point}"/></g>`;
 
-export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: string): string {
+// Le bandeau prend la couleur de l'école (thème) : l'image partagée porte la même marque que le site.
+export function horaireEnSvg(
+  scenario: Scenario,
+  libelleSession: string,
+  lien: string,
+  theme: Theme = THEMES[THEME_PAR_DEFAUT],
+): string {
   const seances = scenario.cours.flatMap((c) => c.seances);
   const { debut, fin } = plageHoraire(seances);
   const largeurJour = (LARGEUR_IMAGE - 2 * MARGE - LARGEUR_HEURES) / JOURS_OUVRES.length;
@@ -115,7 +120,7 @@ export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: s
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGEUR_IMAGE}" height="${HAUTEUR_IMAGE}" viewBox="0 0 ${LARGEUR_IMAGE} ${HAUTEUR_IMAGE}" font-family="${POLICE}">`,
     `<rect width="${LARGEUR_IMAGE}" height="${HAUTEUR_IMAGE}" fill="white"/>`,
-    `<rect width="${LARGEUR_IMAGE}" height="${HAUT_BANDEAU}" fill="${MARINE}"/>`,
+    `<rect width="${LARGEUR_IMAGE}" height="${HAUT_BANDEAU}" fill="${theme.primary}"/>`,
     texte(MARGE, 104, `Mon horaire, ${libelleSession}`, {
       taille: 58,
       graisse: 700,
@@ -123,9 +128,9 @@ export function horaireEnSvg(scenario: Scenario, libelleSession: string, lien: s
     }),
     texte(MARGE, 152, `${scenario.cours.length} cours, fait avec ${NOM_PRODUIT}`, {
       taille: 28,
-      couleur: CIEL,
+      couleur: theme.accent_soft,
     }),
-    signe(LARGEUR_IMAGE - MARGE - 72, 54, 72),
+    signe(LARGEUR_IMAGE - MARGE - 72, 54, 72, theme.accent_soft),
     ...grille,
     ...blocs,
     ...legende,

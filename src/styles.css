@@ -104,6 +104,8 @@
   --ressort: linear(0, 0.19 6%, 0.56 15%, 0.86 26%, 1.01 38%, 1.04 48%, 1.02 62%, 1 100%);
   /* Hauteur de la barre de navigation du téléphone : ce qui se fixe en bas se pose au-dessus d'elle. */
   --hauteur-navigation: 3.5rem;
+  /* Plus petite cible qu'un doigt atteint sans viser (WCAG 2.5.5) : appliquée aux écrans tactiles seulement. */
+  --cible-tactile: 2.75rem;
   /* Une teinte par cours dans le calendrier, autour du bleu ; l'ambre est réservé au cours une fois l'an. */
   --cours-1: 255;
   --cours-2: 215;
@@ -153,6 +155,9 @@
     background 0.15s,
     border-color 0.15s,
     transform 0.1s var(--sortie);
+  @media (pointer: coarse) {
+    min-height: var(--cible-tactile);
+  }
   &:hover:not(:disabled) {
     background: var(--muted);
     border-color: var(--accent);
@@ -178,6 +183,11 @@
   background: var(--background);
   padding: 0.5rem 0.75rem;
   font-size: 0.9375rem;
+  @media (pointer: coarse) {
+    min-height: var(--cible-tactile);
+    /* 16 px au doigt : en dessous, le téléphone zoome sur le champ à la saisie. */
+    font-size: 1rem;
+  }
 }
 @utility segment {
   display: inline-flex;
@@ -196,6 +206,9 @@
       background 0.15s,
       color 0.15s,
       box-shadow 0.15s;
+    @media (pointer: coarse) {
+      min-height: var(--cible-tactile);
+    }
   }
   & > button:hover {
     color: var(--foreground);
@@ -221,6 +234,9 @@
   transition:
     border-color 0.15s,
     background 0.15s;
+  @media (pointer: coarse) {
+    min-height: var(--cible-tactile);
+  }
   &:hover {
     border-color: color-mix(in oklab, var(--accent) 60%, var(--input));
   }
@@ -342,6 +358,14 @@
   html {
     scrollbar-color: var(--input) transparent;
     caret-color: var(--accent-strong);
+    /* Un élément qui reçoit le focus ne se cache pas sous la barre d'action ni sous la navigation du bas. */
+    scroll-padding-bottom: 9rem;
+  }
+  /* Moins de mouvement demandé : le calendrier lâché revient sans rebond. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --ressort: ease-out;
+    }
   }
   a {
     text-underline-offset: 0.2em;

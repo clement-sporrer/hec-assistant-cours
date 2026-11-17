@@ -122,14 +122,14 @@ export function CalendrierSemaine({
                   </span>
                   {c.alerte_report && (
                     <span
-                      className="block text-[0.6875rem] font-semibold leading-tight"
+                      className="block text-xs font-semibold leading-tight"
                       title={c.alerte_report}
                     >
                       1 fois l'an
                     </span>
                   )}
                   <span className="mt-0.5 hidden leading-snug sm:line-clamp-3">{c.titre}</span>
-                  <span className="chiffres mt-auto block pt-1 text-[0.6875rem] leading-tight opacity-80 sm:text-xs">
+                  <span className="chiffres mt-auto block pt-1 text-xs leading-tight opacity-80">
                     {s.debut}
                     <span className="hidden sm:inline"> à {s.fin}</span>
                   </span>
