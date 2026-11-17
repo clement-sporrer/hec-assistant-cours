@@ -82,7 +82,7 @@ export function Accueil({
             {titreProgramme} · exigences {bilan.version} ·{" "}
             <button
               type="button"
-              className="-my-3 inline-block py-3 font-semibold text-accent-strong underline-offset-4 hover:underline"
+              className="-my-3 inline-block py-3 font-semibold text-accent underline-offset-4 hover:underline"
               onClick={onModifierDossier}
             >
               Modifier mon dossier

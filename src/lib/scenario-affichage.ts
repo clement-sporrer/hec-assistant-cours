@@ -1,15 +1,12 @@
 import type { Scenario } from "@/domain/recommandation";
 import { JOURS_OUVRES } from "@/data/creneaux";
-import { estCategorieObligatoire } from "@/data/libelles";
 
 // Mise en forme d'un scénario pour l'affichage : aucune décision ici, seulement des comptes lisibles.
 const DEBUT_SOIR = "18:00";
 
 export interface ResumeScenario {
   joursCourts: string;
-  nombreJours: number;
   nombreSoirs: number;
-  nombreObligatoires: number;
 }
 
 export function resumerScenario(scenario: Scenario): ResumeScenario {
@@ -19,9 +16,7 @@ export function resumerScenario(scenario: Scenario): ResumeScenario {
     joursCourts: jours
       .map((j) => JOURS_OUVRES.find((x) => x.iso === j)?.court ?? String(j))
       .join(" · "),
-    nombreJours: jours.length,
     nombreSoirs: seances.filter((s) => s.debut >= DEBUT_SOIR).length,
-    nombreObligatoires: scenario.cours.filter((c) => estCategorieObligatoire(c.categorie)).length,
   };
 }
 
@@ -40,6 +35,9 @@ export function differenceAvecPremier(scenarios: Scenario[], indice: number): st
   return ajoutes.length > 0 ? `avec ${ajoutes.join(", ")}` : "mêmes cours, autres groupes";
 }
 
+// « 12:30 » en heures (12,5) : la seule lecture d'une heure pour tout ce qui dessine une semaine.
+export const enHeures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
+
 const HEURE_MIN_GRILLE = 8;
 const HEURE_MAX_GRILLE = 22;
 export const PAS_REPERES = 2;
@@ -47,9 +45,8 @@ export const PAS_REPERES = 2;
 // Plage d'heures à montrer : toujours la journée entière, de 8 h à 22 h, pour qu'on voie d'un coup d'œil
 // quand la journée commence et finit. Une séance hors de cette plage l'élargit, arrondie aux repères pairs.
 export function plageHoraire(seances: { debut: string; fin: string }[]) {
-  const heures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
-  const premiere = Math.min(HEURE_MIN_GRILLE, ...seances.map((s) => heures(s.debut)));
-  const derniere = Math.max(HEURE_MAX_GRILLE, ...seances.map((s) => heures(s.fin)));
+  const premiere = Math.min(HEURE_MIN_GRILLE, ...seances.map((s) => enHeures(s.debut)));
+  const derniere = Math.max(HEURE_MAX_GRILLE, ...seances.map((s) => enHeures(s.fin)));
   return {
     debut: Math.floor(premiere / PAS_REPERES) * PAS_REPERES,
     fin: Math.ceil(derniere / PAS_REPERES) * PAS_REPERES,
@@ -62,10 +59,10 @@ export function plageHoraire(seances: { debut: string; fin: string }[]) {
 const DUREE_MIN_CADREE = 6;
 export function plageCadree(seances: { debut: string; fin: string }[]) {
   if (seances.length === 0) return { debut: HEURE_MIN_GRILLE, fin: HEURE_MAX_GRILLE };
-  const heures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
   const debut =
-    Math.floor(Math.min(...seances.map((s) => heures(s.debut))) / PAS_REPERES) * PAS_REPERES;
-  const fin = Math.ceil(Math.max(...seances.map((s) => heures(s.fin))) / PAS_REPERES) * PAS_REPERES;
+    Math.floor(Math.min(...seances.map((s) => enHeures(s.debut))) / PAS_REPERES) * PAS_REPERES;
+  const fin =
+    Math.ceil(Math.max(...seances.map((s) => enHeures(s.fin))) / PAS_REPERES) * PAS_REPERES;
   const manque = Math.max(0, DUREE_MIN_CADREE - (fin - debut));
   // Le manque s'ajoute après la dernière séance, puis avant la première si la journée est déjà pleine.
   const finElargie = Math.min(HEURE_MAX_GRILLE, fin + manque);

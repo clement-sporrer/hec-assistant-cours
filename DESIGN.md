@@ -4,7 +4,7 @@
 
 ## Direction : « L'essentiel »
 
-Retenue par vote de l'équipe (quatre voix pour B) face à « Les degrés » (`docs/marque/06-direction-e.md`). L'outil sert à choisir ses cours : ne reste à l'écran que ce qui aide à le faire. Page blanche, marine pour agir et titrer, une seule police, la navigation sous le pouce.
+Retenue par vote de l'équipe (quatre voix pour B) face à « Les degrés » (`docs/historique/marque/06-direction-e.md`). L'outil sert à choisir ses cours : ne reste à l'écran que ce qui aide à le faire. Page blanche, marine pour agir et titrer, une seule police, la navigation sous le pouce.
 
 Ce que la direction refuse : les grands aplats de couleur, une seconde police pour les titres, le texte qui explique ce que l'écran montre déjà, les cartes dans des cartes.
 
@@ -50,7 +50,7 @@ Servie par le site (`public/fonts/`, deux fichiers variables, licence OFL) et d�
 
 ## La semaine, pièce maîtresse
 
-Recomposition du 16 nov. 2026, après un audit du parcours (20/40 à la grille de Nielsen, `.impeccable/critique/`). L'identité ne change pas ; la composition, si.
+Recomposition du 16 nov. 2026, après un audit du parcours (20/40 à la grille de Nielsen, `docs/historique/critique-parcours-2026-11-16.md`). L'identité ne change pas ; la composition, si.
 
 - **Horaires** : le calendrier vient en premier, cadré sur les heures de cours (`plageCadree`, six heures au moins) et non plus sur 8 h à 22 h. Derrière les blocs, ce que l'étudiant a dit de sa semaine : hachures pour « indisponible », bleu pâle pour « à éviter ». L'image de partage garde la journée entière.
 - **Une raison par cours** : sa place dans le programme est toujours écrite (« Obligatoire de la spécialisation »), puis ce qui le distingue ; au-delà de deux, au clic.
@@ -104,10 +104,10 @@ La page est blanche ; l'horaire n'est plus dans une carte. Les filets séparent,
 
 Recomposé le 16 nov. 2026 pour que le gain se lise avant les tableaux.
 
-- **Menu en deux temps** (`EspaceDirection.tsx`, `data/direction.ts`) : Lire (vue d'ensemble, inscriptions, demande des étudiants, rapport de session), puis Régler (recommandations, règles). Colonne à gauche sur grand écran, rangée défilante au téléphone.
+- **Menu en deux temps** (`EspaceDirection.tsx`, `src/data/direction.ts`) : Lire (vue d'ensemble, inscriptions, demande des étudiants, rapport de session), puis Régler (recommandations, règles). Colonne à gauche sur grand écran, rangée défilante au téléphone.
 - **Portée choisie une fois** (`PorteeDirection.tsx`) : toute l'école ou un programme, et la session. Elle tient d'une section à l'autre ; un clic sur un programme dans une liste y descend.
 - **Vue d'ensemble** (`SyntheseEcole.tsx`, `SyntheseProgramme.tsx`, `Constat.tsx`) : une phrase d'état, puis trois constats. Chaque constat est un chiffre en grand continué par sa phrase (« 49 groupes sont remplis à moins de la moitié »), puis ce qu'il coûte ou retarde. Rouge pour ce qui bloque des étudiants, marine pour le reste. Deux listes « où agir d'abord » renvoient au détail.
-- **Un montant porte toujours son hypothèse** : `data/hypotheses-gain.ts` nomme le coût supposé d'un groupe et sa source ; l'écran l'affiche sous le montant, sur fond d'avertissement.
+- **Un montant porte toujours son hypothèse** : `src/data/hypotheses-gain.ts` nomme le coût supposé d'un groupe et sa source ; l'écran l'affiche sous le montant, sur fond d'avertissement.
 - Les sommes et les tris de la vue d'ensemble sont dans `lib/synthese-direction.ts`, testés ; aucun calcul dans les composants.
 
 ## Signe et logo

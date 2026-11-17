@@ -8,13 +8,13 @@ import {
   type SectionDirection,
   type VueDirection,
 } from "@/data/direction";
-import { useProgrammeDirection } from "@/hooks/use-programme-direction";
+import { useProgrammeDirection } from "@/hooks/direction/use-programme-direction";
 import { PorteeDirection } from "@/components/direction/PorteeDirection";
-import { RapportSession } from "@/components/direction/RapportSession";
+import { RapportSession } from "@/components/direction/statistiques/RapportSession";
 import { SectionConseils } from "@/components/direction/SectionConseils";
-import { SectionRemplissage } from "@/components/direction/SectionRemplissage";
-import { SectionRegles } from "@/components/direction/SectionRegles";
-import { TableauBord } from "@/components/direction/TableauBord";
+import { SectionRemplissage } from "@/components/direction/inscriptions/SectionRemplissage";
+import { SectionRegles } from "@/components/direction/regles/SectionRegles";
+import { TableauBord } from "@/components/direction/statistiques/TableauBord";
 
 const LIEN =
   "flex w-full items-center whitespace-nowrap rounded-lg px-3 py-2 text-left pointer-coarse:min-h-11 text-sm font-semibold text-muted-foreground transition-colors duration-150 hover:text-primary active:bg-muted aria-[current=page]:bg-accent-soft aria-[current=page]:text-primary";

@@ -47,18 +47,15 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
-  --color-accent-strong: var(--accent-strong);
   --color-warning-soft: var(--warning-soft);
   --color-warning-foreground: var(--warning-foreground);
   --color-indispo: var(--indispo);
   --color-indispo-foreground: var(--indispo-foreground);
   --color-eviter: var(--eviter);
-  --color-eviter-bord: var(--eviter-bord);
   --color-ambre: var(--ambre);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-ring: var(--ring);
   /* Une seule police, Hanken Grotesk : chiffres alignés dans les tableaux et les codes de cours. */
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
@@ -82,13 +79,11 @@
   --accent: #1466c0;
   --accent-foreground: #ffffff;
   --accent-soft: #e8f1fb;
-  --accent-strong: var(--accent);
   --warning-soft: #fdf1cf;
   --warning-foreground: #4a3600;
   --indispo: #0f1b2d;
   --indispo-foreground: #ffffff;
   --eviter: color-mix(in oklab, var(--accent) 22%, white);
-  --eviter-bord: #f6c453;
   --destructive: #b3261e;
   --border: #dfe5ee;
   /* Bord des champs et des choix : 3:1 sur blanc (WCAG 1.4.11), le seul repère d'un champ sur fond identique. */
@@ -385,7 +380,7 @@
   /* Les parties que le navigateur dessine portent aussi la palette. */
   html {
     scrollbar-color: var(--input) transparent;
-    caret-color: var(--accent-strong);
+    caret-color: var(--accent);
     /* Un élément qui reçoit le focus ne se cache pas sous la barre d'action ni sous la navigation du bas. */
     scroll-padding-bottom: 9rem;
   }
@@ -405,7 +400,7 @@
   }
   input[type="checkbox"],
   input[type="radio"] {
-    accent-color: var(--accent-strong);
+    accent-color: var(--accent);
   }
   time,
   .chiffres {

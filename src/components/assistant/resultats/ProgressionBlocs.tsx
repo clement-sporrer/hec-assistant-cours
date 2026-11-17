@@ -1,5 +1,6 @@
 import type { BlocProgression } from "@/domain/recommandation";
 import { CREDITS_PRESUMES_AFFICHES } from "@/data/libelles";
+import { largeurJauge } from "@/lib/proportions";
 
 interface Props {
   blocs: BlocProgression[];
@@ -8,9 +9,6 @@ interface Props {
   lettre?: string | undefined;
   estCreditsPresumes: boolean;
 }
-
-const pourcent = (credits: number, total: number) =>
-  `${Math.min(100, total === 0 ? 100 : (credits / total) * 100)}%`;
 
 function etatDuBloc(bloc: BlocProgression, total: number) {
   const restant = Math.max(0, bloc.credits_min - total);
@@ -41,11 +39,8 @@ function Bloc({ bloc, prevus }: { bloc: BlocProgression; prevus: number }) {
         role="img"
         aria-label={`${bloc.credits_faits} crédits faits, ${prevus} prévus, ${bloc.credits_min} requis`}
       >
-        <div
-          className="bg-accent-strong"
-          style={{ width: pourcent(bloc.credits_faits, echelle) }}
-        />
-        <div className="bg-accent" style={{ width: pourcent(prevus, echelle) }} />
+        <div className="bg-accent" style={{ width: largeurJauge(bloc.credits_faits, echelle) }} />
+        <div className="bg-accent" style={{ width: largeurJauge(prevus, echelle) }} />
       </div>
       <p className="mt-1 text-xs text-muted-foreground">{etatDuBloc(bloc, total)}</p>
     </li>
@@ -62,7 +57,7 @@ export function ProgressionBlocs({ blocs, prevus = {}, lettre, estCreditsPresume
       </h2>
       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-3 rounded-sm bg-accent-strong" aria-hidden /> Fait
+          <span className="h-2 w-3 rounded-sm bg-accent" aria-hidden /> Fait
         </span>
         {lettre && (
           <span className="inline-flex items-center gap-1.5">

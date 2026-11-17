@@ -21,7 +21,7 @@ export function OngletsScenarios({
 }) {
   const differenceActive = differenceAvecPremier(scenarios, selection);
   return (
-    <div className="print:hidden">
+    <div>
       <div
         role="tablist"
         aria-label="Horaires"
@@ -55,7 +55,7 @@ export function OngletsScenarios({
                 </span>
                 {i === 0 && (
                   <span
-                    className={`text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
+                    className={`text-xs ${estChoisi ? "text-primary-foreground/80" : "text-accent"}`}
                   >
                     <span className="sm:hidden">Mieux</span>
                     <span className="hidden sm:inline">Le plus adapté</span>
@@ -69,7 +69,7 @@ export function OngletsScenarios({
               </span>
               {difference && (
                 <span
-                  className={`chiffres mt-0.5 hidden text-xs sm:block ${estChoisi ? "text-primary-foreground/80" : "text-accent-strong"}`}
+                  className={`chiffres mt-0.5 hidden text-xs sm:block ${estChoisi ? "text-primary-foreground/80" : "text-accent"}`}
                 >
                   {difference}
                 </span>
@@ -79,7 +79,7 @@ export function OngletsScenarios({
         })}
       </div>
       {differenceActive && (
-        <p className="chiffres mt-1.5 text-xs text-accent-strong sm:hidden">{differenceActive}</p>
+        <p className="chiffres mt-1.5 text-xs text-accent sm:hidden">{differenceActive}</p>
       )}
     </div>
   );

@@ -129,14 +129,20 @@ export function choisirScenariosDistincts(
   combinaisons: Combinaison[],
   nombre: number,
 ): Combinaison[] {
+  // Quelques passes sur la liste plutôt qu'un tri complet : on n'en garde que `nombre` sur des milliers.
+  // À score égal, la première rencontrée l'emporte, comme le ferait un tri stable.
   const vues = new Set<string>();
   const retenues: Combinaison[] = [];
-  for (const c of [...combinaisons].sort((a, b) => b.score - a.score)) {
-    const sig = signature(c);
-    if (vues.has(sig)) continue;
-    vues.add(sig);
-    retenues.push(c);
-    if (retenues.length === nombre) break;
+  while (retenues.length < nombre) {
+    let meilleure: Combinaison | null = null;
+    for (const c of combinaisons) {
+      if (meilleure !== null && c.score <= meilleure.score) continue;
+      if (vues.has(signature(c))) continue;
+      meilleure = c;
+    }
+    if (meilleure === null) break;
+    vues.add(signature(meilleure));
+    retenues.push(meilleure);
   }
   return retenues;
 }

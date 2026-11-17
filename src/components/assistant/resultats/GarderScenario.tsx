@@ -36,13 +36,13 @@ export function GarderScenario({
   };
 
   return (
-    <div className="barre-action -mx-4 flex items-center justify-between gap-x-4 px-4 py-2.5 sm:mx-0 sm:rounded-xl sm:border sm:border-border sm:px-5 sm:py-3.5 md:bottom-4 print:hidden">
+    <div className="barre-action -mx-4 flex items-center justify-between gap-x-4 px-4 py-2.5 sm:mx-0 sm:rounded-xl sm:border sm:border-border sm:px-5 sm:py-3.5 md:bottom-4">
       {etat === "note" ? (
         <p
           role="status"
           className="entree flex items-start gap-2 text-sm font-semibold text-primary"
         >
-          <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" aria-hidden />
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
           Horaire {lettre} retenu. Copiez la liste pour vous inscrire dans {ECOLE.portail}.
         </p>
       ) : (

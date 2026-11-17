@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Referentiel } from "@/domain/recommandation";
-import type { Brouillon } from "@/components/assistant/etapes/brouillon";
+import type { Brouillon } from "@/lib/brouillon";
 import { ImportReleve } from "@/components/assistant/champs/ImportReleve";
 import { ListeCoursFaits } from "@/components/assistant/champs/ListeCoursFaits";
 import { Squelette } from "@/components/mise-en-page/Squelette";

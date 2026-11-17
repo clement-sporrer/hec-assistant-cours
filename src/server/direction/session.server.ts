@@ -104,11 +104,3 @@ export async function estSessionValide(): Promise<boolean> {
   if (!expiration || !signature || Number(expiration) < Date.now()) return false;
   return egauxEnTempsConstant(await signer(expiration), signature);
 }
-
-export class AccesDirectionRefuse extends Error {}
-
-// À appeler en tête de chaque fonction serveur réservée à la direction.
-export async function exigerDirection(): Promise<void> {
-  if (!(await estSessionValide()))
-    throw new AccesDirectionRefuse("Session direction absente ou expirée.");
-}

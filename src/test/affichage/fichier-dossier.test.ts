@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brouillonInitial } from "@/components/assistant/etapes/brouillon";
+import { brouillonInitial } from "@/lib/brouillon";
 import { depuisContenuFichier, versContenuFichier } from "@/lib/fichier-dossier";
 
 describe("dossier exporté dans un fichier", () => {

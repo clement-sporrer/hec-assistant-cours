@@ -15,8 +15,9 @@ export function Squelette({ message, lignes = 4 }: { message: string; lignes?: n
   );
 }
 
-// Forme d'une page de résultats : trois onglets d'horaires puis une semaine.
-export function SqueletteResultats({ message }: { message: string }) {
+// Forme d'une page de résultats : trois onglets d'horaires puis une semaine. Le message dit ce que l'outil fait
+// vraiment pendant l'attente : jamais un « calcul » quand il ne fait que relire le dossier.
+export function SqueletteResultats({ message = "Calcul de vos horaires…" }: { message?: string }) {
   return (
     <div role="status" aria-live="polite" className="space-y-6">
       <span className="sr-only">{message}</span>

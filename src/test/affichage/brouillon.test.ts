@@ -8,7 +8,7 @@ import {
   parcoursAffiche,
   versProfil,
   versRequete,
-} from "@/components/assistant/etapes/brouillon";
+} from "@/lib/brouillon";
 
 // Le brouillon gardé dans l'onglet est relu après un rechargement : seule une forme valide est reprise.
 describe("brouillon gardé dans l'onglet", () => {

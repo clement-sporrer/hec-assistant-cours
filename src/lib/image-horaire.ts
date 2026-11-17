@@ -2,7 +2,7 @@ import type { Scenario } from "@/domain/recommandation";
 import { JOURS_OUVRES } from "@/data/creneaux";
 import { NOM_PRODUIT } from "@/data/produit";
 import { THEME_PAR_DEFAUT, THEMES, type Theme } from "@/data/themes";
-import { plageHoraire, PAS_REPERES } from "@/lib/scenario-affichage";
+import { enHeures, plageHoraire, PAS_REPERES } from "@/lib/scenario-affichage";
 
 // L'horaire en image, à partager : un SVG dessiné depuis le scénario, sans capture d'écran ni bibliothèque.
 // Format portrait 4:5, lisible dans une conversation comme dans une story. Mise en forme seulement.
@@ -27,8 +27,6 @@ const ENCRE = "#0f1b2d";
 const ENCRE_DOUCE = "#5b6779";
 const TRAIT = "#dfe5ee";
 const POLICE = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
-
-const enHeures = (hhmm: string) => Number(hhmm.slice(0, 2)) + Number(hhmm.slice(3, 5)) / 60;
 
 const echapper = (texte: string) =>
   texte.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

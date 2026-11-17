@@ -27,12 +27,6 @@ export const LIBELLE_PROGRAMME: Record<ProgrammeIa, string> = {
 export const libelleProgramme = (programme: Programme, titre?: string) =>
   estProgrammeIa(programme) ? LIBELLE_PROGRAMME[programme] : (titre ?? programme);
 
-export const DESCRIPTION_PROGRAMME: Record<ProgrammeIa, string> = {
-  msc: "Maîtrise, 45 crédits, avec mémoire ou projet supervisé",
-  dess: "30 crédits : 5 cours obligatoires et 5 à option",
-  microprogramme: "15 crédits : 3 cours obligatoires et 2 à option",
-};
-
 // Total de crédits publié dans les caractéristiques de chaque page (hec.ca, relevé le 2 nov. 2026).
 export const CREDITS_PROGRAMME_IA: Record<ProgrammeIa, number> = {
   msc: 45,

@@ -1,9 +1,6 @@
 import type { GroupeDuCours } from "@/domain/recommandation";
 import { ECOLE } from "@/data/ecole";
-import { jourLabel } from "@/data/libelles";
-
-const seancesEnTexte = (g: GroupeDuCours) =>
-  g.seances.map((s) => `${jourLabel(s.jour_iso)} ${s.debut} à ${s.fin}`).join(", ");
+import { seancesEnTexte } from "@/lib/scenario-texte";
 
 function places(g: GroupeDuCours): string | null {
   if (!g.places) return null;
@@ -13,7 +10,7 @@ function places(g: GroupeDuCours): string | null {
 
 function Etat({ groupe }: { groupe: GroupeDuCours }) {
   if (groupe.etat === "choisi")
-    return <span className="text-sm font-semibold text-accent-strong">Dans votre horaire</span>;
+    return <span className="text-sm font-semibold text-accent">Dans votre horaire</span>;
   if (groupe.etat === "chevauche")
     return (
       <span className="text-sm text-muted-foreground">
@@ -47,7 +44,7 @@ export function GroupesDuCours({
             className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 py-2.5 ${g.etat === "choisi" ? "bg-accent-soft" : ""}`}
           >
             <div className="min-w-0 space-y-0.5 text-sm">
-              <p className="chiffres font-semibold text-foreground">{seancesEnTexte(g)}</p>
+              <p className="chiffres font-semibold text-foreground">{seancesEnTexte(g.seances)}</p>
               <p className="text-muted-foreground">
                 {[g.numero && `Groupe ${g.numero}`, g.lieu, places(g)].filter(Boolean).join(" · ")}
               </p>

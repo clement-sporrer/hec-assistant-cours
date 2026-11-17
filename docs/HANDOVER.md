@@ -1,6 +1,6 @@
 # Passation (mise à jour le 16 nov. 2026)
 
-Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : README. Index des documents : `docs/LISEZ-MOI.md`.
+Où en est le projet et ce qui reste à faire. Installer et lancer : README. Fonctionnement : `docs/fonctionnement.md`. Décisions : `docs/decisions.md`. Index des documents : `docs/LISEZ-MOI.md`.
 
 ## État
 
@@ -13,11 +13,12 @@ Où en est le projet et ce qui reste à faire. Fonctionnement et décisions : RE
   - partager (image et lien), copier la liste, imprimer ; « C'est mon choix », compté de façon anonyme ;
   - 153 programmes ; dossier gardé sur l'appareil seulement.
 - **Direction** (`/direction`) :
+  - vue d'ensemble en constats chiffrés, pour l'école ou un programme ;
   - inscriptions réelles : toute l'école, puis un programme, puis ses cours (complets, sous la moitié) ;
   - demande des étudiants ; rapport de session pour chacun des 153 programmes (demande face aux places, groupes complets) ;
   - recommandations publiées aux étudiants ; règles du programme.
 - **Données** : photo du 2 nov. 2026 de HEC en ligne et de hec.ca (`docs/fiche-donnees.md`).
-- **Vérifié le 10 nov.** : lint, typecheck, build, tests du moteur et des scripts ; parcours étudiant et direction passés dans le navigateur.
+- **Vérifié le 16 nov.** : lint, typecheck, build, tests du moteur et des scripts ; parcours étudiant passé de bout en bout en production, direction en local.
 
 ## À faire, par ordre de valeur
 
@@ -35,11 +36,7 @@ Dette technique : `docs/dette-technique.md`.
 
 ## À savoir
 
-- La collecte est une photo : places et enseignants changent. La relancer à chaque publication d'horaire.
-- Le collecteur de HEC en ligne n'est pas dans le dépôt : seuls sa méthode et ses résultats y sont.
-- Un groupe en liste d'attente publie les places de sa liste : il est complet, pas vide.
-- Les plans de cours ne sont pas collectés.
-- Le dossier `n8n/`, vide et hors du dépôt, peut être supprimé à la main.
+Limites de la collecte et lecture des places : `docs/fiche-donnees.md`. La collecte est une photo : la relancer à chaque publication d'horaire.
 
 ## Repères
 

@@ -1,9 +1,5 @@
 import { AlertCircle } from "lucide-react";
-
-export interface Echec {
-  titre: string;
-  detail: string;
-}
+import type { Echec } from "@/lib/erreurs";
 
 export function BanniereEchec({
   echec,

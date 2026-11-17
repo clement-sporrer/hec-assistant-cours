@@ -29,3 +29,24 @@ export function indiceApresGlissement(
   const pas = arrivee <= -seuil ? 1 : arrivee >= seuil ? -1 : 0;
   return Math.min(nombre - 1, Math.max(0, indice + pas));
 }
+
+// Fenêtre sur laquelle la vitesse du doigt est mesurée au lâcher.
+export const FENETRE_VITESSE_MS = 100;
+// Ce qu'un geste vient de lâcher revient à sa place sur un ressort.
+export const RETOUR_RESSORT = "transform 0.42s var(--ressort)";
+
+export interface PointDuGeste {
+  position: number;
+  t: number;
+}
+
+// Les points du geste encore dans la fenêtre de mesure, le plus ancien d'abord.
+export const garderRecents = (trace: PointDuGeste[], point: PointDuGeste): PointDuGeste[] =>
+  [...trace, point].filter((p) => point.t - p.t <= FENETRE_VITESSE_MS);
+
+// Vitesse du doigt au lâcher, en pixels par seconde, d'après le plus ancien point de la fenêtre.
+export function vitesseAuLacher(trace: PointDuGeste[], position: number, t: number): number {
+  const premier = trace[0];
+  const duree = premier ? t - premier.t : 0;
+  return premier && duree > 0 ? ((position - premier.position) / duree) * 1000 : 0;
+}

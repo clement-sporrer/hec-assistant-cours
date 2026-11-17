@@ -46,7 +46,7 @@ Tenu à jour à chaque décision qui en crée ou en retire. Une ligne par dette,
 | 3 nov. 2026  | n° 14 : dossier visible du suivant sur un ordinateur partagé                                          | Consigne « effacez-le avant de partir » sous le dossier ; seulement des codes de cours, jamais de notes                                                                        |
 | 3 nov. 2026  | Options qui comblaient le total au détriment d'un obligatoire (le plan déclarait « fini » sans 60105) | Crédits dus aux blocs obligatoires réservés ; une option ne prend que le reste ; test de non-régression                                                                        |
 | 3 nov. 2026  | n° 19 : domaines du classeur, thèmes fins et « exiger » masqués mais encore dans le code              | Retirés du schéma, du moteur, du diagnostic, du référentiel et de l'écran ; anciens brouillons relus sans ces champs ; `Cours.domaine` supprimé du catalogue                   |
-| 3 nov. 2026  | n° 22 : le planificateur ignorait le sujet libre                                                      | `planifier` et `planifierAvecReports` reçoivent les pertinences (sujet et familles), test à l'appui                                                                            |
+| 3 nov. 2026  | n° 23 : le planificateur ignorait le sujet libre                                                      | `planifier` et `planifierAvecReports` reçoivent les pertinences (sujet et familles), test à l'appui                                                                            |
 
 ## Plan de remboursement, avec le travail produit
 

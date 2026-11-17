@@ -2,7 +2,7 @@ import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import type { Preferences } from "@/domain/preferences";
 import { natureCategorie } from "@/domain/catalogue";
 import type { Referentiel } from "@/domain/recommandation";
-import { champsManquantsSession, type Brouillon } from "@/components/assistant/etapes/brouillon";
+import { champsManquantsSession, type Brouillon } from "@/lib/brouillon";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
 import { libelleSession } from "@/data/sessions";
@@ -100,7 +100,7 @@ export function PreparerSession({
 
       <details className="group border-y border-border" open={aDesEnvies(brouillon.preferences)}>
         <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
-          <SlidersHorizontal className="h-5 w-5 shrink-0 text-accent-strong" aria-hidden />
+          <SlidersHorizontal className="h-5 w-5 shrink-0 text-accent" aria-hidden />
           <span className="min-w-0 flex-1">
             <span className="block font-semibold text-primary">Affiner</span>
             <span className="block text-sm text-muted-foreground">

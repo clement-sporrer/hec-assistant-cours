@@ -34,7 +34,7 @@ export function BarreRecherche({
           {morceaux.join(" · ")} ·{" "}
           <button
             type="button"
-            className="-my-3 inline-flex items-center gap-1 py-3 font-semibold text-accent-strong underline-offset-4 hover:underline print:hidden"
+            className="-my-3 inline-flex items-center gap-1 py-3 font-semibold text-accent underline-offset-4 hover:underline print:hidden"
             onClick={onModifier}
           >
             <Pencil className="h-3.5 w-3.5" aria-hidden /> Modifier mes réponses

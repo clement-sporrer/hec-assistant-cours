@@ -43,9 +43,13 @@ function lire(): ChargementCatalogue {
   return { estDisponible: true, catalogue: appliquerOfficielIa(valide.data, officiel.data) };
 }
 
+// Validées une fois : le fichier ne change pas pendant la vie du serveur.
+let officielLu: ReturnType<typeof officielIaSchema.safeParse> | null | undefined;
+
 function lireOfficiel() {
+  if (officielLu !== undefined) return officielLu;
   const brut = fichiers[CHEMIN_OFFICIEL];
-  return brut === undefined ? null : officielIaSchema.safeParse(brut);
+  return (officielLu = brut === undefined ? null : officielIaSchema.safeParse(brut));
 }
 
 // Préalables officiels lus sur hec.ca, proposés à la direction ; vide sans données officielles valides.

@@ -1,5 +1,5 @@
 import { SAISONS_ENTREE } from "@/domain/profil";
-import type { Brouillon } from "@/components/assistant/etapes/brouillon";
+import type { Brouillon } from "@/lib/brouillon";
 import { Champ } from "@/components/assistant/etapes/Champ";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
 import { Segmente } from "@/components/assistant/champs/Segmente";

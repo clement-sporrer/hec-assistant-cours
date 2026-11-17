@@ -1,6 +1,6 @@
 # Fiche données : d'où vient chaque chiffre de Credo (10 nov. 2026)
 
-Écrite d'après ce que le dépôt contient : fichiers bruts de `data/raw/`, scripts de `scripts/`, commits du 2 nov. 2026. Détail technique : README, « Collecte des données officielles ».
+Écrite d'après ce que le dépôt contient : fichiers bruts de `data/raw/`, scripts de `scripts/`, commits du 2 nov. 2026. Détail technique : `docs/donnees-du-moteur.md`.
 
 ## En bref
 

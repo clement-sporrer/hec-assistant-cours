@@ -6,11 +6,11 @@ Suite du roast (`docs/historique/roast-2026-10-28.md`). Question posée : à que
 
 ## Le besoin réel, acteur par acteur
 
-| Acteur | Ce qu'il cherche vraiment | Ce que l'outil fait aujourd'hui | Écart |
-| --- | --- | --- | --- |
-| Étudiant | Savoir s'il avance correctement vers son diplôme, sans se faire bloquer par un préalable ni rater un cours offert une seule fois par an | Propose 3 horaires sans conflit pour une session | L'horaire est la partie facile ; la partie difficile (règles, crédits, progression) repose sur des données absentes |
-| Direction de programme | Faire respecter les règles du programme, moins de demandes individuelles, savoir quels cours seront demandés | Modifier des préalables et des concomitants | Elle ne peut ni tenir l'outil à jour, ni rien apprendre de son usage |
-| Université | Un service utile à coût quasi nul | Hébergé sur Vercel, aucun coût par recherche (pas d'appel LLM) | Le gain n'est pas mesuré : rien ne prouve qu'il réduit les demandes au registraire |
+| Acteur                 | Ce qu'il cherche vraiment                                                                                                               | Ce que l'outil fait aujourd'hui                                | Écart                                                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Étudiant               | Savoir s'il avance correctement vers son diplôme, sans se faire bloquer par un préalable ni rater un cours offert une seule fois par an | Propose 3 horaires sans conflit pour une session               | L'horaire est la partie facile ; la partie difficile (règles, crédits, progression) repose sur des données absentes |
+| Direction de programme | Faire respecter les règles du programme, moins de demandes individuelles, savoir quels cours seront demandés                            | Modifier des préalables et des concomitants                    | Elle ne peut ni tenir l'outil à jour, ni rien apprendre de son usage                                                |
+| Université             | Un service utile à coût quasi nul                                                                                                       | Hébergé sur Vercel, aucun coût par recherche (pas d'appel LLM) | Le gain n'est pas mesuré : rien ne prouve qu'il réduit les demandes au registraire                                  |
 
 ## Les failles, de la plus grave à la moins grave
 
@@ -25,12 +25,12 @@ Suite du roast (`docs/historique/roast-2026-10-28.md`). Question posée : à que
 
 Le moteur de décision reste l'IA du calendrier (IA symbolique, voir le README). Un LLM n'y ajouterait que du risque. Il a sa place là où la donnée est du texte non structuré :
 
-| Opportunité | Problème réglé | Garde-fou | Priorité |
-| --- | --- | --- | --- |
-| **Extraction assistée des préalables** : la direction colle la description officielle des cours, un LLM propose des règles structurées, la direction accepte ou rejette chacune | Faille 5 : la donnée la plus manquante, saisie en minutes au lieu d'heures | Aucune règle n'entre sans validation humaine ; le moteur ne lit que les règles validées | P1 |
-| **Chat explicatif** côté étudiant | Comprendre un scénario, explorer « et si » | Le LLM reformule les résultats du moteur, ne décide rien, ne reçoit aucune donnée de relevé | P2 |
-| **Thèmes d'intérêt** tirés des descriptions de cours, validés par la direction | Intérêts limités aux 3 domaines du catalogue | Validation par la direction ; demande les descriptions de cours | P2 |
-| Prévision de la demande (apprentissage automatique) | Planifier les groupes | Demande d'abord un historique de recherches anonymes | Plus tard |
+| Opportunité                                                                                                                                                                     | Problème réglé                                                             | Garde-fou                                                                                   | Priorité  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------- |
+| **Extraction assistée des préalables** : la direction colle la description officielle des cours, un LLM propose des règles structurées, la direction accepte ou rejette chacune | Faille 5 : la donnée la plus manquante, saisie en minutes au lieu d'heures | Aucune règle n'entre sans validation humaine ; le moteur ne lit que les règles validées     | P1        |
+| **Chat explicatif** côté étudiant                                                                                                                                               | Comprendre un scénario, explorer « et si »                                 | Le LLM reformule les résultats du moteur, ne décide rien, ne reçoit aucune donnée de relevé | P2        |
+| **Thèmes d'intérêt** tirés des descriptions de cours, validés par la direction                                                                                                  | Intérêts limités aux 3 domaines du catalogue                               | Validation par la direction ; demande les descriptions de cours                             | P2        |
+| Prévision de la demande (apprentissage automatique)                                                                                                                             | Planifier les groupes                                                      | Demande d'abord un historique de recherches anonymes                                        | Plus tard |
 
 L'extraction des préalables est le meilleur argument pour le rapport : chaque technique d'IA sert la tâche qui lui convient (le langage pour lire un texte, la logique pour décider), avec un humain entre les deux.
 
@@ -38,29 +38,29 @@ L'extraction des préalables est le meilleur argument pour le rapport : chaque t
 
 **P0 : avant la démo, sinon elle casse ou trompe**
 
-| # | Chantier | Interface | Taille |
-| --- | --- | --- | --- |
-| 1 | Persistance des règles en production (base Supabase) et variables de la direction | Direction | M |
-| 2 | Saisir et faire valider 3 ou 4 vrais préalables et les blocs de crédits | Direction (données) | S, dépend de la direction |
-| 3 | Avertissements visibles par défaut : horaire simulé, crédits supposés | Étudiant | S |
-| 4 | Export du scénario : liste des cours et groupes à copier, fichier agenda `.ics` | Étudiant | S |
+| #   | Chantier                                                                          | Interface           | Taille                    |
+| --- | --------------------------------------------------------------------------------- | ------------------- | ------------------------- |
+| 1   | Persistance des règles en production (base Supabase) et variables de la direction | Direction           | M                         |
+| 2   | Saisir et faire valider 3 ou 4 vrais préalables et les blocs de crédits           | Direction (données) | S, dépend de la direction |
+| 3   | Avertissements visibles par défaut : horaire simulé, crédits supposés             | Étudiant            | S                         |
+| 4   | Export du scénario : liste des cours et groupes à copier, fichier agenda `.ics`   | Étudiant            | S                         |
 
 **P1 : ce qui donne un besoin clair**
 
-| # | Chantier | Interface | Taille |
-| --- | --- | --- | --- |
-| 5 | Progression vers le diplôme : crédits faits, prévus et restants par bloc, à côté des scénarios | Étudiant | M |
-| 6 | Tableau de bord de la direction : statistiques agrégées et anonymes (cours proposés, recherches sans solution, cours bloqués par règle) | Direction | M, dépend de 1 |
-| 7 | Import des horaires d'une nouvelle session par la direction (CSV au format HEC, déjà celui de `data/raw/`) | Direction | M |
-| 8 | Extraction assistée des préalables par LLM, validée par la direction | Direction | M |
+| #   | Chantier                                                                                                                                | Interface | Taille         |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------- |
+| 5   | Progression vers le diplôme : crédits faits, prévus et restants par bloc, à côté des scénarios                                          | Étudiant  | M              |
+| 6   | Tableau de bord de la direction : statistiques agrégées et anonymes (cours proposés, recherches sans solution, cours bloqués par règle) | Direction | M, dépend de 1 |
+| 7   | Import des horaires d'une nouvelle session par la direction (CSV au format HEC, déjà celui de `data/raw/`)                              | Direction | M              |
+| 8   | Extraction assistée des préalables par LLM, validée par la direction                                                                    | Direction | M              |
 
 **P2 : affiner**
 
-| # | Chantier | Interface | Taille |
-| --- | --- | --- | --- |
-| 9 | Chat explicatif des scénarios | Étudiant | M |
-| 10 | Relevé : distinguer les cours échoués, caler sur un vrai relevé | Étudiant | S, dépend d'un relevé |
-| 11 | Thèmes d'intérêt tirés des descriptions | Les deux | M |
+| #   | Chantier                                                        | Interface | Taille                |
+| --- | --------------------------------------------------------------- | --------- | --------------------- |
+| 9   | Chat explicatif des scénarios                                   | Étudiant  | M                     |
+| 10  | Relevé : distinguer les cours échoués, caler sur un vrai relevé | Étudiant  | S, dépend d'un relevé |
+| 11  | Thèmes d'intérêt tirés des descriptions                         | Les deux  | M                     |
 
 **À ne pas faire maintenant** : comptes direction individuels, prévision de la demande, migration zod v4, police hébergée. Rien de cela ne change ce que voient l'étudiant ou la direction pendant la démo.
 

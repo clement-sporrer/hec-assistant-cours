@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { ModeImpression } from "@/components/assistant/impression/ImpressionHoraire";
+import type { ModeImpression } from "@/domain/impression";
 import { useFichesCours } from "@/hooks/use-fiches-cours";
 
 // Imprimer : choisir le contenu, attendre les descriptions s'il en faut, ouvrir l'impression du navigateur,

@@ -81,14 +81,14 @@ L'argument solide est le coût et la capacité, pas la diplomation. Un outil com
 
 ## Le calcul à présenter
 
-| Poste | Outil commercial | Notre outil |
-| --- | --- | --- |
-| Licence | 30 000 à 250 000 $US par an | 0 |
-| Hébergement | inclus | environ 120 à 540 $US par an (Supabase + Vercel) |
-| Coût par recherche | inclus | 0 (aucun LLM) |
-| Données des étudiants | chez le fournisseur, souvent aux États-Unis | aucune stockée, base au Canada |
-| Mise à jour d'une session | intégration du fournisseur | import CSV par la direction |
-| Maintenance | fournisseur | à prévoir : une personne qui relance la collecte à chaque horaire publié |
+| Poste                     | Outil commercial                            | Notre outil                                                              |
+| ------------------------- | ------------------------------------------- | ------------------------------------------------------------------------ |
+| Licence                   | 30 000 à 250 000 $US par an                 | 0                                                                        |
+| Hébergement               | inclus                                      | environ 120 à 540 $US par an (Supabase + Vercel)                         |
+| Coût par recherche        | inclus                                      | 0 (aucun LLM)                                                            |
+| Données des étudiants     | chez le fournisseur, souvent aux États-Unis | aucune stockée, base au Canada                                           |
+| Mise à jour d'une session | intégration du fournisseur                  | import CSV par la direction                                              |
+| Maintenance               | fournisseur                                 | à prévoir : une personne qui relance la collecte à chaque horaire publié |
 
 Le dernier poste est le vrai coût caché. Il faut le nommer avant que HEC le trouve.
 

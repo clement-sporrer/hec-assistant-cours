@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Copy, Download, Share2, X } from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
 import type { Scenario } from "@/domain/recommandation";
@@ -23,13 +24,17 @@ export function Partager({
   const message = texteDuPartage(scenario, libelleSession, lien);
   // Le thème de l'école, lu dans l'adresse comme pour le site : l'image part aux mêmes couleurs.
   const idTheme = useRouterState({ select: (etat) => themeDeLaRecherche(etat.location.search) });
-  const svg = horaireEnSvg(scenario, libelleSession, lien, THEMES[idTheme]);
+  // Redessinée seulement quand l'horaire ou le thème change, pas à chaque rendu de l'écran.
+  const svg = useMemo(
+    () => horaireEnSvg(scenario, libelleSession, lien, THEMES[idTheme]),
+    [scenario, libelleSession, lien, idTheme],
+  );
   const partage = usePartage(svg, titre, message);
   const { etat } = partage;
 
   // « contents » : le bouton se range avec les autres actions de l'horaire, le panneau prend la ligne suivante.
   return (
-    <div className="contents print:hidden">
+    <div className="contents">
       <button
         type="button"
         className="btn-secondary"
@@ -85,7 +90,7 @@ export function Partager({
         </div>
       )}
       {etat.etape === "fait" && (
-        <p role="status" className="order-last basis-full text-sm text-accent-strong">
+        <p role="status" className="order-last basis-full text-sm text-accent">
           {etat.message}
         </p>
       )}

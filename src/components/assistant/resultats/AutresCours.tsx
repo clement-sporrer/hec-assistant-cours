@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import type { CoursEchangeable } from "@/domain/recommandation";
-import { jourLabel, libelleCategorie } from "@/data/libelles";
+import { libelleCategorie } from "@/data/libelles";
+import { seancesEnTexte } from "@/lib/scenario-texte";
 
 // Combien d'autres cours se lisent d'un coup ; le reste s'ouvre au clic.
 const VISIBLES = 5;
@@ -22,8 +23,7 @@ function Ligne({
           <span className="text-foreground">{cours.titre}</span>
         </p>
         <p className="chiffres mt-0.5 text-sm text-muted-foreground">
-          {cours.seances.map((s) => `${jourLabel(s.jour_iso)} ${s.debut} à ${s.fin}`).join(", ")} ·{" "}
-          {libelleCategorie(cours.categorie)}
+          {seancesEnTexte(cours.seances)} · {libelleCategorie(cours.categorie)}
           {cours.alerte_report && " · offert une seule saison"}
         </p>
       </div>
@@ -78,7 +78,7 @@ export function AutresCours({
       </ul>
       {suite.length > 0 && (
         <details className="group">
-          <summary className="-my-1 inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-accent-strong underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+          <summary className="-my-1 inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-accent underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Voir {suite.length} autres cours</span>
             <span className="hidden group-open:inline">Réduire</span>
           </summary>
