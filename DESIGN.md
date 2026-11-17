@@ -65,6 +65,8 @@ Recomposition du 16 nov. 2026, après un audit du parcours (20/40 à la grille d
 - **Chat** (`assistant/chat/ChatHoraire.tsx`) : un bouton « Poser une question » parmi les actions de l'horaire, présent seulement si l'école l'a branché. Trois questions proposées à l'ouverture, bulles marine pour l'étudiant et grises pour la réponse, et sous le champ ce qui part au modèle et ce qui n'y part pas.
 - **Haut de l'écran des horaires** : une rangée. Le titre, le rappel de la demande avec son lien « Modifier », et le nombre de cours à côté.
 - **Raison d'un cours** : sa place dans le programme en gris, sans insister ; pour en savoir plus, le chat.
+- **Un autre cours vous tente ?** (`resultats/AutresCours.tsx`) : sous la liste, les cours qui entrent aussi dans la semaine de l'étudiant, les mieux classés d'abord, cinq visibles. « Prendre » garde le cours et refait les horaires. Né d'un parcours réel du 16 nov. : sept recherches pour changer deux options, en écartant un cours à la fois. La liste vient du moteur (`server/moteur/autres-cours.ts`), qui ne propose que ce qui tient sans conflit.
+- **Cours déjà faits** : listés à l'étape Dossier, sous les crédits, avec un bouton pour corriger.
 
 ## Accessibilité mesurée
 

@@ -1,5 +1,11 @@
 import type { Catalogue, Cours } from "@/domain/catalogue";
-import type { BilanProgramme, CoursBilan, CoursDebloquant, CoursRare } from "@/domain/bilan";
+import type {
+  BilanProgramme,
+  CoursBilan,
+  CoursDebloquant,
+  CoursFait,
+  CoursRare,
+} from "@/domain/bilan";
 import type { Profil } from "@/domain/profil";
 import { coursSatisfaisant, type Regle } from "@/domain/regles";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
@@ -57,6 +63,19 @@ function debloquants(
     .slice(0, DEBLOQUANTS_MAX);
 }
 
+// Les cours déclarés faits, nommés d'après le catalogue. Un cours que le catalogue ne connaît pas n'est pas
+// inventé : il ne figure pas dans la liste.
+function coursFaits(complet: Catalogue, duProgramme: Catalogue, profil: Profil): CoursFait[] {
+  const auProgramme = new Set(duProgramme.cours.map((c) => c.id));
+  const parId = new Map(complet.cours.map((c) => [c.id, c]));
+  return profil.cours_reussis
+    .flatMap((id) => {
+      const cours = parId.get(id);
+      return cours ? [{ ...versBilan(cours), est_au_programme: auProgramme.has(id) }] : [];
+    })
+    .sort((a, b) => a.code.localeCompare(b.code));
+}
+
 // Où en est l'étudiant dans son programme, quelle que soit la session : crédits, blocs, obligatoires qui restent,
 // cours donnés une seule saison, et cours dont dépend la suite. Chaque liste vient des données et des règles.
 export function construireBilanProgramme(
@@ -85,6 +104,7 @@ export function construireBilanProgramme(
     ),
     credits: admissibilite.creditsProgramme,
     blocs: bilanBlocs.blocs,
+    cours_faits: coursFaits(catalogueComplet, catalogue, profil),
     obligatoires_restants: restants.filter((c) => estObligatoire(c.categorie)).map(versBilan),
     rares,
     debloquants: debloquants(restants, regles, profil, coursParCode, (code) => {

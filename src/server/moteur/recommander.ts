@@ -13,6 +13,7 @@ import { LIBELLE_LANGUE } from "@/data/libelles";
 import { AVERTISSEMENT_COURS_AU_CHOIX_DESS } from "@/data/programmes";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 import { analyserAdmissibilite, CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
+import { listerAutresCours } from "@/server/moteur/autres-cours";
 import { construireBilanBlocs, type BilanBlocs } from "@/server/moteur/bilan-blocs";
 import { aUneSolution, calculer } from "@/server/moteur/calcul";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
@@ -282,6 +283,7 @@ export function recommanderAvecTrace(
     programme: profil.programme,
     cheminement: profil.cheminement,
     scenarios: retenues.map((c, i) => versScenario(c, i + 1, bilan, contexte, preferences)),
+    autres_cours: listerAutresCours(calcul.combinaisons, retenues),
     limites: expliquerLimites(contexte, contexteSansRegles, preferences, calcul.taille),
     avertissements: listerAvertissements(contexte, regles, requete, retenues),
     contexte: contexteEtudiant(contexte, bilan, retenues),

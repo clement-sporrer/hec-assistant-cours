@@ -108,6 +108,27 @@ export function Accueil({
 
       <BilanCredits blocs={bilan.blocs} credits={bilan.credits} parcours={parcours} />
 
+      <ListeCoursBilan
+        titre="Cours déjà faits"
+        aide={
+          bilan.cours_faits.length === 0
+            ? "Ajoutez-les dans votre dossier : le bilan et vos horaires en dépendent."
+            : `${pluriel(bilan.cours_faits.length, "cours", "cours")} comptés dans ce bilan.`
+        }
+        cours={bilan.cours_faits}
+        vide="Aucun cours déclaré fait."
+        detail={(c) =>
+          [
+            c.credits === null ? "crédits non publiés" : pluriel(c.credits, "crédit"),
+            ...(c.est_au_programme ? [] : ["hors de votre programme, ne compte dans aucun bloc"]),
+          ].join(" · ")
+        }
+      >
+        <button type="button" className="btn-secondary" onClick={onModifierDossier}>
+          {bilan.cours_faits.length === 0 ? "Ajouter mes cours faits" : "Corriger la liste"}
+        </button>
+      </ListeCoursBilan>
+
       <details className="border-t border-border pt-5">
         <summary className="cursor-pointer font-semibold text-primary">
           Le détail par bloc et les cours obligatoires qui restent
