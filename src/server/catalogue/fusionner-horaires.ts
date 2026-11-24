@@ -1,10 +1,14 @@
-import type { Catalogue } from "@/domain/catalogue";
-import type { SessionImportee } from "@/domain/horaires";
+import type { Catalogue, Groupe } from "@/domain/catalogue";
 import { libelleSession, SAISON_PAR_LETTRE } from "@/data/sessions";
 
-// Catalogue vu avec les horaires importés par la direction : une session importée remplace
-// entièrement les groupes que le catalogue avait pour elle. Un cours inconnu du catalogue est ignoré.
-export function fusionnerHoraires(catalogue: Catalogue, importees: SessionImportee[]): Catalogue {
+export interface SessionHoraires {
+  session_id: string;
+  groupes: Groupe[];
+}
+
+// Une session fournie remplace entièrement les groupes que le catalogue avait pour elle.
+// Un cours inconnu du catalogue est ignoré.
+export function fusionnerHoraires(catalogue: Catalogue, importees: SessionHoraires[]): Catalogue {
   if (importees.length === 0) return catalogue;
   const idsCours = new Set(catalogue.cours.map((c) => c.id));
   const sessionsImportees = new Set(importees.map((s) => s.session_id));

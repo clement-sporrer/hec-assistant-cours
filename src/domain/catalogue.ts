@@ -42,7 +42,7 @@ export const groupeSchema = z.object({
   numero: z.string().nullable(),
   est_provisoire: z.boolean(),
   seances: z.array(seanceSchema),
-  // Données officielles seulement (HEC en ligne) : absentes du classeur et des horaires importés en CSV.
+  // Données officielles seulement (HEC en ligne) : absentes du classeur.
   lieu: z.string().nullable().optional(),
   places: z
     .object({

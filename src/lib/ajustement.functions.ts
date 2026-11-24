@@ -3,7 +3,6 @@ import { MESSAGE_DONNEES_INDISPONIBLES } from "@/lib/erreurs";
 import { demandeAjustementSchema } from "@/domain/recommandation";
 import { porteeDuProgramme } from "@/domain/regles";
 import { chargerCatalogueEtudiant } from "@/server/catalogue/programmes/catalogue-etudiant.server";
-import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { ajusterHoraire, type ResultatAjustement } from "@/server/moteur/ajuster";
 import { ErreurDepotRegles, lireRegles } from "@/server/regles/depot-regles.server";
 import { reglesApplicables } from "@/server/regles/regles-officielles";
@@ -26,8 +25,7 @@ export const ajusterGroupes = createServerFn({ method: "POST" })
       );
       return ajusterHoraire(chargement.catalogue, appliquees, data);
     } catch (erreur) {
-      if (!(erreur instanceof ErreurDepotRegles || erreur instanceof ErreurDepotHoraires))
-        throw erreur;
+      if (!(erreur instanceof ErreurDepotRegles)) throw erreur;
       console.error(erreur.message);
       return { statut: "refuse", message: MESSAGE_DONNEES_INDISPONIBLES };
     }

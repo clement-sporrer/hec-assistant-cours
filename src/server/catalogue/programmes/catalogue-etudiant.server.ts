@@ -3,7 +3,6 @@ import type { Regle } from "@/domain/regles";
 import { estProgrammeIa, type Profil, type ProgrammeIa } from "@/domain/profil";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { estVersionOfficielle } from "@/data/programmes";
-import { chargerCatalogueActuel } from "@/server/catalogue/catalogue-actuel.server";
 import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";
 import {
   chargerProgrammeOfficiel,
@@ -54,7 +53,7 @@ async function avecProgrammeOfficiel<T>(
 // parcours. Les préalables officiels ne s'appliquent d'office qu'hors des programmes IA, dont la direction les valide.
 export async function chargerCatalogueEtudiant(profil: ProfilVersion): Promise<ChargementEtudiant> {
   if (suitLeClasseur(profil)) {
-    const chargement = await chargerCatalogueActuel();
+    const chargement = chargerCatalogue();
     return chargement.estDisponible ? { ...chargement, reglesOfficielles: [] } : chargement;
   }
   const estIa = estProgrammeIa(profil.programme);

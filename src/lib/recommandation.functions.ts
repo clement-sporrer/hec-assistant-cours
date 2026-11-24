@@ -20,11 +20,8 @@ import { listerChoixProgrammes } from "@/server/catalogue/programmes/choix-progr
 import { recommanderAvecTrace } from "@/server/moteur/recommander";
 import { construireBilanProgramme } from "@/server/moteur/bilan-programme";
 import type { BilanProgramme } from "@/domain/bilan";
-import { planDemandeSchema, type Plan } from "@/domain/plan";
-import { planifierAvecReports } from "@/server/moteur/plan/planifier";
 import { reglesApplicables } from "@/server/regles/regles-officielles";
 import { porteeDuProgramme } from "@/domain/regles";
-import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { ErreurDepotRegles, lireRegles } from "@/server/regles/depot-regles.server";
 import { depotTraces } from "@/server/statistiques/depot-traces.server";
 import { depotScenariosGardes } from "@/server/statistiques/depot-scenarios-gardes.server";
@@ -94,45 +91,7 @@ export const obtenirBilan = createServerFn({ method: "POST" })
         bilan: construireBilanProgramme(chargement.catalogue, appliquees, data.profil),
       };
     } catch (erreur) {
-      if (!(erreur instanceof ErreurDepotRegles || erreur instanceof ErreurDepotHoraires))
-        throw erreur;
-      console.error(erreur.message);
-      return { estDisponible: false, raison: MESSAGE_DONNEES_INDISPONIBLES };
-    }
-  });
-
-export type ResultatPlan =
-  { estDisponible: true; plan: Plan } | { estDisponible: false; raison: string };
-
-// Plan jusqu'à la fin des cours, avec les mêmes règles que la recherche ; rien n'est gardé.
-export const obtenirPlan = createServerFn({ method: "POST" })
-  .validator((d: unknown) => planDemandeSchema.parse(d))
-  .handler(async ({ data }): Promise<ResultatPlan> => {
-    try {
-      const [chargement, regles] = await Promise.all([
-        chargerCatalogueEtudiant(data.profil),
-        lireRegles(),
-      ]);
-      if (!chargement.estDisponible) return chargement;
-      const appliquees = reglesApplicables(
-        regles,
-        chargement.reglesOfficielles,
-        porteeDuProgramme(data.profil.programme),
-      );
-      const pertinences = await lireInterets(data.preferences.interets);
-      return {
-        estDisponible: true,
-        plan: planifierAvecReports(
-          chargement.catalogue,
-          appliquees,
-          data,
-          () => performance.now(),
-          pertinences,
-        ),
-      };
-    } catch (erreur) {
-      if (!(erreur instanceof ErreurDepotRegles || erreur instanceof ErreurDepotHoraires))
-        throw erreur;
+      if (!(erreur instanceof ErreurDepotRegles)) throw erreur;
       console.error(erreur.message);
       return { estDisponible: false, raison: MESSAGE_DONNEES_INDISPONIBLES };
     }
@@ -217,8 +176,7 @@ export const obtenirScenarios = createServerFn({ method: "POST" })
       );
       return reponse;
     } catch (erreur) {
-      if (!(erreur instanceof ErreurDepotRegles || erreur instanceof ErreurDepotHoraires))
-        throw erreur;
+      if (!(erreur instanceof ErreurDepotRegles)) throw erreur;
       // Le détail (réponse du stockage) reste dans les journaux du serveur, jamais chez l'étudiant.
       console.error(erreur.message);
       return { statut: "erreur", message: MESSAGE_DONNEES_INDISPONIBLES };

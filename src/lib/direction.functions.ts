@@ -47,7 +47,6 @@ import {
   lireRegles,
   modifierRegles,
 } from "@/server/regles/depot-regles.server";
-import { ErreurDepotHoraires } from "@/server/horaires/depot-horaires.server";
 import { agregerTraces } from "@/server/statistiques/agreger";
 import {
   chargerContexteRapport,
@@ -84,7 +83,6 @@ const ERREURS_ATTENDUES = [
   ErreurDepotRegles,
   ErreurRegle,
   ErreurStatistiques,
-  ErreurDepotHoraires,
 ] as const;
 
 const executerPourDirection = <T>(action: () => Promise<T>) =>

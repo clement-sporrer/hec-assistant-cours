@@ -49,15 +49,3 @@ export function phraseEtat(credits: CreditsBilan | null, parcours: string | null
     return `Il vous reste ${credits.restants} crédits de cours${activite ? ` et ${activite}` : ""}.`;
   return activite ? `Vos cours sont faits ; il reste ${activite}.` : "Votre programme est complet.";
 }
-
-// Quand les cours finissent, d'après le plan ; null tant que le plan n'est pas calculé.
-export function phraseFin(
-  plan: { fin_des_cours: { id: string } | null; credits_sans_cours_connus: number } | null,
-): string | null {
-  if (!plan) return null;
-  if (plan.fin_des_cours)
-    return `Fin des cours prévue ${sessionDansLaPhrase(plan.fin_des_cours.id)}.`;
-  if (plan.credits_sans_cours_connus > 0)
-    return `${plan.credits_sans_cours_connus} crédits restent sans cours connus de l'outil : impossible de dater la fin.`;
-  return "La fin des cours dépasse l'horizon du plan.";
-}
