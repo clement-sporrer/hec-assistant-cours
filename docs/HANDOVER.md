@@ -1,4 +1,4 @@
-# Passation (mise à jour le 23 nov. 2026)
+# Passation (mise à jour le 24 nov. 2026)
 
 Où en est le projet et ce qui reste à faire. Installer et lancer : README. Fonctionnement : `docs/fonctionnement.md`. Décisions : `docs/decisions.md`. Index des documents : `docs/LISEZ-MOI.md`.
 
