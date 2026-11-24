@@ -1,4 +1,4 @@
-import { surToucheGroupe, tabIndexItinerant } from "@/lib/navigation-fleches";
+import { surToucheGroupe, tabIndexItinerant } from "@/lib/interaction/navigation-fleches";
 
 interface Option<T extends string> {
   valeur: T;

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { PORTEE_IA } from "@/domain/regles";
+import { PORTEE_IA } from "@/domain/direction/regles";
 import { useProgrammeDirection } from "@/hooks/direction/use-programme-direction";
-import { obtenirPorteeDirection, type PorteeDirection } from "@/lib/direction.functions";
+import { obtenirPorteeDirection, type PorteeDirection } from "@/lib/fonctions/direction.functions";
 import { ERREUR_RESEAU } from "@/lib/erreurs";
 
 // Programme dont la direction gère les règles : les programmes IA viennent avec la page, un autre est demandé une fois.

@@ -1,4 +1,5 @@
-import type { SaisonEntree } from "@/domain/profil";
+import type { SaisonEntree } from "@/domain/etudiant/profil";
+import { sansAccents } from "@/lib/texte/sans-accents";
 
 // Lit dans le texte d'un relevé ce qui évite des questions à l'étudiant : son programme et son année d'admission.
 // Rien n'est deviné : un programme à égalité avec un autre n'est pas choisi, il est proposé.
@@ -12,7 +13,7 @@ export interface ProgrammeCandidat {
   codes: string[];
 }
 
-export interface DossierReconnu {
+interface DossierReconnu {
   // null : aucun programme ne se détache ; l'étudiant choisit, parmi les candidats s'il y en a.
   programme: string | null;
   candidats: string[];
@@ -39,8 +40,6 @@ const CANDIDATS_MAX = 4;
 const LONGUEUR_MOT_MIN = 4;
 // Rang d'une saison dans l'année civile : l'hiver ouvre l'année, l'automne la ferme.
 const RANG_SAISON: Record<string, number> = { hiver: 0, ete: 1, automne: 2 };
-
-const sansAccents = (texte: string) => texte.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 const motsDe = (texte: string): Set<string> =>
   new Set(

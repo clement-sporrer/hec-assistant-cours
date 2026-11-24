@@ -1,6 +1,6 @@
 import { BoutonConfirme } from "@/components/direction/BoutonConfirme";
 import { CodeCours, CoursExiges } from "@/components/direction/regles/CodesRegle";
-import type { Regle } from "@/domain/regles";
+import type { Regle } from "@/domain/direction/regles";
 import { LIBELLE_CONDITION_REGLE, LIBELLE_TYPE_REGLE } from "@/data/libelles";
 
 interface Props {

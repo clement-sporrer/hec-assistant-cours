@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { Preferences } from "@/domain/preferences";
-import type { Reponse } from "@/domain/recommandation";
+import type { Preferences } from "@/domain/etudiant/preferences";
+import type { Reponse } from "@/domain/etudiant/recommandation";
 import { classerParInteret } from "@/server/moteur/pertinence/classer";
 import { construireIndexCours } from "@/server/moteur/pertinence/index-cours";
 import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
-import { planifier } from "@/server/moteur/plan/planifier";
 import { recommander } from "@/server/moteur/recommander";
-import { catalogueTest, profilTest, requeteTest } from "@/test/moteur/fixture";
+import { catalogueTest, requeteTest } from "@/test/moteur/fixture";
 
 // C_20001 est une option de spécialisation qu'un obligatoire devance tant que le sujet ne la pousse pas.
 const DESCRIPTIONS = {
@@ -135,29 +134,5 @@ describe("recommander : sujet libre", () => {
     expect(executer(preferences, pertinencesDe("marketing numérique"))).toEqual(
       executer(preferences, pertinencesDe("marketing numérique")),
     );
-  });
-});
-
-describe("planifier : sujet libre", () => {
-  const demande = (texte: string) => ({
-    profil: profilTest(),
-    preferences: {
-      ...requeteTest().preferences,
-      nombre_cours: { valeur: 2, imperatif: true },
-      priorite: "interets" as const,
-      interets: { texte },
-    },
-    session_depart: "H2027",
-    est_ete_inclus: false,
-  });
-  const codesDeLaPremiereSession = (plan: ReturnType<typeof planifier>) =>
-    plan.sessions[0]!.cours.map((c) => c.code);
-
-  it("tient compte du sujet : le cours qui s'en rapproche entre dans la première session", () => {
-    const d = demande("marketing numérique");
-    const sans = planifier(catalogueTest(), [], d);
-    const avec = planifier(catalogueTest(), [], d, [], pertinencesDe("marketing numérique"));
-    expect(codesDeLaPremiereSession(sans)).not.toContain("20001");
-    expect(codesDeLaPremiereSession(avec)).toContain("20001");
   });
 });

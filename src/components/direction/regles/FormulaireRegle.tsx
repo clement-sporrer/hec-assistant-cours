@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
-import type { CoursReferentiel } from "@/domain/recommandation";
+import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
 import {
   ALTERNATIVES_MAX,
   CONDITIONS_REGLE,
   TYPES_REGLE,
   regleSaisieSchema,
   type RegleSaisie,
-} from "@/domain/regles";
+} from "@/domain/direction/regles";
 import { LIBELLE_CONDITION_REGLE, LIBELLE_TYPE_REGLE } from "@/data/libelles";
 
 type Saisie = Omit<RegleSaisie, "programme">;

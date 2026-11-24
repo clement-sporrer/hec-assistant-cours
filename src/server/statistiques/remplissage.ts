@@ -5,7 +5,7 @@ import type {
   RemplissageProgramme,
   RemplissageSession,
   SignalRemplissage,
-} from "@/domain/remplissage";
+} from "@/domain/direction/remplissage";
 import { codeDeBase } from "@/data/codes-cours";
 
 type Groupe = ProgrammeOfficiel["groupes"][number];
@@ -15,8 +15,8 @@ const STATUT_LISTE_ATTENTE = "liste_attente";
 // Sous 5 places, un groupe individuel ; au-delà de 200, une capacité sans plafond réel (999).
 const CAPACITE_MIN = 5;
 const CAPACITE_MAX = 200;
-export const SEUIL_PLEIN = 0.95;
-export const SEUIL_SOUS_UTILISE = 0.5;
+const SEUIL_PLEIN = 0.95;
+const SEUIL_SOUS_UTILISE = 0.5;
 const ORDRE_SIGNAL: Record<SignalRemplissage, number> = {
   sature: 0,
   sous_utilise: 1,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Preferences } from "@/domain/preferences";
-import { preferencesSchema } from "@/domain/preferences";
-import type { Reponse, Requete } from "@/domain/recommandation";
+import type { Preferences } from "@/domain/etudiant/preferences";
+import { preferencesSchema } from "@/domain/etudiant/preferences";
+import type { Reponse, Requete } from "@/domain/etudiant/recommandation";
 import { recommander } from "@/server/moteur/recommander";
 import { catalogueTest, profilTest, requeteTest } from "@/test/moteur/fixture";
 

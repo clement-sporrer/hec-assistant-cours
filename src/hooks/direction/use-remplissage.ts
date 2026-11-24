@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import type { RemplissageEcole, RemplissageSession } from "@/domain/remplissage";
-import { obtenirRemplissage, obtenirRemplissageEcole } from "@/lib/remplissage.functions";
+import type { RemplissageEcole, RemplissageSession } from "@/domain/direction/remplissage";
+import { obtenirRemplissage, obtenirRemplissageEcole } from "@/lib/fonctions/remplissage.functions";
 import { useActionDirection } from "@/hooks/direction/use-action-direction";
 
 // Inscriptions réelles du programme et de la session choisis, rechargées à chaque changement.

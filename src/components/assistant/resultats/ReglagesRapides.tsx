@@ -1,6 +1,10 @@
 import { RotateCcw, X } from "lucide-react";
-import { NOMBRE_COURS_MAX, NOMBRE_COURS_MIN, type Preferences } from "@/domain/preferences";
-import type { CoursReferentiel } from "@/domain/recommandation";
+import {
+  NOMBRE_COURS_MAX,
+  NOMBRE_COURS_MIN,
+  type Preferences,
+} from "@/domain/etudiant/preferences";
+import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
 import { Compteur } from "@/components/assistant/champs/Compteur";
 
 interface Props {

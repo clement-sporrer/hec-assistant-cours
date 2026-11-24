@@ -104,10 +104,10 @@ La page est blanche ; l'horaire n'est plus dans une carte. Les filets séparent,
 
 Recomposé le 16 nov. 2026 pour que le gain se lise avant les tableaux.
 
-- **Menu en deux temps** (`EspaceDirection.tsx`, `src/data/direction.ts`) : Lire (vue d'ensemble, inscriptions, demande des étudiants, rapport de session), puis Régler (recommandations, règles). Colonne à gauche sur grand écran, rangée défilante au téléphone.
+- **Menu en deux temps** (`EspaceDirection.tsx`, `src/data/direction/direction.ts`) : Lire (vue d'ensemble, inscriptions, demande des étudiants, rapport de session), puis Régler (recommandations, règles). Colonne à gauche sur grand écran, rangée défilante au téléphone.
 - **Portée choisie une fois** (`PorteeDirection.tsx`) : toute l'école ou un programme, et la session. Elle tient d'une section à l'autre ; un clic sur un programme dans une liste y descend.
 - **Vue d'ensemble** (`SyntheseEcole.tsx`, `SyntheseProgramme.tsx`, `Constat.tsx`) : une phrase d'état, puis trois constats. Chaque constat est un chiffre en grand continué par sa phrase (« 49 groupes sont remplis à moins de la moitié »), puis ce qu'il coûte ou retarde. Rouge pour ce qui bloque des étudiants, marine pour le reste. Deux listes « où agir d'abord » renvoient au détail.
-- **Un montant porte toujours son hypothèse** : `src/data/hypotheses-gain.ts` nomme le coût supposé d'un groupe et sa source ; l'écran l'affiche sous le montant, sur fond d'avertissement.
+- **Un montant porte toujours son hypothèse** : `src/data/direction/hypotheses-gain.ts` nomme le coût supposé d'un groupe et sa source ; l'écran l'affiche sous le montant, sur fond d'avertissement.
 - Les sommes et les tris de la vue d'ensemble sont dans `lib/synthese-direction.ts`, testés ; aucun calcul dans les composants.
 
 ## Signe et logo
@@ -128,7 +128,7 @@ Recomposé le 16 nov. 2026 pour que le gain se lise avant les tableaux.
 | `bloc-cours`, `bloc-cours-rare`, `pastille-cours` | `styles.css`, `CalendrierSemaine.tsx`   | Le cours une fois l'an est ambre                                          |
 | Grille de la semaine                              | `GrilleSemaine.tsx`                     | Libre, à éviter (bleu pâle), indisponible (encre) ; chaque état est écrit |
 | Alerte de report                                  | `ListeCours.tsx`, `FenetresUniques.tsx` | Fond ambre pâle, icône, phrase                                            |
-| Image de partage                                  | `src/lib/image-horaire.ts`              | Bandeau à la couleur du thème, signe : la marque vit surtout ici          |
+| Image de partage                                  | `src/lib/affichage/image-horaire.ts`              | Bandeau à la couleur du thème, signe : la marque vit surtout ici          |
 
 ## Voix
 

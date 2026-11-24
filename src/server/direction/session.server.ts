@@ -20,7 +20,7 @@ const encodeur = new TextEncoder();
 const MESSAGE_INDISPONIBLE = "Connexion momentanément impossible : réessayez dans un instant.";
 const MESSAGE_TROP_D_ESSAIS = "Trop d'essais : réessayez dans 15 minutes.";
 
-export type EtatConfiguration = { estConfigure: true } | { estConfigure: false; raison: string };
+type EtatConfiguration = { estConfigure: true } | { estConfigure: false; raison: string };
 
 export function verifierConfiguration(): EtatConfiguration {
   if (!process.env["DIRECTION_CODE"])

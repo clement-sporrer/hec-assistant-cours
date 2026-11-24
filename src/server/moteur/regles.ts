@@ -1,6 +1,6 @@
 import type { Catalogue, Cours } from "@/domain/catalogue";
-import type { Profil } from "@/domain/profil";
-import { coursSatisfaisant, type Regle } from "@/domain/regles";
+import type { Profil } from "@/domain/etudiant/profil";
+import { coursSatisfaisant, type Regle } from "@/domain/direction/regles";
 import type { Admissibilite } from "@/server/moteur/admissibilite";
 
 // Cours retiré par une règle : sert à expliquer une absence de solution, pas affiché à l'étudiant.

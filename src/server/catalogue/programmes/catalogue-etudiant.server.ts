@@ -1,9 +1,8 @@
 import type { Catalogue } from "@/domain/catalogue";
-import type { Regle } from "@/domain/regles";
-import { estProgrammeIa, type Profil, type ProgrammeIa } from "@/domain/profil";
+import type { Regle } from "@/domain/direction/regles";
+import { estProgrammeIa, type Profil, type ProgrammeIa } from "@/domain/etudiant/profil";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { estVersionOfficielle } from "@/data/programmes";
-import { chargerCatalogueActuel } from "@/server/catalogue/catalogue-actuel.server";
 import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";
 import {
   chargerProgrammeOfficiel,
@@ -17,14 +16,17 @@ import {
 } from "@/server/catalogue/programmes/vers-catalogue";
 import { reglesOfficielles } from "@/server/regles/regles-officielles";
 
-export type ChargementEtudiant =
+type ChargementEtudiant =
   | { estDisponible: true; catalogue: Catalogue; reglesOfficielles: Regle[] }
   | { estDisponible: false; raison: string };
 
-export type ChargementProgramme =
+type ChargementProgramme =
   { estDisponible: true; catalogue: Catalogue } | { estDisponible: false; raison: string };
 
-type ProfilVersion = Pick<Profil, "programme" | "parcours" | "cheminement" | "annee_admission">;
+export type ProfilVersion = Pick<
+  Profil,
+  "programme" | "parcours" | "cheminement" | "annee_admission"
+>;
 
 const ID_OFFICIEL_PAR_IA = Object.fromEntries(
   Object.entries(IA_PAR_ID_OFFICIEL).map(([id, ia]) => [ia, id]),
@@ -54,7 +56,7 @@ async function avecProgrammeOfficiel<T>(
 // parcours. Les préalables officiels ne s'appliquent d'office qu'hors des programmes IA, dont la direction les valide.
 export async function chargerCatalogueEtudiant(profil: ProfilVersion): Promise<ChargementEtudiant> {
   if (suitLeClasseur(profil)) {
-    const chargement = await chargerCatalogueActuel();
+    const chargement = chargerCatalogue();
     return chargement.estDisponible ? { ...chargement, reglesOfficielles: [] } : chargement;
   }
   const estIa = estProgrammeIa(profil.programme);

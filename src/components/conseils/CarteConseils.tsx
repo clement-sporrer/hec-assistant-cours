@@ -1,4 +1,4 @@
-import { dateCourte } from "@/lib/dates";
+import { dateCourte } from "@/lib/texte/dates";
 import { TexteConseils } from "@/components/conseils/TexteConseils";
 
 // La zone que voit l'étudiant, et l'aperçu de la direction : un titre, la date, le texte.

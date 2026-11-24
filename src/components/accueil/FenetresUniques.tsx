@@ -1,5 +1,5 @@
 import { CalendarClock } from "lucide-react";
-import type { CoursRare } from "@/domain/bilan";
+import type { CoursRare } from "@/domain/etudiant/bilan";
 import { SAISON_DANS_LA_PHRASE } from "@/data/libelles";
 
 // Les obligatoires offerts une seule saison par an : les rater repousse d'un an. Dit en tête du bilan,

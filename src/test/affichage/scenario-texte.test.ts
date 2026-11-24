@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { CoursPropose, Scenario, SessionResolue } from "@/domain/recommandation";
-import { scenarioEnTexte } from "@/lib/scenario-texte";
+import type { CoursPropose, Scenario, SessionResolue } from "@/domain/etudiant/recommandation";
+import { scenarioEnTexte } from "@/lib/texte/scenario-texte";
 
 const cours = (extra: Partial<CoursPropose> = {}): CoursPropose => ({
   id: "C_60105",

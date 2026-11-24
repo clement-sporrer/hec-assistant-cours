@@ -1,10 +1,10 @@
 import { useState } from "react";
-import type { Referentiel } from "@/domain/recommandation";
-import type { Brouillon } from "@/lib/brouillon";
-import { ImportReleve } from "@/components/assistant/champs/ImportReleve";
+import type { Referentiel } from "@/domain/etudiant/recommandation";
+import type { Brouillon } from "@/lib/fichiers/brouillon";
+import { ImportReleve } from "@/components/assistant/champs/releve/ImportReleve";
 import { ListeCoursFaits } from "@/components/assistant/champs/ListeCoursFaits";
 import { Squelette } from "@/components/mise-en-page/Squelette";
-import { surToucheGroupe, tabIndexItinerant } from "@/lib/navigation-fleches";
+import { surToucheGroupe, tabIndexItinerant } from "@/lib/interaction/navigation-fleches";
 
 type Maniere = "releve" | "cocher" | "debut";
 

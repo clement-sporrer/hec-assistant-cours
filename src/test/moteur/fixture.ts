@@ -1,8 +1,8 @@
 import type { Catalogue, Cours, Groupe } from "@/domain/catalogue";
-import { preferencesInitiales, type Preferences } from "@/domain/preferences";
-import type { Profil } from "@/domain/profil";
-import { PORTEE_IA, type Regle } from "@/domain/regles";
-import type { Requete } from "@/domain/recommandation";
+import { preferencesInitiales, type Preferences } from "@/domain/etudiant/preferences";
+import type { Profil } from "@/domain/etudiant/profil";
+import { PORTEE_IA, type Regle } from "@/domain/direction/regles";
+import type { Requete } from "@/domain/etudiant/recommandation";
 
 // Catalogue minimal de test, indépendant des vraies données HEC.
 const cours = (id: string, categorie: string, extra: Partial<Cours> = {}): Cours => ({

@@ -9,7 +9,7 @@ export const CHEMINEMENTS = ["THESIS", "PROJECT"] as const;
 export const cheminementSchema = z.enum(CHEMINEMENTS);
 export type Cheminement = z.infer<typeof cheminementSchema>;
 
-export const SAISONS = ["automne", "hiver", "ete"] as const;
+const SAISONS = ["automne", "hiver", "ete"] as const;
 export type Saison = (typeof SAISONS)[number];
 
 export const LANGUES = ["fr", "en"] as const;
@@ -42,7 +42,7 @@ export const groupeSchema = z.object({
   numero: z.string().nullable(),
   est_provisoire: z.boolean(),
   seances: z.array(seanceSchema),
-  // Données officielles seulement (HEC en ligne) : absentes du classeur et des horaires importés en CSV.
+  // Données officielles seulement (HEC en ligne) : absentes du classeur.
   lieu: z.string().nullable().optional(),
   places: z
     .object({

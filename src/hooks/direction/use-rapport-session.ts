@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import type { RapportSession } from "@/domain/statistiques";
-import { obtenirRapportSession } from "@/lib/direction.functions";
+import type { RapportSession } from "@/domain/direction/statistiques";
+import { obtenirRapportSession } from "@/lib/fonctions/direction.functions";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { ERREUR_RESEAU } from "@/lib/erreurs";
 

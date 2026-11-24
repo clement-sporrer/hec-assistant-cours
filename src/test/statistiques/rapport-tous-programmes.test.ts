@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { TraceRecherche } from "@/domain/statistiques";
+import type { TraceRecherche } from "@/domain/direction/statistiques";
 import {
   chargerProgrammeOfficiel,
   listerProgrammesOfficiels,

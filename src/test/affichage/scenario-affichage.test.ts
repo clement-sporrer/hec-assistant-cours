@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { CoursPropose, Scenario } from "@/domain/recommandation";
-import { differenceAvecPremier, plageCadree, plageHoraire } from "@/lib/scenario-affichage";
+import type { CoursPropose, Scenario } from "@/domain/etudiant/recommandation";
+import {
+  differenceAvecPremier,
+  plageCadree,
+  plageHoraire,
+} from "@/lib/affichage/scenario-affichage";
 
 const cours = (code: string): CoursPropose => ({
   id: `C_${code}`,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateCourte } from "@/lib/dates";
+import { dateCourte } from "@/lib/texte/dates";
 
 describe("date lisible", () => {
   it("garde le jour d'une date seule, quel que soit le fuseau", () => {

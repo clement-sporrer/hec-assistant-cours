@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { CoursPropose, Scenario } from "@/domain/recommandation";
+import type { CoursPropose, Scenario } from "@/domain/etudiant/recommandation";
 import { THEMES } from "@/data/themes";
-import { horaireEnSvg } from "@/lib/image-horaire";
-import { lienDuCanal, texteDuPartage } from "@/lib/partage";
+import { horaireEnSvg } from "@/lib/affichage/image-horaire";
+import { lienDuCanal, texteDuPartage } from "@/lib/fichiers/partage";
 
 const cours = (code: string, titre: string, jour_iso: number): CoursPropose => ({
   id: `C_${code}`,

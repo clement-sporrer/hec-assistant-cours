@@ -1,3 +1,4 @@
+import { sansAccents } from "@/lib/texte/sans-accents";
 import type { ChoixProgramme } from "@/domain/programmes";
 import { ORDRE_TYPES_PROGRAMME } from "@/data/programmes";
 
@@ -6,12 +7,7 @@ import { ORDRE_TYPES_PROGRAMME } from "@/data/programmes";
 // Les titres publiés portent l'apostrophe courbe, le clavier tape la droite : les deux se valent.
 const APOSTROPHES = /[\u2019\u2018\u02BC`]/g;
 
-const sansAccents = (texte: string) =>
-  texte
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .replace(APOSTROPHES, "'")
-    .toLowerCase();
+const plier = (texte: string) => sansAccents(texte).replace(APOSTROPHES, "'");
 
 const rangDuType = (type: string | null) => {
   const rang = ORDRE_TYPES_PROGRAMME.indexOf(type ?? "");
@@ -24,10 +20,10 @@ export function chercherProgrammes(
   recherche: string,
   limite: number,
 ): ChoixProgramme[] {
-  const mots = sansAccents(recherche).split(/\s+/).filter(Boolean);
+  const mots = plier(recherche).split(/\s+/).filter(Boolean);
   return programmes
     .filter((p) => {
-      const titre = sansAccents(`${p.titre} ${p.type ?? ""}`).replace(/\./g, "");
+      const titre = plier(`${p.titre} ${p.type ?? ""}`).replace(/\./g, "");
       return mots.every((mot) => titre.includes(mot.replace(/\./g, "")));
     })
     .sort((a, b) => rangDuType(a.type) - rangDuType(b.type) || a.titre.localeCompare(b.titre))

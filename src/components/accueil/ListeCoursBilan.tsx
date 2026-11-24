@@ -1,4 +1,4 @@
-import type { CoursBilan } from "@/domain/bilan";
+import type { CoursBilan } from "@/domain/etudiant/bilan";
 
 // Une liste de cours du bilan, avec ce qui la justifie ; vide, elle dit pourquoi c'est une bonne nouvelle.
 export function ListeCoursBilan<T extends CoursBilan>({

@@ -1,7 +1,7 @@
 import { AlertTriangle } from "lucide-react";
 import { SOURCES_A_RELIRE, type ParcoursOfficiel } from "@/domain/programmes";
 import { libelleCategorie } from "@/data/libelles";
-import { LIBELLE_SOURCE_NATURE } from "@/data/direction";
+import { LIBELLE_SOURCE_NATURE } from "@/data/direction/direction";
 
 // Blocs tels que l'outil les a compris : la direction relit ceux dont la nature est déduite.
 export function StructureProgramme({ parcours }: { parcours: ParcoursOfficiel[] }) {

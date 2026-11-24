@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { HorairesHec } from "@/domain/horaires";
-import type { TraceRecherche } from "@/domain/statistiques";
+import type { TraceRecherche } from "@/domain/direction/statistiques";
 import { chargerCatalogue, groupesOfficiels } from "@/server/catalogue/charger-catalogue.server";
 import { construireRapportSession, placesParCours } from "@/server/statistiques/rapport-session";
 

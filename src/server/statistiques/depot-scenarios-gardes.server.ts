@@ -1,11 +1,11 @@
-import { scenarioGardeSchema, type ScenarioGarde } from "@/domain/statistiques";
+import { scenarioGardeSchema, type ScenarioGarde } from "@/domain/direction/statistiques";
 import { clientSupabase } from "@/server/supabase/client.server";
 import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 import { limiteConservation, TRACES_LUES_MAX } from "@/server/statistiques/depot-traces.server";
 
 // Clics « J'ai gardé ce scénario ». Supabase en production (table scenarios_gardes), mémoire en local.
 // Même conservation que les traces : 12 mois.
-export interface DepotScenariosGardes {
+interface DepotScenariosGardes {
   enregistrer(garde: ScenarioGarde): Promise<void>;
   lireDepuis(depuis: Date): Promise<ScenarioGarde[]>;
 }

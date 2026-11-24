@@ -1,13 +1,7 @@
-import { useState } from "react";
 import { LogOut } from "lucide-react";
-import type { EspaceDirection as Espace } from "@/lib/direction.functions";
-import {
-  GROUPES_DIRECTION,
-  SECTIONS_DIRECTION,
-  SESSIONS_RELEVEES,
-  type SectionDirection,
-  type VueDirection,
-} from "@/data/direction";
+import type { EspaceDirection as Espace } from "@/lib/fonctions/direction.functions";
+import { GROUPES_DIRECTION, SECTIONS_DIRECTION } from "@/data/direction/direction";
+import type { PorteeDirection as Portee } from "@/domain/direction/portee";
 import { useProgrammeDirection } from "@/hooks/direction/use-programme-direction";
 import { PorteeDirection } from "@/components/direction/PorteeDirection";
 import { RapportSession } from "@/components/direction/statistiques/RapportSession";
@@ -23,20 +17,23 @@ const LIEN =
 // fois (toute l'école ou un programme, quelle session). La vue d'ensemble ouvre l'espace.
 export function EspaceDirection({
   espace,
+  portee,
+  onPortee,
   onDeconnecter,
 }: {
   espace: Espace;
+  portee: Portee;
+  onPortee: (changement: Partial<Portee>) => void;
   onDeconnecter: () => void;
 }) {
-  const [section, setSection] = useState<SectionDirection>(SECTIONS_DIRECTION[0].id);
-  const [vue, setVue] = useState<VueDirection>("ecole");
-  const [session, setSession] = useState<string>(SESSIONS_RELEVEES[0]);
+  const { section, vue, session } = portee;
+  const setSection = (s: Portee["section"]) => onPortee({ section: s });
   const choix = useProgrammeDirection();
   const titre = SECTIONS_DIRECTION.find((s) => s.id === section)?.libelle;
   const estLecture = section === "synthese" || section === "inscriptions";
   const ouvrirProgramme = (id: string) => {
     choix.setProgramme(id);
-    setVue("programme");
+    onPortee({ vue: "programme" });
   };
 
   return (
@@ -73,9 +70,9 @@ export function EspaceDirection({
         {estLecture && (
           <PorteeDirection
             vue={vue}
-            onVue={setVue}
+            onVue={(v) => onPortee({ vue: v })}
             session={session}
-            onSession={setSession}
+            onSession={(s) => onPortee({ session: s as Portee["session"] })}
             programmes={espace.programmes}
             programme={choix.programme}
             onProgramme={choix.setProgramme}

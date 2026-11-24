@@ -1,5 +1,5 @@
 import type { ChoixProgramme as Choix } from "@/domain/programmes";
-import { SESSIONS_RELEVEES, VUES_DIRECTION, type VueDirection } from "@/data/direction";
+import { SESSIONS_RELEVEES, VUES_DIRECTION, type VueDirection } from "@/data/direction/direction";
 import { libelleSession } from "@/data/sessions";
 import { ChoixProgramme } from "@/components/assistant/champs/ChoixProgramme";
 import { Segmente } from "@/components/assistant/champs/Segmente";

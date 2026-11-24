@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conseilsSaisieSchema, type Conseils } from "@/domain/conseils";
+import { conseilsSaisieSchema, type Conseils } from "@/domain/direction/conseils";
 import { depotConseilsEnMemoire } from "@/server/conseils/depot-conseils.server";
 
 const conseils = (programme: string, texte: string): Conseils => ({

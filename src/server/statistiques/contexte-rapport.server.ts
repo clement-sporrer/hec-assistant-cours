@@ -1,11 +1,11 @@
-import { estProgrammeIa, PROGRAMMES } from "@/domain/profil";
+import { estProgrammeIa, PROGRAMMES } from "@/domain/etudiant/profil";
 import { chargerCatalogue, groupesOfficiels } from "@/server/catalogue/charger-catalogue.server";
 import { chargerProgrammeOfficiel } from "@/server/catalogue/programmes/charger-programme.server";
 import { placesParCours, type PlacesCours } from "@/server/statistiques/rapport-session";
 
 // Ce qu'un rapport de session met en face de la demande : les places et les titres des cours du programme,
 // et les programmes dont les recherches comptent.
-export interface ContexteRapport {
+interface ContexteRapport {
   places: Map<string, PlacesCours>;
   titres: Map<string, string>;
   // Date de la photo des places ; null sans données officielles.

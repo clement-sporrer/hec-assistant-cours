@@ -1,12 +1,15 @@
 import { ArrowRight } from "lucide-react";
-import type { RemplissageEcole } from "@/domain/remplissage";
-import { LIGNES_VUE_ENSEMBLE } from "@/data/direction";
+import type { RemplissageEcole } from "@/domain/direction/remplissage";
+import { LIGNES_VUE_ENSEMBLE } from "@/data/direction/direction";
 import { ECOLE } from "@/data/ecole";
-import { COUT_ENSEIGNEMENT_PAR_GROUPE, SOURCE_COUT_PAR_GROUPE } from "@/data/hypotheses-gain";
-import { dateCourte } from "@/lib/dates";
-import { sessionDansLaPhrase } from "@/lib/phrase-etat";
-import { part } from "@/lib/proportions";
-import { pluriel } from "@/lib/scenario-affichage";
+import {
+  COUT_ENSEIGNEMENT_PAR_GROUPE,
+  SOURCE_COUT_PAR_GROUPE,
+} from "@/data/direction/hypotheses-gain";
+import { dateCourte } from "@/lib/texte/dates";
+import { sessionDansLaPhrase } from "@/lib/texte/phrase-etat";
+import { part } from "@/lib/affichage/proportions";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
 import {
   accorder,
   enseignementEngage,
@@ -14,7 +17,7 @@ import {
   nombre,
   programmesBloques,
   programmesSousRemplis,
-} from "@/lib/synthese-direction";
+} from "@/lib/affichage/synthese-direction";
 import { Constat, ListeAgir } from "@/components/direction/inscriptions/Constat";
 
 const LIGNE =

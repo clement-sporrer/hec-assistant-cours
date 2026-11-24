@@ -1,4 +1,4 @@
-import type { CoursEchangeable } from "@/domain/recommandation";
+import type { CoursEchangeable } from "@/domain/etudiant/recommandation";
 import type { Combinaison, Option } from "@/server/moteur/recherche";
 
 // Les autres cours possibles : ceux qui entrent dans au moins un horaire valide (sans conflit, règles et limites

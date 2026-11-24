@@ -1,8 +1,8 @@
-import type { BilanProgramme, CreditsBilan } from "@/domain/bilan";
-import { phraseEtat, sessionAvecArticle } from "@/lib/phrase-etat";
-import { pluriel } from "@/lib/scenario-affichage";
+import type { BilanProgramme, CreditsBilan } from "@/domain/etudiant/bilan";
+import { phraseEtat, sessionAvecArticle } from "@/lib/texte/phrase-etat";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
-import { ProgressionBlocs } from "@/components/assistant/resultats/ProgressionBlocs";
+import { ProgressionBlocs } from "@/components/assistant/resultats/scenarios/ProgressionBlocs";
 import { BilanCredits } from "@/components/accueil/BilanCredits";
 import { FenetresUniques } from "@/components/accueil/FenetresUniques";
 import { ListeCoursBilan } from "@/components/accueil/ListeCoursBilan";

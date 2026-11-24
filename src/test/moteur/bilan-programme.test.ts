@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { construireBilanProgramme } from "@/server/moteur/bilan-programme";
+import { construireBilanProgramme } from "@/server/moteur/bilan/bilan-programme";
 import { catalogueTest, profilTest, regleTest } from "@/test/moteur/fixture";
 
 describe("bilan du programme (où j'en suis)", () => {

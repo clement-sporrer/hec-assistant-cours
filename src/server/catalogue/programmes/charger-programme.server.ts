@@ -56,7 +56,7 @@ const coursDuProgrammeSchema = z.object({
   titre: z.string(),
   cours: z.array(z.object({ code: z.string() })),
 });
-export interface CoursDuProgramme {
+interface CoursDuProgramme {
   id: string;
   titre: string;
   type: string | null;

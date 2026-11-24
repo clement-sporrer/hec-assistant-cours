@@ -7,7 +7,7 @@ import {
   RESULTATS_PROGRAMME_MAX,
 } from "@/data/programmes";
 import { chercherProgrammes } from "@/lib/recherche-programme";
-import { pluriel } from "@/lib/scenario-affichage";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
 
 const libelleType = (type: string | null) =>
   (type && LIBELLE_TYPE_PROGRAMME[type]) || LIBELLE_TYPE_AUTRE;

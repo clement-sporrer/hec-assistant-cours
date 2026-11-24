@@ -18,7 +18,7 @@ export interface FamilleDisponible {
 }
 
 // Un mot générique (« services », « public ») ne suffit pas à faire d'un cours un membre : il en faut deux, distincts.
-export const MOTS_COMMUNS_MIN = 2;
+const MOTS_COMMUNS_MIN = 2;
 
 // Cours qui font partie d'une famille : ceux dont la proximité à l'ensemble de ses mots-clés dépasse SEUIL_FAMILLE
 // et dont le titre ou la description contient au moins MOTS_COMMUNS_MIN de ces mots.

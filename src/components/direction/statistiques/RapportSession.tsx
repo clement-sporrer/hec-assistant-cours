@@ -3,18 +3,18 @@ import {
   DUREE_CONSERVATION_MOIS,
   type DemandeCours,
   type RapportSession as Rapport,
-} from "@/domain/statistiques";
+} from "@/domain/direction/statistiques";
 import { SESSIONS_CIBLES, libelleSession } from "@/data/sessions";
 import type { ChoixProgramme as Choix } from "@/domain/programmes";
 import { useProgrammeDirection } from "@/hooks/direction/use-programme-direction";
 import { useRapportSession } from "@/hooks/direction/use-rapport-session";
 import { ChoixProgramme } from "@/components/assistant/champs/ChoixProgramme";
-import { dateCourte } from "@/lib/dates";
-import { pluriel } from "@/lib/scenario-affichage";
+import { dateCourte } from "@/lib/texte/dates";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { BandeauIndicateurs, Classement, Indicateur } from "@/components/direction/Indicateurs";
-import { part } from "@/lib/proportions";
+import { part } from "@/lib/affichage/proportions";
 import { ECOLE } from "@/data/ecole";
 import { NOM_PRODUIT } from "@/data/produit";
 

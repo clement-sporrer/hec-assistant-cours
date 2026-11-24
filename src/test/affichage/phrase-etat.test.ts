@@ -2,10 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   libelleActivite,
   phraseEtat,
-  phraseFin,
   sessionAvecArticle,
   sessionDansLaPhrase,
-} from "@/lib/phrase-etat";
+} from "@/lib/texte/phrase-etat";
 
 const credits = (restants: number, reserves: number) => ({
   total: 45,
@@ -36,22 +35,7 @@ describe("phrase d'état du tableau de bord", () => {
   });
 });
 
-describe("fin des cours", () => {
-  it("date la fin d'après le plan", () => {
-    const plan = { fin_des_cours: { id: "A2027" }, credits_sans_cours_connus: 0 };
-    expect(phraseFin(plan)).toBe("Fin des cours prévue à l'automne 2027.");
-  });
-
-  it("ne date pas la fin quand des crédits restent sans cours connus", () => {
-    expect(phraseFin({ fin_des_cours: null, credits_sans_cours_connus: 36 })).toContain(
-      "36 crédits restent sans cours connus",
-    );
-  });
-
-  it("attend le plan", () => {
-    expect(phraseFin(null)).toBeNull();
-  });
-
+describe("sessions dans la phrase", () => {
   it("met les sessions dans la phrase", () => {
     expect([sessionAvecArticle("H2027"), sessionDansLaPhrase("E2027")]).toEqual([
       "l'hiver 2027",

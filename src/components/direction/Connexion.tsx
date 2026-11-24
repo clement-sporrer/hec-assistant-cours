@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { connecterDirection } from "@/lib/direction.functions";
+import { connecterDirection } from "@/lib/fonctions/direction.functions";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 
 export function Connexion({ onConnecte }: { onConnecte: () => void }) {

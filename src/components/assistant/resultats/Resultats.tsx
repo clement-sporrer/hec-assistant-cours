@@ -1,37 +1,40 @@
 import { useState } from "react";
 import { AlertTriangle } from "lucide-react";
-import type { Preferences } from "@/domain/preferences";
+import type { Preferences } from "@/domain/etudiant/preferences";
 import type {
   Ajustement,
   CoursPropose,
   CoursReferentiel,
   Reponse,
   Requete,
-} from "@/domain/recommandation";
-import { LETTRES, pluriel } from "@/lib/scenario-affichage";
+} from "@/domain/etudiant/recommandation";
+import { LETTRES, pluriel } from "@/lib/affichage/scenario-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
-import { AucuneSolution } from "@/components/assistant/resultats/AucuneSolution";
+import { AucuneSolution } from "@/components/assistant/resultats/echec/AucuneSolution";
 import { AutresCours } from "@/components/assistant/resultats/AutresCours";
 import { BarreRecherche } from "@/components/assistant/resultats/BarreRecherche";
 import {
   CalendrierSemaine,
   LegendeSemaine,
-} from "@/components/assistant/resultats/CalendrierSemaine";
+} from "@/components/assistant/resultats/calendrier/CalendrierSemaine";
 import { ChatHoraire } from "@/components/assistant/chat/ChatHoraire";
 import { Partager } from "@/components/assistant/partage/Partager";
-import { ExportScenario } from "@/components/assistant/resultats/ExportScenario";
-import { FicheCours } from "@/components/assistant/resultats/FicheCours";
-import { useAjustementHoraire } from "@/hooks/use-ajustement-horaire";
-import { useChatDisponible } from "@/hooks/use-chat-horaire";
-import { useGlissement } from "@/hooks/use-glissement";
-import { useImpression } from "@/hooks/use-impression";
+import { ExportScenario } from "@/components/assistant/resultats/scenarios/ExportScenario";
+import { FicheCours } from "@/components/assistant/resultats/calendrier/FicheCours";
+import { useAjustementHoraire } from "@/hooks/recherche/use-ajustement-horaire";
+import { useChatDisponible } from "@/hooks/recherche/use-chat-horaire";
+import { useGlissement } from "@/hooks/interface/use-glissement";
+import { useImpression } from "@/hooks/partage/use-impression";
 import { ImpressionHoraire } from "@/components/assistant/impression/ImpressionHoraire";
-import { GarderScenario } from "@/components/assistant/resultats/GarderScenario";
-import { ListeBlocages } from "@/components/assistant/resultats/ListeBlocages";
-import { ListeCours, type ActionsCours } from "@/components/assistant/resultats/ListeCours";
-import { NoteFiabilite } from "@/components/assistant/resultats/NoteFiabilite";
-import { ProgressionBlocs } from "@/components/assistant/resultats/ProgressionBlocs";
-import { OngletsScenarios } from "@/components/assistant/resultats/OngletsScenarios";
+import { GarderScenario } from "@/components/assistant/resultats/scenarios/GarderScenario";
+import { ListeBlocages } from "@/components/assistant/resultats/echec/ListeBlocages";
+import {
+  ListeCours,
+  type ActionsCours,
+} from "@/components/assistant/resultats/scenarios/ListeCours";
+import { NoteFiabilite } from "@/components/assistant/resultats/scenarios/NoteFiabilite";
+import { ProgressionBlocs } from "@/components/assistant/resultats/scenarios/ProgressionBlocs";
+import { OngletsScenarios } from "@/components/assistant/resultats/scenarios/OngletsScenarios";
 import { RecommandationProgramme } from "@/components/assistant/resultats/RecommandationProgramme";
 import { ReglagesRapides } from "@/components/assistant/resultats/ReglagesRapides";
 
