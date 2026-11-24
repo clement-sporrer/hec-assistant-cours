@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { MESSAGE_DONNEES_INDISPONIBLES } from "@/lib/erreurs";
 import { z } from "zod";
 import type { ChoixProgramme } from "@/domain/programmes";
 import {
@@ -10,10 +9,7 @@ import {
 } from "@/domain/etudiant/profil";
 import { estCatalogueParBlocs } from "@/domain/catalogue";
 import type { Referentiel, Reponse, Requete } from "@/domain/etudiant/recommandation";
-import {
-  chargerCatalogueDuProgramme,
-  chargerCatalogueEtudiant,
-} from "@/server/catalogue/programmes/catalogue-etudiant.server";
+import { chargerCatalogueDuProgramme } from "@/server/catalogue/programmes/catalogue-etudiant.server";
 import { ErreurDescriptions } from "@/server/catalogue/descriptions.server";
 import {
   famillesDuCatalogue,
@@ -25,9 +21,7 @@ import { listerChoixProgrammes } from "@/server/catalogue/programmes/choix-progr
 import { recommanderAvecTrace } from "@/server/moteur/recommander";
 import { construireBilanProgramme } from "@/server/moteur/bilan/bilan-programme";
 import type { BilanProgramme } from "@/domain/etudiant/bilan";
-import { reglesApplicables } from "@/server/regles/regles-officielles";
-import { porteeDuProgramme } from "@/domain/direction/regles";
-import { ErreurDepotRegles, lireRegles } from "@/server/regles/depot-regles.server";
+import { chargerCatalogueEtRegles } from "@/server/regles/catalogue-et-regles.server";
 import { depotTraces } from "@/server/statistiques/depot-traces.server";
 import { depotScenariosGardes } from "@/server/statistiques/depot-scenarios-gardes.server";
 import {
@@ -80,26 +74,12 @@ type ResultatBilan =
 export const obtenirBilan = createServerFn({ method: "POST" })
   .validator((d: unknown) => z.object({ profil: profilSchema }).parse(d))
   .handler(async ({ data }): Promise<ResultatBilan> => {
-    try {
-      const [chargement, regles] = await Promise.all([
-        chargerCatalogueEtudiant(data.profil),
-        lireRegles(),
-      ]);
-      if (!chargement.estDisponible) return chargement;
-      const appliquees = reglesApplicables(
-        regles,
-        chargement.reglesOfficielles,
-        porteeDuProgramme(data.profil.programme),
-      );
-      return {
-        estDisponible: true,
-        bilan: construireBilanProgramme(chargement.catalogue, appliquees, data.profil),
-      };
-    } catch (erreur) {
-      if (!(erreur instanceof ErreurDepotRegles)) throw erreur;
-      console.error(erreur.message);
-      return { estDisponible: false, raison: MESSAGE_DONNEES_INDISPONIBLES };
-    }
+    const charge = await chargerCatalogueEtRegles(data.profil);
+    if (!charge.estDisponible) return charge;
+    return {
+      estDisponible: true,
+      bilan: construireBilanProgramme(charge.catalogue, charge.regles, data.profil),
+    };
   });
 
 // Fin de la bienvenue : un profil de plus, compté sans rien garder du dossier. Jamais une erreur pour l'étudiant.
@@ -154,36 +134,21 @@ export const obtenirScenarios = createServerFn({ method: "POST" })
     // La durée mesurée par le navigateur ne doit jamais entrer dans le moteur de décision : on la retire
     // de la requête avant de la lui passer, elle ne sert qu'à la trace anonyme.
     const { duree_premier_horaire_s, ...requete } = data;
-    try {
-      // Règles et horaires relus à chaque demande : une modification de la direction s'applique tout de suite.
-      const [chargement, regles] = await Promise.all([
-        chargerCatalogueEtudiant(requete.profil),
-        lireRegles(),
-      ]);
-      if (!chargement.estDisponible) return { statut: "erreur", message: chargement.raison };
-      const pertinences = await lireInterets(requete.preferences.interets);
-      const { reponse, coursRetenusParRegles } = recommanderAvecTrace(
-        chargement.catalogue,
-        reglesApplicables(
-          regles,
-          chargement.reglesOfficielles,
-          porteeDuProgramme(requete.profil.programme),
-        ),
-        requete,
-        pertinences,
-      );
-      await tracer(
-        requete,
-        reponse,
-        coursRetenusParRegles,
-        new Date(),
-        duree_premier_horaire_s ?? null,
-      );
-      return reponse;
-    } catch (erreur) {
-      if (!(erreur instanceof ErreurDepotRegles)) throw erreur;
-      // Le détail (réponse du stockage) reste dans les journaux du serveur, jamais chez l'étudiant.
-      console.error(erreur.message);
-      return { statut: "erreur", message: MESSAGE_DONNEES_INDISPONIBLES };
-    }
+    const charge = await chargerCatalogueEtRegles(requete.profil);
+    if (!charge.estDisponible) return { statut: "erreur", message: charge.raison };
+    const pertinences = await lireInterets(requete.preferences.interets);
+    const { reponse, coursRetenusParRegles } = recommanderAvecTrace(
+      charge.catalogue,
+      charge.regles,
+      requete,
+      pertinences,
+    );
+    await tracer(
+      requete,
+      reponse,
+      coursRetenusParRegles,
+      new Date(),
+      duree_premier_horaire_s ?? null,
+    );
+    return reponse;
   });

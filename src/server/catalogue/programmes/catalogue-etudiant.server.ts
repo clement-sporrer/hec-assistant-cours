@@ -23,7 +23,10 @@ type ChargementEtudiant =
 type ChargementProgramme =
   { estDisponible: true; catalogue: Catalogue } | { estDisponible: false; raison: string };
 
-type ProfilVersion = Pick<Profil, "programme" | "parcours" | "cheminement" | "annee_admission">;
+export type ProfilVersion = Pick<
+  Profil,
+  "programme" | "parcours" | "cheminement" | "annee_admission"
+>;
 
 const ID_OFFICIEL_PAR_IA = Object.fromEntries(
   Object.entries(IA_PAR_ID_OFFICIEL).map(([id, ia]) => [ia, id]),
