@@ -32,7 +32,7 @@ Où en est le projet et ce qui reste à faire. Installer et lancer : README. Fon
 8. **Relevés d'autres cycles** (B.A.A., certificat) : un seul relevé réel, de M. Sc., a servi de modèle.
 9. Rendu imprimé d'un horaire : mise en page vérifiée le 16 nov. avec les règles d'impression (une page lettre) ; reste un essai sur une vraie imprimante.
 
-Dette technique : `docs/dette-technique.md`. Remise au propre du 23 nov. : planificateur et import CSV retirés, dossiers rangés par sous-domaine, quatre défauts corrigés avec leur test (cases cochées perdues, portée de `/direction`, cours échoués, écritures de règles concurrentes). **Avant de déployer cette version, appliquer les migrations du 23 nov.** (`regles_version`, retrait de `horaires_importes`) : sans elles, la direction ne peut plus enregistrer de règle.
+Dette technique : `docs/dette-technique.md`. Remise au propre du 23 nov. : planificateur et import CSV retirés, dossiers rangés par sous-domaine, quatre défauts corrigés avec leur test (cases cochées perdues, portée de `/direction`, cours échoués, écritures de règles concurrentes). Migrations du 23 nov. (`regles_version`, retrait de `horaires_importes`) appliquées en production.
 
 ## À savoir
 
