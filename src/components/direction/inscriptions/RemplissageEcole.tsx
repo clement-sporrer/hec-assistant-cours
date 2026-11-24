@@ -1,8 +1,11 @@
-import type { RemplissageEcole as Ecole, RemplissageProgramme } from "@/domain/remplissage";
+import type {
+  RemplissageEcole as Ecole,
+  RemplissageProgramme,
+} from "@/domain/direction/remplissage";
 import { ECOLE } from "@/data/ecole";
-import { dateCourte } from "@/lib/dates";
-import { part } from "@/lib/proportions";
-import { pluriel } from "@/lib/scenario-affichage";
+import { dateCourte } from "@/lib/texte/dates";
+import { part } from "@/lib/affichage/proportions";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
 import { BandeauIndicateurs, Indicateur } from "@/components/direction/Indicateurs";
 
 function LigneProgramme({

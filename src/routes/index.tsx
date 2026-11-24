@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import type { Preferences } from "@/domain/preferences";
-import type { Referentiel } from "@/domain/recommandation";
+import type { Preferences } from "@/domain/etudiant/preferences";
+import type { Referentiel } from "@/domain/etudiant/recommandation";
 import type { ChoixProgramme } from "@/domain/programmes";
-import { listerProgrammes, obtenirReferentiel } from "@/lib/recommandation.functions";
-import { useReferentiel } from "@/hooks/use-referentiel";
-import { useRecherche } from "@/hooks/use-recherche";
+import { listerProgrammes, obtenirReferentiel } from "@/lib/fonctions/recommandation.functions";
+import { useReferentiel } from "@/hooks/recherche/use-referentiel";
+import { useRecherche } from "@/hooks/recherche/use-recherche";
 import { EnTete } from "@/components/assistant/EnTete";
 import { NavigationEtudiant } from "@/components/mise-en-page/NavigationEtudiant";
 import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
@@ -18,11 +18,11 @@ import {
   versProfil,
   versRequete,
   type Brouillon,
-} from "@/lib/brouillon";
-import { useDossierAppareil } from "@/hooks/use-dossier-appareil";
-import { useFocusTitre } from "@/hooks/use-focus-titre";
-import { useCompteProfil } from "@/hooks/use-compte-profil";
-import { useBilan } from "@/hooks/use-bilan";
+} from "@/lib/fichiers/brouillon";
+import { useDossierAppareil } from "@/hooks/dossier/use-dossier-appareil";
+import { useFocusTitre } from "@/hooks/interface/use-focus-titre";
+import { useCompteProfil } from "@/hooks/dossier/use-compte-profil";
+import { useBilan } from "@/hooks/recherche/use-bilan";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { Accueil } from "@/components/accueil/Accueil";
 import { ActionsDossier } from "@/components/dossier/ActionsDossier";

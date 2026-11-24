@@ -1,4 +1,4 @@
-import type { Regle } from "@/domain/regles";
+import type { Regle } from "@/domain/direction/regles";
 
 // Où vivent les règles de la direction. Le dépôt valide ce qui est lu.
 export interface StockageRegles {

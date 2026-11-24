@@ -1,6 +1,6 @@
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { reglesProgrammeSchema, type Regle } from "@/domain/regles";
+import { reglesProgrammeSchema, type Regle } from "@/domain/direction/regles";
 import type { StockageRegles } from "@/server/regles/stockage";
 import { stockageFichier } from "@/server/regles/stockage-fichier.server";
 import { stockageSupabase } from "@/server/regles/stockage-supabase.server";

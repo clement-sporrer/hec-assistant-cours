@@ -1,5 +1,5 @@
 import { estCatalogueParBlocs, type Bloc, type Catalogue } from "@/domain/catalogue";
-import { estProgrammeIa, type Programme } from "@/domain/profil";
+import { estProgrammeIa, type Programme } from "@/domain/etudiant/profil";
 import { codeDeBase } from "@/data/codes-cours";
 import {
   CREDITS_PAR_COURS_PROGRAMME,

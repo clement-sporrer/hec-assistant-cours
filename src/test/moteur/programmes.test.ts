@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Catalogue, Cours } from "@/domain/catalogue";
-import { profilSchema } from "@/domain/profil";
-import type { Reponse } from "@/domain/recommandation";
+import { profilSchema } from "@/domain/etudiant/profil";
+import type { Reponse } from "@/domain/etudiant/recommandation";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 import { recommander } from "@/server/moteur/recommander";
 import { catalogueTest, profilTest, requeteTest } from "@/test/moteur/fixture";

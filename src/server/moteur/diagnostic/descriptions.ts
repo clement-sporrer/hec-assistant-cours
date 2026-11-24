@@ -1,5 +1,5 @@
 import type { Cours } from "@/domain/catalogue";
-import type { SeanceProposee } from "@/domain/recommandation";
+import type { SeanceProposee } from "@/domain/etudiant/recommandation";
 import { jourLabel, libelleBloc, libelleCategorie } from "@/data/libelles";
 import { CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
 import type { ContexteMoteur } from "@/server/moteur/contexte";

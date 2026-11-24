@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Preferences } from "@/domain/preferences";
-import type { Reponse } from "@/domain/recommandation";
+import type { Preferences } from "@/domain/etudiant/preferences";
+import type { Reponse } from "@/domain/etudiant/recommandation";
 import { AUTRES_COURS_MAX } from "@/server/moteur/autres-cours";
 import { groupesSeChevauchent } from "@/server/moteur/horaires";
 import { recommander } from "@/server/moteur/recommander";

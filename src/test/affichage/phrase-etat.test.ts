@@ -4,7 +4,7 @@ import {
   phraseEtat,
   sessionAvecArticle,
   sessionDansLaPhrase,
-} from "@/lib/phrase-etat";
+} from "@/lib/texte/phrase-etat";
 
 const credits = (restants: number, reserves: number) => ({
   total: 45,

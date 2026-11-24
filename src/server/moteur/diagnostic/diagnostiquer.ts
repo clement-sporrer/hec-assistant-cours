@@ -1,4 +1,4 @@
-import type { Blocage } from "@/domain/recommandation";
+import type { Blocage } from "@/domain/etudiant/recommandation";
 import { CREDITS_PAR_COURS_PRESUMES, type CreditsProgramme } from "@/server/moteur/admissibilite";
 import {
   conflitsInevitables,

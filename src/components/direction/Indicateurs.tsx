@@ -1,5 +1,5 @@
-import type { Compte } from "@/domain/statistiques";
-import { part } from "@/lib/proportions";
+import type { Compte } from "@/domain/direction/statistiques";
+import { part } from "@/lib/affichage/proportions";
 
 // Chiffres clés et classements, partagés par le tableau de bord et le rapport de session.
 // À plat : un bandeau de chiffres et des listes séparées par des filets, sans cartes.

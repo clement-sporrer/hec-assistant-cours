@@ -1,11 +1,11 @@
-import type { Scenario, SessionResolue } from "@/domain/recommandation";
+import type { Scenario, SessionResolue } from "@/domain/etudiant/recommandation";
 import type { FicheCours } from "@/domain/fiche-cours";
 import { ECOLE } from "@/data/ecole";
 import { MENTION_SOURCE, NOM_PRODUIT } from "@/data/produit";
-import { CalendrierSemaine } from "@/components/assistant/resultats/CalendrierSemaine";
-import { seancesEnTexte } from "@/lib/scenario-texte";
-import { dateCourte } from "@/lib/dates";
-import type { ModeImpression } from "@/domain/impression";
+import { CalendrierSemaine } from "@/components/assistant/resultats/calendrier/CalendrierSemaine";
+import { seancesEnTexte } from "@/lib/texte/scenario-texte";
+import { dateCourte } from "@/lib/texte/dates";
+import type { ModeImpression } from "@/domain/etudiant/impression";
 
 // Le document imprimé, invisible à l'écran : une page lettre US avec la semaine et le tableau des cours,
 // puis, sur demande, une fiche par cours. Rien d'interactif, rien qui dépende de la largeur de l'écran.

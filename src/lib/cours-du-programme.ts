@@ -1,6 +1,6 @@
 import type { Cheminement } from "@/domain/catalogue";
-import type { Programme } from "@/domain/profil";
-import type { CoursReferentiel } from "@/domain/recommandation";
+import type { Programme } from "@/domain/etudiant/profil";
+import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
 
 // Filtre d'affichage seulement : quels cours montrer à cocher, aucune décision de recommandation.
 

@@ -1,4 +1,4 @@
-import type { VueDirection } from "@/data/direction";
+import type { VueDirection } from "@/data/direction/direction";
 import { useRemplissage, useRemplissageEcole } from "@/hooks/direction/use-remplissage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { RemplissageDuProgramme } from "@/components/direction/inscriptions/RemplissageDuProgramme";

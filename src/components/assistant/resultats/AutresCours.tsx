@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
-import type { CoursEchangeable } from "@/domain/recommandation";
+import type { CoursEchangeable } from "@/domain/etudiant/recommandation";
 import { libelleCategorie } from "@/data/libelles";
-import { seancesEnTexte } from "@/lib/scenario-texte";
+import { seancesEnTexte } from "@/lib/texte/scenario-texte";
 
 // Combien d'autres cours se lisent d'un coup ; le reste s'ouvre au clic.
 const VISIBLES = 5;

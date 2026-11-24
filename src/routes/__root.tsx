@@ -11,7 +11,7 @@ import {
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
-import { themeDeLaRecherche, variablesDuTheme } from "@/lib/theme";
+import { themeDeLaRecherche, variablesDuTheme } from "@/lib/affichage/theme";
 
 // La police est servie par le site (public/fonts, déclarée dans styles.css) ; le fichier latin est préchargé.
 const POLICE_LATINE = "/fonts/hanken-grotesk-latin.woff2";

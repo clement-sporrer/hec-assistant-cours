@@ -5,8 +5,8 @@ import {
   type Langue,
   type Saison,
 } from "@/domain/catalogue";
-import type { Priorite } from "@/domain/preferences";
-import type { ConditionRegle, TypeRegle } from "@/domain/regles";
+import type { Priorite } from "@/domain/etudiant/preferences";
+import type { ConditionRegle, TypeRegle } from "@/domain/direction/regles";
 
 const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 

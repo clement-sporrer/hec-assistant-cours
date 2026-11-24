@@ -1,4 +1,4 @@
-import { profilCreeSchema, type ProfilCree } from "@/domain/statistiques";
+import { profilCreeSchema, type ProfilCree } from "@/domain/direction/statistiques";
 import { clientSupabase } from "@/server/supabase/client.server";
 import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 import { limiteConservation, TRACES_LUES_MAX } from "@/server/statistiques/depot-traces.server";

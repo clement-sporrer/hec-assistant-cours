@@ -1,8 +1,8 @@
-import type { CreditsBilan } from "@/domain/bilan";
-import type { BlocProgression } from "@/domain/recommandation";
-import { lignesBilan, type LigneBilan } from "@/lib/bilan-affichage";
-import { nomActivite } from "@/lib/phrase-etat";
-import { largeurJauge } from "@/lib/proportions";
+import type { CreditsBilan } from "@/domain/etudiant/bilan";
+import type { BlocProgression } from "@/domain/etudiant/recommandation";
+import { lignesBilan, type LigneBilan } from "@/lib/affichage/bilan-affichage";
+import { nomActivite } from "@/lib/texte/phrase-etat";
+import { largeurJauge } from "@/lib/affichage/proportions";
 
 function Ligne({ titre, ligne }: { titre: string; ligne: LigneBilan }) {
   const reste = Math.max(0, ligne.requis - ligne.faits);

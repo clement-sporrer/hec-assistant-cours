@@ -1,11 +1,11 @@
 import { natureCategorie, type Cours, type Saison } from "@/domain/catalogue";
-import type { Plage, Preferences, Priorite } from "@/domain/preferences";
-import type { SeanceProposee } from "@/domain/recommandation";
+import type { Plage, Preferences, Priorite } from "@/domain/etudiant/preferences";
+import type { SeanceProposee } from "@/domain/etudiant/recommandation";
 import { jourLabel } from "@/data/libelles";
 import { seChevauchent } from "@/server/moteur/horaires";
 import { lirePertinence, raisonsDePertinence } from "@/server/moteur/pertinence/lecture";
 import { aDesCriteres, type PertinenceInterets } from "@/server/moteur/pertinence/types";
-import type { Progression } from "@/server/moteur/progression";
+import type { Progression } from "@/server/moteur/bilan/progression";
 
 // Le score ne départage que ce qui est déjà permis : indisponibilités, langues et règles du programme
 // sont des filtres stricts appliqués avant. Seuls les créneaux « à éviter » restent une préférence.

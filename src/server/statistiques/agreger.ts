@@ -4,8 +4,8 @@ import type {
   ScenarioGarde,
   StatistiquesRecherches,
   TraceRecherche,
-} from "@/domain/statistiques";
-import { estDureePremierHoraireValide } from "@/domain/statistiques";
+} from "@/domain/direction/statistiques";
+import { estDureePremierHoraireValide } from "@/domain/direction/statistiques";
 import { libelleProgramme } from "@/data/programmes";
 import { libelleSession } from "@/data/sessions";
 

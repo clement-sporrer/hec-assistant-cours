@@ -1,4 +1,4 @@
-import { useConseilsProgramme } from "@/hooks/use-conseils-programme";
+import { useConseilsProgramme } from "@/hooks/recherche/use-conseils-programme";
 import { CarteConseils } from "@/components/conseils/CarteConseils";
 
 // Recommandations de la direction du programme de l'étudiant ; rien n'est affiché tant qu'elle n'en a pas écrit.

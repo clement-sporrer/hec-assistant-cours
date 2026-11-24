@@ -1,7 +1,7 @@
 import type { Catalogue } from "@/domain/catalogue";
-import type { DemandeAjustement, Scenario } from "@/domain/recommandation";
-import type { Regle } from "@/domain/regles";
-import { construireBilanBlocs } from "@/server/moteur/bilan-blocs";
+import type { DemandeAjustement, Scenario } from "@/domain/etudiant/recommandation";
+import type { Regle } from "@/domain/direction/regles";
+import { construireBilanBlocs } from "@/server/moteur/bilan/bilan-blocs";
 import { critereScenario } from "@/server/moteur/calcul";
 import { construireOptions } from "@/server/moteur/options";
 import { preparerContexte, versScenario } from "@/server/moteur/recommander";

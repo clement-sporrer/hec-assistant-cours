@@ -1,5 +1,5 @@
 import type { Cours } from "@/domain/catalogue";
-import type { Preferences } from "@/domain/preferences";
+import type { Preferences } from "@/domain/etudiant/preferences";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { evaluerOption, touchePlage } from "@/server/moteur/evaluation";
 import { seancesCompletes } from "@/server/moteur/horaires";

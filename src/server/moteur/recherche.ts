@@ -5,7 +5,7 @@ import {
   estObligatoire,
   type CreditsProgramme,
 } from "@/server/moteur/admissibilite";
-import type { SeanceProposee } from "@/domain/recommandation";
+import type { SeanceProposee } from "@/domain/etudiant/recommandation";
 import type { Evaluation } from "@/server/moteur/evaluation";
 import { groupesSeChevauchent } from "@/server/moteur/horaires";
 

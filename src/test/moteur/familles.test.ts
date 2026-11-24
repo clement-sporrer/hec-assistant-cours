@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { FAMILLES_INTERETS, familleParId } from "@/data/familles-interets";
-import type { Preferences } from "@/domain/preferences";
-import { preferencesSchema } from "@/domain/preferences";
-import type { Reponse } from "@/domain/recommandation";
+import type { Preferences } from "@/domain/etudiant/preferences";
+import { preferencesSchema } from "@/domain/etudiant/preferences";
+import type { Reponse } from "@/domain/etudiant/recommandation";
 import {
   COURS_PAR_FAMILLE_MIN,
   coursDeLaFamille,

@@ -2,15 +2,15 @@ import { natureCategorie } from "@/domain/catalogue";
 import { useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import type { Cheminement } from "@/domain/catalogue";
-import type { Programme } from "@/domain/profil";
-import type { CoursReferentiel } from "@/domain/recommandation";
+import type { Programme } from "@/domain/etudiant/profil";
+import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
 import {
   coursDuProgramme,
   uneLigneParCours,
   varianteAnglaise,
   type CoursAffiche,
 } from "@/lib/cours-du-programme";
-import { pluriel } from "@/lib/scenario-affichage";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
 
 // Les obligatoires restent visibles ; le reste se déplie : on coche vite ce que presque tout le monde a fait.
 const CATEGORIES_VISIBLES = ["obligatoire_specialisation", "obligatoire_programme"];

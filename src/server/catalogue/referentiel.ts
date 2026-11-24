@@ -1,6 +1,6 @@
 import type { Catalogue } from "@/domain/catalogue";
-import { PROGRAMMES, type Programme } from "@/domain/profil";
-import type { CoursReferentiel, Referentiel } from "@/domain/recommandation";
+import { PROGRAMMES, type Programme } from "@/domain/etudiant/profil";
+import type { CoursReferentiel, Referentiel } from "@/domain/etudiant/recommandation";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { resoudreSession } from "@/server/moteur/horaires";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";

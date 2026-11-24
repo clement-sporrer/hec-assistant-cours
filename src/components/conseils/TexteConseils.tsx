@@ -1,5 +1,5 @@
-import type { SegmentConseils } from "@/domain/conseils";
-import { decouperConseils } from "@/lib/conseils-texte";
+import type { SegmentConseils } from "@/domain/direction/conseils";
+import { decouperConseils } from "@/lib/texte/conseils-texte";
 
 function Segments({ segments }: { segments: SegmentConseils[] }) {
   return segments.map((s, i) => {

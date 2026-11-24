@@ -1,5 +1,5 @@
 import { Ban, Clock } from "lucide-react";
-import type { Plage } from "@/domain/preferences";
+import type { Plage } from "@/domain/etudiant/preferences";
 import {
   CRENEAUX,
   definirCase,

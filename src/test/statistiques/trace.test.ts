@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { TraceRecherche } from "@/domain/statistiques";
+import type { TraceRecherche } from "@/domain/direction/statistiques";
 import { recommanderAvecTrace } from "@/server/moteur/recommander";
 import { agregerTraces } from "@/server/statistiques/agreger";
 import { construireTrace } from "@/server/statistiques/trace";

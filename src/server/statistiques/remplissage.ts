@@ -5,7 +5,7 @@ import type {
   RemplissageProgramme,
   RemplissageSession,
   SignalRemplissage,
-} from "@/domain/remplissage";
+} from "@/domain/direction/remplissage";
 import { codeDeBase } from "@/data/codes-cours";
 
 type Groupe = ProgrammeOfficiel["groupes"][number];

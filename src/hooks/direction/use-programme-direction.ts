@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { porteeDuProgramme } from "@/domain/regles";
+import { porteeDuProgramme } from "@/domain/direction/regles";
 
 // Le dernier programme choisi, gardé sur l'appareil : une direction gère en général un seul programme.
 const CLE_PROGRAMME = "credo:direction:programme";

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import type { Conseils, ConseilsSaisie } from "@/domain/conseils";
+import type { Conseils, ConseilsSaisie } from "@/domain/direction/conseils";
 import {
   enregistrerConseils,
   obtenirConseilsDirection,
   retirerConseilsProgramme,
   type ConseilsDirection,
-} from "@/lib/conseils.functions";
+} from "@/lib/fonctions/conseils.functions";
 import { useActionDirection } from "@/hooks/direction/use-action-direction";
 
 // Recommandations du programme choisi : chargées à chaque changement de programme, enregistrées ou retirées d'un coup.

@@ -1,5 +1,5 @@
-import type { Preferences } from "@/domain/preferences";
-import type { EtatGroupe, GroupeDuCours } from "@/domain/recommandation";
+import type { Preferences } from "@/domain/etudiant/preferences";
+import type { EtatGroupe, GroupeDuCours } from "@/domain/etudiant/recommandation";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { evaluerOption, touchePlage } from "@/server/moteur/evaluation";
 import { groupesSeChevauchent, seancesCompletes } from "@/server/moteur/horaires";

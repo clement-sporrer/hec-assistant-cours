@@ -1,5 +1,5 @@
 import { ANNEES_ADMISSION_PROPOSEES } from "@/data/programmes";
-import { avecParcours, parcoursAffiche, type Brouillon } from "@/lib/brouillon";
+import { avecParcours, parcoursAffiche, type Brouillon } from "@/lib/fichiers/brouillon";
 import { Champ } from "@/components/assistant/etapes/Champ";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 

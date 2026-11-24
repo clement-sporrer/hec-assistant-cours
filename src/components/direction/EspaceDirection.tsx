@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { LogOut } from "lucide-react";
-import type { EspaceDirection as Espace } from "@/lib/direction.functions";
+import type { EspaceDirection as Espace } from "@/lib/fonctions/direction.functions";
 import {
   GROUPES_DIRECTION,
   SECTIONS_DIRECTION,
   SESSIONS_RELEVEES,
   type SectionDirection,
   type VueDirection,
-} from "@/data/direction";
+} from "@/data/direction/direction";
 import { useProgrammeDirection } from "@/hooks/direction/use-programme-direction";
 import { PorteeDirection } from "@/components/direction/PorteeDirection";
 import { RapportSession } from "@/components/direction/statistiques/RapportSession";

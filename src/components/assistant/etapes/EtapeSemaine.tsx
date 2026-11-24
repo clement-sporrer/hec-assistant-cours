@@ -1,5 +1,9 @@
-import { NOMBRE_COURS_MAX, NOMBRE_COURS_MIN, type Preferences } from "@/domain/preferences";
-import type { SessionReferentiel } from "@/domain/recommandation";
+import {
+  NOMBRE_COURS_MAX,
+  NOMBRE_COURS_MIN,
+  type Preferences,
+} from "@/domain/etudiant/preferences";
+import type { SessionReferentiel } from "@/domain/etudiant/recommandation";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { Compteur } from "@/components/assistant/champs/Compteur";
 import { GrilleSemaine } from "@/components/assistant/champs/GrilleSemaine";

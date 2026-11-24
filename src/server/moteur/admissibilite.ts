@@ -1,5 +1,5 @@
 import { natureCategorie, type Catalogue, type Cours } from "@/domain/catalogue";
-import type { Profil } from "@/domain/profil";
+import type { Profil } from "@/domain/etudiant/profil";
 
 // Seules ces catégories se planifient comme des cours ; les activités de recherche en sont exclues,
 // la préparation seulement si l'admission l'exige.

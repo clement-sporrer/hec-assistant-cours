@@ -4,7 +4,7 @@ import type {
   RapportSession,
   ScenarioGarde,
   TraceRecherche,
-} from "@/domain/statistiques";
+} from "@/domain/direction/statistiques";
 import { codeDeBase } from "@/data/codes-cours";
 import {
   aEviteUnPrealable,

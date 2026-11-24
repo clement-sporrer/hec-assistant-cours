@@ -1,8 +1,8 @@
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
-import type { Preferences } from "@/domain/preferences";
+import type { Preferences } from "@/domain/etudiant/preferences";
 import { natureCategorie } from "@/domain/catalogue";
-import type { Referentiel } from "@/domain/recommandation";
-import { champsManquantsSession, type Brouillon } from "@/lib/brouillon";
+import type { Referentiel } from "@/domain/etudiant/recommandation";
+import { champsManquantsSession, type Brouillon } from "@/lib/fichiers/brouillon";
 import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
 import { libelleSession } from "@/data/sessions";

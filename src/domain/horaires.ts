@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { coursSchema, groupeSchema } from "@/domain/catalogue";
-import { TYPES_REGLE } from "@/domain/regles";
+import { TYPES_REGLE } from "@/domain/direction/regles";
 
 // Identifiant de session : saison (A, H, E) et année.
 export const SESSION_ID = z.string().regex(/^[AHE]\d{4}$/);

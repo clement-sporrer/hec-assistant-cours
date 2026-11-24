@@ -1,8 +1,8 @@
 import { BoutonConfirme } from "@/components/direction/BoutonConfirme";
 import { CodeCours, CoursExiges } from "@/components/direction/regles/CodesRegle";
 import { FicheRegle } from "@/components/direction/regles/FicheRegle";
-import type { CoursReferentiel } from "@/domain/recommandation";
-import type { Regle } from "@/domain/regles";
+import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
+import type { Regle } from "@/domain/direction/regles";
 import { LIBELLE_CONDITION_REGLE, LIBELLE_TYPE_REGLE } from "@/data/libelles";
 
 const COLONNES = ["Cours", "Exige", "Type", "S'applique à", "Note", "Active", ""];

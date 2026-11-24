@@ -1,4 +1,4 @@
-import type { NiveauPlage, Plage } from "@/domain/preferences";
+import type { NiveauPlage, Plage } from "@/domain/etudiant/preferences";
 
 // Les 4 créneaux de cours HEC, élargis pour couvrir les variantes d'été (08:00, 18:00) sans se chevaucher.
 export const CRENEAUX = [

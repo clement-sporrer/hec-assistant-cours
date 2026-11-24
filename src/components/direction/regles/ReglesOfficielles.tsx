@@ -1,6 +1,6 @@
 import { RotateCcw, Ban } from "lucide-react";
-import type { CoursReferentiel } from "@/domain/recommandation";
-import { coursSatisfaisant, type Regle } from "@/domain/regles";
+import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
+import { coursSatisfaisant, type Regle } from "@/domain/direction/regles";
 import { LIBELLE_TYPE_REGLE } from "@/data/libelles";
 import { ECOLE } from "@/data/ecole";
 

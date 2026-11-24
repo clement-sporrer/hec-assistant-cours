@@ -5,7 +5,7 @@ import {
   deconnecterDirection,
   obtenirEspaceDirection,
   obtenirEtatDirection,
-} from "@/lib/direction.functions";
+} from "@/lib/fonctions/direction.functions";
 import { EnTete } from "@/components/assistant/EnTete";
 import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Printer } from "lucide-react";
-import type { ModeImpression } from "@/domain/impression";
+import type { ModeImpression } from "@/domain/etudiant/impression";
 
 const MODES: readonly [ModeImpression, string][] = [
   ["horaire", "L'horaire seul"],

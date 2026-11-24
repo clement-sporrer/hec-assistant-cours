@@ -1,4 +1,4 @@
-import type { SaisonEntree } from "@/domain/profil";
+import type { SaisonEntree } from "@/domain/etudiant/profil";
 
 // Lit dans le texte d'un relevé ce qui évite des questions à l'étudiant : son programme et son année d'admission.
 // Rien n'est deviné : un programme à égalité avec un autre n'est pas choisi, il est proposé.

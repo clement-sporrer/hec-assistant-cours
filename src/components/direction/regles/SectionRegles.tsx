@@ -1,5 +1,5 @@
-import type { EspaceDirection as Espace } from "@/lib/direction.functions";
-import { PORTEE_IA, type Regle } from "@/domain/regles";
+import type { EspaceDirection as Espace } from "@/lib/fonctions/direction.functions";
+import { PORTEE_IA, type Regle } from "@/domain/direction/regles";
 import { useEspaceDirection } from "@/hooks/direction/use-espace-direction";
 import { usePorteeDirection } from "@/hooks/direction/use-portee-direction";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";

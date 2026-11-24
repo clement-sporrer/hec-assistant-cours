@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Reponse } from "@/domain/recommandation";
-import { construireBilanBlocs } from "@/server/moteur/bilan-blocs";
+import type { Reponse } from "@/domain/etudiant/recommandation";
+import { construireBilanBlocs } from "@/server/moteur/bilan/bilan-blocs";
 import { recommander } from "@/server/moteur/recommander";
 import { catalogueTest, profilTest, requeteTest } from "@/test/moteur/fixture";
 

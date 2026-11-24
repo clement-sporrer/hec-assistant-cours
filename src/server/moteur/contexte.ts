@@ -1,7 +1,7 @@
 import type { Catalogue } from "@/domain/catalogue";
-import type { SessionResolue } from "@/domain/recommandation";
+import type { SessionResolue } from "@/domain/etudiant/recommandation";
 import type { Admissibilite } from "@/server/moteur/admissibilite";
-import type { Progression } from "@/server/moteur/progression";
+import type { Progression } from "@/server/moteur/bilan/progression";
 import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
 import type { ApplicationRegles } from "@/server/moteur/regles";
 

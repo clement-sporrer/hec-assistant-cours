@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contientEnveloppe, decouperConseils, nettoyerCourriel } from "@/lib/conseils-texte";
+import { contientEnveloppe, decouperConseils, nettoyerCourriel } from "@/lib/texte/conseils-texte";
 
 const COURRIEL = `Bonjour,
 

@@ -1,4 +1,4 @@
-import type { CoursChat, DemandeChat } from "@/domain/chat";
+import type { CoursChat, DemandeChat } from "@/domain/etudiant/chat";
 import type { FicheCours } from "@/domain/fiche-cours";
 import { jourLabel, libelleCategorie, LIBELLE_LANGUE } from "@/data/libelles";
 import { ECOLE } from "@/data/ecole";

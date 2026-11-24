@@ -1,4 +1,4 @@
-import { estProgrammeIa, PROGRAMMES } from "@/domain/profil";
+import { estProgrammeIa, PROGRAMMES } from "@/domain/etudiant/profil";
 import { chargerCatalogue, groupesOfficiels } from "@/server/catalogue/charger-catalogue.server";
 import { chargerProgrammeOfficiel } from "@/server/catalogue/programmes/charger-programme.server";
 import { placesParCours, type PlacesCours } from "@/server/statistiques/rapport-session";

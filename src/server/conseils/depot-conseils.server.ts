@@ -1,4 +1,4 @@
-import { conseilsSchema, type Conseils } from "@/domain/conseils";
+import { conseilsSchema, type Conseils } from "@/domain/direction/conseils";
 import { clientSupabase } from "@/server/supabase/client.server";
 import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 

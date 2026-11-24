@@ -4,8 +4,8 @@ import {
   PRIORITES,
   TEXTE_INTERET_MAX,
   type Preferences,
-} from "@/domain/preferences";
-import type { FamilleReferentiel } from "@/domain/recommandation";
+} from "@/domain/etudiant/preferences";
+import type { FamilleReferentiel } from "@/domain/etudiant/recommandation";
 import { LIBELLE_LANGUE, LIBELLE_PRIORITE } from "@/data/libelles";
 import type { CoursAffiche } from "@/lib/cours-du-programme";
 import { Champ } from "@/components/assistant/etapes/Champ";

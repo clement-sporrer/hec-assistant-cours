@@ -1,4 +1,4 @@
-import { scenarioGardeSchema, type ScenarioGarde } from "@/domain/statistiques";
+import { scenarioGardeSchema, type ScenarioGarde } from "@/domain/direction/statistiques";
 import { clientSupabase } from "@/server/supabase/client.server";
 import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 import { limiteConservation, TRACES_LUES_MAX } from "@/server/statistiques/depot-traces.server";

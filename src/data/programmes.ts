@@ -1,4 +1,4 @@
-import { estProgrammeIa, type Programme, type ProgrammeIa } from "@/domain/profil";
+import { estProgrammeIa, type Programme, type ProgrammeIa } from "@/domain/etudiant/profil";
 
 // Structure officielle du D.E.S.S. et du microprogramme en intelligence d'affaires, relevée sur hec.ca le 29 oct. 2026.
 // Tous leurs cours existent déjà dans le catalogue de la M. Sc. : seuls les blocs et les catégories changent.

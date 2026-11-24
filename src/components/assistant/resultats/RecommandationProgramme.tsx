@@ -1,5 +1,5 @@
 import { CheckCircle2, Circle } from "lucide-react";
-import type { EtapeParcours } from "@/domain/recommandation";
+import type { EtapeParcours } from "@/domain/etudiant/recommandation";
 
 // Recommandation des professeurs du programme : un repère, sans effet sur les scénarios.
 export function RecommandationProgramme({ etapes }: { etapes: EtapeParcours[] | null }) {

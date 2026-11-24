@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { ChoixProgramme } from "@/domain/programmes";
-import type { Referentiel } from "@/domain/recommandation";
+import type { Referentiel } from "@/domain/etudiant/recommandation";
 import { ACCROCHE } from "@/data/produit";
-import { noterArriveeBienvenue } from "@/lib/mesure-premier-horaire";
-import { champsManquants, type Brouillon } from "@/lib/brouillon";
+import { noterArriveeBienvenue } from "@/lib/interaction/mesure-premier-horaire";
+import { champsManquants, type Brouillon } from "@/lib/fichiers/brouillon";
 import { ChampAdmission } from "@/components/dossier/ChampAdmission";
 import { ChampCoursFaits } from "@/components/dossier/ChampCoursFaits";
 import { ChampEcole } from "@/components/dossier/ChampEcole";
 import { ChampProgramme } from "@/components/dossier/ChampProgramme";
-import { ZoneDepotReleve } from "@/components/assistant/champs/ZoneDepotReleve";
-import { pluriel } from "@/lib/scenario-affichage";
-import { useFocusTitre } from "@/hooks/use-focus-titre";
-import { useReleveEnPremier, type DossierLu } from "@/hooks/use-releve-en-premier";
+import { ZoneDepotReleve } from "@/components/assistant/champs/releve/ZoneDepotReleve";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
+import { useFocusTitre } from "@/hooks/interface/use-focus-titre";
+import { useReleveEnPremier, type DossierLu } from "@/hooks/dossier/use-releve-en-premier";
 
 const QUESTIONS = [
   "Avez-vous votre relevé de notes ?",

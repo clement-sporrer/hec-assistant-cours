@@ -1,6 +1,6 @@
 import type { Catalogue } from "@/domain/catalogue";
-import type { Regle } from "@/domain/regles";
-import { estProgrammeIa, type Profil, type ProgrammeIa } from "@/domain/profil";
+import type { Regle } from "@/domain/direction/regles";
+import { estProgrammeIa, type Profil, type ProgrammeIa } from "@/domain/etudiant/profil";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { estVersionOfficielle } from "@/data/programmes";
 import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";

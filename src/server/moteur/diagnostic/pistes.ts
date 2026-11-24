@@ -1,5 +1,5 @@
 import { LANGUES, type Cours } from "@/domain/catalogue";
-import type { Preferences } from "@/domain/preferences";
+import type { Preferences } from "@/domain/etudiant/preferences";
 import { LIBELLE_LANGUE } from "@/data/libelles";
 import { estObligatoire } from "@/server/moteur/admissibilite";
 import { aUneSolution, calculer, type Calcul } from "@/server/moteur/calcul";

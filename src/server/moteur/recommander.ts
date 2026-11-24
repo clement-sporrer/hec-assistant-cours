@@ -1,5 +1,5 @@
 import { LANGUES, type Catalogue } from "@/domain/catalogue";
-import type { Preferences } from "@/domain/preferences";
+import type { Preferences } from "@/domain/etudiant/preferences";
 import type {
   Ajustement,
   ContexteEtudiant,
@@ -7,19 +7,19 @@ import type {
   Requete,
   Scenario,
   SessionResolue,
-} from "@/domain/recommandation";
-import type { Regle } from "@/domain/regles";
+} from "@/domain/etudiant/recommandation";
+import type { Regle } from "@/domain/direction/regles";
 import { LIBELLE_LANGUE } from "@/data/libelles";
 import { AVERTISSEMENT_COURS_AU_CHOIX_DESS } from "@/data/programmes";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 import { analyserAdmissibilite, CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
 import { listerAutresCours } from "@/server/moteur/autres-cours";
-import { construireBilanBlocs, type BilanBlocs } from "@/server/moteur/bilan-blocs";
+import { construireBilanBlocs, type BilanBlocs } from "@/server/moteur/bilan/bilan-blocs";
 import { aUneSolution, calculer, type Calcul } from "@/server/moteur/calcul";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { resoudreSession } from "@/server/moteur/horaires";
 import { diagnostiquer } from "@/server/moteur/diagnostic/diagnostiquer";
-import { construireProgression } from "@/server/moteur/progression";
+import { construireProgression } from "@/server/moteur/bilan/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
 import { lirePertinence } from "@/server/moteur/pertinence/lecture";
 import { decrireCriteres, type PertinenceInterets } from "@/server/moteur/pertinence/types";

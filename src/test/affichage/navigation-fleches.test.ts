@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { indexApresTouche, tabIndexItinerant } from "@/lib/navigation-fleches";
+import { indexApresTouche, tabIndexItinerant } from "@/lib/interaction/navigation-fleches";
 
 describe("navigation aux flèches dans un groupe de choix", () => {
   it("avance, recule et boucle aux extrémités", () => {

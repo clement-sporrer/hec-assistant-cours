@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { RemplissageCours, RemplissageProgramme } from "@/domain/remplissage";
-import { COUT_ENSEIGNEMENT_PAR_GROUPE } from "@/data/hypotheses-gain";
+import type { RemplissageCours, RemplissageProgramme } from "@/domain/direction/remplissage";
+import { COUT_ENSEIGNEMENT_PAR_GROUPE } from "@/data/direction/hypotheses-gain";
 import {
   coursComplets,
   coursSousRemplis,
@@ -9,7 +9,7 @@ import {
   placesLibres,
   programmesBloques,
   programmesSousRemplis,
-} from "@/lib/synthese-direction";
+} from "@/lib/affichage/synthese-direction";
 
 const programme = (id: string, obligatoires: number, sousMoitie: number): RemplissageProgramme => ({
   id,

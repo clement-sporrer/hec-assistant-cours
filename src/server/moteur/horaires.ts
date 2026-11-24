@@ -1,5 +1,5 @@
 import type { Catalogue, Groupe } from "@/domain/catalogue";
-import type { SeanceProposee, SessionResolue } from "@/domain/recommandation";
+import type { SeanceProposee, SessionResolue } from "@/domain/etudiant/recommandation";
 import { libelleSession, SAISON_PAR_LETTRE } from "@/data/sessions";
 
 const versMinutes = (heure: string) => Number(heure.slice(0, 2)) * 60 + Number(heure.slice(3, 5));

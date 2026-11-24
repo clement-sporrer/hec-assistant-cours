@@ -1,6 +1,6 @@
 import type { ChoixProgramme } from "@/domain/programmes";
-import type { Referentiel } from "@/domain/recommandation";
-import { champsManquants, type Brouillon } from "@/lib/brouillon";
+import type { Referentiel } from "@/domain/etudiant/recommandation";
+import { champsManquants, type Brouillon } from "@/lib/fichiers/brouillon";
 import { Champ } from "@/components/assistant/etapes/Champ";
 import { ChampAdmission } from "@/components/dossier/ChampAdmission";
 import { ChampCoursFaits } from "@/components/dossier/ChampCoursFaits";
