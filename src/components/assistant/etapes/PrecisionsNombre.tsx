@@ -1,4 +1,4 @@
-import type { Preferences } from "@/domain/preferences";
+import type { Preferences } from "@/domain/etudiant/preferences";
 import { Champ } from "@/components/assistant/etapes/Champ";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
 

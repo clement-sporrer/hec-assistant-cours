@@ -1,12 +1,18 @@
 import { useMemo } from "react";
 import { Copy, Download, Share2, X } from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
-import type { Scenario } from "@/domain/recommandation";
+import type { Scenario } from "@/domain/etudiant/recommandation";
 import { THEMES } from "@/data/themes";
-import { themeDeLaRecherche } from "@/lib/theme";
-import { horaireEnSvg } from "@/lib/image-horaire";
-import { CANAUX, LIBELLE_CANAL, lienDuCanal, texteDuPartage, titreDuPartage } from "@/lib/partage";
-import { usePartage } from "@/hooks/use-partage";
+import { themeDeLaRecherche } from "@/lib/affichage/theme";
+import { horaireEnSvg } from "@/lib/affichage/image-horaire";
+import {
+  CANAUX,
+  LIBELLE_CANAL,
+  lienDuCanal,
+  texteDuPartage,
+  titreDuPartage,
+} from "@/lib/fichiers/partage";
+import { usePartage } from "@/hooks/partage/use-partage";
 
 // Partager son horaire : une image et le lien de l'outil. Sur téléphone, la feuille de partage du système ;
 // sur ordinateur, le choix s'ouvre sur place. Distinct d'« Imprimer », qui produit le document complet.

@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { Download, Trash2, Upload } from "lucide-react";
-import type { Brouillon } from "@/lib/brouillon";
+import type { Brouillon } from "@/lib/fichiers/brouillon";
 import {
   depuisContenuFichier,
   NOM_FICHIER_DOSSIER,
   versContenuFichier,
-} from "@/lib/fichier-dossier";
+} from "@/lib/fichiers/fichier-dossier";
 
 const ERREUR_FICHIER = "Ce fichier n'est pas un dossier exporté par cet outil.";
 

@@ -4,6 +4,9 @@ import type { StockageRegles } from "@/server/regles/stockage";
 
 const CODE_FICHIER_ABSENT = "ENOENT";
 
+// Une seule instance écrit ce fichier (en local, ou /tmp d'une instance Vercel) : la file du dépôt suffit.
+const VERSION_UNIQUE = 0;
+
 // Fichier JSON { regles: [...] } sur disque, écrit de façon atomique (fichier temporaire puis renommage).
 export function stockageFichier(dossier: string): StockageRegles {
   const fichier = path.join(dossier, "regles-programme.json");
@@ -21,6 +24,7 @@ export function stockageFichier(dossier: string): StockageRegles {
       if (!Array.isArray(contenu.regles)) throw new Error("clé « regles » absente ou invalide");
       return contenu.regles;
     },
+    lireVersion: async () => VERSION_UNIQUE,
     async ecrire(regles) {
       const temporaire = `${fichier}.${process.pid}.tmp`;
       await mkdir(dossier, { recursive: true });

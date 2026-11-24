@@ -4,7 +4,7 @@ import { CalendarCheck, CalendarRange, ChevronRight, GraduationCap } from "lucid
 // Les trois étapes sont toujours là, dans cet ordre, avec le même nom sur téléphone et sur ordinateur ;
 // « Horaires » reste éteint tant qu'aucune recherche n'a été lancée, pour qu'on sache qu'il vient après.
 // Au téléphone, une barre d'onglets fixée en bas, sous le pouce ; sur grand écran, un fil dans l'en-tête.
-export type LieuEtudiant = "accueil" | "saisie" | "resultats" | "dossier";
+type LieuEtudiant = "accueil" | "saisie" | "resultats" | "dossier";
 
 const ETAPES = [
   { lieu: "accueil", libelle: "Dossier", Icone: GraduationCap },

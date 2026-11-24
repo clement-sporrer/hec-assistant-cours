@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Plage, Preferences } from "@/domain/preferences";
-import type { Reponse, Scenario } from "@/domain/recommandation";
+import type { Plage, Preferences } from "@/domain/etudiant/preferences";
+import type { Reponse, Scenario } from "@/domain/etudiant/recommandation";
 import { ajusterHoraire } from "@/server/moteur/ajuster";
 import { recommander } from "@/server/moteur/recommander";
 import { catalogueTest, requeteTest } from "@/test/moteur/fixture";

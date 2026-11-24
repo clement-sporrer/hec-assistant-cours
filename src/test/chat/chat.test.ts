@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { demandeChatSchema, QUESTION_MAX, type DemandeChat } from "@/domain/chat";
+import { demandeChatSchema, QUESTION_MAX, type DemandeChat } from "@/domain/etudiant/chat";
 import { construireMessages } from "@/server/chat/contexte";
 import { demanderAMistral, ErreurChat } from "@/server/chat/mistral.server";
 

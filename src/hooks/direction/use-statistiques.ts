@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import type { StatistiquesRecherches } from "@/domain/statistiques";
-import { periodeSchema } from "@/domain/statistiques";
-import { obtenirStatistiques } from "@/lib/direction.functions";
-import { PERIODE_PAR_DEFAUT } from "@/data/direction";
+import type { StatistiquesRecherches } from "@/domain/direction/statistiques";
+import { periodeSchema } from "@/domain/direction/statistiques";
+import { obtenirStatistiques } from "@/lib/fonctions/direction.functions";
+import { PERIODE_PAR_DEFAUT } from "@/data/direction/direction";
 import { ERREUR_RESEAU } from "@/lib/erreurs";
 
 // Statistiques de la période choisie, rechargées à chaque changement de période.

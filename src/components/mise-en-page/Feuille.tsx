@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
-import { useTirerPourFermer } from "@/hooks/use-tirer-pour-fermer";
+import { useTirerPourFermer } from "@/hooks/interface/use-tirer-pour-fermer";
 
 // Une feuille : ce qui s'ouvre par-dessus l'écran sans le quitter (la fiche d'un cours, une question).
 // Au téléphone, elle monte du bas et se tire vers le bas pour se fermer ; sur grand écran, une fenêtre au centre.

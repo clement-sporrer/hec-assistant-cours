@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { BlocProgression } from "@/domain/recommandation";
-import { lignesBilan } from "@/lib/bilan-affichage";
+import type { BlocProgression } from "@/domain/etudiant/recommandation";
+import { lignesBilan } from "@/lib/affichage/bilan-affichage";
 
 const bloc = (extra: Partial<BlocProgression>): BlocProgression => ({
   id: "B",

@@ -1,5 +1,5 @@
-import type { Compte } from "@/domain/statistiques";
-import { part } from "@/lib/proportions";
+import type { Compte } from "@/domain/direction/statistiques";
+import { part } from "@/lib/affichage/proportions";
 
 // Chiffres clés et classements, partagés par le tableau de bord et le rapport de session.
 // À plat : un bandeau de chiffres et des listes séparées par des filets, sans cartes.
@@ -40,7 +40,7 @@ export function Indicateur({
 }
 
 // neutre : ce que les étudiants demandent ; alerte : ce qui les bloque (ambre, pas turquoise).
-export type TonClassement = "neutre" | "alerte";
+type TonClassement = "neutre" | "alerte";
 const BARRE: Record<TonClassement, string> = {
   neutre: "bg-accent",
   alerte: "bg-ambre",

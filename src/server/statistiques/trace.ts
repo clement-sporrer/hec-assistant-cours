@@ -1,10 +1,10 @@
-import type { Reponse, Requete } from "@/domain/recommandation";
-import type { TraceRecherche } from "@/domain/statistiques";
-import { normaliserDureePremierHoraire } from "@/domain/statistiques";
+import type { Reponse, Requete } from "@/domain/etudiant/recommandation";
+import type { TraceRecherche } from "@/domain/direction/statistiques";
+import { normaliserDureePremierHoraire } from "@/domain/direction/statistiques";
 import { codeDeBase } from "@/data/codes-cours";
 
 // Réduit une recherche à sa trace anonyme : aucune donnée du dossier de l'étudiant n'en sort.
-// dureePremierHoraireS vient du navigateur (voir src/lib/mesure-premier-horaire.ts) ; jamais vu par le moteur.
+// dureePremierHoraireS vient du navigateur (voir src/lib/interaction/mesure-premier-horaire.ts) ; jamais vu par le moteur.
 export function construireTrace(
   requete: Requete,
   reponse: Reponse,

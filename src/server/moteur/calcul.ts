@@ -1,4 +1,4 @@
-import type { Preferences } from "@/domain/preferences";
+import type { Preferences } from "@/domain/etudiant/preferences";
 import { estObligatoire } from "@/server/moteur/admissibilite";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { clesImposees, construireOptions, type OptionsConstruites } from "@/server/moteur/options";

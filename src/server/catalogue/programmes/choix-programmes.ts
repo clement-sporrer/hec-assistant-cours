@@ -1,6 +1,6 @@
 import type { ChoixProgramme, ResumeProgramme } from "@/domain/programmes";
 import { CHEMINEMENTS } from "@/domain/catalogue";
-import type { ProgrammeIa } from "@/domain/profil";
+import type { ProgrammeIa } from "@/domain/etudiant/profil";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 
 // Pages officielles des programmes en intelligence d'affaires : servis par le classeur, sous leur identifiant court.

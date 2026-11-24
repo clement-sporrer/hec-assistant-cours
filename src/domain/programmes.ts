@@ -5,7 +5,7 @@ import { langueSchema } from "@/domain/catalogue";
 // Catalogue d'un programme tiré des pages officielles (data/clean/programmes/, scripts/collecte/construire_programmes.py).
 // Un fichier par programme : le moteur ne charge que celui de l'étudiant.
 
-export const NATURES_BLOC = [
+const NATURES_BLOC = [
   "obligatoire_programme",
   "option_specialisation",
   "preparation",
@@ -13,7 +13,7 @@ export const NATURES_BLOC = [
 ] as const;
 
 // D'où vient la nature d'un bloc : une correction relue, le titre publié, ou une déduction à relire.
-export const SOURCES_NATURE = ["correction", "titre", "calcul", "defaut"] as const;
+const SOURCES_NATURE = ["correction", "titre", "calcul", "defaut"] as const;
 export const SOURCES_A_RELIRE: readonly (typeof SOURCES_NATURE)[number][] = ["calcul", "defaut"];
 
 const blocOfficielSchema = z.object({
@@ -26,7 +26,7 @@ const blocOfficielSchema = z.object({
   codes: z.array(z.string()),
 });
 
-export const parcoursOfficielSchema = z.object({
+const parcoursOfficielSchema = z.object({
   // null : programme sans parcours.
   nom: z.string().nullable(),
   blocs: z.array(blocOfficielSchema),

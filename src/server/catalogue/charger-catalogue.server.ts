@@ -12,7 +12,7 @@ const fichiers = import.meta.glob<unknown>(
 const CHEMIN_CATALOGUE = "/data/clean/catalogue.json";
 const CHEMIN_OFFICIEL = "/data/clean/officiel-ia.json";
 
-export type ChargementCatalogue =
+type ChargementCatalogue =
   { estDisponible: true; catalogue: Catalogue } | { estDisponible: false; raison: string };
 
 let cache: ChargementCatalogue | null = null;

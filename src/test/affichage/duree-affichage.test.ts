@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formaterDuree } from "@/lib/duree-affichage";
+import { formaterDuree } from "@/lib/texte/duree-affichage";
 
 describe("mise en forme d'une durée", () => {
   it("affiche les minutes et les secondes à deux chiffres", () => {

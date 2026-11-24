@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, MessageCircle } from "lucide-react";
-import { QUESTION_MAX, type CoursChat } from "@/domain/chat";
-import type { CoursPropose } from "@/domain/recommandation";
+import { QUESTION_MAX, type CoursChat } from "@/domain/etudiant/chat";
+import type { CoursPropose } from "@/domain/etudiant/recommandation";
 import { FOURNISSEUR_CHAT, QUESTIONS_SUGGEREES } from "@/data/chat";
-import { useChatHoraire } from "@/hooks/use-chat-horaire";
+import { useChatHoraire } from "@/hooks/recherche/use-chat-horaire";
 import { Feuille } from "@/components/mise-en-page/Feuille";
 
 // Ce que le chat reçoit d'un cours : ce qui est à l'écran, rien du dossier.

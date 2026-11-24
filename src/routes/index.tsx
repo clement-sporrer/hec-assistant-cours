@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import type { Preferences } from "@/domain/preferences";
-import type { Referentiel } from "@/domain/recommandation";
+import type { Preferences } from "@/domain/etudiant/preferences";
+import type { Referentiel } from "@/domain/etudiant/recommandation";
 import type { ChoixProgramme } from "@/domain/programmes";
-import { listerProgrammes, obtenirReferentiel } from "@/lib/recommandation.functions";
-import { useReferentiel } from "@/hooks/use-referentiel";
-import { useRecherche } from "@/hooks/use-recherche";
+import { listerProgrammes, obtenirReferentiel } from "@/lib/fonctions/recommandation.functions";
+import { useReferentiel } from "@/hooks/recherche/use-referentiel";
+import { useRecherche } from "@/hooks/recherche/use-recherche";
 import { EnTete } from "@/components/assistant/EnTete";
 import { NavigationEtudiant } from "@/components/mise-en-page/NavigationEtudiant";
 import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
@@ -13,16 +13,16 @@ import { SqueletteResultats } from "@/components/mise-en-page/Squelette";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { PreparerSession } from "@/components/assistant/etapes/PreparerSession";
 import {
-  brouillonDepuis,
+  avecPreferences,
   parcoursAffiche,
   versProfil,
   versRequete,
   type Brouillon,
-} from "@/lib/brouillon";
-import { useDossierAppareil } from "@/hooks/use-dossier-appareil";
-import { useFocusTitre } from "@/hooks/use-focus-titre";
-import { useCompteProfil } from "@/hooks/use-compte-profil";
-import { useBilan } from "@/hooks/use-bilan";
+} from "@/lib/fichiers/brouillon";
+import { useDossierAppareil } from "@/hooks/dossier/use-dossier-appareil";
+import { useFocusTitre } from "@/hooks/interface/use-focus-titre";
+import { useCompteProfil } from "@/hooks/dossier/use-compte-profil";
+import { useBilan } from "@/hooks/recherche/use-bilan";
 import { SESSIONS_CIBLES } from "@/data/sessions";
 import { Accueil } from "@/components/accueil/Accueil";
 import { ActionsDossier } from "@/components/dossier/ActionsDossier";
@@ -114,17 +114,13 @@ function Assistant({
     recherche.reinitialiser();
     void recherche.lancer(requete);
   };
-  // Change la demande depuis les résultats : le formulaire garde la même version, rien n'est perdu.
   const changer = (preferences: Preferences) => {
-    if (!recherche.requete) return;
-    const requete = { ...recherche.requete, preferences };
-    setBrouillon(brouillonDepuis(requete));
-    void recherche.lancer(requete);
+    const ajuste = avecPreferences(brouillon, preferences, parcoursProposes);
+    if (!ajuste) return;
+    setBrouillon(ajuste.brouillon);
+    void recherche.lancer(ajuste.requete);
   };
-  const modifier = () => {
-    if (recherche.requete) setBrouillon(brouillonDepuis(recherche.requete));
-    setEcran("saisie");
-  };
+  const modifier = () => setEcran("saisie");
   const ouvrirSaisie = () => setEcran("saisie");
   // Le bouton nomme la session : elle arrive déjà choisie.
   const ouvrirPreparation = () => {

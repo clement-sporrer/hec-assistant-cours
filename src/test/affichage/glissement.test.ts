@@ -5,7 +5,7 @@ import {
   indiceApresGlissement,
   projeter,
   vitesseAuLacher,
-} from "@/lib/glissement";
+} from "@/lib/interaction/glissement";
 
 const LARGEUR = 300;
 

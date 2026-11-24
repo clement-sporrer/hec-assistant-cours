@@ -1,4 +1,4 @@
-import type { VueDirection } from "@/data/direction";
+import type { VueDirection } from "@/data/direction/direction";
 import { useRemplissage, useRemplissageEcole } from "@/hooks/direction/use-remplissage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { RemplissageDuProgramme } from "@/components/direction/inscriptions/RemplissageDuProgramme";
@@ -8,7 +8,7 @@ import { SyntheseProgramme } from "@/components/direction/inscriptions/SyntheseP
 import { Squelette } from "@/components/mise-en-page/Squelette";
 
 // Ce que la lecture montre : les constats d'abord (vue d'ensemble), ou les tableaux ligne par ligne.
-export type NiveauLecture = "synthese" | "detail";
+type NiveauLecture = "synthese" | "detail";
 
 interface Props {
   niveau: NiveauLecture;

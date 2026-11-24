@@ -1,5 +1,5 @@
-import type { Preferences } from "@/domain/preferences";
-import type { EtatGroupe, GroupeDuCours } from "@/domain/recommandation";
+import type { Preferences } from "@/domain/etudiant/preferences";
+import type { EtatGroupe, GroupeDuCours } from "@/domain/etudiant/recommandation";
 import type { ContexteMoteur } from "@/server/moteur/contexte";
 import { evaluerOption, touchePlage } from "@/server/moteur/evaluation";
 import { groupesSeChevauchent, seancesCompletes } from "@/server/moteur/horaires";
@@ -14,11 +14,10 @@ export function groupesDuCours(
   choisie: Option,
   horaire: Option[],
 ): GroupeDuCours[] {
-  const { catalogue, session, progression } = contexte;
+  const { session, progression } = contexte;
   const autres = horaire.filter((o) => o.cle !== choisie.cle);
   const indisponibles = preferences.plages_interdites.filter((p) => p.niveau === "indisponible");
-  return catalogue.groupes
-    .filter((g) => g.cours_id === choisie.cours.id && g.session_id === session.session_source.id)
+  return (contexte.groupesParCours.get(choisie.cours.id) ?? [])
     .flatMap((groupe): GroupeDuCours[] => {
       const seances = seancesCompletes(groupe);
       if (!seances) return [];

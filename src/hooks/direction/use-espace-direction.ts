@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import type { Regle, RegleSaisie } from "@/domain/regles";
+import type { Regle, RegleSaisie } from "@/domain/direction/regles";
 import {
   ajouterRegle,
   basculerRegle,
   basculerRegleOfficielle,
   supprimerRegle,
-} from "@/lib/direction.functions";
+} from "@/lib/fonctions/direction.functions";
 import { useActionDirection } from "@/hooks/direction/use-action-direction";
 
 // Gère la liste des règles affichée : chaque action renvoie la liste à jour, enregistrée côté serveur.

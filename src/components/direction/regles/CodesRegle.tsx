@@ -1,4 +1,4 @@
-import { coursSatisfaisant, type Regle } from "@/domain/regles";
+import { coursSatisfaisant, type Regle } from "@/domain/direction/regles";
 
 type Titres = Map<string, string>;
 

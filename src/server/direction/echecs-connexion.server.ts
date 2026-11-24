@@ -3,7 +3,7 @@ import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 
 // Échecs récents de connexion à l'espace direction. Sur Vercel, chaque instance a sa propre mémoire :
 // avec Supabase configuré, le compte est partagé par toutes les instances ; sinon (local), il reste en mémoire.
-export interface EchecsConnexion {
+interface EchecsConnexion {
   compterDepuis(depuis: Date): Promise<number>;
   enregistrer(maintenant: Date, purgerAvant: Date): Promise<void>;
 }

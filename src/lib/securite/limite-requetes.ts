@@ -2,19 +2,19 @@
 // rafales d'un script, pas un quota exact. L'adresse ne sert qu'à compter : jamais stockée, jamais journalisée.
 
 // Large exprès : sur un campus, des dizaines d'étudiants sortent par la même adresse.
-export const REQUETES_MAX_PAR_FENETRE = 600;
-export const FENETRE_MS = 60_000;
+const REQUETES_MAX_PAR_FENETRE = 600;
+const FENETRE_MS = 60_000;
 // Au-delà, les fenêtres expirées sont retirées pour que la table ne grossisse pas sans fin.
 const ADRESSES_SUIVIES_MAX = 5_000;
 const ADRESSE_INCONNUE = "inconnue";
 
-export interface Verdict {
+interface Verdict {
   estAutorise: boolean;
   // Secondes avant la prochaine fenêtre, pour l'en-tête Retry-After.
   attenteS: number;
 }
 
-export interface Limiteur {
+interface Limiteur {
   autoriser(adresse: string, maintenant: number): Verdict;
 }
 

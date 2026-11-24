@@ -1,11 +1,12 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import { porteeDirectionSchema } from "@/domain/direction/portee";
 import { NOM_PRODUIT } from "@/data/produit";
 import { useServerFn } from "@tanstack/react-start";
 import {
   deconnecterDirection,
   obtenirEspaceDirection,
   obtenirEtatDirection,
-} from "@/lib/direction.functions";
+} from "@/lib/fonctions/direction.functions";
 import { EnTete } from "@/components/assistant/EnTete";
 import { PiedDePage } from "@/components/mise-en-page/PiedDePage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/direction")({
   head: () => ({
     meta: [{ title: `${NOM_PRODUIT} : espace direction` }, { name: "robots", content: "noindex" }],
   }),
+  validateSearch: porteeDirectionSchema,
   loader: async () => {
     const etat = await obtenirEtatDirection();
     const espace = etat.estConnecte ? await obtenirEspaceDirection() : null;
@@ -26,6 +28,8 @@ export const Route = createFileRoute("/direction")({
 
 function PageDirection() {
   const { etat, espace } = Route.useLoaderData();
+  const portee = Route.useSearch();
+  const naviguer = useNavigate({ from: Route.fullPath });
   const router = useRouter();
   const deconnecter = useServerFn(deconnecterDirection);
   const recharger = () => void router.invalidate();
@@ -48,6 +52,10 @@ function PageDirection() {
         {espace?.estReussi && (
           <EspaceDirection
             espace={espace.donnees}
+            portee={portee}
+            onPortee={(changement) =>
+              void naviguer({ search: (avant) => ({ ...avant, ...changement }), replace: true })
+            }
             onDeconnecter={() => void deconnecter().then(recharger)}
           />
         )}

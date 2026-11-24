@@ -1,13 +1,13 @@
-import type { StatistiquesRecherches } from "@/domain/statistiques";
-import { DUREE_CONSERVATION_MOIS } from "@/domain/statistiques";
-import { OPTIONS_PERIODE } from "@/data/direction";
+import type { StatistiquesRecherches } from "@/domain/direction/statistiques";
+import { DUREE_CONSERVATION_MOIS } from "@/domain/direction/statistiques";
+import { OPTIONS_PERIODE } from "@/data/direction/direction";
 import { useStatistiques } from "@/hooks/direction/use-statistiques";
-import { pluriel } from "@/lib/scenario-affichage";
-import { formaterDuree } from "@/lib/duree-affichage";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
+import { formaterDuree } from "@/lib/texte/duree-affichage";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { BandeauIndicateurs, Classement, Indicateur } from "@/components/direction/Indicateurs";
-import { part } from "@/lib/proportions";
+import { part } from "@/lib/affichage/proportions";
 
 function Contenu({ s }: { s: StatistiquesRecherches }) {
   if (s.total === 0)

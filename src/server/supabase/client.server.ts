@@ -1,7 +1,7 @@
 // Appels à l'API REST de Supabase avec la clé secrète : seul le serveur y accède. Aucune dépendance ajoutée.
 const DELAI_MAX_MS = 5000;
 
-export interface ClientSupabase {
+interface ClientSupabase {
   // Corps JSON de la réponse (null si vide) ; une réponse non 2xx lève une erreur qui dit ce qui a échoué.
   appeler(chemin: string, init?: RequestInit): Promise<unknown>;
   // Nombre de lignes qui répondent au filtre, sans les télécharger.

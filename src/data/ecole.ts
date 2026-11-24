@@ -15,6 +15,3 @@ export const ECOLE: Ecole = {
   source: "hec.ca",
   date_releve: "2 nov. 2026",
 };
-
-// Les écoles proposées au premier écran ; l'étudiant choisit la sienne avant son programme.
-export const ECOLES_DISPONIBLES: readonly Ecole[] = [ECOLE];

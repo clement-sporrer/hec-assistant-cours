@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { Pencil } from "lucide-react";
-import type { Requete } from "@/domain/recommandation";
+import type { Requete } from "@/domain/etudiant/recommandation";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { libelleProgramme } from "@/data/programmes";
 import { libelleSession } from "@/data/sessions";
-import { pluriel } from "@/lib/scenario-affichage";
+import { pluriel } from "@/lib/affichage/scenario-affichage";
 
 // Rappel en une ligne de ce qui a été demandé, le lien pour le changer, et les réglages rapides à côté.
 export function BarreRecherche({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { brouillonInitial } from "@/lib/brouillon";
-import { depuisContenuFichier, versContenuFichier } from "@/lib/fichier-dossier";
+import { brouillonInitial } from "@/lib/fichiers/brouillon";
+import { depuisContenuFichier, versContenuFichier } from "@/lib/fichiers/fichier-dossier";
 
 describe("dossier exporté dans un fichier", () => {
   it("se réimporte à l'identique", () => {

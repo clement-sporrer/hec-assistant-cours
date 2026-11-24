@@ -1,5 +1,5 @@
-import type { EspaceDirection as Espace } from "@/lib/direction.functions";
-import { PORTEE_IA, type Regle } from "@/domain/regles";
+import type { EspaceDirection as Espace } from "@/lib/fonctions/direction.functions";
+import { memeLien, PORTEE_IA } from "@/domain/direction/regles";
 import { useEspaceDirection } from "@/hooks/direction/use-espace-direction";
 import { usePorteeDirection } from "@/hooks/direction/use-portee-direction";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
@@ -23,9 +23,6 @@ const STATUTS_REGLE = [
     sens: "Lue sur la page officielle ; elle s'applique une fois que vous l'ajoutez.",
   },
 ] as const;
-
-const memeLien = (a: Regle, b: Regle) =>
-  a.cours === b.cours && a.type === b.type && a.requis === b.requis;
 
 export function SectionRegles({ espace }: { espace: Espace }) {
   const gestion = useEspaceDirection(espace.regles);

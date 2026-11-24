@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import type { Resultat } from "@/lib/direction.functions";
+import type { Resultat } from "@/lib/fonctions/direction.functions";
 import { ERREUR_RESEAU } from "@/lib/erreurs";
 
 // État commun aux actions de l'espace direction : une action à la fois, son erreur, et la suite en cas de réussite.

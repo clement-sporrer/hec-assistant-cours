@@ -1,5 +1,5 @@
 import { LANGUES, type Catalogue } from "@/domain/catalogue";
-import type { Preferences } from "@/domain/preferences";
+import type { Preferences } from "@/domain/etudiant/preferences";
 import type {
   Ajustement,
   ContexteEtudiant,
@@ -7,19 +7,19 @@ import type {
   Requete,
   Scenario,
   SessionResolue,
-} from "@/domain/recommandation";
-import type { Regle } from "@/domain/regles";
+} from "@/domain/etudiant/recommandation";
+import type { Regle } from "@/domain/direction/regles";
 import { LIBELLE_LANGUE } from "@/data/libelles";
 import { AVERTISSEMENT_COURS_AU_CHOIX_DESS } from "@/data/programmes";
 import { catalogueDuProgramme } from "@/server/catalogue/vue-programme";
 import { analyserAdmissibilite, CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
 import { listerAutresCours } from "@/server/moteur/autres-cours";
-import { construireBilanBlocs, type BilanBlocs } from "@/server/moteur/bilan-blocs";
+import { construireBilanBlocs, type BilanBlocs } from "@/server/moteur/bilan/bilan-blocs";
 import { aUneSolution, calculer, type Calcul } from "@/server/moteur/calcul";
-import type { ContexteMoteur } from "@/server/moteur/contexte";
+import { indexerGroupes, type ContexteMoteur } from "@/server/moteur/contexte";
 import { resoudreSession } from "@/server/moteur/horaires";
 import { diagnostiquer } from "@/server/moteur/diagnostic/diagnostiquer";
-import { construireProgression } from "@/server/moteur/progression";
+import { construireProgression } from "@/server/moteur/bilan/progression";
 import { choisirScenariosDistincts, type Combinaison } from "@/server/moteur/recherche";
 import { lirePertinence } from "@/server/moteur/pertinence/lecture";
 import { decrireCriteres, type PertinenceInterets } from "@/server/moteur/pertinence/types";
@@ -27,7 +27,7 @@ import { appliquerRegles, retirerBloques, type ApplicationRegles } from "@/serve
 import { ECOLE } from "@/data/ecole";
 import { groupesDuCours } from "@/server/moteur/groupes-du-cours";
 
-export const NOMBRE_SCENARIOS = 3;
+const NOMBRE_SCENARIOS = 3;
 
 const AVERTISSEMENT_GROUPES = `Numéros de groupe provisoires : vérifiez-les dans ${ECOLE.portail} avant de vous inscrire.`;
 const AVERTISSEMENT_CREDITS = `Crédits par cours absents de la base : ${CREDITS_PAR_COURS_PRESUMES} crédits supposés pour calculer ce qui reste à faire dans chaque bloc.`;
@@ -62,7 +62,7 @@ export function versScenario(
     langue: o.cours.langue,
     groupe: o.groupe,
     groupe_id: o.groupe_id,
-    lieu: contexte.catalogue.groupes.find((g) => g.id === o.groupe_id)?.lieu ?? null,
+    lieu: contexte.groupesParCours.get(o.cours.id)?.find((g) => g.id === o.groupe_id)?.lieu ?? null,
     seances: o.seances,
     groupes: groupesDuCours(contexte, preferences, o, combinaison.options),
     raisons: o.evaluation.raisons,
@@ -192,7 +192,7 @@ const contexteEtudiant = (
   ),
 });
 
-export interface RecommandationTracee {
+interface RecommandationTracee {
   reponse: Reponse;
   // Codes des cours que les règles de la direction retirent pour ce dossier : alimente les statistiques anonymes.
   coursRetenusParRegles: string[];
@@ -205,7 +205,7 @@ export const recommander = (
   pertinences: PertinenceInterets | null = null,
 ): Reponse => recommanderAvecTrace(catalogue, regles, requete, pertinences).reponse;
 
-export interface ContextePrepare {
+interface ContextePrepare {
   catalogue: Catalogue;
   session: SessionResolue;
   contexte: ContexteMoteur;
@@ -231,6 +231,7 @@ export function preparerContexte(
   const contexte: ContexteMoteur = {
     catalogue,
     session,
+    groupesParCours: indexerGroupes(catalogue, session.session_source.id),
     admissibilite,
     regles: application,
     pertinences,

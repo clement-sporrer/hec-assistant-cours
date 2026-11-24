@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Save, Sparkles } from "lucide-react";
-import type { Conseils, ConseilsSaisie } from "@/domain/conseils";
+import type { Conseils, ConseilsSaisie } from "@/domain/direction/conseils";
 import {
   TEXTE_CONSEILS_MAX,
   TITRE_CONSEILS_MAX,
   TITRE_CONSEILS_PAR_DEFAUT,
   conseilsSaisieSchema,
-} from "@/domain/conseils";
+} from "@/domain/direction/conseils";
 import type { ChoixProgramme as Choix } from "@/domain/programmes";
-import { PORTEE_IA } from "@/domain/regles";
-import { contientEnveloppe, nettoyerCourriel } from "@/lib/conseils-texte";
+import { PORTEE_IA } from "@/domain/direction/regles";
+import { contientEnveloppe, nettoyerCourriel } from "@/lib/texte/conseils-texte";
 import { useConseilsDirection } from "@/hooks/direction/use-conseils-direction";
 import { useProgrammeDirection } from "@/hooks/direction/use-programme-direction";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";

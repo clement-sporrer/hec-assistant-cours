@@ -161,7 +161,7 @@ Les versions exactes sont dans `package.json`. Pourquoi ces choix, et ce qui a �
 | `src/routes/`     | Les deux pages : `/` et `/direction`                                                       |
 | `src/components/` | Ce qui s'affiche, sans logique de recommandation                                           |
 | `src/server/`     | Tout ce qui décide : le moteur, les règles, les statistiques. Jamais chargé au navigateur  |
-| `src/lib/`        | Les fonctions que l'écran appelle sur le serveur (`*.functions.ts`) et les aides partagées |
+| `src/lib/`        | `fonctions/` : ce que l'écran appelle sur le serveur ; `texte/`, `affichage/`, `fichiers/`, `interaction/` : aides du navigateur |
 | `src/domain/`     | Les types et les formats de données                                                        |
 | `src/data/`       | Les textes et les constantes d'affichage                                                   |
 | `src/test/`       | Les tests                                                                                  |
