@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import type { ChoixProgramme } from "@/domain/programmes";
+import { parcoursDuProgramme, type ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/etudiant/recommandation";
 import { ACCROCHE } from "@/data/marque/produit";
 import { noterArriveeBienvenue } from "@/lib/interaction/mesure-premier-horaire";
@@ -73,9 +73,8 @@ export function Bienvenue({
 }) {
   const [question, setQuestion] = useState(RELEVE);
   const [aChoisiProgramme, setAChoisiProgramme] = useState(false);
-  const [candidats, setCandidats] = useState<string[]>([]);
   const [lu, setLu] = useState<DossierLu | null>(null);
-  const parcoursDe = (id: string) => programmes.find((p) => p.id === id)?.parcours ?? [];
+  const parcoursDe = (id: string) => parcoursDuProgramme(programmes, id);
   const parcours = parcoursDe(brouillon.programme);
   const manque =
     question === PROGRAMME && !aChoisiProgramme
@@ -99,17 +98,18 @@ export function Bienvenue({
       saison_entree: dossier.saison_entree,
       cours_reussis: dossier.cours_ids,
     };
-    setCandidats(dossier.candidats);
     setLu(dossier);
     if (dossier.programme === null) {
       set(lu);
       return setQuestion(PROGRAMME);
     }
-    const suivant = { ...brouillon, ...lu, programme: dossier.programme };
-    set({ ...lu, programme: dossier.programme });
+    const maj = { ...lu, programme: dossier.programme };
+    set(maj);
     setAChoisiProgramme(true);
     setQuestion(
-      champsManquants(suivant, parcoursDe(dossier.programme)).length > 0 ? ADMISSION : COURS,
+      champsManquants({ ...brouillon, ...maj }, parcoursDe(dossier.programme)).length > 0
+        ? ADMISSION
+        : COURS,
     );
   };
   const releve = useReleveEnPremier(recevoirDossier);
@@ -121,7 +121,7 @@ export function Bienvenue({
       );
     setQuestion(question + 1);
   };
-  const candidatsProposes = programmes.filter((p) => candidats.includes(p.id));
+  const candidatsProposes = programmes.filter((p) => lu?.candidats.includes(p.id));
 
   return (
     <div ref={conteneur} className="mx-auto max-w-2xl space-y-8">

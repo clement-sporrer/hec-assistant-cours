@@ -134,9 +134,11 @@ export const obtenirScenarios = createServerFn({ method: "POST" })
     // La durée mesurée par le navigateur ne doit jamais entrer dans le moteur de décision : on la retire
     // de la requête avant de la lui passer, elle ne sert qu'à la trace anonyme.
     const { duree_premier_horaire_s, ...requete } = data;
-    const charge = await chargerCatalogueEtRegles(requete.profil);
+    const [charge, pertinences] = await Promise.all([
+      chargerCatalogueEtRegles(requete.profil),
+      lireInterets(requete.preferences.interets),
+    ]);
     if (!charge.estDisponible) return { statut: "erreur", message: charge.raison };
-    const pertinences = await lireInterets(requete.preferences.interets);
     const { reponse, coursRetenusParRegles } = recommanderAvecTrace(
       charge.catalogue,
       charge.regles,

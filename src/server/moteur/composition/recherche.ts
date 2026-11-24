@@ -37,27 +37,63 @@ interface Limites {
   creditsProgramme: CreditsProgramme | null;
 }
 
-function depasseLeProgramme(option: Option, choisies: Option[], limites: Limites): boolean {
-  const credits = limites.creditsProgramme;
-  if (credits === null) return false;
-  const comptes = [...choisies, option].filter((o) => !estHorsTotal(o.cours));
-  const somme = (liste: Option[]) => liste.reduce((s, o) => s + creditsDuCours(o.cours), 0);
-  // Les options n'ont droit qu'aux crédits que les obligatoires restants leur laissent.
-  const options = comptes.filter((o) => !estObligatoire(o.cours.categorie));
-  return (
-    somme(comptes) > credits.restants ||
-    somme(options) > credits.restants - credits.manque_obligatoires
-  );
-}
+// Crédits qu'une option ajoute au total du programme, et à la part laissée aux options.
+const creditsComptes = (option: Option) =>
+  estHorsTotal(option.cours) ? 0 : creditsDuCours(option.cours);
+const creditsDOption = (option: Option) =>
+  estObligatoire(option.cours.categorie) ? 0 : creditsComptes(option);
 
-function estCompatible(option: Option, choisies: Option[], limites: Limites): boolean {
-  if (choisies.some((c) => c.cle === option.cle)) return false;
-  if (choisies.some((c) => groupesSeChevauchent(c.seances, option.seances))) return false;
-  if (depasseLeProgramme(option, choisies, limites)) return false;
-  const plafonds = limites.plafonds;
-  const plafond = plafonds.get(option.cours.categorie);
-  if (plafond === undefined) return true;
-  return choisies.filter((c) => c.cours.categorie === option.cours.categorie).length < plafond;
+// Options choisies et leurs totaux, tenus à chaque ajout et retrait : rien n'est recompté à chaque branche.
+class Selection {
+  readonly options: Option[] = [];
+  private readonly cles = new Set<string>();
+  private readonly parCategorie = new Map<string, number>();
+  private credits = 0;
+  private creditsOptions = 0;
+
+  constructor(private readonly limites: Limites) {}
+
+  // Pas de doublon, pas de chevauchement, crédits du programme et plafond du bloc.
+  accepte(option: Option): boolean {
+    if (this.cles.has(option.cle)) return false;
+    if (this.options.some((c) => groupesSeChevauchent(c.seances, option.seances))) return false;
+    if (this.depasseLeProgramme(option)) return false;
+    const plafond = this.limites.plafonds.get(option.cours.categorie);
+    return plafond === undefined || (this.parCategorie.get(option.cours.categorie) ?? 0) < plafond;
+  }
+
+  ajouter(option: Option) {
+    this.options.push(option);
+    this.cles.add(option.cle);
+    this.compter(option, 1);
+  }
+
+  retirer() {
+    const option = this.options.pop()!;
+    this.cles.delete(option.cle);
+    this.compter(option, -1);
+  }
+
+  contient(cle: string) {
+    return this.cles.has(cle);
+  }
+
+  private compter(option: Option, sens: 1 | -1) {
+    const categorie = option.cours.categorie;
+    this.parCategorie.set(categorie, (this.parCategorie.get(categorie) ?? 0) + sens);
+    this.credits += sens * creditsComptes(option);
+    this.creditsOptions += sens * creditsDOption(option);
+  }
+
+  // Les options n'ont droit qu'aux crédits que les obligatoires restants leur laissent.
+  private depasseLeProgramme(option: Option): boolean {
+    const credits = this.limites.creditsProgramme;
+    if (credits === null) return false;
+    return (
+      this.credits + creditsComptes(option) > credits.restants ||
+      this.creditsOptions + creditsDOption(option) > credits.restants - credits.manque_obligatoires
+    );
+  }
 }
 
 // Une combinaison donnée de l'extérieur (un horaire ajusté à la main) passe les mêmes contrôles que la recherche :
@@ -67,35 +103,41 @@ export function estCombinaisonPermise(
   limites: Limites,
   estAcceptable: (choisies: Option[]) => boolean = () => true,
 ): boolean {
-  const choisies: Option[] = [];
+  const selection = new Selection(limites);
   for (const option of options) {
-    if (!estCompatible(option, choisies, limites)) return false;
-    choisies.push(option);
+    if (!selection.accepte(option)) return false;
+    selection.ajouter(option);
   }
-  return estAcceptable(choisies);
+  return estAcceptable(selection.options);
 }
 
 // Énumère toutes les combinaisons de `taille` options sans conflit d'horaire, sans doublon d'équivalence, dans les plafonds de blocs,
 // qui contiennent toutes les `clesRequises`, puis ne garde que celles qui passent `estAcceptable` (contraintes sur le scénario entier).
+// `limite` arrête la recherche plus tôt : 1 suffit pour savoir s'il existe une combinaison.
 export function enumererCombinaisons(
   options: Option[],
   taille: number,
   limites: Limites,
   estAcceptable: (choisies: Option[]) => boolean = () => true,
   clesRequises: ReadonlySet<string> = new Set(),
+  limite = LIMITE_COMBINAISONS,
 ): Combinaison[] {
   const triees = [...options].sort((a, b) => b.evaluation.score - a.evaluation.score);
   const resultats: Combinaison[] = [];
-  const choisies: Option[] = [];
+  const selection = new Selection(limites);
+  const choisies = selection.options;
 
   // Élague tôt : sans place pour les cours requis manquants, inutile de continuer cette branche.
-  const manqueRequis = () =>
-    [...clesRequises].filter((cle) => !choisies.some((o) => o.cle === cle)).length;
+  const manqueRequis = () => {
+    let manque = 0;
+    for (const cle of clesRequises) if (!selection.contient(cle)) manque++;
+    return manque;
+  };
 
   let branches = 0;
   const explorer = (depart: number) => {
     branches++;
-    if (resultats.length >= LIMITE_COMBINAISONS || branches > LIMITE_BRANCHES) return;
+    if (resultats.length >= limite || branches > LIMITE_BRANCHES) return;
     if (manqueRequis() > taille - choisies.length) return;
     if (choisies.length === taille) {
       if (!estAcceptable(choisies)) return;
@@ -107,10 +149,10 @@ export function enumererCombinaisons(
     }
     for (let i = depart; i <= triees.length - (taille - choisies.length); i++) {
       const option = triees[i]!;
-      if (!estCompatible(option, choisies, limites)) continue;
-      choisies.push(option);
+      if (!selection.accepte(option)) continue;
+      selection.ajouter(option);
       explorer(i + 1);
-      choisies.pop();
+      selection.retirer();
     }
   };
 

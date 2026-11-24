@@ -25,6 +25,8 @@ const hec = (extra: Partial<HorairesHec> = {}): HorairesHec => ({
       est_provisoire: false,
       statut: "ouvert",
       places: { restantes: 30, capacite: 30, est_liste_attente: false },
+      est_complet: false,
+      est_mesurable: true,
       seances: [{ jour_iso: 2, debut: "15:30", fin: "18:30" }],
       seances_ponctuelles: [{ date: "2027-04-01", debut: "15:30", fin: "18:30" }],
       dates: ["2027-01-12", "2027-04-01"],

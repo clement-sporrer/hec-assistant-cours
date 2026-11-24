@@ -6,15 +6,11 @@ import type {
   RemplissageSession,
   SignalRemplissage,
 } from "@/domain/direction/remplissage";
-import { codeDeBase } from "@/data/codes-cours";
+import { codeDeBase, codeDeLId } from "@/data/codes-cours";
 
 type Groupe = ProgrammeOfficiel["groupes"][number];
 
 const NATURE_OBLIGATOIRE = "obligatoire_programme";
-const STATUT_LISTE_ATTENTE = "liste_attente";
-// Sous 5 places, un groupe individuel ; au-delà de 200, une capacité sans plafond réel (999).
-const CAPACITE_MIN = 5;
-const CAPACITE_MAX = 200;
 const SEUIL_PLEIN = 0.95;
 const SEUIL_SOUS_UTILISE = 0.5;
 const ORDRE_SIGNAL: Record<SignalRemplissage, number> = {
@@ -24,14 +20,9 @@ const ORDRE_SIGNAL: Record<SignalRemplissage, number> = {
   non_mesure: 3,
 };
 
-// Un groupe en liste d'attente publie les places de sa liste, pas celles de la classe : il est complet,
-// son effectif n'est pas mesurable.
-const estComplet = (groupe: Groupe) => groupe.statut === STATUT_LISTE_ATTENTE;
-const estMesurable = (groupe: Groupe) =>
-  !estComplet(groupe) &&
-  groupe.places !== null &&
-  groupe.places.capacite >= CAPACITE_MIN &&
-  groupe.places.capacite <= CAPACITE_MAX;
+// Complet et mesurable sont posés à la collecte : un groupe mesurable a toujours ses places.
+const estComplet = (groupe: Groupe) => groupe.est_complet;
+const estMesurable = (groupe: Groupe) => groupe.est_mesurable;
 const inscritsDe = (groupe: Groupe) => groupe.places!.capacite - groupe.places!.restantes;
 
 function signalDe(
@@ -65,8 +56,10 @@ export function remplissageDuProgramme(
   const parCours = new Map<string, Groupe[]>();
   for (const groupe of programme.groupes) {
     if (groupe.session_id !== sessionId) continue;
-    const code = codeDeBase(groupe.cours_id.replace(/^C_/, ""));
-    parCours.set(code, [...(parCours.get(code) ?? []), groupe]);
+    const code = codeDeBase(codeDeLId(groupe.cours_id));
+    const groupes = parCours.get(code);
+    if (groupes) groupes.push(groupe);
+    else parCours.set(code, [groupe]);
   }
   const cours: RemplissageCours[] = [...parCours].map(([code, groupes]) => {
     const mesurables = groupes.filter(estMesurable);

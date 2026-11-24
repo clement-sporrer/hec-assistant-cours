@@ -1,17 +1,15 @@
 import { SEPARATEUR_CATEGORIE, type Catalogue, type Cours } from "@/domain/catalogue";
 import type { ParcoursOfficiel, ProgrammeOfficiel } from "@/domain/programmes";
-import { SAISON_PAR_LETTRE, libelleSession } from "@/data/sessions";
+import { sessionDuCatalogue } from "@/data/sessions";
+import { idDuCode } from "@/data/codes-cours";
 
 const NATURE_ACTIVITE = "activite";
-const PREFIXE_ID = "C_";
 
 // Une collecte de l'automne décrit l'année universitaire qui commence (2 nov. 2026 -> 2026-2027).
 const anneeUniversitaire = (date: string) => {
   const annee = Number(date.slice(0, 4));
   return `${annee}-${annee + 1}`;
 };
-
-const idCours = (code: string) => `${PREFIXE_ID}${code}`;
 
 // Parcours choisi, ou le seul que le programme publie.
 export function trouverParcours(
@@ -23,12 +21,7 @@ export function trouverParcours(
 }
 
 function sessionsDuProgramme(programme: ProgrammeOfficiel): Catalogue["sessions"] {
-  return programme.sessions.flatMap((s) => {
-    const saison = SAISON_PAR_LETTRE[s.id.charAt(0)];
-    return saison
-      ? [{ id: s.id, annee: Number(s.id.slice(1)), saison, libelle: libelleSession(s.id) }]
-      : [];
-  });
+  return programme.sessions.flatMap((s) => sessionDuCatalogue(s.id) ?? []);
 }
 
 // Le programme vu depuis un parcours : seulement ses blocs et leurs cours, dans la forme que lit le moteur.
@@ -40,14 +33,16 @@ export function catalogueDuParcours(
   const fiches = new Map(programme.cours.map((c) => [c.code, c]));
   const variantes = new Map(programme.equivalences.map(([fr, en]) => [fr, en]));
   const cours: Cours[] = [];
+  const codesRetenus = new Set<string>();
   for (const bloc of parcours.blocs) {
     const categorie = `${bloc.nature}${SEPARATEUR_CATEGORIE}${bloc.id}`;
     for (const code of bloc.codes.flatMap((c) => [c, variantes.get(c)])) {
       const fiche = code ? fiches.get(code) : undefined;
       // Une version anglaise listée aussi sous son propre code n'entre qu'une fois.
-      if (!fiche || cours.some((c) => c.code === fiche.code)) continue;
+      if (!fiche || codesRetenus.has(fiche.code)) continue;
+      codesRetenus.add(fiche.code);
       cours.push({
-        id: idCours(fiche.code),
+        id: idDuCode(fiche.code),
         code: fiche.code,
         titre: fiche.titre ?? fiche.code,
         type: bloc.nature === NATURE_ACTIVITE ? "activite_recherche" : "cours",
@@ -72,7 +67,7 @@ export function catalogueDuParcours(
     sessions: sessionsDuProgramme(programme),
     cours,
     equivalences: programme.equivalences
-      .map(([fr, en]): [string, string] => [idCours(fr), idCours(en)])
+      .map(([fr, en]): [string, string] => [idDuCode(fr), idDuCode(en)])
       .filter(([fr, en]) => ids.has(fr) && ids.has(en)),
     groupes: programme.groupes
       .filter((g) => ids.has(g.cours_id))

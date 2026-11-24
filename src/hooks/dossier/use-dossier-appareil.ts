@@ -7,23 +7,19 @@ const CLE = "hec-assistant-cours:dossier:v1";
 // Ancien emplacement (onglet seulement) : repris une fois, puis effacé.
 const CLE_ONGLET = "hec-assistant-cours:brouillon";
 
-interface Sauvegarde {
-  brouillon: Brouillon;
-}
-
-function lireSauvegarde(brut: string | null): Sauvegarde | null {
+function lireSauvegarde(brut: string | null): Brouillon | null {
   if (!brut) return null;
   try {
     const contenu = JSON.parse(brut) as { brouillon?: unknown };
     const brouillon = brouillonSchema.safeParse(contenu.brouillon);
-    return brouillon.success ? { brouillon: brouillon.data } : null;
+    return brouillon.success ? brouillon.data : null;
   } catch {
     // JSON illisible : on repart d'un dossier vide.
     return null;
   }
 }
 
-function relire(): Sauvegarde | null {
+function relire(): Brouillon | null {
   try {
     const sauvegarde = lireSauvegarde(window.localStorage.getItem(CLE));
     if (sauvegarde) return sauvegarde;
@@ -36,9 +32,10 @@ function relire(): Sauvegarde | null {
   }
 }
 
-function ecrire(sauvegarde: Sauvegarde | null) {
+// Format gardé : { brouillon }.
+function ecrire(brouillon: Brouillon | null) {
   try {
-    if (sauvegarde) window.localStorage.setItem(CLE, JSON.stringify(sauvegarde));
+    if (brouillon) window.localStorage.setItem(CLE, JSON.stringify({ brouillon }));
     else window.localStorage.removeItem(CLE);
   } catch {
     // Stockage plein ou bloqué : seule la reprise à la prochaine visite est perdue.
@@ -53,14 +50,12 @@ export function useDossierAppareil() {
   // Lu après le montage : le rendu serveur n'a pas accès au stockage du navigateur.
   useEffect(() => {
     const sauvegarde = relire();
-    if (sauvegarde) {
-      setBrouillon(sauvegarde.brouillon);
-    }
+    if (sauvegarde) setBrouillon(sauvegarde);
     setEstRelu(true);
   }, []);
 
   useEffect(() => {
-    if (estRelu) ecrire({ brouillon });
+    if (estRelu) ecrire(brouillon);
   }, [brouillon, estRelu]);
 
   function effacer() {

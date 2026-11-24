@@ -1,4 +1,4 @@
-import type { ChoixProgramme } from "@/domain/programmes";
+import { parcoursDuProgramme, type ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/etudiant/recommandation";
 import { champsManquants, type Brouillon } from "@/lib/fichiers/brouillon";
 import { Champ } from "@/components/assistant/etapes/Champ";
@@ -27,7 +27,7 @@ export function MonDossier({
   onRetour: () => void;
   actions: React.ReactNode;
 }) {
-  const parcours = programmes.find((p) => p.id === brouillon.programme)?.parcours ?? [];
+  const parcours = parcoursDuProgramme(programmes, brouillon.programme);
   const manque = champsManquants(brouillon, parcours);
   return (
     <div className="mx-auto max-w-3xl space-y-8">

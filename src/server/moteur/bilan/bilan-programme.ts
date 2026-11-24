@@ -14,23 +14,12 @@ import { construireBilanBlocs } from "@/server/moteur/bilan/bilan-blocs";
 import { saisonsOffertes } from "@/server/moteur/bilan/progression";
 import { estApplicable } from "@/server/moteur/regles";
 import { estVersionDeLAdmission } from "@/server/moteur/recommander";
+import { uneLigneParCours } from "@/data/codes-cours";
 
 // Les quelques cours qui débloquent le plus de suite : au-delà, la liste ne guide plus.
 const DEBLOQUANTS_MAX = 5;
-const SUFFIXE_ANGLAIS = "A";
 
 const versBilan = (c: Cours): CoursBilan => ({ code: c.code, titre: c.titre, credits: c.credits });
-
-// Une ligne par cours : la version française quand les deux langues existent.
-function uneVersionParCle(cours: Cours[], cle: (id: string) => string): Cours[] {
-  const parCle = new Map<string, Cours>();
-  for (const c of cours) {
-    const deja = parCle.get(cle(c.id));
-    if (!deja || (deja.code.endsWith(SUFFIXE_ANGLAIS) && !c.code.endsWith(SUFFIXE_ANGLAIS)))
-      parCle.set(cle(c.id), c);
-  }
-  return [...parCle.values()];
-}
 
 function debloquants(
   restants: Cours[],
@@ -85,7 +74,7 @@ export function construireBilanProgramme(
 ): BilanProgramme {
   const catalogue = catalogueDuProgramme(catalogueComplet, profil.programme);
   const admissibilite = analyserAdmissibilite(catalogue, profil);
-  const restants = uneVersionParCle(admissibilite.admissibles, admissibilite.cleEquivalence);
+  const restants = uneLigneParCours(admissibilite.admissibles);
   const saisons = saisonsOffertes(catalogue, admissibilite);
   const rares: CoursRare[] = restants.flatMap((c) => {
     const offertes = saisons.get(admissibilite.cleEquivalence(c.id));

@@ -19,8 +19,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from officiel.exigences import CODE, ETIQUETTE_ANGLAIS, TYPE_PAR_ETIQUETTE, lire_exigence, segments_etiquetes
-from officiel.groupes import bornes_des_sessions, groupe_officiel
+from officiel.exigences import TYPE_PAR_ETIQUETTE, lire_exigence, numero, segments_etiquetes
+from officiel.groupes import bornes_des_sessions, groupes_uniques
 
 NATURE_OBLIGATOIRE = "obligatoire_programme"
 NATURE_OPTION = "option_specialisation"
@@ -89,10 +89,6 @@ def nature_du_bloc(titre, entrees):
     if credits_max is not None and None not in credits.values() and sum(credits.values()) == credits_max:
         return NATURE_OBLIGATOIRE, SOURCE_CALCUL
     return NATURE_OPTION, SOURCE_DEFAUT
-
-
-def numero(code_complet):
-    return code_complet.split()[1]
 
 
 def blocs_du_parcours(entrees):
@@ -167,18 +163,9 @@ def cours_du_programme(page, offerts):
 
 
 def groupes_du_programme(codes, offerts):
-    groupes = {}
-    for code in sorted(codes):
-        offert = offerts.get(code)
-        if not offert:
-            continue
-        for session, liste in offert["sessions"].items():
-            for groupe in liste:
-                cle = (session, groupe["numero_classe"] or groupe["numero"])
-                if cle in groupes or not groupe["seances_hebdo"]:
-                    continue
-                groupes[cle] = groupe_officiel(offert, session, groupe)
-    return sorted(groupes.values(), key=lambda groupe: groupe["id"])
+    return groupes_uniques((offerts[code], session, liste)
+                           for code in sorted(codes) if code in offerts
+                           for session, liste in offerts[code]["sessions"].items())
 
 
 def exigences_du_programme(page, connus):
@@ -188,7 +175,7 @@ def exigences_du_programme(page, connus):
         code = numero(entree["code"])
         for remarque in entree["remarques"]:
             for etiquette, texte in segments_etiquetes(remarque):
-                if etiquette == ETIQUETTE_ANGLAIS or etiquette not in TYPE_PAR_ETIQUETTE:
+                if etiquette not in TYPE_PAR_ETIQUETTE:
                     continue
                 regles, raison = lire_exigence(code, texte, connus, TYPE_PAR_ETIQUETTE[etiquette])
                 exigence = {"cours": code, "texte": texte, "regles": regles, "raison": raison, "source": page["url"]}

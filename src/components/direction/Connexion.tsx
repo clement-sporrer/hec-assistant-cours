@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { connecterDirection } from "@/lib/fonctions/direction.functions";
+import { ERREUR_RESEAU } from "@/lib/erreurs";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 
 export function Connexion({ onConnecte }: { onConnecte: () => void }) {
@@ -17,7 +18,7 @@ export function Connexion({ onConnecte }: { onConnecte: () => void }) {
       if (resultat.estConnecte) onConnecte();
       else setErreur(resultat.message);
     } catch {
-      setErreur("Impossible de joindre le serveur.");
+      setErreur(ERREUR_RESEAU);
     } finally {
       setEstOccupe(false);
     }

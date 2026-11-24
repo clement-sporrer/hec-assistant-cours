@@ -4,12 +4,8 @@ import { Check, ChevronDown } from "lucide-react";
 import type { Cheminement } from "@/domain/catalogue";
 import type { Programme } from "@/domain/etudiant/profil";
 import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
-import {
-  coursDuProgramme,
-  uneLigneParCours,
-  varianteAnglaise,
-  type CoursAffiche,
-} from "@/lib/cours-du-programme";
+import { coursDuProgramme, varianteAnglaise, type CoursAffiche } from "@/lib/cours-du-programme";
+import { uneLigneParCours } from "@/data/codes-cours";
 import { pluriel } from "@/lib/affichage/scenario-affichage";
 
 // Les obligatoires restent visibles ; le reste se déplie : on coche vite ce que presque tout le monde a fait.

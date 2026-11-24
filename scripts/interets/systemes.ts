@@ -1,7 +1,8 @@
 // Les options comparées, chacune : (requête) -> cours classés du plus au moins pertinent.
 import { construireIndexBm25, scorerBm25 } from "@/server/moteur/pertinence/lexique/bm25";
 import { termesDeRequete } from "@/server/moteur/pertinence/lexique/expansion";
-import { sansAccents, termesDuTexte } from "@/server/moteur/pertinence/lexique/normalisation";
+import { termesDuTexte } from "@/server/moteur/pertinence/lexique/normalisation";
+import { sansAccents } from "@/lib/texte/sans-accents";
 
 export interface Fiche {
   titre: string | null;

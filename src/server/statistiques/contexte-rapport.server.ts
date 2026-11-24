@@ -2,6 +2,7 @@ import { estProgrammeIa, PROGRAMMES } from "@/domain/etudiant/profil";
 import { chargerCatalogue, groupesOfficiels } from "@/server/catalogue/charger-catalogue.server";
 import { chargerProgrammeOfficiel } from "@/server/catalogue/programmes/charger-programme.server";
 import { placesParCours, type PlacesCours } from "@/server/statistiques/rapport-session";
+import { idDuCode } from "@/data/codes-cours";
 
 // Ce qu'un rapport de session met en face de la demande : les places et les titres des cours du programme,
 // et les programmes dont les recherches comptent.
@@ -45,7 +46,7 @@ export async function chargerContexteRapport(
     places: placesParCours(
       officiel.groupes,
       sessionId,
-      new Map(officiel.cours.map((c) => [`C_${c.code}`, c.code])),
+      new Map(officiel.cours.map((c) => [idDuCode(c.code), c.code])),
     ),
     titres: new Map(officiel.cours.flatMap((c) => (c.titre ? [[c.code, c.titre] as const] : []))),
     places_relevees_le: officiel.extrait_le,

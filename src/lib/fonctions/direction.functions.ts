@@ -2,7 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
 import {
+  CODE_COURS,
   coursSatisfaisant,
+  NOTE_DESACTIVATION,
   PORTEE_IA,
   regleSaisieSchema,
   TYPES_REGLE,
@@ -23,13 +25,10 @@ import { chargerCatalogueDuProgramme } from "@/server/catalogue/programmes/catal
 import {
   chargerProgrammeOfficiel,
   ErreurProgramme,
+  listerProgrammesOfficiels,
 } from "@/server/catalogue/programmes/charger-programme.server";
 import { listerChoixProgrammes } from "@/server/catalogue/programmes/choix-programmes";
-import {
-  cleRegleOfficielle,
-  NOTE_DESACTIVATION,
-  reglesOfficielles,
-} from "@/server/regles/regles-officielles";
+import { cleRegleOfficielle, reglesOfficielles } from "@/server/regles/regles-officielles";
 import { executerPourDirection, type Resultat } from "@/server/direction/executer-direction.server";
 import {
   estSessionValide,
@@ -49,7 +48,6 @@ import {
   chargerContexteRapport,
   ErreurContexteRapport,
 } from "@/server/statistiques/contexte-rapport.server";
-import { listerProgrammesOfficiels } from "@/server/catalogue/programmes/charger-programme.server";
 import { depotTraces, limiteConservation } from "@/server/statistiques/depot-traces.server";
 import { depotScenariosGardes } from "@/server/statistiques/depot-scenarios-gardes.server";
 import { depotProfilsCrees } from "@/server/statistiques/depot-profils-crees.server";
@@ -147,25 +145,16 @@ export const obtenirPorteeDirection = createServerFn({ method: "GET" })
     garder(async () => {
       const cours = await coursDeLaPortee(data.programme);
       if (data.programme === PORTEE_IA) return { cours, parcours: [], reglesOfficielles: [] };
-      try {
-        const officiel = await chargerProgrammeOfficiel(data.programme);
-        return {
-          cours,
-          parcours: officiel.parcours,
-          reglesOfficielles: reglesOfficielles(officiel),
-        };
-      } catch (erreur) {
-        if (erreur instanceof ErreurProgramme) throw new ErreurRegle(erreur.message);
-        throw erreur;
-      }
+      const officiel = await chargerProgrammeOfficiel(data.programme);
+      return { cours, parcours: officiel.parcours, reglesOfficielles: reglesOfficielles(officiel) };
     }),
   );
 
 const lienOfficiel = z.object({
   programme: programmeSchema,
   type: z.enum(TYPES_REGLE),
-  cours: z.string().regex(/^\d{5}A?$/),
-  requis: z.string().regex(/^\d{5}A?$/),
+  cours: CODE_COURS,
+  requis: CODE_COURS,
 });
 
 // Désactive un préalable officiel pour un programme (règle de la direction inactive sur le même lien),
@@ -174,11 +163,11 @@ export const basculerRegleOfficielle = createServerFn({ method: "POST" })
   .validator((d: unknown) => lienOfficiel.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
     garder(async () => {
+      const cle = cleRegleOfficielle(data.programme, data);
       const officielle = reglesOfficielles(await chargerProgrammeOfficiel(data.programme)).find(
-        (r) => cleRegleOfficielle(data.programme, r) === cleRegleOfficielle(data.programme, data),
+        (r) => cleRegleOfficielle(data.programme, r) === cle,
       );
       if (!officielle) throw new ErreurRegle("Ce préalable n'est pas publié pour ce programme.");
-      const cle = cleRegleOfficielle(data.programme, data);
       return modifierRegles((regles) => {
         const estRemplacee = (r: Regle) =>
           r.programme === data.programme && cleRegleOfficielle(data.programme, r) === cle;

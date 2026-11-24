@@ -14,7 +14,6 @@ from pathlib import Path
 NATURE_OBLIGATOIRE = "obligatoire_programme"
 # Nature d'un bloc lue dans son titre ou corrigée à la main ; les autres sont déduites, à relire.
 SOURCES_SURES = ("correction", "titre")
-STATUT_LISTE_ATTENTE = "liste_attente"
 SESSION_EN_COURS = "A2026"
 SEUIL_PLEIN = 0.95
 DEBUT_SOIR = "18:00"
@@ -33,7 +32,7 @@ def cle_par_code(programme: dict) -> dict:
 
 
 def est_plein(groupe: dict) -> bool:
-    if groupe["statut"] == STATUT_LISTE_ATTENTE:
+    if groupe["est_complet"]:
         return True
     places = groupe.get("places")
     if not places or not places["capacite"]:

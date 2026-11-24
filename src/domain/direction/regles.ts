@@ -20,7 +20,7 @@ const porteeSchema = programmeSchema;
 // Note d'une règle de la direction qui ne sert qu'à désactiver un préalable officiel.
 export const NOTE_DESACTIVATION = "Préalable officiel désactivé par la direction";
 
-const CODE_COURS = z.string().regex(/^\d{5}A?$/, "Code de cours attendu (ex. 60701)");
+export const CODE_COURS = z.string().regex(/^\d{5}A?$/, "Code de cours attendu (ex. 60701)");
 // « 60600 ou 60602 ou 60619 » : le requis plus au plus 4 autres cours qui le remplacent.
 export const ALTERNATIVES_MAX = 4;
 // Autres cours qui satisfont la règle à la place du requis. Deux règles sur un même cours s'additionnent (et),

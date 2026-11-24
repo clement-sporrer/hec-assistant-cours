@@ -1,6 +1,7 @@
 import type { Cheminement } from "@/domain/catalogue";
 import { aUnCheminement, type Programme } from "@/domain/etudiant/profil";
 import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
+import { codeAnglais } from "@/data/codes-cours";
 
 // Filtre d'affichage seulement : quels cours montrer à cocher, aucune décision de recommandation.
 
@@ -23,12 +24,6 @@ export function coursDuProgramme(
   });
 }
 
-// Une seule ligne par cours : la version anglaise (code en A) disparaît quand la française existe.
-export function uneLigneParCours<T extends CoursReferentiel>(cours: T[]): T[] {
-  const codes = new Set(cours.map((c) => c.code));
-  return cours.filter((c) => !(c.code.endsWith("A") && codes.has(c.code.slice(0, -1))));
-}
-
 // Identifiant de la version anglaise d'un cours, si elle existe dans la liste.
 export const varianteAnglaise = (cours: CoursReferentiel, liste: CoursReferentiel[]) =>
-  liste.find((v) => v.code === `${cours.code}A`)?.id;
+  liste.find((v) => v.code === codeAnglais(cours.code))?.id;

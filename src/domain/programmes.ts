@@ -82,3 +82,7 @@ export interface ChoixProgramme {
   type: string | null;
   parcours: string[];
 }
+
+// Parcours publiés du programme choisi ; aucun tant que le programme est inconnu.
+export const parcoursDuProgramme = (programmes: ChoixProgramme[], id: string) =>
+  programmes.find((p) => p.id === id)?.parcours ?? [];

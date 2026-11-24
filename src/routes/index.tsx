@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import type { Preferences } from "@/domain/etudiant/preferences";
 import type { Referentiel } from "@/domain/etudiant/recommandation";
-import type { ChoixProgramme } from "@/domain/programmes";
+import { parcoursDuProgramme, type ChoixProgramme } from "@/domain/programmes";
 import { listerProgrammes, obtenirReferentiel } from "@/lib/fonctions/recommandation.functions";
 import { useReferentiel } from "@/hooks/recherche/use-referentiel";
 import { useRecherche } from "@/hooks/recherche/use-recherche";
@@ -95,8 +95,7 @@ function Assistant({
   // Pendant un chargement, le référentiel IA ne sert qu'aux sessions ; la liste des cours attend le bon.
   const referentiel = charge.referentiel ?? referentielIa;
   const choisi = programmes.find((p) => p.id === brouillon.programme);
-  const parcoursDe = (id: string) => programmes.find((p) => p.id === id)?.parcours ?? [];
-  const parcoursProposes = choisi?.parcours ?? [];
+  const parcoursProposes = parcoursDuProgramme(programmes, brouillon.programme);
   const profil = versProfil(brouillon, parcoursProposes);
   const bilan = useBilan(profil);
   const [ecran, setEcran] = useState<Ecran | null>(null);
@@ -120,7 +119,6 @@ function Assistant({
     setBrouillon(ajuste.brouillon);
     void recherche.lancer(ajuste.requete);
   };
-  const modifier = () => setEcran("saisie");
   const ouvrirSaisie = () => setEcran("saisie");
   // Le bouton nomme la session : elle arrive déjà choisie.
   const ouvrirPreparation = () => {
@@ -136,7 +134,11 @@ function Assistant({
   const importer = (dossier: Brouillon) => {
     recherche.reinitialiser();
     setBrouillon(dossier);
-    setEcran(versProfil(dossier, parcoursDe(dossier.programme)) ? "accueil" : "dossier");
+    setEcran(
+      versProfil(dossier, parcoursDuProgramme(programmes, dossier.programme))
+        ? "accueil"
+        : "dossier",
+    );
   };
   // Mises à jour fonctionnelles : une réponse asynchrone (relevé) n'écrase pas une saisie faite entre-temps.
   const set = (b: Partial<Brouillon>) => setBrouillon((precedent) => ({ ...precedent, ...b }));
@@ -257,7 +259,7 @@ function Assistant({
                   cours={referentiel.cours}
                   estOccupe={recherche.estOccupe}
                   onChanger={changer}
-                  onModifier={modifier}
+                  onModifier={ouvrirSaisie}
                   titreProgramme={choisi?.titre ?? brouillon.programme}
                 />
               </Suspense>

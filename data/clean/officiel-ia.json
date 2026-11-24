@@ -81,6 +81,8 @@
     "capacite": 60,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, TAL Gestion globale d'actifs",
    "seances": [
     {
@@ -118,6 +120,8 @@
     "capacite": 60,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, KPMG - LGR",
    "seances": [
     {
@@ -155,6 +159,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Roberval",
    "seances": [
     {
@@ -204,6 +210,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Luc-Poirier - DEC",
    "seances": [
     {
@@ -242,6 +250,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, MNP - LGR",
    "seances": [
     {
@@ -279,6 +289,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Accra",
    "seances": [
     {
@@ -316,6 +328,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Budapest",
    "seances": [
     {
@@ -364,6 +378,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Florence",
    "seances": [
     {
@@ -412,6 +428,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Florence",
    "seances": [
     {
@@ -449,6 +467,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Associations étudiantes",
    "seances": [
     {
@@ -486,6 +506,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Forestville",
    "seances": [
     {
@@ -523,6 +545,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Natashquan",
    "seances": [
     {
@@ -571,6 +595,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Forestville",
    "seances": [
     {
@@ -608,6 +634,8 @@
     "capacite": 35,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Anciens membres du FPHEC",
    "seances": [
     {
@@ -656,6 +684,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Fonds Cogeco - LGR",
    "seances": [
     {
@@ -693,6 +723,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Accra",
    "seances": [
     {
@@ -730,6 +762,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Luc-Poirier - DEC",
    "seances": [
     {
@@ -778,6 +812,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Luc-Poirier - DEC",
    "seances": [
     {
@@ -815,6 +851,8 @@
     "capacite": 2,
     "est_liste_attente": true
    },
+   "est_complet": true,
+   "est_mesurable": false,
    "lieu": "LGR, Budapest",
    "seances": [
     {
@@ -863,6 +901,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Hélène-Desmarais",
    "seances": [
     {
@@ -906,6 +946,8 @@
     "capacite": 5,
     "est_liste_attente": true
    },
+   "est_complet": true,
+   "est_mesurable": false,
    "lieu": "Decelles, Luc-Poirier - DEC",
    "seances": [
     {
@@ -943,6 +985,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Mexico (Rona)",
    "seances": [
     {
@@ -980,6 +1024,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Caracas",
    "seances": [
     {
@@ -1017,6 +1063,8 @@
     "capacite": 35,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Natashquan",
    "seances": [
     {
@@ -1055,6 +1103,8 @@
     "capacite": 35,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Natashquan",
    "seances": [
     {
@@ -1093,6 +1143,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Luc-Poirier - DEC",
    "seances": [
     {
@@ -1131,6 +1183,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Virtuel, À distance",
    "seances": [
     {
@@ -1180,6 +1234,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Virtuel, À distance",
    "seances": [
     {
@@ -1218,6 +1274,8 @@
     "capacite": 5,
     "est_liste_attente": true
    },
+   "est_complet": true,
+   "est_mesurable": false,
    "lieu": "LGR, Fonds Cogeco - LGR",
    "seances": [
     {
@@ -1267,6 +1325,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Fonds Cogeco - LGR",
    "seances": [
     {
@@ -1305,6 +1365,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "HDesmarais, C.406 Josée-Fiset",
    "seances": [
     {
@@ -1354,6 +1416,8 @@
     "capacite": 28,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Anciens membres du FPHEC",
    "seances": [
     {
@@ -1392,6 +1456,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Decelles, Forestville",
    "seances": [
     {
@@ -1441,6 +1507,8 @@
     "capacite": 5,
     "est_liste_attente": true
    },
+   "est_complet": true,
+   "est_mesurable": false,
    "lieu": "LGR, Atrium Hydro-Québec (morsure)",
    "seances": [
     {
@@ -1479,6 +1547,8 @@
     "capacite": 5,
     "est_liste_attente": true
    },
+   "est_complet": true,
+   "est_mesurable": false,
    "lieu": "LGR, Atrium Hydro-Québec (morsure)",
    "seances": [
     {
@@ -1533,6 +1603,8 @@
     "capacite": 5,
     "est_liste_attente": true
    },
+   "est_complet": true,
+   "est_mesurable": false,
    "lieu": "LGR, Groupe Cholette",
    "seances": [
     {
@@ -1571,6 +1643,8 @@
     "capacite": 5,
     "est_liste_attente": true
    },
+   "est_complet": true,
+   "est_mesurable": false,
    "lieu": "LGR, Luc-Poirier - LGR",
    "seances": [
     {
@@ -1609,6 +1683,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Lima",
    "seances": [
     {
@@ -1640,6 +1716,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Mexico (Rona)",
    "seances": [
     {
@@ -1671,6 +1749,8 @@
     "capacite": 5,
     "est_liste_attente": true
    },
+   "est_complet": true,
+   "est_mesurable": false,
    "lieu": "Decelles, Forestville",
    "seances": [
     {
@@ -1709,6 +1789,8 @@
     "capacite": 18,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "LGR, Groupe Deschênes - LGR",
    "seances": [
     {
@@ -1747,6 +1829,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -1789,6 +1873,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -1831,6 +1917,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -1873,6 +1961,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -1915,6 +2005,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -1957,6 +2049,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -1999,6 +2093,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2041,6 +2137,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2084,6 +2182,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2127,6 +2227,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2170,6 +2272,8 @@
     "capacite": 60,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2207,6 +2311,8 @@
     "capacite": 60,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2244,6 +2350,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2281,6 +2389,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2318,6 +2428,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2355,6 +2467,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Virtuel, À distance",
    "seances": [
     {
@@ -2393,6 +2507,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2431,6 +2547,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2468,6 +2586,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2511,6 +2631,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2548,6 +2670,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2591,6 +2715,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2634,6 +2760,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2671,6 +2799,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2708,6 +2838,8 @@
     "capacite": 40,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2745,6 +2877,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2782,6 +2916,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2825,6 +2961,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2868,6 +3006,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2905,6 +3045,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2942,6 +3084,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -2985,6 +3129,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3022,6 +3168,8 @@
     "capacite": 35,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3060,6 +3208,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Virtuel, À distance",
    "seances": [
     {
@@ -3098,6 +3248,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Virtuel, À distance",
    "seances": [
     {
@@ -3147,6 +3299,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3191,6 +3345,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3229,6 +3385,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3273,6 +3431,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3311,6 +3471,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3355,6 +3517,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3393,6 +3557,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3431,6 +3597,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3455,6 +3623,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3493,6 +3663,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3537,6 +3709,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3574,6 +3748,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3611,6 +3787,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3649,6 +3827,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3687,6 +3867,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3724,6 +3906,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {
@@ -3762,6 +3946,8 @@
     "capacite": 30,
     "est_liste_attente": false
    },
+   "est_complet": false,
+   "est_mesurable": true,
    "lieu": "Côte-des-Neiges, À communiquer",
    "seances": [
     {

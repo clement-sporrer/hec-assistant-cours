@@ -1,6 +1,7 @@
 import type { Scenario } from "@/domain/etudiant/recommandation";
 import { JOURS_OUVRES } from "@/data/creneaux";
 import { NOM_PRODUIT } from "@/data/marque/produit";
+import { titreDuPartage } from "@/lib/fichiers/partage";
 import { THEME_PAR_DEFAUT, THEMES, type Theme } from "@/data/marque/themes";
 import { enHeures, plageHoraire, PAS_REPERES } from "@/lib/affichage/scenario-affichage";
 
@@ -119,7 +120,7 @@ export function horaireEnSvg(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGEUR_IMAGE}" height="${HAUTEUR_IMAGE}" viewBox="0 0 ${LARGEUR_IMAGE} ${HAUTEUR_IMAGE}" font-family="${POLICE}">`,
     `<rect width="${LARGEUR_IMAGE}" height="${HAUTEUR_IMAGE}" fill="white"/>`,
     `<rect width="${LARGEUR_IMAGE}" height="${HAUT_BANDEAU}" fill="${theme.primary}"/>`,
-    texte(MARGE, 104, `Mon horaire, ${libelleSession}`, {
+    texte(MARGE, 104, titreDuPartage(libelleSession), {
       taille: 58,
       graisse: 700,
       couleur: "white",

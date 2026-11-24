@@ -7,7 +7,7 @@ import {
   SOURCE_COUT_PAR_GROUPE,
 } from "@/data/direction/hypotheses-gain";
 import { dateCourte } from "@/lib/texte/dates";
-import { sessionDansLaPhrase } from "@/lib/texte/phrase-etat";
+import { sessionEnTete } from "@/lib/texte/phrase-etat";
 import { part } from "@/lib/affichage/proportions";
 import { pluriel } from "@/lib/affichage/scenario-affichage";
 import {
@@ -39,8 +39,8 @@ export function SyntheseEcole({
     <div className="entree space-y-10">
       <header className="space-y-2">
         <h2 className="titre text-3xl text-primary sm:text-4xl">
-          {sessionDansLaPhrase(ecole.session_id).replace(/^./, (c) => c.toUpperCase())},{" "}
-          {part(ecole.inscrits, ecole.places)} % des places sont prises.
+          {sessionEnTete(ecole.session_id)}, {part(ecole.inscrits, ecole.places)} % des places sont
+          prises.
         </h2>
         <p className="chiffres text-sm text-muted-foreground">
           {nombre(ecole.inscrits)} inscrits pour {nombre(ecole.places)} places, dans{" "}

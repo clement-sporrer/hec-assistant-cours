@@ -20,6 +20,8 @@ const groupe = (cours: string, jour: number) => ({
   numero_classe: "1",
   statut: "ouvert" as const,
   places: null,
+  est_complet: false,
+  est_mesurable: false,
   seances_ponctuelles: [],
   dates: [],
 });

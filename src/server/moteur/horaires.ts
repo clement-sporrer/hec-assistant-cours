@@ -4,13 +4,39 @@ import { libelleSession, SAISON_PAR_LETTRE } from "@/data/sessions";
 
 const versMinutes = (heure: string) => Number(heure.slice(0, 2)) * 60 + Number(heure.slice(3, 5));
 
-export function seChevauchent(a: SeanceProposee, b: SeanceProposee): boolean {
-  if (a.jour_iso !== b.jour_iso) return false;
-  return versMinutes(a.debut) < versMinutes(b.fin) && versMinutes(b.debut) < versMinutes(a.fin);
+interface Creneau {
+  jour_iso: number;
+  debut: number;
+  fin: number;
 }
 
+const enMinutes = (s: SeanceProposee): Creneau => ({
+  jour_iso: s.jour_iso,
+  debut: versMinutes(s.debut),
+  fin: versMinutes(s.fin),
+});
+
+const creneauxSeChevauchent = (a: Creneau, b: Creneau) =>
+  a.jour_iso === b.jour_iso && a.debut < b.fin && b.debut < a.fin;
+
+// Une recherche compare les mêmes groupes des milliers de fois : leurs minutes sont calculées une fois par tableau
+// de séances (jamais modifié après sa construction).
+const creneauxEnCache = new WeakMap<SeanceProposee[], Creneau[]>();
+function creneauxDe(seances: SeanceProposee[]): Creneau[] {
+  let creneaux = creneauxEnCache.get(seances);
+  if (!creneaux) {
+    creneaux = seances.map(enMinutes);
+    creneauxEnCache.set(seances, creneaux);
+  }
+  return creneaux;
+}
+
+export const seChevauchent = (a: SeanceProposee, b: SeanceProposee) =>
+  creneauxSeChevauchent(enMinutes(a), enMinutes(b));
+
 export function groupesSeChevauchent(a: SeanceProposee[], b: SeanceProposee[]): boolean {
-  return a.some((x) => b.some((y) => seChevauchent(x, y)));
+  const creneauxB = creneauxDe(b);
+  return creneauxDe(a).some((x) => creneauxB.some((y) => creneauxSeChevauchent(x, y)));
 }
 
 // Un groupe n'est planifiable que si chaque séance a un début et une fin connus (pas de durée supposée).

@@ -1,6 +1,6 @@
 import type { Catalogue } from "@/domain/catalogue";
 import type { Regle } from "@/domain/direction/regles";
-import { estProgrammeIa, type Profil, type ProgrammeIa } from "@/domain/etudiant/profil";
+import { estProgrammeIa, type Profil } from "@/domain/etudiant/profil";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { estVersionOfficielle } from "@/data/programmes";
 import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";
@@ -8,7 +8,7 @@ import {
   chargerProgrammeOfficiel,
   ErreurProgramme,
 } from "@/server/catalogue/programmes/charger-programme.server";
-import { IA_PAR_ID_OFFICIEL } from "@/server/catalogue/programmes/choix-programmes";
+import { idOfficiel } from "@/server/catalogue/programmes/choix-programmes";
 import {
   catalogueDuParcours,
   catalogueDuProgrammeEntier,
@@ -28,17 +28,9 @@ export type ProfilVersion = Pick<
   "programme" | "parcours" | "cheminement" | "annee_admission"
 >;
 
-const ID_OFFICIEL_PAR_IA = Object.fromEntries(
-  Object.entries(IA_PAR_ID_OFFICIEL).map(([id, ia]) => [ia, id]),
-) as Record<ProgrammeIa, string>;
-
 // Les programmes IA suivent le classeur (version 2025-2026) jusqu'à la cohorte qui a la structure publiée sur hec.ca.
 const suitLeClasseur = (profil: Pick<Profil, "programme" | "annee_admission">) =>
   estProgrammeIa(profil.programme) && !estVersionOfficielle(profil.annee_admission);
-
-// La page officielle d'un programme IA, ou celle du programme lui-même.
-const idOfficiel = (programme: string) =>
-  estProgrammeIa(programme) ? ID_OFFICIEL_PAR_IA[programme] : programme;
 
 async function avecProgrammeOfficiel<T>(
   programme: string,

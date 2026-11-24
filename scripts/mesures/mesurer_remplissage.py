@@ -10,10 +10,6 @@ import json
 import statistics
 import sys
 
-STATUT_LISTE_ATTENTE = "liste_attente"
-# Sous 5 places, un groupe individuel (lecture dirigée) ; au-delà de 200, une capacité sans plafond réel (999).
-CAPACITE_MIN = 5
-CAPACITE_MAX = 200
 SEUILS = (0.5, 0.7)
 SEUIL_PLEIN = 0.95
 
@@ -25,14 +21,9 @@ def groupes_de(chemin: str, session: str) -> list[dict]:
 
 
 def mesurer(groupes: list[dict]) -> dict:
-    en_attente = [g for g in groupes if g["statut"] == STATUT_LISTE_ATTENTE]
-    classes = [
-        g
-        for g in groupes
-        if g["statut"] != STATUT_LISTE_ATTENTE
-        and g.get("places")
-        and CAPACITE_MIN <= g["places"]["capacite"] <= CAPACITE_MAX
-    ]
+    # Complet et mesurable sont posés à la collecte (structurer_hec_enligne_complet.py).
+    en_attente = [g for g in groupes if g["est_complet"]]
+    classes = [g for g in groupes if g["est_mesurable"]]
     inscrits = lambda g: g["places"]["capacite"] - g["places"]["restantes"]
     # Un groupe ouvert sans aucun inscrit en cours de session n'est pas mesurable : annulé ou jamais donné.
     suivies = [g for g in classes if inscrits(g) > 0]
@@ -57,7 +48,7 @@ def main() -> None:
         f"Groupes de la session : {mesure['groupes']}",
         f"En liste d'attente (complets) : {mesure['en_liste_attente']}",
         f"Ouverts sans aucun inscrit (écartés) : {mesure['sans_inscrit']}",
-        f"Groupes mesurés ({CAPACITE_MIN} à {CAPACITE_MAX} places, au moins 1 inscrit) : {total}",
+        f"Groupes mesurés (capacité mesurable, au moins 1 inscrit) : {total}",
     ]
     for seuil, nombre in mesure["sous_seuil"].items():
         part = f" ({100 * nombre / total:.1f} %)" if total else ""

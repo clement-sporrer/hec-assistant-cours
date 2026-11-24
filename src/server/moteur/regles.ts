@@ -2,6 +2,7 @@ import type { Catalogue, Cours } from "@/domain/catalogue";
 import type { Profil } from "@/domain/etudiant/profil";
 import { coursSatisfaisant, type Regle } from "@/domain/direction/regles";
 import type { Admissibilite } from "@/server/moteur/admissibilite";
+import { idDuCode } from "@/data/codes-cours";
 
 // Cours retiré par une règle : sert à expliquer une absence de solution, pas affiché à l'étudiant.
 export interface CoursBloque {
@@ -45,7 +46,7 @@ export function appliquerRegles(
 ): ApplicationRegles {
   const coursParCode = new Map(catalogue.cours.map((c) => [c.code, c]));
   const cleDuCode = (code: string) =>
-    admissibilite.cleEquivalence(coursParCode.get(code)?.id ?? `C_${code}`);
+    admissibilite.cleEquivalence(coursParCode.get(code)?.id ?? idDuCode(code));
   const admissiblesParCle = new Map(
     admissibilite.admissibles.map((c) => [admissibilite.cleEquivalence(c.id), c]),
   );
