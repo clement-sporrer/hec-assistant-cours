@@ -1,7 +1,7 @@
 import { MOTS_VIDES } from "@/server/moteur/pertinence/mots-vides";
 import { racine } from "@/server/moteur/pertinence/racines";
+import { sansAccents } from "@/lib/texte/sans-accents";
 
-const ACCENTS = /[̀-ͯ]/g;
 const NON_ALPHANUMERIQUE = /[^a-z0-9]+/;
 const LONGUEUR_MOT_MIN = 2;
 
@@ -12,9 +12,7 @@ interface Terme {
   mot: string;
 }
 
-// Minuscules, sans accents, œ et æ dépliés : « Données » et « donnees » sont le même mot.
-export const sansAccents = (texte: string): string =>
-  texte.toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(ACCENTS, "");
+export { sansAccents };
 
 export function termesDuTexte(texte: string): Terme[] {
   return sansAccents(texte)
