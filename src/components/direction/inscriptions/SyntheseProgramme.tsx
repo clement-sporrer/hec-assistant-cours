@@ -7,13 +7,8 @@ import { dateCourte } from "@/lib/texte/dates";
 import { sessionDansLaPhrase } from "@/lib/texte/phrase-etat";
 import { part } from "@/lib/affichage/proportions";
 import { pluriel } from "@/lib/affichage/scenario-affichage";
-import {
-  accorder,
-  coursComplets,
-  coursSousRemplis,
-  nombre,
-  placesLibres,
-} from "@/lib/affichage/synthese-direction";
+import { coursComplets, coursSousRemplis, placesLibres } from "@/domain/direction/priorites";
+import { accorder, nombre } from "@/lib/affichage/synthese-direction";
 import { Constat, ListeAgir } from "@/components/direction/inscriptions/Constat";
 
 function LigneCours({ cours, detail }: { cours: RemplissageCours; detail: string }) {

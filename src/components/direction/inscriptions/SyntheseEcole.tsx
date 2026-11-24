@@ -11,13 +11,11 @@ import { sessionDansLaPhrase } from "@/lib/texte/phrase-etat";
 import { part } from "@/lib/affichage/proportions";
 import { pluriel } from "@/lib/affichage/scenario-affichage";
 import {
-  accorder,
   enseignementEngage,
-  montantArrondi,
-  nombre,
   programmesBloques,
   programmesSousRemplis,
-} from "@/lib/affichage/synthese-direction";
+} from "@/domain/direction/priorites";
+import { accorder, montantArrondi, nombre } from "@/lib/affichage/synthese-direction";
 import { Constat, ListeAgir } from "@/components/direction/inscriptions/Constat";
 
 const LIGNE =
