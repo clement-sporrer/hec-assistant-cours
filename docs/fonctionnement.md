@@ -37,10 +37,6 @@ La recommandation des professeurs (parcours type) s'affiche à côté des scéna
 
 Pourquoi si peu de critères dans le score : tout ce qui est une exigence (indisponibilité, langue, règle de la direction, nombre d'obligatoires) est un filtre, pas des points. Le score ne départage que les horaires déjà valides, avec 5 critères que l'étudiant comprend en lisant les raisons affichées.
 
-## Plan jusqu'à la fin des cours
-
-Écrit et testé, plus affiché depuis le 3 nov. (dette n° 18). Le moteur enchaîne les sessions (sans l'été, sauf si l'étudiant le demande) : chacune reçoit le meilleur horaire du moment, avec les cours faits avant elle, jusqu'à ce que le programme soit complet côté cours (`src/server/moteur/plan/`). Il donne la dernière session de cours, les crédits encore dus au mémoire, au projet ou au stage, et, pour chaque cours de la première session, ce que coûte son report (on refait le plan sans lui). Hypothèses affichées : au-delà des sessions publiées, l'offre reprend celle de la même saison ; le plan est glouton. Il ne dit jamais « fini » quand des crédits restent sans cours connus (spécialisations du B.A.A.). Horizon de 9 sessions ; au-delà d'un budget de calcul, le prix des reports n'est pas calculé, et la page le dit.
-
 ## L'expérience étudiant
 
 1. **Dossier** : le relevé PDF d'abord. Il donne le programme (la ligne « Programme : M.Sc. Intelligence d'affaires » du relevé : le sigle désigne la famille, le reste la spécialisation ; sans cette ligne, le programme dont le relevé contient le plus de cours), l'année et la saison d'admission (premier trimestre passé dans ce programme) et les cours faits ou en cours. L'étudiant ne répond qu'à ce que le relevé ne dit pas (le parcours, par exemple) et vérifie le reste. Deux programmes à égalité sont proposés, jamais choisis à sa place. Sans relevé : programme, admission, cours à cocher. Rien du relevé n'est conservé.
