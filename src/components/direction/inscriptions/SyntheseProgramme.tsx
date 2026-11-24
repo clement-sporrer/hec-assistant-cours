@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { RemplissageCours, RemplissageSession } from "@/domain/direction/remplissage";
 import { LIGNES_VUE_ENSEMBLE } from "@/data/direction/direction";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import { libelleSession } from "@/data/sessions";
 import { dateCourte } from "@/lib/texte/dates";
 import { sessionDansLaPhrase } from "@/lib/texte/phrase-etat";

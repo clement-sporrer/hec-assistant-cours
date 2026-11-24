@@ -6,7 +6,7 @@
  * Couleurs dans :root, exposées en classes Tailwind par @theme inline (--color-primary -> bg-primary, text-primary).
  * Ajouter une couleur = une variable ici + une ligne dans @theme.
  * Marque blanche : la couleur d'une école tient dans --primary, --primary-hover, --accent et --accent-soft
- * (src/data/themes.ts) ; les autres jetons de couleur de marque en découlent.
+ * (src/data/marque/themes.ts) ; les autres jetons de couleur de marque en découlent.
  */
 
 /* Hanken Grotesk (licence OFL), servie par le site : aucune requête vers un tiers. Fichiers variables, 400 à 700. */

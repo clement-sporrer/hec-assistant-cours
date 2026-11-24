@@ -1,9 +1,9 @@
 import type { Cours } from "@/domain/catalogue";
 import type { Preferences } from "@/domain/etudiant/preferences";
-import type { ContexteMoteur } from "@/server/moteur/contexte";
-import { evaluerOption, touchePlage } from "@/server/moteur/evaluation";
+import type { ContexteMoteur } from "@/server/moteur/composition/contexte";
+import { evaluerOption, touchePlage } from "@/server/moteur/composition/evaluation";
 import { seancesCompletes } from "@/server/moteur/horaires";
-import type { Option } from "@/server/moteur/recherche";
+import type { Option } from "@/server/moteur/composition/recherche";
 
 export interface OptionsConstruites {
   options: Option[];

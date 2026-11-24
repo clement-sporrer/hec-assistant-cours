@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { NOM_PRODUIT } from "@/data/produit";
+import { NOM_PRODUIT } from "@/data/marque/produit";
 import { Signe } from "@/components/mise-en-page/Signe";
 
 // La marque, une phrase qui dit ce qu'est l'outil, puis les étapes du parcours quand il y en a.

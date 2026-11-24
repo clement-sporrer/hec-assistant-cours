@@ -1,7 +1,7 @@
 import type { Scenario } from "@/domain/etudiant/recommandation";
 import { JOURS_OUVRES } from "@/data/creneaux";
-import { NOM_PRODUIT } from "@/data/produit";
-import { THEME_PAR_DEFAUT, THEMES, type Theme } from "@/data/themes";
+import { NOM_PRODUIT } from "@/data/marque/produit";
+import { THEME_PAR_DEFAUT, THEMES, type Theme } from "@/data/marque/themes";
 import { enHeures, plageHoraire, PAS_REPERES } from "@/lib/affichage/scenario-affichage";
 
 // L'horaire en image, à partager : un SVG dessiné depuis le scénario, sans capture d'écran ni bibliothèque.

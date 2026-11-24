@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { RemplissageEcole } from "@/domain/direction/remplissage";
 import { LIGNES_VUE_ENSEMBLE } from "@/data/direction/direction";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import {
   COUT_ENSEIGNEMENT_PAR_GROUPE,
   SOURCE_COUT_PAR_GROUPE,

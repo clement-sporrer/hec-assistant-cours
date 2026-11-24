@@ -2,13 +2,16 @@
 // couverture par programme (familles proposées, familles masquées), et top des cours à relire.
 // Usage : bun run evaluer-familles [--top] [id de famille ...]
 import { readFileSync } from "node:fs";
-import { FAMILLES_INTERETS } from "@/data/familles-interets";
+import { FAMILLES_INTERETS } from "@/data/interets/familles-interets";
 import {
   COURS_PAR_FAMILLE_MIN,
   coursDeLaFamille,
   famillesDisponibles,
 } from "@/server/moteur/pertinence/familles";
-import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
+import {
+  construireIndexCours,
+  type FicheIndexee,
+} from "@/server/moteur/pertinence/lexique/index-cours";
 import { SEUIL_FAMILLE } from "@/server/moteur/pertinence/lecture";
 
 interface Jugement {
@@ -23,7 +26,7 @@ interface ProgrammeIndex {
 
 const lire = <T>(chemin: string) => JSON.parse(readFileSync(chemin, "utf-8")) as T;
 const corpus = lire<Record<string, FicheIndexee>>("data/clean/descriptions-cours.json");
-const jugements = lire<Record<string, Jugement>>("src/test/interets/familles-attendues.json");
+const jugements = lire<Record<string, Jugement>>("src/test/interets/jeux/familles-attendues.json");
 const index = construireIndexCours(corpus);
 const args = process.argv.slice(2);
 const avecTop = args.includes("--top");

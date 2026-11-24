@@ -1,8 +1,16 @@
 import type { Preferences } from "@/domain/etudiant/preferences";
 import { estObligatoire } from "@/server/moteur/admissibilite";
-import type { ContexteMoteur } from "@/server/moteur/contexte";
-import { clesImposees, construireOptions, type OptionsConstruites } from "@/server/moteur/options";
-import { enumererCombinaisons, type Combinaison, type Option } from "@/server/moteur/recherche";
+import type { ContexteMoteur } from "@/server/moteur/composition/contexte";
+import {
+  clesImposees,
+  construireOptions,
+  type OptionsConstruites,
+} from "@/server/moteur/composition/options";
+import {
+  enumererCombinaisons,
+  type Combinaison,
+  type Option,
+} from "@/server/moteur/composition/recherche";
 
 export interface Calcul {
   construites: OptionsConstruites;

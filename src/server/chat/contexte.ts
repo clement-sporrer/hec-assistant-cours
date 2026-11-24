@@ -1,7 +1,7 @@
 import type { CoursChat, DemandeChat } from "@/domain/etudiant/chat";
 import type { FicheCours } from "@/domain/fiche-cours";
 import { jourLabel, libelleCategorie, LIBELLE_LANGUE } from "@/data/libelles";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 // Ce que le modèle reçoit : une consigne, l'horaire affiché et les descriptions publiques de ses cours, puis
 // l'échange. Rien du dossier de l'étudiant. Pur : même demande, mêmes messages.

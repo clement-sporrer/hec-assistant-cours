@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Copy, Download, Share2, X } from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
 import type { Scenario } from "@/domain/etudiant/recommandation";
-import { THEMES } from "@/data/themes";
+import { THEMES } from "@/data/marque/themes";
 import { themeDeLaRecherche } from "@/lib/affichage/theme";
 import { horaireEnSvg } from "@/lib/affichage/image-horaire";
 import {

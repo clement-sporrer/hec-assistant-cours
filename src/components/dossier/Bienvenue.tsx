@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { ChoixProgramme } from "@/domain/programmes";
 import type { Referentiel } from "@/domain/etudiant/recommandation";
-import { ACCROCHE } from "@/data/produit";
+import { ACCROCHE } from "@/data/marque/produit";
 import { noterArriveeBienvenue } from "@/lib/interaction/mesure-premier-horaire";
 import { champsManquants, type Brouillon } from "@/lib/fichiers/brouillon";
 import { ChampAdmission } from "@/components/dossier/ChampAdmission";

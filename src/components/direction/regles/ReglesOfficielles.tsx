@@ -2,7 +2,7 @@ import { RotateCcw, Ban } from "lucide-react";
 import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
 import { coursSatisfaisant, memeLien, type Regle } from "@/domain/direction/regles";
 import { LIBELLE_TYPE_REGLE } from "@/data/libelles";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 interface Props {
   officielles: Regle[];

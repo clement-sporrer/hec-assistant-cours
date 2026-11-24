@@ -28,7 +28,7 @@ Où trouver quoi : `docs/LISEZ-MOI.md`. Chiffres du pitch : `docs/pitch/`. One-p
    | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
    | Catégorie               | préparation exigée 110, obligatoire de spécialisation 100, obligatoire du programme 80, option 40, avancé 30, au choix 20                                                                                                         | La condition d'admission d'abord, puis ce qui fait avancer le diplôme                                                |
    | Offert une seule saison | +40 si le cours n'a été vu qu'à la saison visée dans les horaires 2024-2026 (groupes à horaire complet seulement)                                                                                                                 | Le reporter, c'est attendre un an (ex. 60105, obligatoire, seulement l'hiver)                                        |
-   | Familles et sujet libre | +25 × proximité (0 à 1), ou +100 × proximité si la priorité est « explorer mes intérêts » ; sous 0,3 de proximité, rien. 27 familles (`src/data/familles-interets.ts`), proposées selon le programme ; le plus grand bonus compte | L'étudiant écrit un sujet, le moteur le compare aux descriptions publiques (ADR-002) ; il classe, il n'exclut jamais |
+   | Familles et sujet libre | +25 × proximité (0 à 1), ou +100 × proximité si la priorité est « explorer mes intérêts » ; sous 0,3 de proximité, rien. 27 familles (`src/data/interets/familles-interets.ts`), proposées selon le programme ; le plus grand bonus compte | L'étudiant écrit un sujet, le moteur le compare aux descriptions publiques (ADR-002) ; il classe, il n'exclut jamais |
    | Créneau à éviter        | −30 si un groupe tombe sur une case « à éviter » (signalé sous le cours)                                                                                                                                                          | Préférence : évitée si une autre option existe, jamais bloquante                                                     |
 
 6. **Recherche.** Toutes les combinaisons du nombre de cours demandé, sans chevauchement, sans les deux variantes d'un même cours, dans les plafonds de blocs. Les 3 meilleures dont les ensembles de cours diffèrent deviennent les scénarios. S'il n'y en a aucune, le moteur lève chaque contrainte de l'étudiant une à une et recalcule : celles dont le retrait suffit sont présentées comme « ce qui bloque », avec les cours en cause (conflit d'horaire, indisponibilité, langue, préalable manquant), les autres comme « ce qui réduit aussi le choix ». Il ne propose ensuite que les assouplissements qui donnent un résultat. Même explication quand un horaire a moins de cours que demandé. Il n'assouplit jamais une indisponibilité ni une règle de la direction.
@@ -47,7 +47,7 @@ Résultats : 3 onglets A, B, C résumés par leurs jours de présence, un calend
 
 **Partager** produit une image de l'horaire (SVG dessiné depuis le scénario, converti en PNG dans le navigateur) avec le lien de l'outil. Sur téléphone, la feuille de partage du système l'envoie où l'étudiant veut (WhatsApp, Instagram, Messages, courriel). Sur ordinateur : télécharger, copier, ou ouvrir WhatsApp, le courriel ou Gmail avec le message écrit. Aucune clé, aucun compte, aucun envoi au serveur. Le moyen utilisé est compté de façon anonyme (événement `partage_horaire` de Vercel Analytics).
 
-Les poids sont dans `src/server/moteur/evaluation.ts`, un test par règle dans `src/test/moteur/`.
+Les poids sont dans `src/server/moteur/composition/evaluation.ts`, un test par règle dans `src/test/moteur/`.
 
 ## Le modèle de décision choisi, et pourquoi
 
@@ -81,7 +81,7 @@ Le problème est une sélection sous contraintes, pas une tâche de langage. Un 
 - **Explicable.** Chaque choix porte sa raison. Un étudiant ou la direction peut contester une règle précise ou un poids précis, pas une boîte noire.
 - **Optimal sur ce qu'il sait.** Aucune combinaison valide n'est oubliée. Sur le vrai catalogue, 6 cours se calculent en moins de 2 s (testé).
 - **Reproductible et testable.** Même entrée, même sortie. Chaque règle a son test dans `src/test/moteur/`.
-- **Réglable par le programme.** Les poids sont des constantes nommées (`src/server/moteur/evaluation.ts`) et les règles se modifient dans `/direction`, sans réentraîner quoi que ce soit.
+- **Réglable par le programme.** Les poids sont des constantes nommées (`src/server/moteur/composition/evaluation.ts`) et les règles se modifient dans `/direction`, sans réentraîner quoi que ce soit.
 - **Honnête sur ses limites.** Aucune donnée inventée. Les hypothèses (crédits présumés, horaires repris d'une session antérieure) sont affichées à l'étudiant.
 - **Sans coût par recherche.** Le moteur n'appelle aucun LLM ; pas de serveur N8N, pas de tunnel. Seul le chat, facultatif, appelle un modèle, une fois par question posée.
 

@@ -1,12 +1,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { classerParInteret, ordreDePertinence } from "@/server/moteur/pertinence/classer";
-import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
+import {
+  construireIndexCours,
+  type FicheIndexee,
+} from "@/server/moteur/pertinence/lexique/index-cours";
 import { mesurer, moyenne } from "@/test/interets/metriques";
 
 // Non-régression de la recherche par intérêt sur de vraies descriptions : bun run evaluer-interets détaille les mesures.
 const CHEMIN_DESCRIPTIONS = "data/clean/descriptions-cours.json";
-const DOSSIER = "src/test/interets";
+const DOSSIER = "src/test/interets/jeux";
 
 interface Requete {
   id: string;

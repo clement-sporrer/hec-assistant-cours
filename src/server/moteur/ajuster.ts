@@ -2,10 +2,10 @@ import type { Catalogue } from "@/domain/catalogue";
 import type { DemandeAjustement, Scenario } from "@/domain/etudiant/recommandation";
 import type { Regle } from "@/domain/direction/regles";
 import { construireBilanBlocs } from "@/server/moteur/bilan/bilan-blocs";
-import { critereScenario } from "@/server/moteur/calcul";
-import { construireOptions } from "@/server/moteur/options";
+import { critereScenario } from "@/server/moteur/composition/calcul";
+import { construireOptions } from "@/server/moteur/composition/options";
 import { preparerContexte, versScenario } from "@/server/moteur/recommander";
-import { estCombinaisonPermise, type Option } from "@/server/moteur/recherche";
+import { estCombinaisonPermise, type Option } from "@/server/moteur/composition/recherche";
 
 export type ResultatAjustement =
   { statut: "ajuste"; scenario: Scenario } | { statut: "refuse"; message: string };

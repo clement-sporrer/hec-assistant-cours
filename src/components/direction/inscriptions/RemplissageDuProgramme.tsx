@@ -3,7 +3,7 @@ import type {
   RemplissageSession,
   SignalRemplissage,
 } from "@/domain/direction/remplissage";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import { libelleSession } from "@/data/sessions";
 import { dateCourte } from "@/lib/texte/dates";
 import { part } from "@/lib/affichage/proportions";

@@ -1,5 +1,5 @@
 import type { GroupeDuCours } from "@/domain/etudiant/recommandation";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import { seancesEnTexte } from "@/lib/texte/scenario-texte";
 
 function places(g: GroupeDuCours): string | null {

@@ -1,5 +1,5 @@
 import type { CoursEchangeable } from "@/domain/etudiant/recommandation";
-import type { Combinaison, Option } from "@/server/moteur/recherche";
+import type { Combinaison, Option } from "@/server/moteur/composition/recherche";
 
 // Les autres cours possibles : ceux qui entrent dans au moins un horaire valide (sans conflit, règles et limites
 // de l'étudiant respectées) mais dans aucun des horaires proposés. L'étudiant en prend un d'un geste, au lieu

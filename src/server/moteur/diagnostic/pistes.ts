@@ -2,8 +2,8 @@ import { LANGUES, type Cours } from "@/domain/catalogue";
 import type { Preferences } from "@/domain/etudiant/preferences";
 import { LIBELLE_LANGUE } from "@/data/libelles";
 import { estObligatoire } from "@/server/moteur/admissibilite";
-import { aUneSolution, calculer, type Calcul } from "@/server/moteur/calcul";
-import type { ContexteMoteur } from "@/server/moteur/contexte";
+import { aUneSolution, calculer, type Calcul } from "@/server/moteur/composition/calcul";
+import type { ContexteMoteur } from "@/server/moteur/composition/contexte";
 import type { CoursBloque } from "@/server/moteur/regles";
 import {
   conflitsInevitables,
@@ -13,7 +13,7 @@ import {
   plafondsAtteints,
   resumer,
 } from "@/server/moteur/diagnostic/descriptions";
-import { clesImposees } from "@/server/moteur/options";
+import { clesImposees } from "@/server/moteur/composition/options";
 
 export interface Etat {
   contexte: ContexteMoteur;

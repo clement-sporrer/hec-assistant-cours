@@ -1,18 +1,21 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FAMILLES_INTERETS } from "@/data/familles-interets";
+import { FAMILLES_INTERETS } from "@/data/interets/familles-interets";
 import {
   COURS_PAR_FAMILLE_MIN,
   coursDeLaFamille,
   famillesDisponibles,
 } from "@/server/moteur/pertinence/familles";
-import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
+import {
+  construireIndexCours,
+  type FicheIndexee,
+} from "@/server/moteur/pertinence/lexique/index-cours";
 import { codesParProgramme } from "@/test/interets/codes-programmes";
 import { moyenne } from "@/test/interets/metriques";
 
 // Qualité des familles sur les vraies descriptions. bun run evaluer-familles détaille les mesures et les tops à relire.
 const CHEMIN_DESCRIPTIONS = "data/clean/descriptions-cours.json";
-const CHEMIN_JUGEMENTS = "src/test/interets/familles-attendues.json";
+const CHEMIN_JUGEMENTS = "src/test/interets/jeux/familles-attendues.json";
 const DELAI_TEST_MS = 60_000;
 // Planchers sous les mesures du jour : précision@10 relue à la main 0,96 ; cours écrits à part retrouvés dans le top 30 : 0,76.
 const PRECISION_10_MOYENNE_MIN = 0.9;

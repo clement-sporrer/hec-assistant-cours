@@ -1,5 +1,5 @@
 import type { Scenario } from "@/domain/etudiant/recommandation";
-import { NOM_PRODUIT } from "@/data/produit";
+import { NOM_PRODUIT } from "@/data/marque/produit";
 
 // Ce qu'on envoie avec l'image : une phrase, les codes des cours, le lien de l'outil. Mise en forme seulement.
 

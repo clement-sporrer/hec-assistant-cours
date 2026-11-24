@@ -15,8 +15,8 @@ import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { BandeauIndicateurs, Classement, Indicateur } from "@/components/direction/Indicateurs";
 import { part } from "@/lib/affichage/proportions";
-import { ECOLE } from "@/data/ecole";
-import { NOM_PRODUIT } from "@/data/produit";
+import { ECOLE } from "@/data/marque/ecole";
+import { NOM_PRODUIT } from "@/data/marque/produit";
 
 const OPTIONS_SESSION = SESSIONS_CIBLES.map((s) => ({ valeur: s.id, libelle: s.libelle }));
 

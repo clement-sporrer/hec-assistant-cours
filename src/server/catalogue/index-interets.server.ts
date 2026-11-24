@@ -2,7 +2,10 @@ import type { Catalogue } from "@/domain/catalogue";
 import { chargerDescriptions, ErreurDescriptions } from "@/server/catalogue/descriptions.server";
 import { famillesDisponibles, type FamilleDisponible } from "@/server/moteur/pertinence/familles";
 import { pertinencesDesInterets, type InteretsSaisis } from "@/server/moteur/pertinence/fusion";
-import { construireIndexCours, type IndexCours } from "@/server/moteur/pertinence/index-cours";
+import {
+  construireIndexCours,
+  type IndexCours,
+} from "@/server/moteur/pertinence/lexique/index-cours";
 import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
 
 // L'index des descriptions se construit à la première recherche par intérêt, puis reste en mémoire.

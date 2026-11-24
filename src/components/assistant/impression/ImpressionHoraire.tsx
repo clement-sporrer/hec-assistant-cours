@@ -1,7 +1,7 @@
 import type { Scenario, SessionResolue } from "@/domain/etudiant/recommandation";
 import type { FicheCours } from "@/domain/fiche-cours";
-import { ECOLE } from "@/data/ecole";
-import { MENTION_SOURCE, NOM_PRODUIT } from "@/data/produit";
+import { ECOLE } from "@/data/marque/ecole";
+import { MENTION_SOURCE, NOM_PRODUIT } from "@/data/marque/produit";
 import { CalendrierSemaine } from "@/components/assistant/resultats/calendrier/CalendrierSemaine";
 import { seancesEnTexte } from "@/lib/texte/scenario-texte";
 import { dateCourte } from "@/lib/texte/dates";

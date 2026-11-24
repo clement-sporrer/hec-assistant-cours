@@ -1,5 +1,5 @@
-import { construireIndexBm25, type IndexBm25 } from "@/server/moteur/pertinence/bm25";
-import { termesDuTexte } from "@/server/moteur/pertinence/normalisation";
+import { construireIndexBm25, type IndexBm25 } from "@/server/moteur/pertinence/lexique/bm25";
+import { termesDuTexte } from "@/server/moteur/pertinence/lexique/normalisation";
 
 export interface FicheIndexee {
   titre: string | null;

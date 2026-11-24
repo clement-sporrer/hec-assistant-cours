@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { mesurer, moyenne } from "@/test/interets/metriques";
 import { classerParInteret, ordreDePertinence } from "@/server/moteur/pertinence/classer";
-import type { IndexCours } from "@/server/moteur/pertinence/index-cours";
+import type { IndexCours } from "@/server/moteur/pertinence/lexique/index-cours";
 
 const DOSSIER_PROGRAMMES = "data/clean/programmes";
 const REQUETES_PAR_PROGRAMME_MIN = 3;

@@ -6,7 +6,10 @@ import {
 } from "@/server/catalogue/programmes/charger-programme.server";
 import { catalogueDuParcours } from "@/server/catalogue/programmes/vers-catalogue";
 import { pertinencesDesInterets } from "@/server/moteur/pertinence/fusion";
-import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
+import {
+  construireIndexCours,
+  type FicheIndexee,
+} from "@/server/moteur/pertinence/lexique/index-cours";
 import { lirePertinence } from "@/server/moteur/pertinence/lecture";
 import { recommander } from "@/server/moteur/recommander";
 import { reglesOfficielles } from "@/server/regles/regles-officielles";

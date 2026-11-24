@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { scorerBm25 } from "@/server/moteur/pertinence/bm25";
+import { scorerBm25 } from "@/server/moteur/pertinence/lexique/bm25";
 import { classerParInteret, ordreDePertinence } from "@/server/moteur/pertinence/classer";
-import { termesDeRequete } from "@/server/moteur/pertinence/expansion";
+import { termesDeRequete } from "@/server/moteur/pertinence/lexique/expansion";
 import { meilleurExtrait, termesCommuns } from "@/server/moteur/pertinence/explication";
-import { construireIndexCours } from "@/server/moteur/pertinence/index-cours";
+import { construireIndexCours } from "@/server/moteur/pertinence/lexique/index-cours";
 import { lirePertinence, SEUIL_PERTINENCE } from "@/server/moteur/pertinence/lecture";
-import { termesDuTexte } from "@/server/moteur/pertinence/normalisation";
-import { racine } from "@/server/moteur/pertinence/racines";
+import { termesDuTexte } from "@/server/moteur/pertinence/lexique/normalisation";
+import { racine } from "@/server/moteur/pertinence/lexique/racines";
 
 const FICHES = {
   "60001": {

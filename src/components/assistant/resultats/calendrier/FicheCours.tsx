@@ -1,5 +1,5 @@
 import type { CoursPropose } from "@/domain/etudiant/recommandation";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import { useFicheCours } from "@/hooks/recherche/use-fiche-cours";
 import { Feuille } from "@/components/mise-en-page/Feuille";
 import { Squelette } from "@/components/mise-en-page/Squelette";

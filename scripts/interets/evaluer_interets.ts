@@ -3,7 +3,10 @@
 import { readFileSync, statSync } from "node:fs";
 import { mesurer, moyenne } from "@/test/interets/metriques";
 import { mesurerParProgramme } from "./par-programme";
-import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
+import {
+  construireIndexCours,
+  type FicheIndexee,
+} from "@/server/moteur/pertinence/lexique/index-cours";
 import { dense, plusProchesVoisins } from "./dense";
 import {
   avecVoisins,
@@ -42,7 +45,7 @@ const JEUX: Array<[string, string]> = [
     "requetes-validation-3.json",
   ],
 ];
-const DOSSIER_REQUETES = "src/test/interets";
+const DOSSIER_REQUETES = "src/test/interets/jeux";
 const REPETITIONS_LATENCE = 20;
 
 const corpus = JSON.parse(readFileSync(CHEMIN_CORPUS, "utf-8")) as Corpus;
