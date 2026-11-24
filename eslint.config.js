@@ -20,6 +20,8 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      // useEffetAnnulable prend des dépendances comme useEffect : la même vérification s'applique.
+      "react-hooks/exhaustive-deps": ["warn", { additionalHooks: "^useEffetAnnulable$" }],
       "no-restricted-imports": [
         "error",
         {

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useEffetAnnulable } from "@/hooks/commun/use-effet-annulable";
 import type { Referentiel } from "@/domain/etudiant/recommandation";
 import { estProgrammeIa } from "@/domain/etudiant/profil";
 import { estVersionOfficielle } from "@/data/programmes";
@@ -22,21 +23,20 @@ export function useReferentiel(
   const cle = estIa ? `${programme}:officielle` : programme;
   const referentiel = estClasseur ? referentielIa : (charges[cle] ?? null);
 
-  useEffect(() => {
-    if (estClasseur || charges[cle]) return;
-    let estActuel = true;
-    setErreur(null);
-    obtenir({ data: { programme, annee_admission } })
-      .then((resultat) => {
-        if (!estActuel) return;
-        if (resultat.estDisponible) setCharges((c) => ({ ...c, [cle]: resultat.referentiel }));
-        else setErreur(resultat.raison);
-      })
-      .catch(() => estActuel && setErreur(ERREUR_RESEAU));
-    return () => {
-      estActuel = false;
-    };
-  }, [obtenir, programme, annee_admission, estClasseur, cle, charges]);
+  useEffetAnnulable(
+    (estActuel) => {
+      if (estClasseur || charges[cle]) return;
+      setErreur(null);
+      obtenir({ data: { programme, annee_admission } })
+        .then((resultat) => {
+          if (!estActuel()) return;
+          if (resultat.estDisponible) setCharges((c) => ({ ...c, [cle]: resultat.referentiel }));
+          else setErreur(resultat.raison);
+        })
+        .catch(() => estActuel() && setErreur(ERREUR_RESEAU));
+    },
+    [obtenir, programme, annee_admission, estClasseur, cle, charges],
+  );
 
   return { referentiel, erreur };
 }

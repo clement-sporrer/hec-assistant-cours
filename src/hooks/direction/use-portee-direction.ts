@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useEffetAnnulable } from "@/hooks/commun/use-effet-annulable";
 import { PORTEE_IA } from "@/domain/direction/regles";
 import { useProgrammeDirection } from "@/hooks/direction/use-programme-direction";
 import { obtenirPorteeDirection, type PorteeDirection } from "@/lib/fonctions/direction.functions";
@@ -13,21 +14,20 @@ export function usePorteeDirection(porteeIa: PorteeDirection) {
   const [erreur, setErreur] = useState<string | null>(null);
   const donnees = portee === PORTEE_IA ? porteeIa : (chargees[portee] ?? null);
 
-  useEffect(() => {
-    if (portee === PORTEE_IA || chargees[portee]) return;
-    let estActuel = true;
-    setErreur(null);
-    obtenir({ data: { programme: portee } })
-      .then((resultat) => {
-        if (!estActuel) return;
-        if (resultat.estReussi) setChargees((c) => ({ ...c, [portee]: resultat.donnees }));
-        else setErreur(resultat.message);
-      })
-      .catch(() => estActuel && setErreur(ERREUR_RESEAU));
-    return () => {
-      estActuel = false;
-    };
-  }, [obtenir, portee, chargees]);
+  useEffetAnnulable(
+    (estActuel) => {
+      if (portee === PORTEE_IA || chargees[portee]) return;
+      setErreur(null);
+      obtenir({ data: { programme: portee } })
+        .then((resultat) => {
+          if (!estActuel()) return;
+          if (resultat.estReussi) setChargees((c) => ({ ...c, [portee]: resultat.donnees }));
+          else setErreur(resultat.message);
+        })
+        .catch(() => estActuel() && setErreur(ERREUR_RESEAU));
+    },
+    [obtenir, portee, chargees],
+  );
 
   return { programme, setProgramme, portee, donnees, erreur };
 }

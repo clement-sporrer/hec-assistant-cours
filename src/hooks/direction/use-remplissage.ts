@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useEffetAnnulable } from "@/hooks/commun/use-effet-annulable";
 import type { RemplissageEcole, RemplissageSession } from "@/domain/direction/remplissage";
 import { obtenirRemplissage, obtenirRemplissageEcole } from "@/lib/fonctions/remplissage.functions";
 import { useActionDirection } from "@/hooks/direction/use-action-direction";
@@ -10,16 +11,15 @@ export function useRemplissage(programme: string, sessionId: string) {
   const [remplissage, setRemplissage] = useState<RemplissageSession | null>(null);
   const { erreur, estOccupe, executer } = useActionDirection();
 
-  useEffect(() => {
-    let estActuel = true;
-    void executer(
-      () => obtenir({ data: { programme, session_id: sessionId } }),
-      (donnees) => estActuel && setRemplissage(donnees),
-    );
-    return () => {
-      estActuel = false;
-    };
-  }, [obtenir, executer, programme, sessionId]);
+  useEffetAnnulable(
+    (estActuel) => {
+      void executer(
+        () => obtenir({ data: { programme, session_id: sessionId } }),
+        (donnees) => estActuel() && setRemplissage(donnees),
+      );
+    },
+    [obtenir, executer, programme, sessionId],
+  );
 
   return { remplissage, erreur, estOccupe };
 }
@@ -30,16 +30,15 @@ export function useRemplissageEcole(sessionId: string) {
   const [remplissage, setRemplissage] = useState<RemplissageEcole | null>(null);
   const { erreur, estOccupe, executer } = useActionDirection();
 
-  useEffect(() => {
-    let estActuel = true;
-    void executer(
-      () => obtenir({ data: { session_id: sessionId } }),
-      (donnees) => estActuel && setRemplissage(donnees),
-    );
-    return () => {
-      estActuel = false;
-    };
-  }, [obtenir, executer, sessionId]);
+  useEffetAnnulable(
+    (estActuel) => {
+      void executer(
+        () => obtenir({ data: { session_id: sessionId } }),
+        (donnees) => estActuel() && setRemplissage(donnees),
+      );
+    },
+    [obtenir, executer, sessionId],
+  );
 
   return { remplissage, erreur, estOccupe };
 }
