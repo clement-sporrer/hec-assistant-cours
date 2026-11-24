@@ -88,10 +88,17 @@ const ERREURS_ATTENDUES = [
 const executerPourDirection = <T>(action: () => Promise<T>) =>
   executerGardee(action, ERREURS_ATTENDUES);
 
+// Le catalogue chargé ne change pas pendant la vie de l'instance : son référentiel se calcule une fois.
+const coursParCatalogue = new WeakMap<object, CoursReferentiel[]>();
+
 function coursDuCatalogue(): CoursReferentiel[] {
   const chargement = chargerCatalogue();
   if (!chargement.estDisponible) throw new ErreurRegle(chargement.raison);
-  return construireReferentiel(chargement.catalogue).cours;
+  const connus = coursParCatalogue.get(chargement.catalogue);
+  if (connus) return connus;
+  const cours = construireReferentiel(chargement.catalogue).cours;
+  coursParCatalogue.set(chargement.catalogue, cours);
+  return cours;
 }
 
 export const obtenirEtatDirection = createServerFn({ method: "GET" }).handler(async () => {

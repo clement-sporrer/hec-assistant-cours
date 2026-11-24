@@ -25,7 +25,7 @@ export function construireOptions(
   contexte: ContexteMoteur,
   preferences: Preferences,
 ): OptionsConstruites {
-  const { catalogue, admissibilite, session, progression } = contexte;
+  const { admissibilite, session, progression } = contexte;
   const resultat: OptionsConstruites = {
     options: [],
     exclusEtudiant: [],
@@ -41,8 +41,7 @@ export function construireOptions(
       resultat.exclusEtudiant.push(cours);
       continue;
     }
-    const groupes = catalogue.groupes
-      .filter((g) => g.cours_id === cours.id && g.session_id === session.session_source.id)
+    const groupes = (contexte.groupesParCours.get(cours.id) ?? [])
       .map((g) => ({ groupe: g, seances: seancesCompletes(g) }))
       .filter((g) => g.seances !== null);
     if (groupes.length === 0) {

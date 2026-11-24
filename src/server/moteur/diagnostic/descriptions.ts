@@ -18,8 +18,7 @@ const decrireSeances = (seances: SeanceProposee[]) => seances.map(decrireSeance)
 
 // Horaires de chaque groupe du cours à la session source, ex. « lundi 08:30-11:30 ou mardi 08:30-11:30 ».
 export function horairesDuCours(contexte: ContexteMoteur, cours: Cours): string {
-  const horaires = contexte.catalogue.groupes
-    .filter((g) => g.cours_id === cours.id && g.session_id === contexte.session.session_source.id)
+  const horaires = (contexte.groupesParCours.get(cours.id) ?? [])
     .map(seancesCompletes)
     .filter((s): s is SeanceProposee[] => s !== null)
     .map(decrireSeances);

@@ -14,11 +14,10 @@ export function groupesDuCours(
   choisie: Option,
   horaire: Option[],
 ): GroupeDuCours[] {
-  const { catalogue, session, progression } = contexte;
+  const { session, progression } = contexte;
   const autres = horaire.filter((o) => o.cle !== choisie.cle);
   const indisponibles = preferences.plages_interdites.filter((p) => p.niveau === "indisponible");
-  return catalogue.groupes
-    .filter((g) => g.cours_id === choisie.cours.id && g.session_id === session.session_source.id)
+  return (contexte.groupesParCours.get(choisie.cours.id) ?? [])
     .flatMap((groupe): GroupeDuCours[] => {
       const seances = seancesCompletes(groupe);
       if (!seances) return [];

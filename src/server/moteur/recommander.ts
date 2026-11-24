@@ -16,7 +16,7 @@ import { analyserAdmissibilite, CREDITS_PAR_COURS_PRESUMES } from "@/server/mote
 import { listerAutresCours } from "@/server/moteur/autres-cours";
 import { construireBilanBlocs, type BilanBlocs } from "@/server/moteur/bilan/bilan-blocs";
 import { aUneSolution, calculer, type Calcul } from "@/server/moteur/calcul";
-import type { ContexteMoteur } from "@/server/moteur/contexte";
+import { indexerGroupes, type ContexteMoteur } from "@/server/moteur/contexte";
 import { resoudreSession } from "@/server/moteur/horaires";
 import { diagnostiquer } from "@/server/moteur/diagnostic/diagnostiquer";
 import { construireProgression } from "@/server/moteur/bilan/progression";
@@ -62,7 +62,7 @@ export function versScenario(
     langue: o.cours.langue,
     groupe: o.groupe,
     groupe_id: o.groupe_id,
-    lieu: contexte.catalogue.groupes.find((g) => g.id === o.groupe_id)?.lieu ?? null,
+    lieu: contexte.groupesParCours.get(o.cours.id)?.find((g) => g.id === o.groupe_id)?.lieu ?? null,
     seances: o.seances,
     groupes: groupesDuCours(contexte, preferences, o, combinaison.options),
     raisons: o.evaluation.raisons,
@@ -231,6 +231,7 @@ export function preparerContexte(
   const contexte: ContexteMoteur = {
     catalogue,
     session,
+    groupesParCours: indexerGroupes(catalogue, session.session_source.id),
     admissibilite,
     regles: application,
     pertinences,
