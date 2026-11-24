@@ -13,7 +13,7 @@ from pathlib import Path
 
 NATURE_OBLIGATOIRE = "obligatoire_programme"
 # Nature d'un bloc lue dans son titre ou corrigée à la main ; les autres sont déduites, à relire.
-SOURCES_SURES = ("correction", "titre")
+SOURCES_SURES = ("correction", "titre", "compte")
 SESSION_EN_COURS = "A2026"
 SEUIL_PLEIN = 0.95
 DEBUT_SOIR = "18:00"

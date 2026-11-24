@@ -36,6 +36,22 @@ class NatureDesBlocs(unittest.TestCase):
         entrees = [entree("FINA 10200", "Finance", credits_max=6.0), entree("FINA 10201", "Finance", credits_max=6.0)]
         self.assertEqual(nature_du_bloc("Finance", entrees), (NATURE_OBLIGATOIRE, "calcul"))
 
+    def test_moins_de_cours_annonces_que_listes_est_un_choix(self):
+        entrees = [entree(f"SEM 8000{i}", "Minimum 2 séminaires de méthodologie") for i in range(3)]
+        self.assertEqual(nature_du_bloc("Minimum 2 séminaires de méthodologie", entrees), (NATURE_OPTION, "compte"))
+
+    def test_autant_de_cours_annonces_que_listes_sont_tous_exiges(self):
+        entrees = [entree("SEM 80001", "1 séminaire de pédagogie"), entree("SEM 80001A", "1 séminaire de pédagogie")]
+        self.assertEqual(nature_du_bloc("1 séminaire de pédagogie", entrees), (NATURE_OBLIGATOIRE, "compte"))
+
+    def test_plus_de_cours_annonces_que_listes_reste_a_relire(self):
+        entrees = [entree("SEM 80001", "3 séminaires"), entree("SEM 80002", "3 séminaires")]
+        self.assertEqual(nature_du_bloc("3 séminaires", entrees)[1], "defaut")
+
+    def test_une_plage_de_credits_n_exige_pas_tous_les_cours(self):
+        entrees = [{**entree(f"DRT 6000{i}", "Droit", credits_max=6.0), "bloc_credits_min": 0.0} for i in range(2)]
+        self.assertEqual(nature_du_bloc("Cours en droit ou en comptabilité", entrees), (NATURE_OPTION, "defaut"))
+
     def test_un_bloc_a_choisir_est_a_option_par_defaut(self):
         entrees = [entree(f"FINA 1020{i}", "Finance", credits_max=3.0) for i in range(3)]
         self.assertEqual(nature_du_bloc("Finance", entrees), (NATURE_OPTION, "defaut"))

@@ -38,9 +38,13 @@ RANG_NATURE = {NATURE_PREPARATION: 0, NATURE_OBLIGATOIRE: 1, NATURE_OPTION: 2, N
 # D'où vient la nature d'un bloc ; les deux dernières sont à relire par la direction du programme.
 SOURCE_CORRECTION = "correction"
 SOURCE_TITRE = "titre"
+# Le titre annonce combien de cours prendre (« Minimum 3 séminaires ») : moins que la liste, c'est un choix ;
+# autant, ils sont tous exigés. Une lecture du titre, pas une supposition.
+SOURCE_COMPTE = "compte"
 SOURCE_CALCUL = "calcul"
 SOURCE_DEFAUT = "defaut"
 SOURCES_A_RELIRE = (SOURCE_CALCUL, SOURCE_DEFAUT)
+NOMBRE_A_PRENDRE = re.compile(r"(?:^|minimum\s+)(\d+)\s+(?:cours|séminaires?)\b", re.IGNORECASE)
 NATURES = (NATURE_OBLIGATOIRE, NATURE_OPTION, NATURE_PREPARATION, NATURE_ACTIVITE)
 CORRECTIONS = "natures-blocs.json"
 SUFFIXE_ANGLAIS = "A"
@@ -79,14 +83,33 @@ def nature_du_titre(titre):
     return None
 
 
+def nature_du_compte(titre, entrees):
+    """Nombre de cours annoncé dans le titre comparé aux cours listés (une version anglaise ne compte pas à part)."""
+    trouve = NOMBRE_A_PRENDRE.search(titre)
+    if not trouve:
+        return None
+    a_prendre = int(trouve[1])
+    listes = len({numero(entree["code"]).removesuffix(SUFFIXE_ANGLAIS) for entree in entrees})
+    if a_prendre < listes:
+        return NATURE_OPTION
+    # Plus de cours annoncés que listés : la page est incomplète, la nature reste à relire.
+    return NATURE_OBLIGATOIRE if a_prendre == listes else None
+
+
 def nature_du_bloc(titre, entrees):
-    """Nature du bloc et d'où elle vient : le titre (sûr), le calcul des crédits, ou le défaut (à relire)."""
+    """Nature du bloc et d'où elle vient : le titre ou son compte de cours (sûrs), le calcul des crédits,
+    ou le défaut (à relire)."""
     nature = nature_du_titre(titre)
     if nature:
         return nature, SOURCE_TITRE
-    credits_max = entrees[0]["bloc_credits_max"]
+    nature = nature_du_compte(titre, entrees)
+    if nature:
+        return nature, SOURCE_COMPTE
+    credits_min, credits_max = entrees[0]["bloc_credits_min"], entrees[0]["bloc_credits_max"]
     credits = {entree["code"]: entree["credits"] for entree in entrees}
-    if credits_max is not None and None not in credits.values() and sum(credits.values()) == credits_max:
+    # Une plage (« 0 à 6 crédits ») laisse le choix : seul un total fixe égal à la somme des cours les exige tous.
+    est_total_fixe = credits_max is not None and credits_min == credits_max
+    if est_total_fixe and None not in credits.values() and sum(credits.values()) == credits_max:
         return NATURE_OBLIGATOIRE, SOURCE_CALCUL
     return NATURE_OPTION, SOURCE_DEFAUT
 

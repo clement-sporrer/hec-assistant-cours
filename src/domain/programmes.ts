@@ -13,7 +13,7 @@ const NATURES_BLOC = [
 ] as const;
 
 // D'où vient la nature d'un bloc : une correction relue, le titre publié, ou une déduction à relire.
-const SOURCES_NATURE = ["correction", "titre", "calcul", "defaut"] as const;
+const SOURCES_NATURE = ["correction", "titre", "compte", "calcul", "defaut"] as const;
 export const SOURCES_A_RELIRE: readonly (typeof SOURCES_NATURE)[number][] = ["calcul", "defaut"];
 
 const blocOfficielSchema = z.object({

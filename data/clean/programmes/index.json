@@ -63,7 +63,7 @@
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 45,
-  "blocs_a_relire": 3
+  "blocs_a_relire": 0
  },
  {
   "id": "certificat-developpement-organisationnel",
@@ -239,7 +239,7 @@
   "parcours": [],
   "nombre_cours": 10,
   "nombre_groupes": 34,
-  "blocs_a_relire": 2
+  "blocs_a_relire": 0
  },
  {
   "id": "certificat-supervision",
@@ -305,7 +305,7 @@
   "parcours": [],
   "nombre_cours": 20,
   "nombre_groupes": 27,
-  "blocs_a_relire": 2
+  "blocs_a_relire": 1
  },
  {
   "id": "dess-fiscalite",
@@ -569,7 +569,7 @@
   "parcours": [],
   "nombre_cours": 13,
   "nombre_groupes": 13,
-  "blocs_a_relire": 3
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-comportement-organisationel-et-ressources-humaines",
@@ -580,7 +580,7 @@
   "parcours": [],
   "nombre_cours": 11,
   "nombre_groupes": 9,
-  "blocs_a_relire": 3
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-finance",
@@ -591,7 +591,7 @@
   "parcours": [],
   "nombre_cours": 6,
   "nombre_groupes": 3,
-  "blocs_a_relire": 2
+  "blocs_a_relire": 1
  },
  {
   "id": "phd-gestion-operations-et-logistique",
@@ -602,7 +602,7 @@
   "parcours": [],
   "nombre_cours": 14,
   "nombre_groupes": 14,
-  "blocs_a_relire": 2
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-ingenierie-financiere",
@@ -613,7 +613,7 @@
   "parcours": [],
   "nombre_cours": 9,
   "nombre_groupes": 5,
-  "blocs_a_relire": 2
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-management-strategie-entrepreneuriat",
@@ -624,7 +624,7 @@
   "parcours": [],
   "nombre_cours": 19,
   "nombre_groupes": 16,
-  "blocs_a_relire": 3
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-marketing",
@@ -635,7 +635,7 @@
   "parcours": [],
   "nombre_cours": 15,
   "nombre_groupes": 9,
-  "blocs_a_relire": 3
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-science-des-donnees",
@@ -646,7 +646,7 @@
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 7,
-  "blocs_a_relire": 2
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-sciences-comptables",
@@ -657,7 +657,7 @@
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 9,
-  "blocs_a_relire": 4
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-sciences-de-la-decision",
@@ -668,7 +668,7 @@
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 4,
-  "blocs_a_relire": 2
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-technologies-information",
@@ -679,7 +679,7 @@
   "parcours": [],
   "nombre_cours": 16,
   "nombre_groupes": 11,
-  "blocs_a_relire": 3
+  "blocs_a_relire": 0
  },
  {
   "id": "phd-economie-appliquee",
@@ -690,7 +690,7 @@
   "parcours": [],
   "nombre_cours": 1,
   "nombre_groupes": 0,
-  "blocs_a_relire": 1
+  "blocs_a_relire": 0
  },
  {
   "id": "maitrise-droit-llm-fiscalite",
@@ -916,7 +916,7 @@
   "parcours": [],
   "nombre_cours": 12,
   "nombre_groupes": 50,
-  "blocs_a_relire": 1
+  "blocs_a_relire": 0
  },
  {
   "id": "maitrise-strategie",
@@ -1687,7 +1687,7 @@
   "parcours": [],
   "nombre_cours": 4,
   "nombre_groupes": 2,
-  "blocs_a_relire": 1
+  "blocs_a_relire": 0
  },
  {
   "id": "microprogramme-gestion-operations-et-logistique",
@@ -1709,7 +1709,7 @@
   "parcours": [],
   "nombre_cours": 7,
   "nombre_groupes": 7,
-  "blocs_a_relire": 1
+  "blocs_a_relire": 0
  },
  {
   "id": "microprogramme-science-decision",
@@ -1720,7 +1720,7 @@
   "parcours": [],
   "nombre_cours": 8,
   "nombre_groupes": 5,
-  "blocs_a_relire": 1
+  "blocs_a_relire": 0
  },
  {
   "id": "microprogramme-technologies-information",
@@ -1731,6 +1731,6 @@
   "parcours": [],
   "nombre_cours": 4,
   "nombre_groupes": 2,
-  "blocs_a_relire": 1
+  "blocs_a_relire": 0
  }
 ]
