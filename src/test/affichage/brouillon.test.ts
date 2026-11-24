@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   avecParcours,
+  avecPreferences,
   brouillonInitial,
   brouillonSchema,
   champsManquants,
@@ -109,5 +110,25 @@ describe("parcours unifié", () => {
 
   it("demande « votre parcours » à la M. Sc. IA sans cheminement", () => {
     expect(champsManquants(msc, ["Mémoire", "Projet supervisé"])).toEqual(["votre parcours"]);
+  });
+});
+
+describe("réglages changés depuis les résultats", () => {
+  const dossier = {
+    ...brouillonInitial(),
+    session_cible: "H2027",
+    cheminement: "THESIS" as const,
+    annee_admission: 2025,
+  };
+
+  it("garde les cours cochés après la recherche", () => {
+    const coche = { ...dossier, cours_reussis: ["C_60105"] };
+    const ajuste = avecPreferences(coche, coche.preferences);
+    expect(ajuste?.requete.profil.cours_reussis).toEqual(["C_60105"]);
+    expect(ajuste?.brouillon.cours_reussis).toEqual(["C_60105"]);
+  });
+
+  it("ne lance rien tant que le dossier est incomplet", () => {
+    expect(avecPreferences({ ...dossier, annee_admission: null }, dossier.preferences)).toBeNull();
   });
 });

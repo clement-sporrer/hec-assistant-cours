@@ -13,7 +13,7 @@ import { SqueletteResultats } from "@/components/mise-en-page/Squelette";
 import { BanniereEchec } from "@/components/assistant/etat/BanniereEchec";
 import { PreparerSession } from "@/components/assistant/etapes/PreparerSession";
 import {
-  brouillonDepuis,
+  avecPreferences,
   parcoursAffiche,
   versProfil,
   versRequete,
@@ -114,17 +114,13 @@ function Assistant({
     recherche.reinitialiser();
     void recherche.lancer(requete);
   };
-  // Change la demande depuis les résultats : le formulaire garde la même version, rien n'est perdu.
   const changer = (preferences: Preferences) => {
-    if (!recherche.requete) return;
-    const requete = { ...recherche.requete, preferences };
-    setBrouillon(brouillonDepuis(requete));
-    void recherche.lancer(requete);
+    const ajuste = avecPreferences(brouillon, preferences, parcoursProposes);
+    if (!ajuste) return;
+    setBrouillon(ajuste.brouillon);
+    void recherche.lancer(ajuste.requete);
   };
-  const modifier = () => {
-    if (recherche.requete) setBrouillon(brouillonDepuis(recherche.requete));
-    setEcran("saisie");
-  };
+  const modifier = () => setEcran("saisie");
   const ouvrirSaisie = () => setEcran("saisie");
   // Le bouton nomme la session : elle arrive déjà choisie.
   const ouvrirPreparation = () => {

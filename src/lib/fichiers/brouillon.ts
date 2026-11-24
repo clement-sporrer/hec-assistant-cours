@@ -64,13 +64,17 @@ export const brouillonInitial = (): Brouillon => ({
   preferences: preferencesInitiales(),
 });
 
-export const brouillonDepuis = (requete: Requete): Brouillon => ({
-  session_cible: requete.session_cible,
-  ...requete.profil,
-  // Des cours déjà cochés restent visibles et modifiables.
-  est_sans_releve: requete.profil.cours_reussis.length > 0,
-  preferences: requete.preferences,
-});
+// Réglages changés depuis les résultats. Le dossier reste la seule source : des cours cochés après la recherche
+// ne sont jamais remplacés par ceux de la recherche précédente.
+export function avecPreferences(
+  brouillon: Brouillon,
+  preferences: Preferences,
+  parcoursProposes: string[] = [],
+): { brouillon: Brouillon; requete: Requete } | null {
+  const suivant = { ...brouillon, preferences };
+  const requete = versRequete(suivant, parcoursProposes);
+  return requete ? { brouillon: suivant, requete } : null;
+}
 
 // Ce qui manque au dossier (gardé sur l'appareil). parcoursProposes : parcours publiés par le programme choisi ;
 // l'étudiant en choisit un s'il y en a plusieurs.
