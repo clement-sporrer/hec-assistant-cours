@@ -2,7 +2,7 @@ import { z } from "zod";
 import { groupeHecSchema, prealableOfficielSchema } from "@/domain/horaires";
 import { langueSchema } from "@/domain/catalogue";
 
-// Catalogue d'un programme tiré des pages officielles (data/clean/programmes/, scripts/construire_programmes.py).
+// Catalogue d'un programme tiré des pages officielles (data/clean/programmes/, scripts/collecte/construire_programmes.py).
 // Un fichier par programme : le moteur ne charge que celui de l'étudiant.
 
 export const NATURES_BLOC = [

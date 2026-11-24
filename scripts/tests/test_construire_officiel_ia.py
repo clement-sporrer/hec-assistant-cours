@@ -1,10 +1,10 @@
-"""Conversion des exigences officielles de hec.ca en règles de la direction (scripts/construire_officiel_ia.py)."""
+"""Conversion des exigences officielles de hec.ca en règles de la direction (scripts/collecte/construire_officiel_ia.py)."""
 
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collecte"))
 
 from construire_officiel_ia import exigences_et_variantes  # noqa: E402
 

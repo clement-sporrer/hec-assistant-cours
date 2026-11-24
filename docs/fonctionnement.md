@@ -6,7 +6,7 @@ Le trajet d'une demande, de la donnée à l'horaire, puis la façon dont le mote
 
 | Étape              | Ce qui se passe                                                                                                                | Où                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| 1. Collecter       | L'offre de cours (cours, groupes, séances, places) est lue dans HEC en ligne ; les programmes, fiches et préalables sur hec.ca | `scripts/extraire_hec_ca.py`, `data/raw/`, `docs/fiche-donnees.md`                    |
+| 1. Collecter       | L'offre de cours (cours, groupes, séances, places) est lue dans HEC en ligne ; les programmes, fiches et préalables sur hec.ca | `scripts/collecte/extraire_hec_ca.py`, `data/raw/`, `docs/fiche-donnees.md`                    |
 | 2. Structurer      | Programmes, cours et groupes reliés ; un catalogue par programme                                                               | `scripts/structurer_*.py`, `relier_hec.py`, `construire_programmes.py`, `data/clean/` |
 | 3. Lire le dossier | Le relevé PDF donne programme, admission et cours faits, en mémoire seulement                                                  | `src/server/releve/`                                                                  |
 | 4. Décider         | Filtres stricts (indisponibilités, langues, règles), score, recherche exhaustive : 3 horaires, une raison par cours            | `src/server/moteur/`                                                                  |

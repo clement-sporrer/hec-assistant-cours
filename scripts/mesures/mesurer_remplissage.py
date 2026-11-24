@@ -1,6 +1,6 @@
 """Remplissage des groupes d'une session, d'après la photo de HEC en ligne.
 
-Usage : python3 scripts/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026
+Usage : python3 scripts/mesures/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026
 
 Un groupe en liste d'attente publie les places de sa liste (5 places, 0 prise), pas celles de la classe :
 le compter comme « vide » est faux. Il est compté à part, comme groupe complet.

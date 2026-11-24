@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-// Intégrité du référentiel relié (scripts/relier_hec.py) : chaque lien programme ↔ cours existe dans les deux sens.
+// Intégrité du référentiel relié (scripts/collecte/relier_hec.py) : chaque lien programme ↔ cours existe dans les deux sens.
 const FICHIER = path.join(process.cwd(), "data", "clean", "referentiel-hec.json");
 
 interface Appartenance {

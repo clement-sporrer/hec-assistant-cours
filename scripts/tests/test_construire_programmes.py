@@ -1,10 +1,10 @@
-"""Catalogue par programme tiré des pages officielles (scripts/construire_programmes.py)."""
+"""Catalogue par programme tiré des pages officielles (scripts/collecte/construire_programmes.py)."""
 
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collecte"))
 
 from construire_programmes import (  # noqa: E402
     NATURE_ACTIVITE,

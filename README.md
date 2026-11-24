@@ -87,6 +87,10 @@ bun run lint
 ```
 
 ```sh
+bun run typecheck
+```
+
+```sh
 bun run test
 ```
 
@@ -161,7 +165,7 @@ Les versions exactes sont dans `package.json`. Pourquoi ces choix, et ce qui a �
 | `src/domain/`     | Les types et les formats de données                                                        |
 | `src/data/`       | Les textes et les constantes d'affichage                                                   |
 | `src/test/`       | Les tests                                                                                  |
-| `scripts/`        | La préparation des données, en Python                                                      |
+| `scripts/`        | La préparation des données : `catalogue/`, `collecte/`, `mesures/`, `interets/`, `tests/`  |
 | `data/`           | Les données d'origine (`raw/`) et prêtes à lire (`clean/`)                                 |
 | `supabase/`       | Les migrations de la base                                                                  |
 | `docs/`           | Toute la documentation                                                                     |

@@ -1,6 +1,6 @@
 """Produit le classeur de travail lisible à partir de l'export relationnel brut (33 onglets).
 
-Usage : python3 scripts/nettoyer_bd.py data/raw/BD_projet_intelligence_affaires.xlsx data/clean/BD_cours_MSc_IA.xlsx
+Usage : python3 scripts/catalogue/nettoyer_bd.py data/raw/BD_projet_intelligence_affaires.xlsx data/clean/BD_cours_MSc_IA.xlsx
 
 Le classeur produit garde seulement ce qui sert à recommander des cours pour la version la plus récente du programme,
 une ligne par fait, en-têtes en français. Il devient la source que l'équipe édite ; l'export brut reste l'archive.
@@ -173,7 +173,7 @@ def construire_onglets(bd, nom_source):
 
 def main():
     if len(sys.argv) != 3:
-        sys.exit("Usage : python3 scripts/nettoyer_bd.py <export_brut.xlsx> <classeur_propre.xlsx>")
+        sys.exit("Usage : python3 scripts/catalogue/nettoyer_bd.py <export_brut.xlsx> <classeur_propre.xlsx>")
     entree, sortie = Path(sys.argv[1]), Path(sys.argv[2])
     if not entree.is_file():
         sys.exit(f"Export brut introuvable : {entree}")

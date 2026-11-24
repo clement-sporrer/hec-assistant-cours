@@ -2,19 +2,18 @@
 // Usage : bun run evaluer-interets [dossier de vecteurs denses ...]
 import { readFileSync, statSync } from "node:fs";
 import { mesurer, moyenne } from "@/test/interets/metriques";
-import { mesurerParProgramme } from "./interets/par-programme";
+import { mesurerParProgramme } from "./par-programme";
 import { construireIndexCours, type FicheIndexee } from "@/server/moteur/pertinence/index-cours";
-import { dense, plusProchesVoisins } from "./interets/dense";
+import { dense, plusProchesVoisins } from "./dense";
 import {
   avecVoisins,
   bm25,
   bm25Scores,
   bm25Trigrammes,
-  etiquettesActuelles,
   fusionRrf,
   type Corpus,
   type Systeme,
-} from "./interets/systemes";
+} from "./systemes";
 
 interface Requete {
   id: string;
@@ -49,7 +48,6 @@ const REPETITIONS_LATENCE = 20;
 const corpus = JSON.parse(readFileSync(CHEMIN_CORPUS, "utf-8")) as Corpus;
 let requeteCourante = "";
 const systemes: Array<[string, Systeme]> = [
-  ["(d) étiquettes actuelles", etiquettesActuelles()],
   ["(a0) BM25 sans racines", bm25(corpus, { racines: false, poidsTitre: 1 })],
   ["(a1) BM25 + racines", bm25(corpus, { racines: true, poidsTitre: 1 })],
   ["(a2) BM25 + racines + titre x3", bm25(corpus, { racines: true, poidsTitre: 3 })],

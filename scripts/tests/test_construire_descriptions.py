@@ -1,10 +1,10 @@
-"""Descriptions de cours indexées par numéro (scripts/construire_descriptions.py)."""
+"""Descriptions de cours indexées par numéro (scripts/collecte/construire_descriptions.py)."""
 
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collecte"))
 
 from construire_descriptions import descriptions  # noqa: E402
 

@@ -1,6 +1,6 @@
 """Construit, pour les programmes en intelligence d'affaires, ce que le moteur reprend des sources officielles de HEC.
 
-Usage : python3 scripts/construire_officiel_ia.py data/clean data/clean/officiel-ia.json
+Usage : python3 scripts/collecte/construire_officiel_ia.py data/clean data/clean/officiel-ia.json
 
 Entrées (data/clean/) : catalogue.json (le classeur), hec-enligne-complet.json (HEC en ligne), programmes-hec.json (hec.ca).
 Sortie :

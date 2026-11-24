@@ -1,6 +1,6 @@
 """Vecteurs denses des cours et des requêtes d'évaluation, calculés hors ligne.
 
-Usage : python3 scripts/vectoriser_cours.py MODELE DOSSIER_SORTIE
+Usage : python3 scripts/interets/vectoriser_cours.py MODELE DOSSIER_SORTIE
 Entrées : data/clean/descriptions-cours.json et les requêtes d'évaluation de src/test/interets/.
 Sortie : DOSSIER_SORTIE/cours.json et un fichier par jeu de requêtes ({ "ids": [...], "dim": n, "vecteurs": [[...]] }), vecteurs normalisés.
 Dépendances (hors projet, non installées en production) : sentence-transformers, numpy.
@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parent.parent
+RACINE = Path(__file__).resolve().parents[2]
 FICHIERS_REQUETES = ["requetes.json", "requetes-validation.json", "requetes-hors-ia.json", "requetes-validation-2.json", "requetes-validation-3.json"]
 
 

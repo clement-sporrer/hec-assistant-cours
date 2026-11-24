@@ -1,6 +1,6 @@
 import { descriptionsCoursSchema, type FicheCours } from "@/domain/fiche-cours";
 
-// Les descriptions (scripts/construire_descriptions.py) ne se chargent qu'à la première fiche ouverte.
+// Les descriptions (scripts/collecte/construire_descriptions.py) ne se chargent qu'à la première fiche ouverte.
 const CHEMIN = "/data/clean/descriptions-cours.json";
 const fichiers = import.meta.glob<unknown>("/data/clean/descriptions-cours.json", {
   import: "default",
