@@ -1,6 +1,6 @@
 """Construit un catalogue par programme de HEC à partir des sources officielles, dans la forme que lit le moteur.
 
-Usage : python3 scripts/construire_programmes.py data/clean data/clean/programmes
+Usage : python3 scripts/collecte/construire_programmes.py data/clean data/clean/programmes
 
 Entrées (data/clean/) : programmes-hec.json (hec.ca), hec-enligne-complet.json (HEC en ligne), referentiel-hec.json (types).
 Sorties (un fichier par programme, pour ne charger que celui de l'étudiant) :

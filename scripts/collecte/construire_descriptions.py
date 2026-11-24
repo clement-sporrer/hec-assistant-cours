@@ -1,6 +1,6 @@
 """Descriptions publiques des cours, pour la fiche qui s'ouvre au clic sur un cours.
 
-Usage : python3 scripts/construire_descriptions.py data/raw/hec-ca/cours.jsonl data/clean/descriptions-cours.json
+Usage : python3 scripts/collecte/construire_descriptions.py data/raw/hec-ca/cours.jsonl data/clean/descriptions-cours.json
 
 Entrée : les fiches de cours lues par extraire_hec_ca.py (une par ligne).
 Sortie : { "60701": { "titre": "...", "description": "...", "url": "https://..." }, ... }, indexé par le numéro de cours

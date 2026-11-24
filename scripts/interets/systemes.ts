@@ -1,5 +1,4 @@
 // Les options comparées, chacune : (requête) -> cours classés du plus au moins pertinent.
-import { ETIQUETTES } from "@/data/etiquettes";
 import { construireIndexBm25, scorerBm25 } from "@/server/moteur/pertinence/bm25";
 import { termesDeRequete } from "@/server/moteur/pertinence/expansion";
 import { sansAccents, termesDuTexte } from "@/server/moteur/pertinence/normalisation";
@@ -16,8 +15,6 @@ export const classerParScore = (scores: Map<string, number>): string[] =>
     .filter(([, score]) => score > 0)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([id]) => id);
-
-const POIDS_TITRE = 3;
 
 interface OptionsLexicales {
   racines: boolean;
@@ -77,18 +74,6 @@ export function bm25Trigrammes(corpus: Corpus): Systeme {
     })),
   );
   return (requete) => classerParScore(scorerBm25(index, trigrammes(requete)));
-}
-
-// Option (d) : l'étiquetage actuel. Un thème est retenu si un mot de son libellé figure dans la requête ;
-// ses cours passent dans l'ordre des numéros, les autres ne sont jamais proposés.
-export function etiquettesActuelles(): Systeme {
-  return (requete) => {
-    const voulus = new Set(termes(requete, true));
-    const codes = ETIQUETTES.filter((e) => termes(e.libelle, true).some((t) => voulus.has(t)))
-      .flatMap((e) => e.codes)
-      .sort();
-    return [...new Set(codes)];
-  };
 }
 
 export const rangDe = (liste: string[]): Map<string, number> =>

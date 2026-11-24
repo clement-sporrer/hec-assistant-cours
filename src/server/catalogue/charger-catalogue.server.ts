@@ -2,8 +2,8 @@ import { catalogueSchema, type Catalogue } from "@/domain/catalogue";
 import { officielIaSchema, type HorairesHec, type PrealableOfficiel } from "@/domain/horaires";
 import { appliquerOfficielIa } from "@/server/catalogue/officiel-ia";
 
-// Le catalogue est généré localement (scripts/importer_catalogue.py), les données officielles des programmes IA par
-// scripts/construire_officiel_ia.py. import.meta.glob renvoie {} si un fichier est absent : le build passe,
+// Le catalogue est généré localement (scripts/catalogue/importer_catalogue.py), les données officielles des programmes IA par
+// scripts/collecte/construire_officiel_ia.py. import.meta.glob renvoie {} si un fichier est absent : le build passe,
 // l'app répond « non configuré » sans catalogue, et garde le seul classeur sans données officielles.
 const fichiers = import.meta.glob<unknown>(
   ["/data/clean/catalogue.json", "/data/clean/officiel-ia.json"],

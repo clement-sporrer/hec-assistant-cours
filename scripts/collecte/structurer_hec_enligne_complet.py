@@ -1,6 +1,6 @@
 """Structure l'extraction complète de HEC en ligne (data/raw/hec-enligne/complet/cours.jsonl), tous cycles confondus.
 
-Usage : python3 scripts/structurer_hec_enligne_complet.py data/raw/hec-enligne/complet data/clean/hec-enligne-complet.json [data/raw/hec-ca]
+Usage : python3 scripts/collecte/structurer_hec_enligne_complet.py data/raw/hec-enligne/complet data/clean/hec-enligne-complet.json [data/raw/hec-ca]
 
 Avec le dossier hec-ca, chaque cours reçoit le titre, la description, les thèmes et les remarques (préalables, équivalences,
 exclusions) de sa fiche publique sur hec.ca, quand elle existe ; sinon ces champs restent null.

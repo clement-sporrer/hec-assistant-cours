@@ -1,8 +1,8 @@
 """Pour chaque programme : obligatoires offerts une seule session par an, et obligatoires saturés.
 
-Usage : python3 scripts/mesurer_programmes.py data/clean/programmes > docs/pitch/programmes-fenetres-goulots.md
+Usage : python3 scripts/mesures/mesurer_programmes.py data/clean/programmes > docs/pitch/programmes-fenetres-goulots.md
 
-Lit un catalogue par programme (scripts/construire_programmes.py). Un cours et sa version dans l'autre langue
+Lit un catalogue par programme (scripts/collecte/construire_programmes.py). Un cours et sa version dans l'autre langue
 comptent pour un seul obligatoire. Un groupe en liste d'attente est complet : les places qu'il publie sont celles
 de sa liste, pas de la classe.
 """
@@ -108,7 +108,7 @@ def rapport(mesures: list[dict]) -> str:
     lignes = [
         "# Fenêtres uniques et obligatoires saturés, par programme",
         "",
-        "Produit par `python3 scripts/mesurer_programmes.py data/clean/programmes`. Ne pas modifier à la main.",
+        "Produit par `python3 scripts/mesures/mesurer_programmes.py data/clean/programmes`. Ne pas modifier à la main.",
         "",
         f"Programmes lus : {len(mesures)}, dont {len(avec)} avec au moins un cours obligatoire reconnu "
         f"({total} obligatoires, un cours et sa version dans l'autre langue comptés une fois).",

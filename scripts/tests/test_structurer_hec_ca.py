@@ -1,10 +1,10 @@
-"""Total de crédits lu dans l'encadré des caractéristiques d'une page de programme (scripts/structurer_hec_ca.py)."""
+"""Total de crédits lu dans l'encadré des caractéristiques d'une page de programme (scripts/collecte/structurer_hec_ca.py)."""
 
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collecte"))
 
 from structurer_hec_ca import credits_du_programme  # noqa: E402
 

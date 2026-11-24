@@ -22,7 +22,7 @@ Branchement, tel que présenté : Credo lit l'offre de cours lui-même (recherch
 
 ## 1. Offre de cours : le seul chiffre qui vient de HEC même
 
-Calculé par `python3 scripts/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026` (photo de HEC en ligne du 2 nov. 2026, session d'automne 2026 en cours).
+Calculé par `python3 scripts/mesures/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026` (photo de HEC en ligne du 2 nov. 2026, session d'automne 2026 en cours).
 
 Corrigé le 10 nov. : une première version comptait 302 groupes sous 50 %. Elle incluait 147 groupes en liste d'attente, dont HEC en ligne publie les places de la liste (5 places, 0 prise) et non celles de la classe, et 38 groupes ouverts sans aucun inscrit. Ces groupes sont maintenant comptés à part.
 
@@ -92,7 +92,7 @@ Parcours projet supervisé, 25 cours, photo du 2 nov. 2026. Tout se recalcule de
 
 ## 1 ter. Les 153 programmes : fenêtres uniques et obligatoires saturés
 
-Calculé le 10 nov. par `python3 scripts/mesurer_programmes.py data/clean/programmes`. Détail par programme : `programmes-fenetres-goulots.md`.
+Calculé le 10 nov. par `python3 scripts/mesures/mesurer_programmes.py data/clean/programmes`. Détail par programme : `programmes-fenetres-goulots.md`.
 
 139 programmes ont au moins un cours obligatoire reconnu, pour 727 obligatoires (un cours et sa version dans l'autre langue comptés une fois ; un cours obligatoire dans deux programmes compté dans chacun).
 

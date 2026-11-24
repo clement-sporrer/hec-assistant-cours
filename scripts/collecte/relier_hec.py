@@ -1,7 +1,7 @@
 """Relie programmes, cours et groupes en un seul référentiel : chaque cours sait à quels programmes il appartient
 (parcours, bloc, sous-bloc) et dans quels groupes il est offert ; chaque programme liste ses cours.
 
-Usage : python3 scripts/relier_hec.py data/clean data/clean/referentiel-hec.json
+Usage : python3 scripts/collecte/relier_hec.py data/clean data/clean/referentiel-hec.json
 
 Entrées (data/clean/) : hec-enligne-complet.json (cours offerts et leurs groupes, avec la fiche hec.ca)
 et programmes-hec.json (structure des programmes). La clé d'un cours est son code complet, sigle et numéro
