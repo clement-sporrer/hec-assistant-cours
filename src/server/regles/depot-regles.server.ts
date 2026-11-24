@@ -1,7 +1,7 @@
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { reglesProgrammeSchema, type Regle } from "@/domain/direction/regles";
-import type { StockageRegles } from "@/server/regles/stockage";
+import { ConflitRegles, type StockageRegles } from "@/server/regles/stockage";
 import { stockageFichier } from "@/server/regles/stockage-fichier.server";
 import { stockageSupabase } from "@/server/regles/stockage-supabase.server";
 import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
@@ -45,38 +45,56 @@ function reglesInitiales(): Regle[] {
   return brut === undefined ? [] : valider(brut.regles, CHEMIN_REGLES_INITIALES);
 }
 
-// Les écritures d'une même instance passent l'une après l'autre : deux modifications ne s'écrasent pas.
-let fileEcritures: Promise<unknown> = Promise.resolve();
+// Une écriture refusée parce qu'une autre instance a enregistré entre-temps est refaite sur les règles relues.
+const TENTATIVES_ECRITURE = 3;
 
-export async function lireRegles(): Promise<Regle[]> {
-  let brut: unknown[] | null;
+async function lire<T>(cible: StockageRegles, lecture: () => Promise<T>): Promise<T> {
   try {
-    brut = await stockage.lire();
+    return await lecture();
   } catch (erreur) {
     throw new ErreurDepotRegles(
-      `Lecture des règles impossible (${stockage.emplacement}) : ${String(erreur)}`,
+      `Lecture des règles impossible (${cible.emplacement}) : ${String(erreur)}`,
     );
   }
+}
+
+export async function lireRegles(): Promise<Regle[]> {
+  const brut = await lire(stockage, () => stockage.lire());
   return brut === null ? reglesInitiales() : valider(brut, stockage.emplacement);
 }
 
-async function ecrireRegles(regles: Regle[]): Promise<void> {
-  try {
-    await stockage.ecrire(regles);
-  } catch (erreur) {
-    throw new ErreurDepotRegles(
-      `Écriture des règles impossible (${stockage.emplacement}) : ${String(erreur)}`,
-    );
+// Lit, transforme et réécrit les règles. Si une autre instance a écrit entre la lecture et l'écriture,
+// la transformation est rejouée sur ses règles : aucune des deux modifications n'est perdue.
+export async function modifierDans(
+  cible: StockageRegles,
+  transformation: (regles: Regle[]) => Regle[],
+  initiales: () => Regle[] = reglesInitiales,
+): Promise<Regle[]> {
+  for (let tentative = 1; tentative <= TENTATIVES_ECRITURE; tentative++) {
+    // La version d'abord : une écriture glissée entre les deux lectures la rend périmée, jamais l'inverse.
+    const version = await lire(cible, () => cible.lireVersion());
+    const brut = await lire(cible, () => cible.lire());
+    const regles = transformation(brut === null ? initiales() : valider(brut, cible.emplacement));
+    try {
+      await cible.ecrire(regles, version);
+      return regles;
+    } catch (erreur) {
+      if (erreur instanceof ConflitRegles) continue;
+      throw new ErreurDepotRegles(
+        `Écriture des règles impossible (${cible.emplacement}) : ${String(erreur)}`,
+      );
+    }
   }
+  throw new ErreurDepotRegles(
+    "Les règles ont été modifiées en même temps ailleurs. Réessayez dans un instant.",
+  );
 }
 
-// Lit, transforme et réécrit les règles dans une seule section critique.
+// Les écritures d'une même instance passent l'une après l'autre ; entre instances, la version tranche.
+let fileEcritures: Promise<unknown> = Promise.resolve();
+
 export function modifierRegles(transformation: (regles: Regle[]) => Regle[]): Promise<Regle[]> {
-  const suite = fileEcritures.then(async () => {
-    const regles = transformation(await lireRegles());
-    await ecrireRegles(regles);
-    return regles;
-  });
+  const suite = fileEcritures.then(() => modifierDans(stockage, transformation));
   fileEcritures = suite.catch(() => undefined);
   return suite;
 }
