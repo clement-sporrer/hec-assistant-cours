@@ -30,10 +30,7 @@ import {
   NOTE_DESACTIVATION,
   reglesOfficielles,
 } from "@/server/regles/regles-officielles";
-import {
-  executerPourDirection as executerGardee,
-  type Resultat,
-} from "@/server/direction/executer-direction.server";
+import { executerPourDirection, type Resultat } from "@/server/direction/executer-direction.server";
 import {
   estSessionValide,
   fermerSession,
@@ -85,8 +82,7 @@ const ERREURS_ATTENDUES = [
   ErreurStatistiques,
 ] as const;
 
-const executerPourDirection = <T>(action: () => Promise<T>) =>
-  executerGardee(action, ERREURS_ATTENDUES);
+const garder = <T>(action: () => Promise<T>) => executerPourDirection(action, ERREURS_ATTENDUES);
 
 // Le catalogue chargé ne change pas pendant la vie de l'instance : son référentiel se calcule une fois.
 const coursParCatalogue = new WeakMap<object, CoursReferentiel[]>();
@@ -120,7 +116,7 @@ export const deconnecterDirection = createServerFn({ method: "POST" }).handler(a
 
 export const obtenirEspaceDirection = createServerFn({ method: "GET" }).handler(
   async (): Promise<Resultat<EspaceDirection>> =>
-    executerPourDirection(async () => ({
+    garder(async () => ({
       regles: await lireRegles(),
       programmes: listerChoixProgrammes(listerProgrammesOfficiels()),
       cours: coursDuCatalogue(),
@@ -148,7 +144,7 @@ export interface PorteeDirection {
 export const obtenirPorteeDirection = createServerFn({ method: "GET" })
   .validator((d: unknown) => z.object({ programme: programmeSchema }).parse(d))
   .handler(async ({ data }): Promise<Resultat<PorteeDirection>> =>
-    executerPourDirection(async () => {
+    garder(async () => {
       const cours = await coursDeLaPortee(data.programme);
       if (data.programme === PORTEE_IA) return { cours, parcours: [], reglesOfficielles: [] };
       try {
@@ -177,7 +173,7 @@ const lienOfficiel = z.object({
 export const basculerRegleOfficielle = createServerFn({ method: "POST" })
   .validator((d: unknown) => lienOfficiel.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
-    executerPourDirection(async () => {
+    garder(async () => {
       const officielle = reglesOfficielles(await chargerProgrammeOfficiel(data.programme)).find(
         (r) => cleRegleOfficielle(data.programme, r) === cleRegleOfficielle(data.programme, data),
       );
@@ -204,7 +200,7 @@ export const basculerRegleOfficielle = createServerFn({ method: "POST" })
 export const ajouterRegle = createServerFn({ method: "POST" })
   .validator((d: unknown) => regleSaisieSchema.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
-    executerPourDirection(async () => {
+    garder(async () => {
       const codes = new Set((await coursDeLaPortee(data.programme)).map((c) => c.code));
       for (const code of [data.cours, ...coursSatisfaisant(data)])
         if (!codes.has(code))
@@ -235,7 +231,7 @@ const idRegle = z.object({ id: z.string().uuid() });
 export const basculerRegle = createServerFn({ method: "POST" })
   .validator((d: unknown) => idRegle.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
-    executerPourDirection(() =>
+    garder(() =>
       modifierRegles((regles) =>
         regles.map((r) =>
           r.id === data.id
@@ -249,7 +245,7 @@ export const basculerRegle = createServerFn({ method: "POST" })
 export const supprimerRegle = createServerFn({ method: "POST" })
   .validator((d: unknown) => idRegle.parse(d))
   .handler(async ({ data }): Promise<Resultat<Regle[]>> =>
-    executerPourDirection(() => modifierRegles((regles) => regles.filter((r) => r.id !== data.id))),
+    garder(() => modifierRegles((regles) => regles.filter((r) => r.id !== data.id))),
   );
 
 // Le compte des profils ne doit pas priver la direction du reste du tableau de bord (table pas encore créée,
@@ -266,7 +262,7 @@ async function lireProfilsCrees(depuis: Date) {
 export const obtenirStatistiques = createServerFn({ method: "GET" })
   .validator((d: unknown) => periodeSchema.parse(d))
   .handler(async ({ data }): Promise<Resultat<StatistiquesRecherches>> =>
-    executerPourDirection(async () => {
+    garder(async () => {
       const depuis = new Date(Date.now() - data.jours * MS_PAR_JOUR);
       try {
         const titres = new Map(coursDuCatalogue().map((c) => [c.code, c.titre]));
@@ -287,7 +283,7 @@ export const obtenirStatistiques = createServerFn({ method: "GET" })
 export const obtenirRapportSession = createServerFn({ method: "GET" })
   .validator((d: unknown) => rapportSessionSchema.parse(d))
   .handler(async ({ data }): Promise<Resultat<RapportSession>> =>
-    executerPourDirection(async () => {
+    garder(async () => {
       const maintenant = new Date();
       const contexte = await chargerContexteRapport(data.programme, data.session_id);
       try {

@@ -1,5 +1,5 @@
 import { estCatalogueParBlocs, type Bloc, type Catalogue } from "@/domain/catalogue";
-import { estProgrammeIa, type Programme } from "@/domain/etudiant/profil";
+import { aUnCheminement, estProgrammeIa, type Programme } from "@/domain/etudiant/profil";
 import { codeDeBase } from "@/data/codes-cours";
 import {
   CREDITS_PAR_COURS_PROGRAMME,
@@ -14,7 +14,7 @@ export function catalogueDuProgramme(catalogue: Catalogue, programme: Programme)
   // Un programme officiel, ou un programme IA dans sa version officielle, arrive déjà découpé.
   if (!estProgrammeIa(programme) || estCatalogueParBlocs(catalogue)) return catalogue;
   const credits_programme = CREDITS_PROGRAMME_IA[programme];
-  if (programme === "msc") return { ...catalogue, credits_programme };
+  if (aUnCheminement(programme)) return { ...catalogue, credits_programme };
   const structure = STRUCTURES_PROGRAMME[programme];
   const blocDuCode = new Map(structure.blocs.flatMap((b) => b.codes.map((code) => [code, b])));
 

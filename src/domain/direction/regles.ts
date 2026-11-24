@@ -66,6 +66,10 @@ export type TypeRegle = (typeof TYPES_REGLE)[number];
 export type ConditionRegle = (typeof CONDITIONS_REGLE)[number];
 export type RegleSaisie = z.infer<typeof regleSaisieSchema>;
 // Cours qui satisfont une règle : le requis ou l'une de ses alternatives.
+// Même lien entre deux cours : une règle de la direction sur ce lien remplace la règle officielle.
+export const memeLien = (a: Regle, b: Regle) =>
+  a.cours === b.cours && a.type === b.type && a.requis === b.requis;
+
 export const coursSatisfaisant = (regle: Pick<Regle, "requis" | "alternatives">) => [
   regle.requis,
   ...regle.alternatives,

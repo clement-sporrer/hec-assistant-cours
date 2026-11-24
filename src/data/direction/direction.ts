@@ -25,8 +25,6 @@ export const LIGNES_VUE_ENSEMBLE = 6;
 // Sessions dont les places ont été relevées, la session en cours d'abord : ses inscriptions sont finales.
 export const SESSIONS_RELEVEES = ["A2026", "H2027", "E2027"] as const;
 
-export type SectionDirection = (typeof SECTIONS_DIRECTION)[number]["id"];
-
 export const OPTIONS_PERIODE = [
   { valeur: "7", libelle: "7 jours" },
   { valeur: "30", libelle: "30 jours" },

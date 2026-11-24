@@ -1,6 +1,6 @@
 import { RotateCcw, Ban } from "lucide-react";
 import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
-import { coursSatisfaisant, type Regle } from "@/domain/direction/regles";
+import { coursSatisfaisant, memeLien, type Regle } from "@/domain/direction/regles";
 import { LIBELLE_TYPE_REGLE } from "@/data/libelles";
 import { ECOLE } from "@/data/ecole";
 
@@ -12,9 +12,6 @@ interface Props {
   estOccupe: boolean;
   onBasculer: (regle: Regle) => void;
 }
-
-const memeLien = (a: Regle, b: Regle) =>
-  a.cours === b.cours && a.type === b.type && a.requis === b.requis;
 
 // Préalables publiés par HEC et appliqués d'office à ce programme ; la direction peut en désactiver un.
 export function ReglesOfficielles({

@@ -19,6 +19,10 @@ export const programmeSchema = z.string().regex(/^[a-z0-9-]{2,120}$/, "Programme
 export const estProgrammeIa = (programme: string): programme is ProgrammeIa =>
   (PROGRAMMES as readonly string[]).includes(programme);
 
+// Seule la M. Sc. en intelligence d'affaires a un cheminement (mémoire ou projet), une saison d'entrée et la
+// préparation 20712 ; tout ce qui en dépend passe par ce prédicat.
+export const aUnCheminement = (programme: string) => programme === "msc";
+
 export const profilSchema = z
   .object({
     programme: programmeSchema,
@@ -36,7 +40,7 @@ export const profilSchema = z
     cours_reussis: z.array(z.string().max(20)).max(60),
   })
   .refine(
-    (p) => p.programme !== "msc" || p.cheminement !== null,
+    (p) => !aUnCheminement(p.programme) || p.cheminement !== null,
     "Choisissez votre cheminement de M. Sc.",
   );
 

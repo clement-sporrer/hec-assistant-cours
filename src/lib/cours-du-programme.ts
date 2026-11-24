@@ -1,5 +1,5 @@
 import type { Cheminement } from "@/domain/catalogue";
-import type { Programme } from "@/domain/etudiant/profil";
+import { aUnCheminement, type Programme } from "@/domain/etudiant/profil";
 import type { CoursReferentiel } from "@/domain/etudiant/recommandation";
 
 // Filtre d'affichage seulement : quels cours montrer à cocher, aucune décision de recommandation.
@@ -17,7 +17,8 @@ export function coursDuProgramme(
   return cours.flatMap((c) => {
     const categorie = c.categories[programme];
     if (!categorie) return [];
-    if (programme === "msc" && c.cheminement !== null && c.cheminement !== cheminement) return [];
+    if (aUnCheminement(programme) && c.cheminement !== null && c.cheminement !== cheminement)
+      return [];
     return [{ ...c, categorie }];
   });
 }

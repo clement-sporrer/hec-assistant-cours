@@ -3,10 +3,7 @@ import { z } from "zod";
 import { conseilsSaisieSchema, type Conseils } from "@/domain/direction/conseils";
 import { programmeSchema } from "@/domain/etudiant/profil";
 import { porteeDuProgramme } from "@/domain/direction/regles";
-import {
-  executerPourDirection as executer,
-  type Resultat,
-} from "@/server/direction/executer-direction.server";
+import { executerPourDirection, type Resultat } from "@/server/direction/executer-direction.server";
 import {
   ecrireConseils,
   ErreurDepotConseils,
@@ -15,8 +12,8 @@ import {
   retirerConseils,
 } from "@/server/conseils/depot-conseils.server";
 
-const executerPourDirection = <T>(action: () => Promise<T>) =>
-  executer(action, [ErreurDepotConseils]);
+const garder = <T>(action: () => Promise<T>) =>
+  executerPourDirection(action, [ErreurDepotConseils]);
 
 const choixProgramme = z.object({ programme: programmeSchema });
 
@@ -49,7 +46,7 @@ export const obtenirConseilsProgramme = createServerFn({ method: "GET" })
 export const obtenirConseilsDirection = createServerFn({ method: "GET" })
   .validator((d: unknown) => choixProgramme.parse(d))
   .handler(async ({ data }): Promise<Resultat<ConseilsDirection>> =>
-    executerPourDirection(async () => ({
+    garder(async () => ({
       conseils: await lireConseils(porteeDuProgramme(data.programme)),
       estEnMemoire: EST_CONSEILS_EN_MEMOIRE,
     })),
@@ -58,7 +55,7 @@ export const obtenirConseilsDirection = createServerFn({ method: "GET" })
 export const enregistrerConseils = createServerFn({ method: "POST" })
   .validator((d: unknown) => conseilsSaisieSchema.parse(d))
   .handler(async ({ data }): Promise<Resultat<Conseils>> =>
-    executerPourDirection(async () => {
+    garder(async () => {
       const conseils = {
         ...data,
         programme: porteeDuProgramme(data.programme),
@@ -72,7 +69,7 @@ export const enregistrerConseils = createServerFn({ method: "POST" })
 export const retirerConseilsProgramme = createServerFn({ method: "POST" })
   .validator((d: unknown) => choixProgramme.parse(d))
   .handler(async ({ data }): Promise<Resultat<null>> =>
-    executerPourDirection(async () => {
+    garder(async () => {
       await retirerConseils(porteeDuProgramme(data.programme));
       return null;
     }),

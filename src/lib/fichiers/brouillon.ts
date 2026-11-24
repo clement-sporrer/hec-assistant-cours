@@ -14,6 +14,7 @@ import {
   type Profil,
   type Programme,
   type SaisonEntree,
+  aUnCheminement,
 } from "@/domain/etudiant/profil";
 import type { Requete } from "@/domain/etudiant/recommandation";
 
@@ -81,9 +82,9 @@ export function avecPreferences(
 export function champsManquants(brouillon: Brouillon, parcoursProposes: string[] = []): string[] {
   const manque: string[] = [];
   if (brouillon.annee_admission === null) manque.push("votre année d'admission");
-  if (brouillon.programme === "msc" && !brouillon.cheminement) manque.push("votre parcours");
+  if (aUnCheminement(brouillon.programme) && !brouillon.cheminement) manque.push("votre parcours");
   if (
-    brouillon.programme !== "msc" &&
+    !aUnCheminement(brouillon.programme) &&
     parcoursProposes.length > 1 &&
     !parcoursProposes.includes(brouillon.parcours ?? "")
   )
@@ -99,7 +100,7 @@ export const champsManquantsSession = (brouillon: Brouillon): string[] =>
 export function versProfil(brouillon: Brouillon, parcoursProposes: string[] = []): Profil | null {
   if (champsManquants(brouillon, parcoursProposes).length > 0) return null;
   // Cheminement, parcours type et préparation 20712 n'existent qu'à la M. Sc.
-  const estMsc = brouillon.programme === "msc";
+  const estMsc = aUnCheminement(brouillon.programme);
   return {
     programme: brouillon.programme,
     cheminement: estMsc ? brouillon.cheminement : null,
@@ -120,7 +121,7 @@ export function versRequete(brouillon: Brouillon, parcoursProposes: string[] = [
 
 // Le parcours tel que l'étudiant le voit : à la M. Sc. IA, son cheminement (« Mémoire ») ; ailleurs, le parcours publié.
 export const parcoursAffiche = (brouillon: Brouillon): string | null =>
-  brouillon.programme === "msc"
+  aUnCheminement(brouillon.programme)
     ? brouillon.cheminement
       ? LIBELLE_CHEMINEMENT[brouillon.cheminement]
       : null
@@ -128,7 +129,7 @@ export const parcoursAffiche = (brouillon: Brouillon): string | null =>
 
 // Choisir un parcours : à la M. Sc. IA, c'est choisir son cheminement, que lit le moteur.
 export function avecParcours(brouillon: Brouillon, nom: string): Partial<Brouillon> {
-  if (brouillon.programme !== "msc") return { parcours: nom };
+  if (!aUnCheminement(brouillon.programme)) return { parcours: nom };
   const cheminement = CHEMINEMENTS.find((c) => LIBELLE_CHEMINEMENT[c] === nom) ?? null;
   return { cheminement, parcours: null };
 }

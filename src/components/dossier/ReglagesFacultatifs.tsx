@@ -1,4 +1,4 @@
-import { SAISONS_ENTREE } from "@/domain/etudiant/profil";
+import { aUnCheminement, SAISONS_ENTREE } from "@/domain/etudiant/profil";
 import type { Brouillon } from "@/lib/fichiers/brouillon";
 import { Champ } from "@/components/assistant/etapes/Champ";
 import { Interrupteur } from "@/components/assistant/champs/Interrupteur";
@@ -17,7 +17,7 @@ export function ReglagesFacultatifs({
   brouillon: Brouillon;
   set: (b: Partial<Brouillon>) => void;
 }) {
-  if (brouillon.programme !== "msc") return null;
+  if (!aUnCheminement(brouillon.programme)) return null;
   return (
     <div className="space-y-6">
       <Champ
