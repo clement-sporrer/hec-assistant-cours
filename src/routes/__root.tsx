@@ -81,7 +81,7 @@ export const Route = createRootRoute({
 });
 
 function Document({ children }: { children: ReactNode }) {
-  // Marque blanche : ?theme=bordeaux habille le site aux couleurs d'une autre école (src/data/themes.ts).
+  // Marque blanche : ?theme=bordeaux habille le site aux couleurs d'une autre école (src/data/marque/themes.ts).
   const theme = useRouterState({ select: (etat) => themeDeLaRecherche(etat.location.search) });
   return (
     <html lang="fr" style={variablesDuTheme(theme)}>

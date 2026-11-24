@@ -1,4 +1,4 @@
-import { MENTION_SOURCE } from "@/data/produit";
+import { MENTION_SOURCE } from "@/data/marque/produit";
 
 // Dit d'où viennent les données sans s'en réclamer (spec du 3 nov. 2026, décision D2).
 export function PiedDePage() {

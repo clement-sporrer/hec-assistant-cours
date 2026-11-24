@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useEffetAnnulable } from "@/hooks/commun/use-effet-annulable";
 import type { StatistiquesRecherches } from "@/domain/direction/statistiques";
 import { periodeSchema } from "@/domain/direction/statistiques";
 import { obtenirStatistiques } from "@/lib/fonctions/direction.functions";
@@ -14,23 +15,22 @@ export function useStatistiques() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [estOccupe, setEstOccupe] = useState(true);
 
-  useEffect(() => {
-    let estActuel = true;
-    const data = periodeSchema.parse({ jours: Number(periode) });
-    setEstOccupe(true);
-    setErreur(null);
-    obtenir({ data })
-      .then((resultat) => {
-        if (!estActuel) return;
-        if (resultat.estReussi) setStatistiques(resultat.donnees);
-        else setErreur(resultat.message);
-      })
-      .catch(() => estActuel && setErreur(ERREUR_RESEAU))
-      .finally(() => estActuel && setEstOccupe(false));
-    return () => {
-      estActuel = false;
-    };
-  }, [obtenir, periode]);
+  useEffetAnnulable(
+    (estActuel) => {
+      const data = periodeSchema.parse({ jours: Number(periode) });
+      setEstOccupe(true);
+      setErreur(null);
+      obtenir({ data })
+        .then((resultat) => {
+          if (!estActuel()) return;
+          if (resultat.estReussi) setStatistiques(resultat.donnees);
+          else setErreur(resultat.message);
+        })
+        .catch(() => estActuel() && setErreur(ERREUR_RESEAU))
+        .finally(() => estActuel() && setEstOccupe(false));
+    },
+    [obtenir, periode],
+  );
 
   return { periode, setPeriode, statistiques, erreur, estOccupe };
 }

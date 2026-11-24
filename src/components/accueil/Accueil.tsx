@@ -7,7 +7,7 @@ import { BilanCredits } from "@/components/accueil/BilanCredits";
 import { FenetresUniques } from "@/components/accueil/FenetresUniques";
 import { ListeCoursBilan } from "@/components/accueil/ListeCoursBilan";
 import { ConseilsDirection } from "@/components/accueil/ConseilsDirection";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import { Squelette } from "@/components/mise-en-page/Squelette";
 
 // Le diplôme en une ligne : ce qui est fait, sur le total. La seule jauge épaisse de l'outil.

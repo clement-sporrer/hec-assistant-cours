@@ -1,4 +1,4 @@
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 // Le produit porte son propre nom, jamais celui de l'école (spec du 3 nov. 2026, décision D1).
 export const NOM_PRODUIT = "Credo";

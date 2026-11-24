@@ -1,6 +1,6 @@
 import { AlertTriangle } from "lucide-react";
 import type { SessionResolue } from "@/domain/etudiant/recommandation";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 // Ce qui reste à confirmer avant de s'inscrire, toujours visible : les hypothèses du moteur ne se cachent pas.
 export function NoteFiabilite({

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useEffetAnnulable } from "@/hooks/commun/use-effet-annulable";
 import { HISTORIQUE_MAX, type CoursChat, type MessageChat } from "@/domain/etudiant/chat";
 import { obtenirEtatChat, poserQuestion } from "@/lib/fonctions/chat.functions";
 import { ERREUR_RESEAU } from "@/lib/erreurs";
@@ -8,16 +9,15 @@ import { ERREUR_RESEAU } from "@/lib/erreurs";
 export function useChatDisponible(): boolean {
   const obtenir = useServerFn(obtenirEtatChat);
   const [estDisponible, setEstDisponible] = useState(false);
-  useEffect(() => {
-    let estActuel = true;
-    obtenir()
-      .then((etat) => estActuel && setEstDisponible(etat.estDisponible))
-      // Sans réponse, le chat reste caché : il n'est pas nécessaire au parcours.
-      .catch(() => estActuel && setEstDisponible(false));
-    return () => {
-      estActuel = false;
-    };
-  }, [obtenir]);
+  useEffetAnnulable(
+    (estActuel) => {
+      obtenir()
+        .then((etat) => estActuel() && setEstDisponible(etat.estDisponible))
+        // Sans réponse, le chat reste caché : il n'est pas nécessaire au parcours.
+        .catch(() => estActuel() && setEstDisponible(false));
+    },
+    [obtenir],
+  );
   return estDisponible;
 }
 

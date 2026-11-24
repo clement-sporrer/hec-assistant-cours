@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Preferences } from "@/domain/etudiant/preferences";
 import type { Reponse } from "@/domain/etudiant/recommandation";
 import { classerParInteret } from "@/server/moteur/pertinence/classer";
-import { construireIndexCours } from "@/server/moteur/pertinence/index-cours";
+import { construireIndexCours } from "@/server/moteur/pertinence/lexique/index-cours";
 import type { PertinenceInterets } from "@/server/moteur/pertinence/types";
 import { recommander } from "@/server/moteur/recommander";
 import { catalogueTest, requeteTest } from "@/test/moteur/fixture";

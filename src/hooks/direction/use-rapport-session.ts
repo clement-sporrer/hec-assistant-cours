@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useEffetAnnulable } from "@/hooks/commun/use-effet-annulable";
 import type { RapportSession } from "@/domain/direction/statistiques";
 import { obtenirRapportSession } from "@/lib/fonctions/direction.functions";
 import { SESSIONS_CIBLES } from "@/data/sessions";
@@ -13,22 +14,21 @@ export function useRapportSession(programme: string) {
   const [erreur, setErreur] = useState<string | null>(null);
   const [estOccupe, setEstOccupe] = useState(true);
 
-  useEffect(() => {
-    let estActuel = true;
-    setEstOccupe(true);
-    setErreur(null);
-    obtenir({ data: { session_id: session, programme } })
-      .then((resultat) => {
-        if (!estActuel) return;
-        if (resultat.estReussi) setRapport(resultat.donnees);
-        else setErreur(resultat.message);
-      })
-      .catch(() => estActuel && setErreur(ERREUR_RESEAU))
-      .finally(() => estActuel && setEstOccupe(false));
-    return () => {
-      estActuel = false;
-    };
-  }, [obtenir, session, programme]);
+  useEffetAnnulable(
+    (estActuel) => {
+      setEstOccupe(true);
+      setErreur(null);
+      obtenir({ data: { session_id: session, programme } })
+        .then((resultat) => {
+          if (!estActuel()) return;
+          if (resultat.estReussi) setRapport(resultat.donnees);
+          else setErreur(resultat.message);
+        })
+        .catch(() => estActuel() && setErreur(ERREUR_RESEAU))
+        .finally(() => estActuel() && setEstOccupe(false));
+    },
+    [obtenir, session, programme],
+  );
 
   return { session, setSession, rapport, erreur, estOccupe };
 }

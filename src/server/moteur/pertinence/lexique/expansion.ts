@@ -1,5 +1,5 @@
-import { SYNONYMES_INTERETS } from "@/data/synonymes-interets";
-import { termesDuTexte } from "@/server/moteur/pertinence/normalisation";
+import { SYNONYMES_INTERETS } from "@/data/interets/synonymes-interets";
+import { termesDuTexte } from "@/server/moteur/pertinence/lexique/normalisation";
 
 // Un terme venu d'un synonyme pèse moins que ce que l'étudiant a écrit.
 const POIDS_SYNONYME = 0.6;

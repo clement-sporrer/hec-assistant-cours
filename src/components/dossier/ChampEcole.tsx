@@ -1,4 +1,4 @@
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 // L'école de l'étudiant. Une seule est disponible aujourd'hui : elle est montrée, pas proposée au choix,
 // car le dire vaut mieux que de cacher la question : Credo n'est pas l'outil d'une école.

@@ -2,7 +2,7 @@ import { Check, Plus } from "lucide-react";
 import type { PrealableOfficiel } from "@/domain/horaires";
 import { PORTEE_IA, type Regle, type RegleSaisie } from "@/domain/direction/regles";
 import type { TypeRegle } from "@/domain/direction/regles";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 const NOTE_MAX = 300;
 const NATURE: Record<TypeRegle, string> = {

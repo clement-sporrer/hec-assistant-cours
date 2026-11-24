@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FAMILLES_INTERETS, familleParId } from "@/data/familles-interets";
+import { FAMILLES_INTERETS, familleParId } from "@/data/interets/familles-interets";
 import type { Preferences } from "@/domain/etudiant/preferences";
 import { preferencesSchema } from "@/domain/etudiant/preferences";
 import type { Reponse } from "@/domain/etudiant/recommandation";
@@ -9,7 +9,7 @@ import {
   famillesDisponibles,
 } from "@/server/moteur/pertinence/familles";
 import { pertinencesDesInterets } from "@/server/moteur/pertinence/fusion";
-import { construireIndexCours } from "@/server/moteur/pertinence/index-cours";
+import { construireIndexCours } from "@/server/moteur/pertinence/lexique/index-cours";
 import { recommander } from "@/server/moteur/recommander";
 import { catalogueTest, requeteTest } from "@/test/moteur/fixture";
 

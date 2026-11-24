@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
 import { noterScenarioGarde } from "@/lib/fonctions/recommandation.functions";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 type Etat = "attente" | "envoi" | "note";
 

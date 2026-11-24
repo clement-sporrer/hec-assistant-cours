@@ -2,7 +2,7 @@ import type {
   RemplissageEcole as Ecole,
   RemplissageProgramme,
 } from "@/domain/direction/remplissage";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import { dateCourte } from "@/lib/texte/dates";
 import { part } from "@/lib/affichage/proportions";
 import { pluriel } from "@/lib/affichage/scenario-affichage";

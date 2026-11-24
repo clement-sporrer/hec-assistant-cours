@@ -10,7 +10,7 @@ Les thèmes fins (`src/data/etiquettes.ts`, retiré le 4 nov.) étaient attribu�
 
 ## Mesure
 
-Corpus : `data/clean/descriptions-cours.json`, 1 002 cours (titre + description, tous programmes et cycles). Cinq jeux de requêtes à pertinences binaires (124 requêtes, `src/test/interets/`), jugées par l'équipe d'après les titres et descriptions, jamais par la direction :
+Corpus : `data/clean/descriptions-cours.json`, 1 002 cours (titre + description, tous programmes et cycles). Cinq jeux de requêtes à pertinences binaires (124 requêtes, `src/test/interets/jeux/`), jugées par l'équipe d'après les titres et descriptions, jamais par la direction :
 
 | Jeu                          | Requêtes | Contenu                                                                           | Statut vis-à-vis du glossaire                                            |
 | ---------------------------- | -------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -91,7 +91,7 @@ Autres voies écartées : une API d'embeddings externe (un aller-retour réseau 
 
 ## Décision
 
-Livrer la recherche **lexicale** : BM25 sur racines légères françaises et anglaises, titre compté trois fois, expressions équivalentes (`src/data/synonymes-interets.ts`, 70 groupes) ajoutées à poids 0,6.
+Livrer la recherche **lexicale** : BM25 sur racines légères françaises et anglaises, titre compté trois fois, expressions équivalentes (`src/data/interets/synonymes-interets.ts`, 70 groupes) ajoutées à poids 0,6.
 
 Raisons :
 
@@ -119,7 +119,7 @@ Un étudiant ne doit pas faire face à des centaines de sujets, ni à quelques g
 
 ### Définition et équilibre
 
-`src/data/familles-interets.ts` : pour chaque famille, un identifiant, un libellé et quelques facettes (mots-clés français et anglais) ; aucun cours n'est étiqueté à la main. Une famille est classée par le même moteur BM25 que le sujet libre. Un cours en fait partie si sa proximité dépasse `SEUIL_FAMILLE` (0,35) et si son titre ou sa description contient au moins 2 mots distincts de la famille.
+`src/data/interets/familles-interets.ts` : pour chaque famille, un identifiant, un libellé et quelques facettes (mots-clés français et anglais) ; aucun cours n'est étiqueté à la main. Une famille est classée par le même moteur BM25 que le sujet libre. Un cours en fait partie si sa proximité dépasse `SEUIL_FAMILLE` (0,35) et si son titre ou sa description contient au moins 2 mots distincts de la famille.
 
 Équilibre visé : **de 8 à 90 cours du corpus par famille** (1 002 cours décrits), ni un sujet isolé ni un domaine entier. Résultat : 27 familles de 10 à 81 cours, médiane 38. Une première version à 18 familles agrégeait trop (finance 116 cours, stratégie 96, statistique et technologies mélangées, santé et OBNL, sport et culture) ; les plus larges ont été scindées :
 

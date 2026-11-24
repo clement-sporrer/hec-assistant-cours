@@ -1,6 +1,6 @@
 import type { Scenario, SessionResolue } from "@/domain/etudiant/recommandation";
 import { jourLabel } from "@/data/libelles";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 // « Mardi 12:00 à 15:00, Jeudi 08:30 à 11:30 » : les séances d'un cours ou d'un groupe, en une ligne.
 export const seancesEnTexte = (seances: { jour_iso: number; debut: string; fin: string }[]) =>

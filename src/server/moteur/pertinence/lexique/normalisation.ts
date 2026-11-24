@@ -1,5 +1,5 @@
-import { MOTS_VIDES } from "@/server/moteur/pertinence/mots-vides";
-import { racine } from "@/server/moteur/pertinence/racines";
+import { MOTS_VIDES } from "@/server/moteur/pertinence/lexique/mots-vides";
+import { racine } from "@/server/moteur/pertinence/lexique/racines";
 import { sansAccents } from "@/lib/texte/sans-accents";
 
 const NON_ALPHANUMERIQUE = /[^a-z0-9]+/;

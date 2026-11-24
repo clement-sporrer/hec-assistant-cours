@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { porteeDirectionSchema } from "@/domain/direction/portee";
-import { NOM_PRODUIT } from "@/data/produit";
+import { NOM_PRODUIT } from "@/data/marque/produit";
 import { useServerFn } from "@tanstack/react-start";
 import {
   deconnecterDirection,

@@ -1,3 +1,4 @@
+import { etatBloc, type EtatBloc } from "@/domain/etudiant/etat-bloc";
 import type { BlocProgression } from "@/domain/etudiant/recommandation";
 import { CREDITS_PRESUMES_AFFICHES } from "@/data/libelles";
 import { largeurJauge } from "@/lib/affichage/proportions";
@@ -10,20 +11,15 @@ interface Props {
   estCreditsPresumes: boolean;
 }
 
-function etatDuBloc(bloc: BlocProgression, total: number) {
-  const restant = Math.max(0, bloc.credits_min - total);
-  const depasse =
-    bloc.credits_max !== null && total > bloc.credits_max
-      ? ` · dépasse le maximum de ${bloc.credits_max} crédits`
-      : "";
-  // Un bloc sans minimum (cours au choix) ne se « complète » pas : il est facultatif.
-  if (bloc.credits_min === 0) return `Facultatif${depasse}`;
-  if (restant === 0) return `Bloc complété${depasse}`;
-  return `Reste ${restant} crédits${depasse}`;
+function phraseEtat(bloc: BlocProgression, etat: EtatBloc) {
+  const depasse = etat.depasse_max ? ` · dépasse le maximum de ${bloc.credits_max} crédits` : "";
+  if (etat.est_facultatif) return `Facultatif${depasse}`;
+  if (etat.est_complete) return `Bloc complété${depasse}`;
+  return `Reste ${etat.restant} crédits${depasse}`;
 }
 
 function Bloc({ bloc, prevus }: { bloc: BlocProgression; prevus: number }) {
-  const total = bloc.credits_faits + prevus;
+  const etat = etatBloc(bloc, prevus);
   // Échelle de la barre : le minimum, ou le maximum pour un bloc facultatif.
   const echelle = bloc.credits_min || bloc.credits_max || 0;
   return (
@@ -31,7 +27,7 @@ function Bloc({ bloc, prevus }: { bloc: BlocProgression; prevus: number }) {
       <div className="flex items-baseline justify-between gap-3 text-sm">
         <span className="font-semibold text-foreground">{bloc.nom}</span>
         <span className="chiffres shrink-0 text-muted-foreground">
-          {total} / {echelle} cr.
+          {etat.total} / {echelle} cr.
         </span>
       </div>
       <div
@@ -42,7 +38,7 @@ function Bloc({ bloc, prevus }: { bloc: BlocProgression; prevus: number }) {
         <div className="bg-accent" style={{ width: largeurJauge(bloc.credits_faits, echelle) }} />
         <div className="bg-accent" style={{ width: largeurJauge(prevus, echelle) }} />
       </div>
-      <p className="mt-1 text-xs text-muted-foreground">{etatDuBloc(bloc, total)}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{phraseEtat(bloc, etat)}</p>
     </li>
   );
 }

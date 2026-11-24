@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { RemplissageEcole } from "@/domain/direction/remplissage";
 import { LIGNES_VUE_ENSEMBLE } from "@/data/direction/direction";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import {
   COUT_ENSEIGNEMENT_PAR_GROUPE,
   SOURCE_COUT_PAR_GROUPE,
@@ -11,13 +11,11 @@ import { sessionDansLaPhrase } from "@/lib/texte/phrase-etat";
 import { part } from "@/lib/affichage/proportions";
 import { pluriel } from "@/lib/affichage/scenario-affichage";
 import {
-  accorder,
   enseignementEngage,
-  montantArrondi,
-  nombre,
   programmesBloques,
   programmesSousRemplis,
-} from "@/lib/affichage/synthese-direction";
+} from "@/domain/direction/priorites";
+import { accorder, montantArrondi, nombre } from "@/lib/affichage/synthese-direction";
 import { Constat, ListeAgir } from "@/components/direction/inscriptions/Constat";
 
 const LIGNE =

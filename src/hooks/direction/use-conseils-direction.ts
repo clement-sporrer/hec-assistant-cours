@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useEffetAnnulable } from "@/hooks/commun/use-effet-annulable";
 import type { Conseils, ConseilsSaisie } from "@/domain/direction/conseils";
 import {
   enregistrerConseils,
@@ -17,16 +18,15 @@ export function useConseilsDirection(portee: string) {
   const [etat, setEtat] = useState<{ portee: string; donnees: ConseilsDirection } | null>(null);
   const { erreur, estOccupe, executer } = useActionDirection();
 
-  useEffect(() => {
-    let estActuel = true;
-    void executer(
-      () => obtenir({ data: { programme: portee } }),
-      (donnees) => estActuel && setEtat({ portee, donnees }),
-    );
-    return () => {
-      estActuel = false;
-    };
-  }, [obtenir, executer, portee]);
+  useEffetAnnulable(
+    (estActuel) => {
+      void executer(
+        () => obtenir({ data: { programme: portee } }),
+        (donnees) => estActuel() && setEtat({ portee, donnees }),
+      );
+    },
+    [obtenir, executer, portee],
+  );
 
   const donnees = etat?.portee === portee ? etat.donnees : null;
   const remplacer = (conseils: Conseils | null) =>

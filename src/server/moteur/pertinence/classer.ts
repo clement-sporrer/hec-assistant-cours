@@ -1,8 +1,8 @@
-import { scorerBm25 } from "@/server/moteur/pertinence/bm25";
-import { termesDeRequete } from "@/server/moteur/pertinence/expansion";
+import { scorerBm25 } from "@/server/moteur/pertinence/lexique/bm25";
+import { termesDeRequete } from "@/server/moteur/pertinence/lexique/expansion";
 import { meilleurExtrait, termesCommuns } from "@/server/moteur/pertinence/explication";
 import { SEUIL_PERTINENCE } from "@/server/moteur/pertinence/lecture";
-import type { IndexCours } from "@/server/moteur/pertinence/index-cours";
+import type { IndexCours } from "@/server/moteur/pertinence/lexique/index-cours";
 import type {
   OriginePertinence,
   PertinenceCours,

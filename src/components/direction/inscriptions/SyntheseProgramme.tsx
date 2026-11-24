@@ -1,19 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import type { RemplissageCours, RemplissageSession } from "@/domain/direction/remplissage";
 import { LIGNES_VUE_ENSEMBLE } from "@/data/direction/direction";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 import { libelleSession } from "@/data/sessions";
 import { dateCourte } from "@/lib/texte/dates";
 import { sessionDansLaPhrase } from "@/lib/texte/phrase-etat";
 import { part } from "@/lib/affichage/proportions";
 import { pluriel } from "@/lib/affichage/scenario-affichage";
-import {
-  accorder,
-  coursComplets,
-  coursSousRemplis,
-  nombre,
-  placesLibres,
-} from "@/lib/affichage/synthese-direction";
+import { coursComplets, coursSousRemplis, placesLibres } from "@/domain/direction/priorites";
+import { accorder, nombre } from "@/lib/affichage/synthese-direction";
 import { Constat, ListeAgir } from "@/components/direction/inscriptions/Constat";
 
 function LigneCours({ cours, detail }: { cours: RemplissageCours; detail: string }) {

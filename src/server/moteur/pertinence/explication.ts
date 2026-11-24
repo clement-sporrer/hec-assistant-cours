@@ -1,7 +1,7 @@
-import { termesDeRequete } from "@/server/moteur/pertinence/expansion";
-import { MOTS_VIDES } from "@/server/moteur/pertinence/mots-vides";
-import { racine } from "@/server/moteur/pertinence/racines";
-import { sansAccents, termesDuTexte } from "@/server/moteur/pertinence/normalisation";
+import { termesDeRequete } from "@/server/moteur/pertinence/lexique/expansion";
+import { MOTS_VIDES } from "@/server/moteur/pertinence/lexique/mots-vides";
+import { racine } from "@/server/moteur/pertinence/lexique/racines";
+import { sansAccents, termesDuTexte } from "@/server/moteur/pertinence/lexique/normalisation";
 
 const EXTRAIT_LONGUEUR_MAX = 180;
 const SEPARATEUR_PHRASES = /(?<=[.!?])\s+|\n+/;

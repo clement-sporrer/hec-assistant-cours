@@ -1,7 +1,7 @@
 """Vecteurs denses des cours et des requêtes d'évaluation, calculés hors ligne.
 
 Usage : python3 scripts/interets/vectoriser_cours.py MODELE DOSSIER_SORTIE
-Entrées : data/clean/descriptions-cours.json et les requêtes d'évaluation de src/test/interets/.
+Entrées : data/clean/descriptions-cours.json et les requêtes d'évaluation de src/test/interets/jeux/.
 Sortie : DOSSIER_SORTIE/cours.json et un fichier par jeu de requêtes ({ "ids": [...], "dim": n, "vecteurs": [[...]] }), vecteurs normalisés.
 Dépendances (hors projet, non installées en production) : sentence-transformers, numpy.
 Les modèles de la famille E5 demandent les préfixes « passage: » et « query: ».
@@ -46,7 +46,7 @@ def main(modele, sortie):
     )
     ecrire(dossier / "cours.json", ids, docs)
     for nom in FICHIERS_REQUETES:
-        requetes = json.loads((RACINE / "src/test/interets" / nom).read_text(encoding="utf-8"))
+        requetes = json.loads((RACINE / "src/test/interets/jeux" / nom).read_text(encoding="utf-8"))
         qs = transformer.encode(
             [prefixe_requete + r["requete"] for r in requetes], normalize_embeddings=True, show_progress_bar=False
         )

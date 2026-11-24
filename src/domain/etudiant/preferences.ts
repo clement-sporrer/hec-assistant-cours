@@ -35,7 +35,7 @@ export const preferencesSchema = z
     // Nombre exact de cours obligatoires par scénario ; null = le moteur choisit.
     nombre_obligatoires: z.number().int().min(0).max(NOMBRE_COURS_MAX).nullable(),
     plages_interdites: z.array(plageSchema).max(20),
-    // Ce qui intéresse l'étudiant : des familles (src/data/familles-interets.ts) et/ou un sujet libre. Ils classent les
+    // Ce qui intéresse l'étudiant : des familles (src/data/interets/familles-interets.ts) et/ou un sujet libre. Ils classent les
     // cours d'après leur description publique, sans jamais en écarter ni rien rendre obligatoire. Un ancien brouillon
     // qui contient domaines, thèmes ou « exiger » se relit : ces champs sont ignorés.
     interets: z.object({

@@ -5,11 +5,11 @@ import {
   coursComplets,
   coursSousRemplis,
   enseignementEngage,
-  montantArrondi,
   placesLibres,
   programmesBloques,
   programmesSousRemplis,
-} from "@/lib/affichage/synthese-direction";
+} from "@/domain/direction/priorites";
+import { montantArrondi } from "@/lib/affichage/synthese-direction";
 
 const programme = (id: string, obligatoires: number, sousMoitie: number): RemplissageProgramme => ({
   id,

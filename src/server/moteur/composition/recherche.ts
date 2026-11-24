@@ -6,7 +6,7 @@ import {
   type CreditsProgramme,
 } from "@/server/moteur/admissibilite";
 import type { SeanceProposee } from "@/domain/etudiant/recommandation";
-import type { Evaluation } from "@/server/moteur/evaluation";
+import type { Evaluation } from "@/server/moteur/composition/evaluation";
 import { groupesSeChevauchent } from "@/server/moteur/horaires";
 
 export interface Option {

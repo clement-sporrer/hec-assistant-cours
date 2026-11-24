@@ -1,7 +1,7 @@
-import { FAMILLES_INTERETS } from "@/data/familles-interets";
+import { FAMILLES_INTERETS } from "@/data/interets/familles-interets";
 import { classerParInteret } from "@/server/moteur/pertinence/classer";
 import { coursDeLaFamille } from "@/server/moteur/pertinence/familles";
-import type { IndexCours } from "@/server/moteur/pertinence/index-cours";
+import type { IndexCours } from "@/server/moteur/pertinence/lexique/index-cours";
 import type { PertinenceCours, PertinenceInterets } from "@/server/moteur/pertinence/types";
 
 export interface InteretsSaisis {

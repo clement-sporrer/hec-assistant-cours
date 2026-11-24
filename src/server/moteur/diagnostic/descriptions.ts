@@ -2,9 +2,9 @@ import type { Cours } from "@/domain/catalogue";
 import type { SeanceProposee } from "@/domain/etudiant/recommandation";
 import { jourLabel, libelleBloc, libelleCategorie } from "@/data/libelles";
 import { CREDITS_PAR_COURS_PRESUMES } from "@/server/moteur/admissibilite";
-import type { ContexteMoteur } from "@/server/moteur/contexte";
+import type { ContexteMoteur } from "@/server/moteur/composition/contexte";
 import { groupesSeChevauchent, seancesCompletes } from "@/server/moteur/horaires";
-import type { Option } from "@/server/moteur/recherche";
+import type { Option } from "@/server/moteur/composition/recherche";
 
 // Au-delà, la liste est résumée : l'étudiant doit voir l'essentiel, pas tout le catalogue.
 const DETAILS_MAX = 6;

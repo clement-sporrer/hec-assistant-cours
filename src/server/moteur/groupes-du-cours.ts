@@ -1,9 +1,9 @@
 import type { Preferences } from "@/domain/etudiant/preferences";
 import type { EtatGroupe, GroupeDuCours } from "@/domain/etudiant/recommandation";
-import type { ContexteMoteur } from "@/server/moteur/contexte";
-import { evaluerOption, touchePlage } from "@/server/moteur/evaluation";
+import type { ContexteMoteur } from "@/server/moteur/composition/contexte";
+import { evaluerOption, touchePlage } from "@/server/moteur/composition/evaluation";
 import { groupesSeChevauchent, seancesCompletes } from "@/server/moteur/horaires";
-import type { Option } from "@/server/moteur/recherche";
+import type { Option } from "@/server/moteur/composition/recherche";
 
 // Les groupes d'un cours de l'horaire, chacun avec ce qu'il deviendrait à la place du groupe choisi :
 // possible, en chevauchement avec un autre cours de l'horaire, ou sur une indisponibilité (filtre strict).

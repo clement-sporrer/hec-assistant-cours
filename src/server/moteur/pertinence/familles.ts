@@ -1,8 +1,8 @@
-import { FAMILLES_INTERETS, type FamilleInteret } from "@/data/familles-interets";
+import { FAMILLES_INTERETS, type FamilleInteret } from "@/data/interets/familles-interets";
 import { codeDeBase } from "@/data/codes-cours";
 import { termesCommuns } from "@/server/moteur/pertinence/explication";
 import { proximites, type OptionsClassement } from "@/server/moteur/pertinence/classer";
-import type { IndexCours } from "@/server/moteur/pertinence/index-cours";
+import type { IndexCours } from "@/server/moteur/pertinence/lexique/index-cours";
 import { SEUIL_FAMILLE } from "@/server/moteur/pertinence/lecture";
 import type { PertinenceCours } from "@/server/moteur/pertinence/types";
 

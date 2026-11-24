@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { ProgrammeOfficiel } from "@/domain/programmes";
 import type { Regle } from "@/domain/direction/regles";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 export { NOTE_DESACTIVATION } from "@/domain/direction/regles";
 
 // Préalables et concomitants publiés par HEC, appliqués d'office quand la phrase est sans ambiguïté

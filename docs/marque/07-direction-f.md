@@ -43,4 +43,4 @@ Relevé sur hec.ca avec dembrandt le 10 nov. 2026 : marine `#002855`, bleu `#006
 
 ## Marque blanche
 
-`maquettes/f/marque-blanche.png` : le même écran aux couleurs de trois écoles (marine, bordeaux, vert). Depuis le 16 nov., le site porte ces trois thèmes (`src/data/themes.ts`, essai par `?theme=bordeaux`). Habiller Credo pour une école revient à changer quatre jetons de `src/styles.css` (`DESIGN.md`, section « Marque blanche »). Pour le pitch : HEC est la preuve, la planche montre que l'outil se livre à toute école.
+`maquettes/f/marque-blanche.png` : le même écran aux couleurs de trois écoles (marine, bordeaux, vert). Depuis le 16 nov., le site porte ces trois thèmes (`src/data/marque/themes.ts`, essai par `?theme=bordeaux`). Habiller Credo pour une école revient à changer quatre jetons de `src/styles.css` (`DESIGN.md`, section « Marque blanche »). Pour le pitch : HEC est la preuve, la planche montre que l'outil se livre à toute école.

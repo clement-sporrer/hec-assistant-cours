@@ -28,7 +28,7 @@ import { Accueil } from "@/components/accueil/Accueil";
 import { ActionsDossier } from "@/components/dossier/ActionsDossier";
 import { Bienvenue } from "@/components/dossier/Bienvenue";
 import { MonDossier } from "@/components/dossier/MonDossier";
-import { ACCROCHE, NOM_PRODUIT } from "@/data/produit";
+import { ACCROCHE, NOM_PRODUIT } from "@/data/marque/produit";
 
 // L'écran des horaires (calendrier, fiches, partage, impression) ne se charge qu'après une première recherche :
 // l'arrivée sur le site n'en paie pas le poids.

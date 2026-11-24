@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { THEMES, type Theme } from "@/data/themes";
+import { THEMES, type Theme } from "@/data/marque/themes";
 import { themeDeLaRecherche, variablesDuTheme } from "@/lib/affichage/theme";
 
 const luminance = (hex: string) => {

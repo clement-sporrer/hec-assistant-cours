@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-// Débrandage (spec du 3 nov. 2026, P0-1) : le nom de l'école ne vit que dans sa fiche (src/data/ecole.ts) et dans
+// Débrandage (spec du 3 nov. 2026, P0-1) : le nom de l'école ne vit que dans sa fiche (src/data/marque/ecole.ts) et dans
 // les données. Aucun texte de l'interface ou du moteur ne l'écrit en dur. Les commentaires, qui décrivent la source
 // des données, ne comptent pas.
 const RACINE = path.resolve(__dirname, "../..");

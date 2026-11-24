@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CoursPropose, Scenario } from "@/domain/etudiant/recommandation";
-import { THEMES } from "@/data/themes";
+import { THEMES } from "@/data/marque/themes";
 import { horaireEnSvg } from "@/lib/affichage/image-horaire";
 import { lienDuCanal, texteDuPartage } from "@/lib/fichiers/partage";
 

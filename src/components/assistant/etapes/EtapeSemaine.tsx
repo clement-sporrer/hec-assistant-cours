@@ -7,7 +7,7 @@ import type { SessionReferentiel } from "@/domain/etudiant/recommandation";
 import { Segmente } from "@/components/assistant/champs/Segmente";
 import { Compteur } from "@/components/assistant/champs/Compteur";
 import { GrilleSemaine } from "@/components/assistant/champs/GrilleSemaine";
-import { ECOLE } from "@/data/ecole";
+import { ECOLE } from "@/data/marque/ecole";
 
 // « Hiver 2027 et Été 2027 : horaire officiel… » : l'étudiant sait avant de chercher si l'horaire est sûr.
 function provenanceDesHoraires(sessions: SessionReferentiel[]): string {

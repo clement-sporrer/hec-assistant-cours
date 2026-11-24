@@ -1,4 +1,4 @@
-import { PARAMETRE_THEME, THEME_PAR_DEFAUT, THEMES, type IdTheme } from "@/data/themes";
+import { PARAMETRE_THEME, THEME_PAR_DEFAUT, THEMES, type IdTheme } from "@/data/marque/themes";
 
 const estIdTheme = (valeur: unknown): valeur is IdTheme =>
   typeof valeur === "string" && Object.hasOwn(THEMES, valeur);
