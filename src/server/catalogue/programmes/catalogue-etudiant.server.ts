@@ -16,11 +16,11 @@ import {
 } from "@/server/catalogue/programmes/vers-catalogue";
 import { reglesOfficielles } from "@/server/regles/regles-officielles";
 
-export type ChargementEtudiant =
+type ChargementEtudiant =
   | { estDisponible: true; catalogue: Catalogue; reglesOfficielles: Regle[] }
   | { estDisponible: false; raison: string };
 
-export type ChargementProgramme =
+type ChargementProgramme =
   { estDisponible: true; catalogue: Catalogue } | { estDisponible: false; raison: string };
 
 type ProfilVersion = Pick<Profil, "programme" | "parcours" | "cheminement" | "annee_admission">;

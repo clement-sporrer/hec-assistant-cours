@@ -25,7 +25,7 @@ export const groupeHecSchema = groupeSchema.extend({
   dates: z.array(DATE),
 });
 
-export const horairesHecSchema = z.object({
+const horairesHecSchema = z.object({
   source: z.string(),
   extrait_le: DATE,
   sessions: z.array(z.object({ id: SESSION_ID, premiere_seance: DATE, derniere_seance: DATE })),

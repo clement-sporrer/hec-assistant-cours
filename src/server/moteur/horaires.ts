@@ -2,8 +2,7 @@ import type { Catalogue, Groupe } from "@/domain/catalogue";
 import type { SeanceProposee, SessionResolue } from "@/domain/recommandation";
 import { libelleSession, SAISON_PAR_LETTRE } from "@/data/sessions";
 
-export const versMinutes = (heure: string) =>
-  Number(heure.slice(0, 2)) * 60 + Number(heure.slice(3, 5));
+const versMinutes = (heure: string) => Number(heure.slice(0, 2)) * 60 + Number(heure.slice(3, 5));
 
 export function seChevauchent(a: SeanceProposee, b: SeanceProposee): boolean {
   if (a.jour_iso !== b.jour_iso) return false;

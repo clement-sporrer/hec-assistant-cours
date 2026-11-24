@@ -11,7 +11,7 @@ const anneeUniversitaire = (date: string) => {
   return `${annee}-${annee + 1}`;
 };
 
-export const idCours = (code: string) => `${PREFIXE_ID}${code}`;
+const idCours = (code: string) => `${PREFIXE_ID}${code}`;
 
 // Parcours choisi, ou le seul que le programme publie.
 export function trouverParcours(

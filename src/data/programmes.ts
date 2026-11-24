@@ -3,7 +3,7 @@ import { estProgrammeIa, type Programme, type ProgrammeIa } from "@/domain/profi
 // Structure officielle du D.E.S.S. et du microprogramme en intelligence d'affaires, relevée sur hec.ca le 29 oct. 2026.
 // Tous leurs cours existent déjà dans le catalogue de la M. Sc. : seuls les blocs et les catégories changent.
 
-export interface BlocProgramme {
+interface BlocProgramme {
   id: string;
   nom: string;
   // Catégorie donnée aux cours de ce bloc dans la vue du programme (poids, badge, plafond).
@@ -17,7 +17,7 @@ export interface StructureProgramme {
   blocs: BlocProgramme[];
 }
 
-export const LIBELLE_PROGRAMME: Record<ProgrammeIa, string> = {
+const LIBELLE_PROGRAMME: Record<ProgrammeIa, string> = {
   msc: "M. Sc.",
   dess: "D.E.S.S.",
   microprogramme: "Microprogramme",
@@ -109,7 +109,7 @@ export const AVERTISSEMENT_COURS_AU_CHOIX_DESS =
 
 // Première année d'admission dont la structure est celle des pages hec.ca lues le 2 nov. 2026 (version 2026-2027).
 // Avant, les programmes IA suivent le classeur (version 2025-2026).
-export const ANNEE_VERSION_OFFICIELLE = 2026;
+const ANNEE_VERSION_OFFICIELLE = 2026;
 export const estVersionOfficielle = (annee: number | null) =>
   annee !== null && annee >= ANNEE_VERSION_OFFICIELLE;
 

@@ -8,7 +8,7 @@ import {
 import type { Priorite } from "@/domain/preferences";
 import type { ConditionRegle, TypeRegle } from "@/domain/regles";
 
-export const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
 export const jourLabel = (jourIso: number) => JOURS[jourIso - 1] ?? String(jourIso);
 
@@ -24,7 +24,7 @@ export const LIBELLE_PRIORITE: Record<Priorite, string> = {
   interets: "Explorer mes intérêts",
 };
 
-export const LIBELLE_CATEGORIE: Record<string, string> = {
+const LIBELLE_CATEGORIE: Record<string, string> = {
   obligatoire_specialisation: "Obligatoire de la spécialisation",
   obligatoire_programme: "Obligatoire du programme",
   option_specialisation: "Option de la spécialisation",

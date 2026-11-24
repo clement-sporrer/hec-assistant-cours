@@ -46,7 +46,7 @@ export const regleSaisieSchema = z
     "Un même cours est cité deux fois dans la règle",
   );
 
-export const regleSchema = z.object({
+const regleSchema = z.object({
   id: z.string().uuid(),
   // Absente des règles enregistrées avant le 3 nov. 2026, toutes saisies pour les programmes IA.
   programme: porteeSchema.default(PORTEE_IA),

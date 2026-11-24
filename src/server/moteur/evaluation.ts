@@ -12,7 +12,7 @@ import type { Progression } from "@/server/moteur/progression";
 
 // Les obligatoires passent avant les options : un scénario doit d'abord faire avancer le cheminement.
 // La préparation exigée à l'admission passe avant tout : c'est une condition de l'admission.
-export const POIDS_CATEGORIE: Record<string, number> = {
+const POIDS_CATEGORIE: Record<string, number> = {
   preparation: 110,
   obligatoire_specialisation: 100,
   obligatoire_programme: 80,
@@ -23,11 +23,11 @@ export const POIDS_CATEGORIE: Record<string, number> = {
   option_bloc_2: 40,
 };
 // En priorité « intérêts », un cours à option qui correspond pleinement dépasse un obligatoire (40 + 100 > 100).
-export const BONUS_INTERET: Record<Priorite, number> = { obligatoires: 25, interets: 100 };
+const BONUS_INTERET: Record<Priorite, number> = { obligatoires: 25, interets: 100 };
 // Offert une seule saison par an : le reporter, c'est attendre un an. Une option rare vaut alors un obligatoire du programme.
-export const BONUS_SEULE_SAISON = 40;
+const BONUS_SEULE_SAISON = 40;
 // Un créneau « à éviter » coûte moins qu'un obligatoire ne rapporte : on l'évite si une autre option existe.
-export const PENALITE_CRENEAU_A_EVITER = 30;
+const PENALITE_CRENEAU_A_EVITER = 30;
 
 const SAISON_DANS_LA_PHRASE: Record<Saison, string> = {
   automne: "à l'automne",
@@ -43,7 +43,7 @@ export interface Evaluation {
   alerte_report: string | null;
 }
 
-export const decrirePlage = (p: Plage) =>
+const decrirePlage = (p: Plage) =>
   `${jourLabel(p.jour_iso).toLowerCase()} de ${p.debut} à ${p.fin}`;
 
 export const touchePlage = (seances: SeanceProposee[], plage: Plage) =>

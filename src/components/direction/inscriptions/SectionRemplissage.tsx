@@ -8,7 +8,7 @@ import { SyntheseProgramme } from "@/components/direction/inscriptions/SyntheseP
 import { Squelette } from "@/components/mise-en-page/Squelette";
 
 // Ce que la lecture montre : les constats d'abord (vue d'ensemble), ou les tableaux ligne par ligne.
-export type NiveauLecture = "synthese" | "detail";
+type NiveauLecture = "synthese" | "detail";
 
 interface Props {
   niveau: NiveauLecture;

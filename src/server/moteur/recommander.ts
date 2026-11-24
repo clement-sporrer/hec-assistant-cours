@@ -27,7 +27,7 @@ import { appliquerRegles, retirerBloques, type ApplicationRegles } from "@/serve
 import { ECOLE } from "@/data/ecole";
 import { groupesDuCours } from "@/server/moteur/groupes-du-cours";
 
-export const NOMBRE_SCENARIOS = 3;
+const NOMBRE_SCENARIOS = 3;
 
 const AVERTISSEMENT_GROUPES = `Numéros de groupe provisoires : vérifiez-les dans ${ECOLE.portail} avant de vous inscrire.`;
 const AVERTISSEMENT_CREDITS = `Crédits par cours absents de la base : ${CREDITS_PAR_COURS_PRESUMES} crédits supposés pour calculer ce qui reste à faire dans chaque bloc.`;
@@ -192,7 +192,7 @@ const contexteEtudiant = (
   ),
 });
 
-export interface RecommandationTracee {
+interface RecommandationTracee {
   reponse: Reponse;
   // Codes des cours que les règles de la direction retirent pour ce dossier : alimente les statistiques anonymes.
   coursRetenusParRegles: string[];
@@ -205,7 +205,7 @@ export const recommander = (
   pertinences: PertinenceInterets | null = null,
 ): Reponse => recommanderAvecTrace(catalogue, regles, requete, pertinences).reponse;
 
-export interface ContextePrepare {
+interface ContextePrepare {
   catalogue: Catalogue;
   session: SessionResolue;
   contexte: ContexteMoteur;

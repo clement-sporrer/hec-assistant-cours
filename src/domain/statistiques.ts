@@ -5,13 +5,13 @@ import { requeteSchema } from "@/domain/recommandation";
 
 // Trace anonyme d'une recherche, gardée 12 mois pour le tableau de bord de la direction.
 // Ni relevé, ni cours réussis, ni préférences horaires, ni adresse IP : seulement ce que la direction doit voir.
-export const STATUTS_TRACES = ["scenarios_disponibles", "aucune_solution", "erreur"] as const;
+const STATUTS_TRACES = ["scenarios_disponibles", "aucune_solution", "erreur"] as const;
 export const DUREE_CONSERVATION_MOIS = 12;
 
 // Bornes de la durée « arrivée (bienvenue) → premier horaire » : au-delà, la mesure est écartée (onglet laissé
 // ouvert, horloge de l'appareil fausse, etc.), jamais corrigée.
-export const DUREE_PREMIER_HORAIRE_MIN = 5;
-export const DUREE_PREMIER_HORAIRE_MAX = 7200;
+const DUREE_PREMIER_HORAIRE_MIN = 5;
+const DUREE_PREMIER_HORAIRE_MAX = 7200;
 
 export const estDureePremierHoraireValide = (duree: number): boolean =>
   Number.isInteger(duree) &&
@@ -58,7 +58,7 @@ export const requeteMesureeSchema = requeteSchema.extend({
 });
 
 // Clic anonyme « J'ai gardé ce scénario » : la mesure d'adoption. Ni dossier, ni cours, ni identifiant.
-export const RANG_SCENARIO_MAX = 3;
+const RANG_SCENARIO_MAX = 3;
 export const scenarioGardeSaisieSchema = z.object({
   programme: programmeSchema,
   session_cible: SESSION_ID,

@@ -40,7 +40,7 @@ export function Indicateur({
 }
 
 // neutre : ce que les étudiants demandent ; alerte : ce qui les bloque (ambre, pas turquoise).
-export type TonClassement = "neutre" | "alerte";
+type TonClassement = "neutre" | "alerte";
 const BARRE: Record<TonClassement, string> = {
   neutre: "bg-accent",
   alerte: "bg-ambre",

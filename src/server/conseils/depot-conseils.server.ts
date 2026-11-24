@@ -4,7 +4,7 @@ import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 
 // Recommandations de la direction, une par portée de programme. Supabase en production (table conseils_direction),
 // mémoire de l'instance en local : effacée au redémarrage, l'espace direction le dit.
-export interface DepotConseils {
+interface DepotConseils {
   lire(programme: string): Promise<Conseils | null>;
   enregistrer(conseils: Conseils): Promise<void>;
   retirer(programme: string): Promise<void>;
@@ -61,7 +61,7 @@ export function depotConseilsEnMemoire(): DepotConseils {
 }
 
 export const EST_CONSEILS_EN_MEMOIRE = CONFIGURATION_SUPABASE === null;
-export const depotConseils: DepotConseils = CONFIGURATION_SUPABASE
+const depotConseils: DepotConseils = CONFIGURATION_SUPABASE
   ? depotSupabase(CONFIGURATION_SUPABASE.url, CONFIGURATION_SUPABASE.cle)
   : depotConseilsEnMemoire();
 

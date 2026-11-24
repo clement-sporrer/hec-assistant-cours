@@ -16,7 +16,7 @@ import { estApplicable } from "@/server/moteur/regles";
 import { estVersionDeLAdmission } from "@/server/moteur/recommander";
 
 // Les quelques cours qui débloquent le plus de suite : au-delà, la liste ne guide plus.
-export const DEBLOQUANTS_MAX = 5;
+const DEBLOQUANTS_MAX = 5;
 const SUFFIXE_ANGLAIS = "A";
 
 const versBilan = (c: Cours): CoursBilan => ({ code: c.code, titre: c.titre, credits: c.credits });

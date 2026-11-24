@@ -5,7 +5,7 @@ import { placesParCours, type PlacesCours } from "@/server/statistiques/rapport-
 
 // Ce qu'un rapport de session met en face de la demande : les places et les titres des cours du programme,
 // et les programmes dont les recherches comptent.
-export interface ContexteRapport {
+interface ContexteRapport {
   places: Map<string, PlacesCours>;
   titres: Map<string, string>;
   // Date de la photo des places ; null sans données officielles.

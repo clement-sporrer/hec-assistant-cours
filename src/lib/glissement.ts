@@ -31,7 +31,7 @@ export function indiceApresGlissement(
 }
 
 // Fenêtre sur laquelle la vitesse du doigt est mesurée au lâcher.
-export const FENETRE_VITESSE_MS = 100;
+const FENETRE_VITESSE_MS = 100;
 // Ce qu'un geste vient de lâcher revient à sa place sur un ressort.
 export const RETOUR_RESSORT = "transform 0.42s var(--ressort)";
 

@@ -12,7 +12,7 @@ export interface ProgrammeCandidat {
   codes: string[];
 }
 
-export interface DossierReconnu {
+interface DossierReconnu {
   // null : aucun programme ne se détache ; l'étudiant choisit, parmi les candidats s'il y en a.
   programme: string | null;
   candidats: string[];

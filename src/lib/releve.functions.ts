@@ -17,8 +17,7 @@ export const TAILLE_MAX_RELEVE_OCTETS = 5 * 1024 * 1024;
 // Le base64 grossit le fichier d'un tiers.
 const LONGUEUR_MAX_BASE64 = Math.ceil((TAILLE_MAX_RELEVE_OCTETS * 4) / 3) + 4;
 
-export type ResultatReleve =
-  { statut: "lu"; cours_ids: string[] } | { statut: "erreur"; message: string };
+type ResultatReleve = { statut: "lu"; cours_ids: string[] } | { statut: "erreur"; message: string };
 
 const entreeReleve = z.object({
   contenu_base64: z.string().min(1).max(LONGUEUR_MAX_BASE64, "Le relevé dépasse 5 Mo."),

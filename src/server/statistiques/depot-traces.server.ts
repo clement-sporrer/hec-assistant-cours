@@ -8,7 +8,7 @@ import { CONFIGURATION_SUPABASE } from "@/server/supabase/configuration.server";
 
 // Traces anonymes des recherches. Supabase en production (table recherches_anonymes),
 // mémoire de l'instance en local : rien n'est écrit sur disque.
-export interface DepotTraces {
+interface DepotTraces {
   enregistrer(trace: TraceRecherche): Promise<void>;
   lireDepuis(depuis: Date): Promise<TraceRecherche[]>;
 }

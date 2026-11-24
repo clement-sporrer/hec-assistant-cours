@@ -1,6 +1,6 @@
 // BM25 sur des listes de termes déjà normalisés : fonction pure, même entrée, même sortie.
-export const BM25_K1 = 1.2;
-export const BM25_B = 0.75;
+const BM25_K1 = 1.2;
+const BM25_B = 0.75;
 
 export interface IndexBm25 {
   ids: string[];

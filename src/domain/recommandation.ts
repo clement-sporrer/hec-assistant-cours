@@ -12,7 +12,7 @@ export const requeteSchema = z.object({
 export type Requete = z.infer<typeof requeteSchema>;
 
 // Un horaire ajusté à la main : la même requête, le rang de l'horaire de départ et les groupes retenus.
-export const MAX_GROUPES_AJUSTES = 12;
+const MAX_GROUPES_AJUSTES = 12;
 export const demandeAjustementSchema = z.object({
   requete: requeteSchema,
   rang: z.number().int().min(1),
@@ -38,7 +38,7 @@ export interface SeanceProposee {
 
 // Un groupe d'un cours proposé, et ce qu'il deviendrait s'il remplaçait le groupe choisi dans l'horaire.
 // « chevauche » nomme les cours de l'horaire qu'il recouvre ; « indisponible » touche une indisponibilité.
-export const ETATS_GROUPE = ["choisi", "possible", "chevauche", "indisponible"] as const;
+const ETATS_GROUPE = ["choisi", "possible", "chevauche", "indisponible"] as const;
 export type EtatGroupe = (typeof ETATS_GROUPE)[number];
 
 export interface GroupeDuCours {

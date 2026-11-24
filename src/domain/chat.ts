@@ -10,7 +10,7 @@ export const QUESTION_MAX = 500;
 export const REPONSE_MAX = 4000;
 // Tours gardés pour le contexte : au-delà, les plus anciens sont oubliés.
 export const HISTORIQUE_MAX = 8;
-export const COURS_CHAT_MAX = 8;
+const COURS_CHAT_MAX = 8;
 
 const HEURE = /^\d{2}:\d{2}$/;
 
@@ -20,7 +20,7 @@ const seanceChatSchema = z.object({
   fin: z.string().regex(HEURE),
 });
 
-export const coursChatSchema = z.object({
+const coursChatSchema = z.object({
   code: z.string().regex(CODE_COURS),
   titre: z.string().max(200),
   categorie: z.string().max(80),
@@ -31,7 +31,7 @@ export const coursChatSchema = z.object({
   alerte_report: z.string().max(200).nullable(),
 });
 
-export const messageChatSchema = z.object({
+const messageChatSchema = z.object({
   role: z.enum(["user", "assistant"]),
   contenu: z.string().min(1).max(REPONSE_MAX),
 });

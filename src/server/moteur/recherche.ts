@@ -26,13 +26,13 @@ export interface Combinaison {
 }
 
 // Garde-fou : au-delà, la recherche s'arrête ; les options sont triées par score, les premières trouvées sont les meilleures candidates.
-export const LIMITE_COMBINAISONS = 200_000;
+const LIMITE_COMBINAISONS = 200_000;
 // Garde-fou de coût : au-delà de ce nombre de branches explorées, la recherche s'arrête avec ce qu'elle a trouvé.
 // Le vrai catalogue reste loin en dessous ; seule une demande construite pour être coûteuse l'atteint.
-export const LIMITE_BRANCHES = 300_000;
+const LIMITE_BRANCHES = 300_000;
 
 // Ce qu'un scénario ne peut pas dépasser : la place restante de chaque bloc, et les crédits restants du programme.
-export interface Limites {
+interface Limites {
   plafonds: Map<string, number>;
   creditsProgramme: CreditsProgramme | null;
 }

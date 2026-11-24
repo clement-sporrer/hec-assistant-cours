@@ -2,9 +2,9 @@ import { SYNONYMES_INTERETS } from "@/data/synonymes-interets";
 import { termesDuTexte } from "@/server/moteur/pertinence/normalisation";
 
 // Un terme venu d'un synonyme pèse moins que ce que l'étudiant a écrit.
-export const POIDS_SYNONYME = 0.6;
+const POIDS_SYNONYME = 0.6;
 
-export interface TermePondere {
+interface TermePondere {
   racine: string;
   poids: number;
 }

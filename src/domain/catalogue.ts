@@ -9,7 +9,7 @@ export const CHEMINEMENTS = ["THESIS", "PROJECT"] as const;
 export const cheminementSchema = z.enum(CHEMINEMENTS);
 export type Cheminement = z.infer<typeof cheminementSchema>;
 
-export const SAISONS = ["automne", "hiver", "ete"] as const;
+const SAISONS = ["automne", "hiver", "ete"] as const;
 export type Saison = (typeof SAISONS)[number];
 
 export const LANGUES = ["fr", "en"] as const;

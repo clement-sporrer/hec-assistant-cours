@@ -6,18 +6,18 @@ const HEURE = z.string().regex(/^\d{2}:\d{2}$/);
 export const NOMBRE_COURS_MIN = 1;
 export const NOMBRE_COURS_MAX = 6;
 // Cours que l'étudiant veut absolument cette session : jamais plus que le nombre de cours demandé.
-export const COURS_IMPOSES_MAX = NOMBRE_COURS_MAX;
+const COURS_IMPOSES_MAX = NOMBRE_COURS_MAX;
 // Cours que l'étudiant ne veut pas : de quoi écarter tout le catalogue d'un programme.
 export const COURS_EXCLUS_MAX = 60;
 // Sujet libre de l'étudiant (« gouvernance des données ») : classe les cours, ne filtre jamais.
 export const TEXTE_INTERET_MAX = 120;
-export const FAMILLES_CHOISIES_MAX = 20;
+const FAMILLES_CHOISIES_MAX = 20;
 export const PRIORITES = ["obligatoires", "interets"] as const;
 
 // indisponible : aucun cours ne peut toucher la plage ; a_eviter : permis, mais moins bien classé et signalé.
-export const NIVEAUX_PLAGE = ["indisponible", "a_eviter"] as const;
+const NIVEAUX_PLAGE = ["indisponible", "a_eviter"] as const;
 
-export const plageSchema = z
+const plageSchema = z
   .object({
     jour_iso: z.number().int().min(1).max(7),
     debut: HEURE,

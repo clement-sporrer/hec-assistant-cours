@@ -5,7 +5,7 @@ const ACCENTS = /[̀-ͯ]/g;
 const NON_ALPHANUMERIQUE = /[^a-z0-9]+/;
 const LONGUEUR_MOT_MIN = 2;
 
-export interface Terme {
+interface Terme {
   // Racine servant à l'appariement.
   racine: string;
   // Mot tel qu'écrit dans le texte (sans accents), pour l'expliquer à l'étudiant.

@@ -14,7 +14,7 @@ export const CRENEAUX = [
   { id: "soir", libelle: "Soir", horaire: "18 h 45 à 21 h 45", debut: "18:40", fin: "22:00" },
 ] as const;
 
-export type Creneau = (typeof CRENEAUX)[number];
+type Creneau = (typeof CRENEAUX)[number];
 
 // Lundi à vendredi : aucun cours du programme n'a lieu la fin de semaine.
 export const JOURS_OUVRES = [

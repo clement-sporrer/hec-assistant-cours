@@ -8,7 +8,7 @@ export { NOTE_DESACTIVATION } from "@/domain/regles";
 // (décision du 2 nov. 2026). Une phrase dont une partie n'a pas pu être convertie (liste ambiguë, cours hors
 // du programme, condition d'admission) n'est pas appliquée : en retirer une alternative rendrait la règle plus
 // stricte que ce que HEC publie.
-export const NOTE_REGLE_OFFICIELLE = `publié sur ${ECOLE.source}`;
+const NOTE_REGLE_OFFICIELLE = `publié sur ${ECOLE.source}`;
 
 // Clé stable d'une règle dans son programme : une règle de la direction de même clé remplace l'officielle.
 export const cleRegleOfficielle = (

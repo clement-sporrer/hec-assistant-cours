@@ -10,7 +10,7 @@ export const remplissageDemandeSchema = z.object({
   session_id: SESSION_ID,
 });
 
-export const SIGNAUX_REMPLISSAGE = ["sature", "sous_utilise", "equilibre", "non_mesure"] as const;
+const SIGNAUX_REMPLISSAGE = ["sature", "sous_utilise", "equilibre", "non_mesure"] as const;
 export type SignalRemplissage = (typeof SIGNAUX_REMPLISSAGE)[number];
 
 export interface RemplissageCours {

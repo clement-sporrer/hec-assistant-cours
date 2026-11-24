@@ -4,7 +4,7 @@ import { NOM_PRODUIT } from "@/data/produit";
 // Ce qu'on envoie avec l'image : une phrase, les codes des cours, le lien de l'outil. Mise en forme seulement.
 
 export const CANAUX = ["whatsapp", "courriel", "gmail"] as const;
-export type Canal = (typeof CANAUX)[number];
+type Canal = (typeof CANAUX)[number];
 
 export const LIBELLE_CANAL: Record<Canal, string> = {
   whatsapp: "WhatsApp",

@@ -7,14 +7,14 @@ import { groupesSeChevauchent, seancesCompletes } from "@/server/moteur/horaires
 import type { Option } from "@/server/moteur/recherche";
 
 // Au-delà, la liste est résumée : l'étudiant doit voir l'essentiel, pas tout le catalogue.
-export const DETAILS_MAX = 6;
+const DETAILS_MAX = 6;
 
 export const nomCours = (cours: Pick<Cours, "code" | "titre">) => `${cours.code} ${cours.titre}`;
 
 const decrireSeance = (s: SeanceProposee) =>
   `${jourLabel(s.jour_iso).toLowerCase()} ${s.debut}-${s.fin}`;
 
-export const decrireSeances = (seances: SeanceProposee[]) => seances.map(decrireSeance).join(", ");
+const decrireSeances = (seances: SeanceProposee[]) => seances.map(decrireSeance).join(", ");
 
 // Horaires de chaque groupe du cours à la session source, ex. « lundi 08:30-11:30 ou mardi 08:30-11:30 ».
 export function horairesDuCours(contexte: ContexteMoteur, cours: Cours): string {

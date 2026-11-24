@@ -4,7 +4,7 @@ import { JOURS_OUVRES } from "@/data/creneaux";
 // Mise en forme d'un scénario pour l'affichage : aucune décision ici, seulement des comptes lisibles.
 const DEBUT_SOIR = "18:00";
 
-export interface ResumeScenario {
+interface ResumeScenario {
   joursCourts: string;
   nombreSoirs: number;
 }

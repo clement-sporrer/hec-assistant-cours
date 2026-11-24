@@ -4,8 +4,8 @@ import { cheminementSchema } from "@/domain/catalogue";
 export const SAISONS_ENTREE = ["automne", "hiver"] as const;
 
 // Année d'admission : choisit la version du programme dont l'étudiant suit la structure.
-export const ANNEE_ADMISSION_MIN = 2015;
-export const ANNEE_ADMISSION_MAX = 2030;
+const ANNEE_ADMISSION_MIN = 2015;
+const ANNEE_ADMISSION_MAX = 2030;
 export const anneeAdmissionSchema = z
   .number()
   .int()

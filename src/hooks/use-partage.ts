@@ -7,8 +7,8 @@ const NOM_FICHIER = "mon-horaire.png";
 // Événement anonyme : seul le moyen de partage est compté, jamais le contenu de l'horaire.
 const EVENEMENT_PARTAGE = "partage_horaire";
 
-export type MoyenPartage = "natif" | "telechargement" | "copie" | "whatsapp" | "courriel" | "gmail";
-export type EtatPartage =
+type MoyenPartage = "natif" | "telechargement" | "copie" | "whatsapp" | "courriel" | "gmail";
+type EtatPartage =
   | { etape: "attente" }
   | { etape: "ouvert" }
   | { etape: "fait"; message: string }

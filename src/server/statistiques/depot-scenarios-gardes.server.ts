@@ -5,7 +5,7 @@ import { limiteConservation, TRACES_LUES_MAX } from "@/server/statistiques/depot
 
 // Clics « J'ai gardé ce scénario ». Supabase en production (table scenarios_gardes), mémoire en local.
 // Même conservation que les traces : 12 mois.
-export interface DepotScenariosGardes {
+interface DepotScenariosGardes {
   enregistrer(garde: ScenarioGarde): Promise<void>;
   lireDepuis(depuis: Date): Promise<ScenarioGarde[]>;
 }

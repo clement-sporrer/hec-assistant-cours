@@ -10,7 +10,7 @@ import { libelleProgramme } from "@/data/programmes";
 import { libelleSession } from "@/data/sessions";
 
 // Lignes gardées par classement : la direction lit les premiers, pas une liste de 40 cours.
-export const LIGNES_PAR_CLASSEMENT = 10;
+const LIGNES_PAR_CLASSEMENT = 10;
 
 export function classer(valeurs: string[], limite = LIGNES_PAR_CLASSEMENT): Compte[] {
   const comptes = new Map<string, number>();
@@ -33,7 +33,7 @@ export const estIncomplete = (t: TraceRecherche) =>
 
 // Médiane d'une liste de secondes ; null si vide. Moyenne des deux valeurs du milieu sur un compte pair,
 // arrondie par formaterDuree à l'affichage plutôt qu'ici.
-export function mediane(valeurs: number[]): number | null {
+function mediane(valeurs: number[]): number | null {
   if (valeurs.length === 0) return null;
   const triees = [...valeurs].sort((a, b) => a - b);
   const milieu = Math.floor(triees.length / 2);

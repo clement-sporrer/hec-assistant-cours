@@ -33,7 +33,7 @@ import {
 import { depotProfilsCrees } from "@/server/statistiques/depot-profils-crees.server";
 import { construireTrace } from "@/server/statistiques/trace";
 
-export type ResultatReferentiel =
+type ResultatReferentiel =
   { estDisponible: true; referentiel: Referentiel } | { estDisponible: false; raison: string };
 
 const PROGRAMME_PAR_DEFAUT = PROGRAMMES[0];
@@ -68,7 +68,7 @@ export const listerProgrammes = createServerFn({ method: "GET" }).handler(
   async (): Promise<ChoixProgramme[]> => listerChoixProgrammes(listerProgrammesOfficiels()),
 );
 
-export type ResultatBilan =
+type ResultatBilan =
   { estDisponible: true; bilan: BilanProgramme } | { estDisponible: false; raison: string };
 
 // « Où j'en suis » : le dossier de l'étudiant face à son programme, avec les mêmes règles que la recherche.

@@ -7,7 +7,7 @@ export const SEUIL_PERTINENCE = 0.3;
 // Une famille d'intérêts est plus large qu'un sujet : seuls les cours nettement dedans en font partie.
 export const SEUIL_FAMILLE = 0.35;
 
-export type LecturePertinence =
+type LecturePertinence =
   | { statut: "proche"; pertinence: PertinenceCours }
   // Une description publique existe, mais ne recoupe pas assez le sujet.
   | { statut: "hors_sujet" }

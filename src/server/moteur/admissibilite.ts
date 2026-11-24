@@ -4,7 +4,7 @@ import type { Profil } from "@/domain/profil";
 // Seules ces catégories se planifient comme des cours ; les activités de recherche en sont exclues,
 // la préparation seulement si l'admission l'exige.
 const CATEGORIE_PREPARATION = "preparation";
-export const CATEGORIES_PLANIFIABLES = [
+const CATEGORIES_PLANIFIABLES = [
   "obligatoire_specialisation",
   "obligatoire_programme",
   "option_specialisation",
@@ -16,7 +16,7 @@ export const CATEGORIES_PLANIFIABLES = [
 ] as const;
 
 // Ce que l'étudiant appelle « cours obligatoires » quand il en fixe le nombre.
-export const CATEGORIES_OBLIGATOIRES: readonly string[] = [
+const CATEGORIES_OBLIGATOIRES: readonly string[] = [
   "obligatoire_specialisation",
   "obligatoire_programme",
 ];
@@ -122,13 +122,13 @@ function calculerCreditsProgramme(
 
 // Crédits qu'un cours peut prendre : tout le reste pour un obligatoire, seulement ce que les obligatoires laissent
 // pour une option.
-export const placePour = (cours: Cours, credits: CreditsProgramme) =>
+const placePour = (cours: Cours, credits: CreditsProgramme) =>
   estObligatoire(cours.categorie)
     ? credits.restants
     : credits.restants - credits.manque_obligatoires;
 
 // Vrai si le cours entre encore dans les crédits du programme (la préparation exigée y échappe).
-export const tientDansLeProgramme = (cours: Cours, credits: CreditsProgramme | null) =>
+const tientDansLeProgramme = (cours: Cours, credits: CreditsProgramme | null) =>
   credits === null || estHorsTotal(cours) || creditsDe(cours).credits <= placePour(cours, credits);
 
 function calculerPlafonds(catalogue: Catalogue, profil: Profil, reussis: Cours[]) {

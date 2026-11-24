@@ -5,7 +5,7 @@ import { limiteConservation, TRACES_LUES_MAX } from "@/server/statistiques/depot
 
 // Profils créés sur un appareil. Supabase en production (table profils_crees), mémoire en local.
 // Même conservation que les traces : 12 mois.
-export interface DepotProfilsCrees {
+interface DepotProfilsCrees {
   enregistrer(profil: ProfilCree): Promise<void>;
   lireDepuis(depuis: Date): Promise<ProfilCree[]>;
 }
