@@ -1,6 +1,6 @@
 """Lit les fiches de cours et les pages de programmes publiques de hec.ca, listées par son plan du site.
 
-Usage : python3 scripts/extraire_hec_ca.py data/raw/hec-ca
+Usage : python3 scripts/collecte/extraire_hec_ca.py data/raw/hec-ca
 
 Écrit dans le dossier donné :
 - cours.jsonl : une fiche par cours (code, titre, matière, programmes, lieu, mode, crédits, description, thèmes, remarques) ;

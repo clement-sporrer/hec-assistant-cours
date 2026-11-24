@@ -6,7 +6,7 @@ import {
   type ResumeProgramme,
 } from "@/domain/programmes";
 
-// Un fichier par programme (scripts/construire_programmes.py), chargé à la demande : une recherche ne lit que
+// Un fichier par programme (scripts/collecte/construire_programmes.py), chargé à la demande : une recherche ne lit que
 // le programme de l'étudiant. L'index, petit, est lu d'office pour la liste de choix.
 const fichiers = import.meta.glob<unknown>("/data/clean/programmes/*.json", { import: "default" });
 const index = import.meta.glob<unknown>("/data/clean/programmes/index.json", {

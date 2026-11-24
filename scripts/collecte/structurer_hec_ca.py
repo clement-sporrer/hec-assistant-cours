@@ -1,6 +1,6 @@
 """Structure les pages de programmes lues sur hec.ca (data/raw/hec-ca/programmes.jsonl) en blocs de cours.
 
-Usage : python3 scripts/structurer_hec_ca.py data/raw/hec-ca data/clean/programmes-hec.json
+Usage : python3 scripts/collecte/structurer_hec_ca.py data/raw/hec-ca data/clean/programmes-hec.json
 
 Sur une page de programme, le contenu suit l'ordre des titres. Un h2 qui reprend un choix du menu de la page
 (« Mémoire », « Finance ») ouvre un parcours ; les autres titres h2 à h5 forment le chemin jusqu'au cours

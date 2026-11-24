@@ -12,7 +12,7 @@
 | Volume         | 990 cours, 2 679 groupes, 26 348 séances, 3 sessions       | 1 018 fiches de cours, 163 pages de programmes |
 | Durée          | Environ 2 h 30                                             | Une page par seconde                           |
 | Fichiers bruts | `data/raw/hec-enligne/complet/` (3,7 Mo)                   | `data/raw/hec-ca/` (9,8 Mo)                    |
-| Outil          | Lecture des pages affichées, envoyées à un récepteur local | `scripts/extraire_hec_ca.py`                   |
+| Outil          | Lecture des pages affichées, envoyées à un récepteur local | `scripts/collecte/extraire_hec_ca.py`                   |
 
 ## HEC en ligne, pas à pas
 
@@ -36,7 +36,7 @@ Ce qui en sort par groupe : places restantes, capacité, liste d'attente, chaque
 
 Un groupe en « liste d'attente » publie les places de sa liste (5 places, 0 prise), pas celles de la classe. Compté naïvement, il passe pour un groupe vide alors qu'il est complet. Une première version du chiffre de remplissage comptait ainsi 302 groupes sous 50 %.
 
-Mesure corrigée, automne 2026 (`python3 scripts/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026`) :
+Mesure corrigée, automne 2026 (`python3 scripts/mesures/mesurer_remplissage.py data/clean/hec-enligne-complet.json A2026`) :
 
 |                                                           | Groupes    |
 | --------------------------------------------------------- | ---------- |

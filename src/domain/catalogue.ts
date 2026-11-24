@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Contrat du fichier data/clean/catalogue.json produit par scripts/importer_catalogue.py.
+// Contrat du fichier data/clean/catalogue.json produit par scripts/catalogue/importer_catalogue.py.
 // null = valeur inconnue dans la BD source, jamais zéro ni faux.
 
 const HEURE = z.string().regex(/^\d{2}:\d{2}$/);

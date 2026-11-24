@@ -1,4 +1,4 @@
-// Option dense : vecteurs précalculés hors ligne (scripts/vectoriser_cours.py), produit scalaire en mémoire.
+// Option dense : vecteurs précalculés hors ligne (scripts/interets/vectoriser_cours.py), produit scalaire en mémoire.
 import { readFileSync } from "node:fs";
 import { classerParScore, type Systeme } from "./systemes";
 

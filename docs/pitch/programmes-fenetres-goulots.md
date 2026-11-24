@@ -1,6 +1,6 @@
 # Fenêtres uniques et obligatoires saturés, par programme
 
-Produit par `python3 scripts/mesurer_programmes.py data/clean/programmes`. Ne pas modifier à la main.
+Produit par `python3 scripts/mesures/mesurer_programmes.py data/clean/programmes`. Ne pas modifier à la main.
 
 Programmes lus : 153, dont 139 avec au moins un cours obligatoire reconnu (727 obligatoires, un cours et sa version dans l'autre langue comptés une fois).
 

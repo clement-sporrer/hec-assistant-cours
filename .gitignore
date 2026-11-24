@@ -28,3 +28,6 @@ __pycache__/
 # Dossier de travail de l'outil de revue de design
 .impeccable/
 .vercel
+
+# Journal produit par scripts/collecte/extraire_hec_ca.py
+data/raw/hec-ca/erreurs.txt

@@ -1,6 +1,6 @@
 """Convertit le classeur de travail (data/clean/BD_cours_MSc_IA.xlsx) en catalogue JSON pour le moteur.
 
-Usage : python3 scripts/importer_catalogue.py data/clean/BD_cours_MSc_IA.xlsx data/clean/catalogue.json
+Usage : python3 scripts/catalogue/importer_catalogue.py data/clean/BD_cours_MSc_IA.xlsx data/clean/catalogue.json
 
 Aucune valeur n'est inventée : une cellule vide devient null. Une valeur hors liste arrête l'import avec la ligne en cause.
 """
@@ -154,7 +154,7 @@ def construire_catalogue(classeur, nom_source):
 
 def main():
     if len(sys.argv) != 3:
-        sys.exit("Usage : python3 scripts/importer_catalogue.py <classeur.xlsx> <sortie.json>")
+        sys.exit("Usage : python3 scripts/catalogue/importer_catalogue.py <classeur.xlsx> <sortie.json>")
     entree, sortie = Path(sys.argv[1]), Path(sys.argv[2])
     if not entree.is_file():
         sys.exit(f"Classeur introuvable : {entree} (lancez d'abord bun run nettoyer-bd)")

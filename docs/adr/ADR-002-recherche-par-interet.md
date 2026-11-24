@@ -6,7 +6,7 @@
 
 ## Contexte
 
-Les thèmes fins (`src/data/etiquettes.ts`) sont attribués d'après les titres et jamais validés : ils sont masqués (dette n° 19) et ne couvrent que 30 cours sur 1 002 décrits. L'étudiant doit pouvoir écrire un intérêt en texte libre (« apprentissage automatique en finance ») et voir les cours classés d'après leur description publique, pour tous les programmes de HEC. Contraintes : même entrée, même sortie ; aucun LLM dans la décision ; l'intérêt classe, il n'exclut jamais ; chaque choix porte sa raison.
+Les thèmes fins (`src/data/etiquettes.ts`, retiré le 4 nov.) étaient attribués d'après les titres et jamais validés : ils étaient masqués (dette n° 19) et ne couvraient que 30 cours sur 1 002 décrits. L'étudiant doit pouvoir écrire un intérêt en texte libre (« apprentissage automatique en finance ») et voir les cours classés d'après leur description publique, pour tous les programmes de HEC. Contraintes : même entrée, même sortie ; aucun LLM dans la décision ; l'intérêt classe, il n'exclut jamais ; chaque choix porte sa raison.
 
 ## Mesure
 
@@ -20,7 +20,7 @@ Corpus : `data/clean/descriptions-cours.json`, 1 002 cours (titre + description,
 | `requetes-validation-2.json` | 16       | paraphrases et anglais, hors IA                                                   | écrit avant la révision ; sert à la réviser                              |
 | `requetes-validation-3.json` | 16       | français et anglais, tous domaines                                                | **écrit après la révision, jamais utilisé pour régler quoi que ce soit** |
 
-Commande : `bun run evaluer-interets [dossiers de vecteurs]`. Les vecteurs denses se refont avec `scripts/vectoriser_cours.py` (sentence-transformers 6.2.0 ; `intfloat/multilingual-e5-small` rév. 614241f).
+Commande : `bun run evaluer-interets [dossiers de vecteurs]`. Les vecteurs denses se refont avec `scripts/interets/vectoriser_cours.py` (sentence-transformers 6.2.0 ; `intfloat/multilingual-e5-small` rév. 614241f).
 
 ### Résultats (rappel@5 / MRR)
 
@@ -38,7 +38,7 @@ Commande : `bun run evaluer-interets [dossiers de vecteurs]`. Les vecteurs dense
 
 ### Lecture
 
-- Les étiquettes actuelles ne servent à rien pour un texte libre.
+- Les étiquettes de l'époque ne servaient à rien pour un texte libre (option (d), retirée du script le 23 nov. avec le fichier qu'elle lisait).
 - Sur 124 requêtes, le lexical retenu est à 0,67 de rappel@5 et 0,86 de MRR ; le dense e5-small à 0,72 et 0,85. **L'écart est de 5 points de rappel@5 et nul en MRR**, pas de 20 comme le laissait croire le premier jeu d'IA.
 - Sur le seul jeu vierge (validation 3), le lexical fait aussi bien ou mieux que le dense e5-small (0,77 / 0,88 contre 0,75 / 0,80).
 - Le dense gagne surtout sur les paraphrases (« apprendre à coder », « investir en bourse ») et sur l'anglais requêté contre des cours français. Le lexical gagne quand le sujet ressemble à un titre ou à un thème de description, ce qui est la majorité des recherches.
@@ -100,7 +100,7 @@ Raisons :
 - aucune nouvelle dépendance, aucun fichier à générer, index en 87 ms gardé en mémoire, classement en 3 à 80 ms (80 ms pour un mot très courant comme « gestion », qui touche des centaines de cours) ;
 - même entrée, même sortie, par test ; explicable par les mots de l'étudiant retrouvés et une phrase de la description.
 
-À quelles conditions le dense deviendrait préférable : la direction constate que les étudiants écrivent surtout des phrases libres, ou en anglais sur des cours français ; un déploiement d'essai sur Vercel confirme que `@huggingface/transformers` (avec exclusions des binaires macOS, Windows et arm64) tient sous 250 Mo et démarre en moins de 3 s. Dans ce cas : e5-small int8, vecteurs des cours précalculés et versionnés par `scripts/vectoriser_cours.py`, lexical gardé en repli.
+À quelles conditions le dense deviendrait préférable : la direction constate que les étudiants écrivent surtout des phrases libres, ou en anglais sur des cours français ; un déploiement d'essai sur Vercel confirme que `@huggingface/transformers` (avec exclusions des binaires macOS, Windows et arm64) tient sous 250 Mo et démarre en moins de 3 s. Dans ce cas : e5-small int8, vecteurs des cours précalculés et versionnés par `scripts/interets/vectoriser_cours.py`, lexical gardé en repli.
 
 ### Comment le moteur s'en sert
 
@@ -157,5 +157,5 @@ Aucun programme ne se voit proposer une famille vide. **21 programmes sur 153 n'
 
 ## Conséquences
 
-- Les titres entrent dans `descriptions-cours.json` (champ `titre`, `scripts/construire_descriptions.py`).
+- Les titres entrent dans `descriptions-cours.json` (champ `titre`, `scripts/collecte/construire_descriptions.py`).
 - Dettes ouvertes : n° 20 (dense), n° 21 (glossaire, familles et jeux non validés par la direction). Réglées : n° 19 (domaines, thèmes et « exiger » retirés), n° 22 (le planificateur tient compte du sujet et des familles).

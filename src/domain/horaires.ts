@@ -5,7 +5,7 @@ import { TYPES_REGLE } from "@/domain/direction/regles";
 // Identifiant de session : saison (A, H, E) et année.
 export const SESSION_ID = z.string().regex(/^[AHE]\d{4}$/);
 
-// Horaires officiels extraits de HEC en ligne (data/clean/officiel-ia.json, scripts/construire_officiel_ia.py).
+// Horaires officiels extraits de HEC en ligne (data/clean/officiel-ia.json, scripts/collecte/construire_officiel_ia.py).
 // Les champs propres à l'extraction (places, séances ponctuelles, dates) s'ajoutent au groupe du catalogue.
 const HEURE = z.string().regex(/^\d{2}:\d{2}$/);
 const DATE = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -54,7 +54,7 @@ export const prealableOfficielSchema = z.object({
   source: z.string(),
 });
 
-// Données officielles des programmes en intelligence d'affaires (scripts/construire_officiel_ia.py).
+// Données officielles des programmes en intelligence d'affaires (scripts/collecte/construire_officiel_ia.py).
 export const officielIaSchema = horairesHecSchema.extend({
   // Titres publiés par hec.ca qui corrigent ceux du classeur, par code.
   titres: z.record(z.string(), z.string()),
