@@ -1,6 +1,11 @@
 """Construit un catalogue par programme de HEC à partir des sources officielles, dans la forme que lit le moteur.
 
 Usage : python3 scripts/collecte/construire_programmes.py data/clean data/clean/programmes
+        python3 scripts/collecte/construire_programmes.py data/clean data/clean/programmes-2025-2026 2025-2026
+
+Sans année : la version courante, lue sur hec.ca (programmes-hec.json). Avec une année : une version passée, lue dans
+l'archive de hec.ca (programmes-hec-<année>.json, structurer_archive_hec_ca.py) ; ses horaires restent ceux des
+sessions publiées par HEC en ligne, car un étudiant admis cette année-là planifie les mêmes sessions.
 
 Entrées (data/clean/) : programmes-hec.json (hec.ca), hec-enligne-complet.json (HEC en ligne), referentiel-hec.json (types).
 Sorties (un fichier par programme, pour ne charger que celui de l'étudiant) :
@@ -27,7 +32,10 @@ NATURE_OPTION = "option_specialisation"
 NATURE_PREPARATION = "preparation"
 NATURE_ACTIVITE = "activite"
 # Mots du titre d'un bloc -> nature, dans l'ordre où on les cherche.
+# Une activité passe en premier : « Activités obligatoires (24 crédits) » est le mémoire, et les « Activités
+# fortement recommandées » des ateliers sans crédit ; ni l'un ni l'autre n'est un cours à planifier.
 MOTS_NATURE = (
+    (("activité obligatoire", "activités obligatoires", "fortement recommandé"), NATURE_ACTIVITE),
     (("obligatoire", "tronc commun"), NATURE_OBLIGATOIRE),
     (("préparation", "preparation"), NATURE_PREPARATION),
     (("option", "choix"), NATURE_OPTION),
@@ -44,9 +52,11 @@ SOURCE_COMPTE = "compte"
 SOURCE_CALCUL = "calcul"
 SOURCE_DEFAUT = "defaut"
 SOURCES_A_RELIRE = (SOURCE_CALCUL, SOURCE_DEFAUT)
-NOMBRE_A_PRENDRE = re.compile(r"(?:^|minimum\s+)(\d+)\s+(?:cours|séminaires?)\b", re.IGNORECASE)
+NOMBRE_A_PRENDRE = re.compile(r"(?:^|\(|minimum\s+)(\d+)\s+(?:cours|séminaires?)\b", re.IGNORECASE)
 NATURES = (NATURE_OBLIGATOIRE, NATURE_OPTION, NATURE_PREPARATION, NATURE_ACTIVITE)
 CORRECTIONS = "natures-blocs.json"
+PAGES_COURANTES = "programmes-hec.json"
+VERSION_COURANTE = "2026-2027"
 SUFFIXE_ANGLAIS = "A"
 SOURCE = "HEC en ligne (recherche de cours) et hec.ca (pages des programmes), lus le 2 nov. 2026"
 EXTRAIT_LE = "2026-11-02"
@@ -222,20 +232,30 @@ def appliquer_corrections(id_programme, parcours, corrections):
         sys.exit(f"{id_programme} : blocs à corriger introuvables : {', '.join(sorted(a_corriger))}")
 
 
-def construire(page, id_programme, offerts, type_programme, corrections):
+def source_et_date(page):
+    """Une page archivée porte sa capture ; la version courante, la collecte du 2 nov. 2026."""
+    if "capture" not in page:
+        return SOURCE, EXTRAIT_LE
+    date = page["capturee_le"]
+    return f"Archive de hec.ca ({page['capture']}) et HEC en ligne", f"{date[:4]}-{date[4:6]}-{date[6:8]}"
+
+
+def construire(page, id_programme, offerts, type_programme, corrections, version=VERSION_COURANTE):
     parcours, doublons = parcours_du_programme(page)
     appliquer_corrections(id_programme, parcours, corrections)
     cours, equivalences = cours_du_programme(page, offerts)
     codes = {c["code"] for c in cours}
     groupes = groupes_du_programme(codes, offerts)
+    source, extrait_le = source_et_date(page)
     return {
         "id": id_programme,
         "titre": page["titre"],
         "type": type_programme,
         "url": page["url"],
         "credits_total": page.get("credits_total"),
-        "source": SOURCE,
-        "extrait_le": EXTRAIT_LE,
+        "version": version,
+        "source": source,
+        "extrait_le": extrait_le,
         "parcours": parcours,
         "cours": cours,
         "equivalences": equivalences,
@@ -251,6 +271,7 @@ def entree_index(programme):
         "id": programme["id"],
         "titre": programme["titre"],
         "type": programme["type"],
+        "version": programme["version"],
         "url": programme["url"],
         "credits_total": programme["credits_total"],
         "parcours": [p["nom"] for p in programme["parcours"] if p["nom"]],
@@ -262,22 +283,34 @@ def entree_index(programme):
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     dossier, sortie = Path(sys.argv[1]), Path(sys.argv[2])
-    pages = [page for page in lire(dossier / "programmes-hec.json") if page["cours"]]
+    version = sys.argv[3] if len(sys.argv) == 4 else VERSION_COURANTE
+    est_courante = version == VERSION_COURANTE
+    fichier_pages = PAGES_COURANTES if est_courante else f"programmes-hec-{version}.json"
+    pages = [page for page in lire(dossier / fichier_pages) if page["cours"]]
     offerts = {cours["code"]: cours for cours in lire(dossier / "hec-enligne-complet.json")["cours"]}
     types = {p["id"]: p["type"] for p in lire(dossier / "referentiel-hec.json")["programmes"]}
-    fichier_corrections = dossier.parent / "corrections" / CORRECTIONS
+    nom_corrections = CORRECTIONS if est_courante else CORRECTIONS.replace(".json", f"-{version}.json")
+    fichier_corrections = dossier.parent / "corrections" / nom_corrections
     corrections = lire(fichier_corrections) if fichier_corrections.exists() else {}
     sortie.mkdir(parents=True, exist_ok=True)
     # Le dossier est entièrement généré : un programme retiré de hec.ca ne doit pas y rester.
     for ancien in sortie.glob("*.json"):
         ancien.unlink()
     ids = identifiants_uniques(pages)
+    if not est_courante:
+        # Une version passée garde l'identifiant de la version courante : l'étudiant choisit un seul programme.
+        index_courant = sortie.parent / "programmes" / "index.json"
+        courants = {p["url"]: p["id"] for p in lire(index_courant)} if index_courant.exists() else {}
+        # Un programme retiré depuis n'est plus proposé au choix : sa version passée ne servirait à personne.
+        pages = [page for page in pages if page["url"] in courants]
+        ids = {page["url"]: courants[page["url"]] for page in pages}
     index = []
     for page in pages:
-        programme = construire(page, ids[page["url"]], offerts, types.get(identifiant(page["url"])), corrections)
+        programme = construire(page, ids[page["url"]], offerts, types.get(identifiant(page["url"])), corrections,
+                               version)
         (sortie / f"{programme['id']}.json").write_text(
             json.dumps(programme, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         index.append(entree_index(programme))

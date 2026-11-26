@@ -107,6 +107,12 @@ export const STRUCTURES_PROGRAMME: Record<Exclude<ProgrammeIa, "msc">, Structure
 export const AVERTISSEMENT_COURS_AU_CHOIX_DESS =
   "Le D.E.S.S. permet de remplacer un cours à option par un cours au choix hors programme : il n'est pas proposé ici.";
 
+// Version des programmes publiée aujourd'hui sur hec.ca (lue le 2 nov. 2026) ; les versions passées viennent de
+// l'archive de hec.ca (scripts/collecte/extraire_archive_hec_ca.py).
+export const VERSION_COURANTE = "2026-2027";
+// Une admission en 2025 suit la version 2025-2026.
+export const versionDeLAnnee = (annee: number) => `${annee}-${annee + 1}`;
+
 // Première année d'admission dont la structure est celle des pages hec.ca lues le 2 nov. 2026 (version 2026-2027).
 // Avant, les programmes IA suivent le classeur (version 2025-2026).
 const ANNEE_VERSION_OFFICIELLE = 2026;

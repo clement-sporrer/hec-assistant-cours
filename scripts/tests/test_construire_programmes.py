@@ -36,6 +36,14 @@ class NatureDesBlocs(unittest.TestCase):
         entrees = [entree("FINA 10200", "Finance", credits_max=6.0), entree("FINA 10201", "Finance", credits_max=6.0)]
         self.assertEqual(nature_du_bloc("Finance", entrees), (NATURE_OBLIGATOIRE, "calcul"))
 
+    def test_une_activite_obligatoire_est_une_activite_pas_un_cours(self):
+        self.assertEqual(nature_du_bloc("Activités obligatoires (24 crédits)", [entree("MEMO 66218", "x")])[0],
+                         NATURE_ACTIVITE)
+
+    def test_des_ateliers_recommandes_ne_sont_pas_des_cours_a_option(self):
+        self.assertEqual(nature_du_bloc("Activités fortement recommandées", [entree("ATEL 66219", "x")])[0],
+                         NATURE_ACTIVITE)
+
     def test_moins_de_cours_annonces_que_listes_est_un_choix(self):
         entrees = [entree(f"SEM 8000{i}", "Minimum 2 séminaires de méthodologie") for i in range(3)]
         self.assertEqual(nature_du_bloc("Minimum 2 séminaires de méthodologie", entrees), (NATURE_OPTION, "compte"))

@@ -7,6 +7,7 @@ import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";
 import {
   chargerProgrammeOfficiel,
   ErreurProgramme,
+  versionPourAdmission,
 } from "@/server/catalogue/programmes/charger-programme.server";
 import { idOfficiel } from "@/server/catalogue/programmes/choix-programmes";
 import {
@@ -32,12 +33,15 @@ export type ProfilVersion = Pick<
 const suitLeClasseur = (profil: Pick<Profil, "programme" | "annee_admission">) =>
   estProgrammeIa(profil.programme) && !estVersionOfficielle(profil.annee_admission);
 
+// La version de l'année d'admission quand l'archive la donne, sinon la version courante.
 async function avecProgrammeOfficiel<T>(
   programme: string,
+  anneeAdmission: number | null,
   lire: (officiel: Awaited<ReturnType<typeof chargerProgrammeOfficiel>>) => T,
 ): Promise<T | { estDisponible: false; raison: string }> {
+  const id = idOfficiel(programme);
   try {
-    return lire(await chargerProgrammeOfficiel(idOfficiel(programme)));
+    return lire(await chargerProgrammeOfficiel(id, versionPourAdmission(id, anneeAdmission)));
   } catch (erreur) {
     if (erreur instanceof ErreurProgramme) return { estDisponible: false, raison: erreur.message };
     throw erreur;
@@ -54,17 +58,21 @@ export async function chargerCatalogueEtudiant(profil: ProfilVersion): Promise<C
   const estIa = estProgrammeIa(profil.programme);
   const nomParcours =
     estIa && profil.cheminement ? LIBELLE_CHEMINEMENT[profil.cheminement] : profil.parcours;
-  return avecProgrammeOfficiel(profil.programme, (officiel): ChargementEtudiant => {
-    const parcours = trouverParcours(officiel, nomParcours);
-    if (!parcours) {
-      const noms = officiel.parcours.map((p) => p.nom).join(", ");
-      return { estDisponible: false, raison: `Choisissez votre parcours : ${noms}.` };
-    }
-    const catalogue = catalogueDuParcours(officiel, parcours);
-    return estIa
-      ? { estDisponible: true, catalogue, reglesOfficielles: [] }
-      : { estDisponible: true, catalogue, reglesOfficielles: reglesOfficielles(officiel) };
-  });
+  return avecProgrammeOfficiel(
+    profil.programme,
+    profil.annee_admission,
+    (officiel): ChargementEtudiant => {
+      const parcours = trouverParcours(officiel, nomParcours);
+      if (!parcours) {
+        const noms = officiel.parcours.map((p) => p.nom).join(", ");
+        return { estDisponible: false, raison: `Choisissez votre parcours : ${noms}.` };
+      }
+      const catalogue = catalogueDuParcours(officiel, parcours);
+      return estIa
+        ? { estDisponible: true, catalogue, reglesOfficielles: [] }
+        : { estDisponible: true, catalogue, reglesOfficielles: reglesOfficielles(officiel) };
+    },
+  );
 }
 
 // Tous les cours du programme, tous parcours réunis, dans la version de l'année d'admission :
@@ -74,7 +82,7 @@ export async function chargerCatalogueDuProgramme(
   annee_admission: number | null = null,
 ): Promise<ChargementProgramme> {
   if (suitLeClasseur({ programme, annee_admission })) return chargerCatalogue();
-  return avecProgrammeOfficiel(programme, (officiel): ChargementProgramme => {
+  return avecProgrammeOfficiel(programme, annee_admission, (officiel): ChargementProgramme => {
     const catalogue = catalogueDuProgrammeEntier(officiel);
     return {
       estDisponible: true,

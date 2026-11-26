@@ -113,6 +113,18 @@ def credits_du_programme(segments):
     return total if total is not None else total_avant_l_infobulle(textes)
 
 
+# Le h1 « Microprogramme en stratégie (2<sup>e</sup> cycle) » arrive en trois morceaux : « (2 », « e », « cycle) ».
+EXPOSANT_CYCLE = re.compile(r"\((\d)\s+(er|e)\s+cycle\)")
+
+
+def titre_de_la_page(segments, titre_lu):
+    """Tous les morceaux du h1, l'exposant recollé à son chiffre ; à défaut, le titre lu à l'extraction."""
+    morceaux = [texte for balise, texte in segments if balise == "h1"]
+    if not morceaux:
+        return titre_lu
+    return EXPOSANT_CYCLE.sub(r"(\1\2 cycle)", " ".join(morceaux))
+
+
 def structurer(page):
     segments = page["segments"]
     options = options_des_selecteurs(segments)
@@ -136,7 +148,7 @@ def structurer(page):
             pile = [(profondeur, titre) for profondeur, titre in pile if profondeur < niveau] + [(niveau, texte)]
         i += 1
     parcours_de_la_page = sorted({membre["parcours"] for membre in cours if membre["parcours"]})
-    return {"url": page["url"], "titre": page["titre"], "credits_total": credits_du_programme(segments),
+    return {"url": page["url"], "titre": titre_de_la_page(segments, page["titre"]), "credits_total": credits_du_programme(segments),
             "parcours": parcours_de_la_page, "cours": cours}
 
 

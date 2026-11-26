@@ -2366,7 +2366,7 @@
   {
    "id": "microprogramme-administration-affaires",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en administration des affaires (2",
+   "titre": "Microprogramme en administration des affaires (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-administration-affaires",
    "parcours": [],
    "cours": [
@@ -2384,7 +2384,7 @@
   {
    "id": "microprogramme-amelioration-performance-operationnelle",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en amélioration de la performance opérationnelle (2",
+   "titre": "Microprogramme en amélioration de la performance opérationnelle (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-amelioration-performance-operationnelle",
    "parcours": [],
    "cours": [
@@ -2400,7 +2400,7 @@
   {
    "id": "microprogramme-analyse-affaires",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en analyse d'affaires (1",
+   "titre": "Microprogramme en analyse d'affaires (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-analyse-affaires",
    "parcours": [],
    "cours": [
@@ -2421,7 +2421,7 @@
   {
    "id": "microprogramme-analyse-affaires-cybersecurite",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en analyse d'affaires – cybersécurité (1",
+   "titre": "Microprogramme en analyse d'affaires – cybersécurité (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-analyse-affaires-cybersecurite",
    "parcours": [],
    "cours": [
@@ -2435,7 +2435,7 @@
   {
    "id": "microprogramme-analyse-affaires-technologies-information",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en analyse d’affaires – technologies de l’information (2",
+   "titre": "Microprogramme en analyse d’affaires – technologies de l’information (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-analyse-affaires-technologies-information",
    "parcours": [],
    "cours": [
@@ -2456,7 +2456,7 @@
   {
    "id": "microprogramme-approvisionnement-strategique",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en approvisionnement stratégique (2",
+   "titre": "Microprogramme en approvisionnement stratégique (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-approvisionnement-strategique",
    "parcours": [],
    "cours": [
@@ -2471,7 +2471,7 @@
   {
    "id": "microprogramme-commerce-electronique",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en commerce électronique (2",
+   "titre": "Microprogramme en commerce électronique (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-commerce-electronique",
    "parcours": [],
    "cours": [
@@ -2492,7 +2492,7 @@
   {
    "id": "microprogramme-comportement-organisationnel",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en comportement organisationnel (1",
+   "titre": "Microprogramme en comportement organisationnel (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-comportement-organisationnel",
    "parcours": [],
    "cours": [
@@ -2512,7 +2512,7 @@
   {
    "id": "microprogramme-creation-entreprise",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en entrepreneuriat et création d’entreprise (1",
+   "titre": "Microprogramme en entrepreneuriat et création d’entreprise (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-creation-entreprise",
    "parcours": [],
    "cours": [
@@ -2535,7 +2535,7 @@
   {
    "id": "microprogramme-decroissance-soutenable",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en décroissance soutenable (2",
+   "titre": "Microprogramme en décroissance soutenable (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-decroissance-soutenable",
    "parcours": [],
    "cours": [
@@ -2549,7 +2549,7 @@
   {
    "id": "microprogramme-developpement-organisationnel",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en développement organisationnel (2",
+   "titre": "Microprogramme en développement organisationnel (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-developpement-organisationnel",
    "parcours": [],
    "cours": [
@@ -2566,7 +2566,7 @@
   {
    "id": "microprogramme-economie-circulaire",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en économie circulaire (2",
+   "titre": "Microprogramme en économie circulaire (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-economie-circulaire",
    "parcours": [],
    "cours": [
@@ -2578,7 +2578,7 @@
   {
    "id": "microprogramme-entrepreneuriat-innovation",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en entrepreneuriat et innovation (2",
+   "titre": "Microprogramme en entrepreneuriat et innovation (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-entrepreneuriat-innovation",
    "parcours": [],
    "cours": [
@@ -2596,7 +2596,7 @@
   {
    "id": "microprogramme-experience-utilisateur",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en expérience utilisateur (2",
+   "titre": "Microprogramme en expérience utilisateur (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-experience-utilisateur",
    "parcours": [],
    "cours": [
@@ -2615,7 +2615,7 @@
   {
    "id": "microprogramme-experience-utilisateur",
    "type": "microprogramme_3e_cycle",
-   "titre": "Microprogramme en expérience utilisateur (3",
+   "titre": "Microprogramme en expérience utilisateur (3e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-experience-utilisateur",
    "parcours": [],
    "cours": [
@@ -2628,7 +2628,7 @@
   {
    "id": "microprogramme-exploitation-donnees",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en exploitation de données (1",
+   "titre": "Microprogramme en exploitation de données (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-exploitation-donnees",
    "parcours": [],
    "cours": [
@@ -2646,7 +2646,7 @@
   {
    "id": "microprogramme-faire-affaires-international",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme – Faire affaires à l’international (2",
+   "titre": "Microprogramme – Faire affaires à l’international (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-faire-affaires-international",
    "parcours": [],
    "cours": [
@@ -2663,7 +2663,7 @@
   {
    "id": "microprogramme-finance-entreprise",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en finance d’entreprise (1",
+   "titre": "Microprogramme en finance d’entreprise (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-finance-entreprise",
    "parcours": [],
    "cours": [
@@ -2680,7 +2680,7 @@
   {
    "id": "microprogramme-finance-marche",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en finance de marché (1",
+   "titre": "Microprogramme en finance de marché (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-finance-marche",
    "parcours": [],
    "cours": [
@@ -2694,7 +2694,7 @@
   {
    "id": "microprogramme-fiscalite",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en fiscalité (2",
+   "titre": "Microprogramme en fiscalité (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-fiscalite",
    "parcours": [],
    "cours": [
@@ -2708,7 +2708,7 @@
   {
    "id": "microprogramme-gestion-affaires-internationales",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion des affaires internationales (1",
+   "titre": "Microprogramme en gestion des affaires internationales (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-affaires-internationales",
    "parcours": [],
    "cours": [
@@ -2727,7 +2727,7 @@
   {
    "id": "microprogramme-gestion-changement",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion du changement (1",
+   "titre": "Microprogramme en gestion du changement (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-changement",
    "parcours": [],
    "cours": [
@@ -2747,7 +2747,7 @@
   {
    "id": "microprogramme-gestion-comptable-pme",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion comptable des PME (1",
+   "titre": "Microprogramme en gestion comptable des PME (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-comptable-pme",
    "parcours": [],
    "cours": [
@@ -2761,7 +2761,7 @@
   {
    "id": "microprogramme-gestion-conflits-milieu-travail",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion des conflits en milieu de travail (1",
+   "titre": "Microprogramme en gestion des conflits en milieu de travail (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-conflits-milieu-travail",
    "parcours": [],
    "cours": [
@@ -2786,7 +2786,7 @@
   {
    "id": "microprogramme-gestion-entreprises",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion d’entreprises (1",
+   "titre": "Microprogramme en gestion d’entreprises (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-entreprises",
    "parcours": [],
    "cours": [
@@ -2800,7 +2800,7 @@
   {
    "id": "microprogramme-gestion-et-developpement-durable",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en gestion et développement durable (2",
+   "titre": "Microprogramme en gestion et développement durable (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-et-developpement-durable",
    "parcours": [],
    "cours": [
@@ -2819,7 +2819,7 @@
   {
    "id": "microprogramme-gestion-excellence-operationnelle",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion de l'excellence opérationnelle (1",
+   "titre": "Microprogramme en gestion de l'excellence opérationnelle (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-excellence-operationnelle",
    "parcours": [],
    "cours": [
@@ -2838,7 +2838,7 @@
   {
    "id": "microprogramme-gestion-innovation-sociale",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en gestion de l'innovation sociale (2",
+   "titre": "Microprogramme en gestion de l'innovation sociale (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-innovation-sociale",
    "parcours": [],
    "cours": [
@@ -2858,7 +2858,7 @@
   {
    "id": "microprogramme-gestion-operations-entreprises-services",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion des opérations dans les entreprises de services (1",
+   "titre": "Microprogramme en gestion des opérations dans les entreprises de services (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-operations-entreprises-services",
    "parcours": [],
    "cours": [
@@ -2878,7 +2878,7 @@
   {
    "id": "microprogramme-gestion-operations-et-logistique",
    "type": "microprogramme_3e_cycle",
-   "titre": "Microprogramme en gestion des opérations et de la logistique (3",
+   "titre": "Microprogramme en gestion des opérations et de la logistique (3e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-gestion-operations-et-logistique",
    "parcours": [],
    "cours": [
@@ -2889,7 +2889,7 @@
   {
    "id": "microprogramme-gestion-organismes-culturels",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en gestion des organismes culturels (2",
+   "titre": "Microprogramme en gestion des organismes culturels (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-organismes-culturels",
    "parcours": [],
    "cours": [
@@ -2908,7 +2908,7 @@
   {
    "id": "microprogramme-gestion-performance-employes",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion de la performance des employés (1",
+   "titre": "Microprogramme en gestion de la performance des employés (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-performance-employes",
    "parcours": [],
    "cours": [
@@ -2928,7 +2928,7 @@
   {
    "id": "microprogramme-gestion-projets",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion de projets (1",
+   "titre": "Microprogramme en gestion de projets (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-projets",
    "parcours": [],
    "cours": [
@@ -2950,7 +2950,7 @@
   {
    "id": "microprogramme-gestion-projets",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en gestion de projets (2",
+   "titre": "Microprogramme en gestion de projets (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-projets",
    "parcours": [],
    "cours": [
@@ -2972,7 +2972,7 @@
   {
    "id": "microprogramme-gestion-ressources-humaines",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en gestion des ressources humaines (2",
+   "titre": "Microprogramme en gestion des ressources humaines (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-ressources-humaines",
    "parcours": [],
    "cours": [
@@ -2992,7 +2992,7 @@
   {
    "id": "microprogramme-gestion-secteurs-prive-et-public",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en gestion – secteurs privé et public (2",
+   "titre": "Microprogramme en gestion – secteurs privé et public (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-gestion-secteurs-prive-et-public",
    "parcours": [],
    "cours": [
@@ -3007,7 +3007,7 @@
   {
    "id": "microprogramme-gestion-transition-durable",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en gestion de la transition durable (1",
+   "titre": "Microprogramme en gestion de la transition durable (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-gestion-transition-durable",
    "parcours": [],
    "cours": [
@@ -3027,7 +3027,7 @@
   {
    "id": "microprogramme-innovation-developpement-pme",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en innovation et développement des PME (1",
+   "titre": "Microprogramme en innovation et développement des PME (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-innovation-developpement-pme",
    "parcours": [],
    "cours": [
@@ -3050,7 +3050,7 @@
   {
    "id": "microprogramme-intelligence-affaires",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en intelligence d'affaires (2",
+   "titre": "Microprogramme en intelligence d'affaires (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-intelligence-affaires",
    "parcours": [],
    "cours": [
@@ -3067,7 +3067,7 @@
   {
    "id": "microprogramme-intelligence-artificielle-transformation-numerique",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en intelligence artificielle dans la transformation numérique (2",
+   "titre": "Microprogramme en intelligence artificielle dans la transformation numérique (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-intelligence-artificielle-transformation-numerique",
    "parcours": [],
    "cours": [
@@ -3083,7 +3083,7 @@
   {
    "id": "microprogramme-leadership-organisationnel",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en leadership organisationnel (1",
+   "titre": "Microprogramme en leadership organisationnel (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-leadership-organisationnel",
    "parcours": [],
    "cours": [
@@ -3103,7 +3103,7 @@
   {
    "id": "microprogramme-logistique",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en logistique (1",
+   "titre": "Microprogramme en logistique (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-logistique",
    "parcours": [],
    "cours": [
@@ -3123,7 +3123,7 @@
   {
    "id": "microprogramme-management",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en management (2",
+   "titre": "Microprogramme en management (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-management",
    "parcours": [],
    "cours": [
@@ -3142,7 +3142,7 @@
   {
    "id": "microprogramme-management-leadership-coaching-sportif",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en management et leadership de coaching sportif (1",
+   "titre": "Microprogramme en management et leadership de coaching sportif (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-management-leadership-coaching-sportif",
    "parcours": [],
    "cours": [
@@ -3161,7 +3161,7 @@
   {
    "id": "microprogramme-management-sport",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en management du sport (2",
+   "titre": "Microprogramme en management du sport (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-management-sport",
    "parcours": [],
    "cours": [
@@ -3183,7 +3183,7 @@
   {
    "id": "microprogramme-marketing",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en marketing (1",
+   "titre": "Microprogramme en marketing (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-marketing",
    "parcours": [],
    "cours": [
@@ -3203,7 +3203,7 @@
   {
    "id": "microprogramme-marketing",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en marketing (2",
+   "titre": "Microprogramme en marketing (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-marketing",
    "parcours": [],
    "cours": [
@@ -3224,7 +3224,7 @@
   {
    "id": "microprogramme-marketing-numerique",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en marketing numérique (1",
+   "titre": "Microprogramme en marketing numérique (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-marketing-numerique",
    "parcours": [],
    "cours": [
@@ -3244,7 +3244,7 @@
   {
    "id": "microprogramme-mobilisation-personnel",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en mobilisation du personnel (1",
+   "titre": "Microprogramme en mobilisation du personnel (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-mobilisation-personnel",
    "parcours": [],
    "cours": [
@@ -3264,7 +3264,7 @@
   {
    "id": "microprogramme-multidisciplinaire-gestion",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme multidisciplinaire en gestion (1",
+   "titre": "Microprogramme multidisciplinaire en gestion (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-multidisciplinaire-gestion",
    "parcours": [],
    "cours": [
@@ -3439,7 +3439,7 @@
   {
    "id": "microprogramme-operations-et-chaine-approvisionnement",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en opérations et chaîne d'approvisionnement (2",
+   "titre": "Microprogramme en opérations et chaîne d'approvisionnement (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-operations-et-chaine-approvisionnement",
    "parcours": [],
    "cours": [
@@ -3464,7 +3464,7 @@
   {
    "id": "microprogramme-option-personnalisee",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en gestion – option personnalisée (2",
+   "titre": "Microprogramme en gestion – option personnalisée (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-option-personnalisee",
    "parcours": [],
    "cours": [
@@ -3532,7 +3532,7 @@
   {
    "id": "microprogramme-philanthropie-contemporaine",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en philanthropie contemporaine (2",
+   "titre": "Microprogramme en philanthropie contemporaine (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-philanthropie-contemporaine",
    "parcours": [],
    "cours": [
@@ -3544,7 +3544,7 @@
   {
    "id": "microprogramme-planification-financiere-personnelle",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en planification financière personnelle (1",
+   "titre": "Microprogramme en planification financière personnelle (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-planification-financiere-personnelle",
    "parcours": [],
    "cours": [
@@ -3561,7 +3561,7 @@
   {
    "id": "microprogramme-professions-financieres",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en professions financières (2",
+   "titre": "Microprogramme en professions financières (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-professions-financieres",
    "parcours": [],
    "cours": [
@@ -3580,7 +3580,7 @@
   {
    "id": "microprogramme-progiciel-gestion-integre-sap",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en progiciel de gestion intégré (ERP) SAP (1",
+   "titre": "Microprogramme en progiciel de gestion intégré (ERP) SAP (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-progiciel-gestion-integre-sap",
    "parcours": [],
    "cours": [
@@ -3594,7 +3594,7 @@
   {
    "id": "microprogramme-recrutement-personnel",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en recrutement du personnel (1",
+   "titre": "Microprogramme en recrutement du personnel (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-recrutement-personnel",
    "parcours": [],
    "cours": [
@@ -3613,7 +3613,7 @@
   {
    "id": "microprogramme-science-decision",
    "type": "microprogramme_3e_cycle",
-   "titre": "Microprogramme en sciences de la décision (3",
+   "titre": "Microprogramme en sciences de la décision (3e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-science-decision",
    "parcours": [],
    "cours": [
@@ -3630,7 +3630,7 @@
   {
    "id": "microprogramme-science-donnees",
    "type": "microprogramme_3e_cycle",
-   "titre": "Microprogramme en science des données (3",
+   "titre": "Microprogramme en science des données (3e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-science-donnees",
    "parcours": [],
    "cours": [
@@ -3646,7 +3646,7 @@
   {
    "id": "microprogramme-science-donnees-analytique-affaires",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en science des données et analytique d’affaires (2",
+   "titre": "Microprogramme en science des données et analytique d’affaires (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-science-donnees-analytique-affaires",
    "parcours": [],
    "cours": [
@@ -3665,7 +3665,7 @@
   {
    "id": "microprogramme-strategie",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en stratégie (2",
+   "titre": "Microprogramme en stratégie (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-strategie",
    "parcours": [],
    "cours": [
@@ -3679,7 +3679,7 @@
   {
    "id": "microprogramme-supervision",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en supervision (1",
+   "titre": "Microprogramme en supervision (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-supervision",
    "parcours": [],
    "cours": [
@@ -3699,7 +3699,7 @@
   {
    "id": "microprogramme-technologies-information",
    "type": "microprogramme_3e_cycle",
-   "titre": "Microprogramme en technologies de l'information (3",
+   "titre": "Microprogramme en technologies de l'information (3e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-3e-cycle/microprogramme-technologies-information",
    "parcours": [],
    "cours": [
@@ -3712,7 +3712,7 @@
   {
    "id": "microprogramme-transition-energetique",
    "type": "microprogramme_2e_cycle",
-   "titre": "Microprogramme en transition énergétique (2",
+   "titre": "Microprogramme en transition énergétique (2e cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-2e-cycle/microprogramme-transition-energetique",
    "parcours": [],
    "cours": [
@@ -3724,7 +3724,7 @@
   {
    "id": "microprogramme-vente-relationnelle",
    "type": "microprogramme_1er_cycle",
-   "titre": "Microprogramme en vente relationnelle (1",
+   "titre": "Microprogramme en vente relationnelle (1er cycle)",
    "url": "https://www.hec.ca/programmes/microprogrammes-1er-cycle/microprogramme-vente-relationnelle",
    "parcours": [],
    "cours": [

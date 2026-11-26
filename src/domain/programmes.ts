@@ -32,10 +32,14 @@ const parcoursOfficielSchema = z.object({
   blocs: z.array(blocOfficielSchema),
 });
 
+// Année universitaire dont le programme décrit la structure (« 2026-2027 »).
+const VERSION = z.string().regex(/^\d{4}-\d{4}$/);
+
 export const programmeOfficielSchema = z.object({
   id: z.string(),
   titre: z.string(),
   type: z.string().nullable(),
+  version: VERSION,
   url: z.string(),
   // Total publié dans les caractéristiques du programme ; null si la page ne l'annonce pas.
   credits_total: z.number().nullable(),
@@ -62,6 +66,7 @@ export const resumeProgrammeSchema = z.object({
   id: z.string(),
   titre: z.string(),
   type: z.string().nullable(),
+  version: VERSION,
   url: z.string(),
   credits_total: z.number().nullable(),
   parcours: z.array(z.string()),

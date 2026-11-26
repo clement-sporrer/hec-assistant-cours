@@ -86,4 +86,5 @@ A et B choisissent une source pour tout le monde. C'est cette erreur que corrige
 3. [x] Avertissement de version selon l'année d'admission.
 4. [x] Registre de dette : `docs/dette-technique.md`.
 5. [ ] Confirmer avec la direction de la M. Sc. IA que la structure 2026-2027 vaut pour la cohorte d'automne 2026, et demander les structures des années antérieures.
-6. [ ] Collecter la version 2025-2026 des pages officielles (archive), puis retirer le classeur.
+6. [x] Collecter la version 2025-2026 des pages officielles (archive) : fait le 26 nov. 2026, avec 2024-2025 (`extraire_archive_hec_ca.py`).
+7. [ ] Retirer le classeur des programmes IA : après les réponses de la direction sur les poids et les parcours types (dettes n° 5 et 6). D'ici là, `classeur-archive.test.ts` compare les deux sources.

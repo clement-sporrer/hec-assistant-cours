@@ -5,12 +5,6 @@ import { idDuCode } from "@/data/codes-cours";
 
 const NATURE_ACTIVITE = "activite";
 
-// Une collecte de l'automne décrit l'année universitaire qui commence (2 nov. 2026 -> 2026-2027).
-const anneeUniversitaire = (date: string) => {
-  const annee = Number(date.slice(0, 4));
-  return `${annee}-${annee + 1}`;
-};
-
 // Parcours choisi, ou le seul que le programme publie.
 export function trouverParcours(
   programme: ProgrammeOfficiel,
@@ -61,7 +55,7 @@ export function catalogueDuParcours(
     source: programme.source,
     version_programme: {
       id: programme.id,
-      annee_reference: anneeUniversitaire(programme.extrait_le),
+      annee_reference: programme.version,
     },
     credits_programme: programme.credits_total,
     sessions: sessionsDuProgramme(programme),

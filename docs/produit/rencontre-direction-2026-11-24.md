@@ -17,6 +17,10 @@ Ils n'existent que dans le classeur 2025-2026. Valent-ils encore en 2026-2027 ?
 
 Si oui : ils passent en corrections par code pour la version officielle. Si non : ils restent dans le classeur seulement.
 
+### 1 bis. Cours à option du mémoire absents du classeur (dette 1)
+
+La page de structure 2025-2026, lue dans l'archive de hec.ca, propose au cheminement avec mémoire quatre cours que le classeur n'a pas : MATH 80636A (Special Topics in Data Science), MATH 80648 (Apprentissage automatique II), TECH 80723A (Human-Computer Interaction), TECH 80747A (Information Technologies and Neuroscience). Question : les ajouter au classeur pour la cohorte 2025 ? Avec les réponses 1 et 2, le classeur peut ensuite céder la place à la version publiée.
+
 ### 2. Poids de 60401 (dette 6)
 
 La page officielle 2026-2027 fusionne les obligatoires de la spécialisation et du programme. 60401 (Regards croisés sur l'entreprise) pèse donc 100 au lieu de 80 dans le classement. Question : un obligatoire de la spécialisation doit-il encore passer avant un obligatoire du programme ? Si non, le poids reste ; si oui, une correction de bloc remet 60401 dans les obligatoires du programme.

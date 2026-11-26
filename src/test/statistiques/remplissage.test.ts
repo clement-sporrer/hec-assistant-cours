@@ -33,6 +33,7 @@ const programme = (groupes: Groupe[]): ProgrammeOfficiel => ({
   id: "test",
   titre: "Programme test",
   type: "maitrise",
+  version: "2026-2027",
   url: "https://exemple.test",
   credits_total: 45,
   source: "test",
