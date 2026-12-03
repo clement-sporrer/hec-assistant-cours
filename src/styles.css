@@ -317,6 +317,17 @@
     backdrop-filter: none;
   }
 }
+/* Le chat, posé en bas à droite au-dessus de la barre d'action (et de la navigation au téléphone). */
+@utility bulle-chat {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(var(--hauteur-navigation) + env(safe-area-inset-bottom) + 5rem);
+  z-index: 30;
+  @media (width >= 48rem) {
+    right: 1.5rem;
+    bottom: 7rem;
+  }
+}
 
 /* Une feuille monte du bas au téléphone ; sur grand écran elle apparaît à sa place. */
 @utility feuille {
