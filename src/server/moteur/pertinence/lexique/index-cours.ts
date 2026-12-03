@@ -12,7 +12,7 @@ export interface IndexCours {
 }
 
 // Le titre dit l'essentiel du cours : ses mots comptent trois fois ceux de la description.
-export const POIDS_TITRE = 3;
+const POIDS_TITRE = 3;
 
 export function construireIndexCours(fiches: Record<string, FicheIndexee>): IndexCours {
   const documents = Object.entries(fiches).map(([id, fiche]) => {

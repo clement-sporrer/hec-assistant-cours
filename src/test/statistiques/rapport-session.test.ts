@@ -33,6 +33,8 @@ const groupe = (extra: Partial<GroupeHec>): GroupeHec => ({
   numero_classe: "1",
   statut: "ouvert",
   places: { restantes: 10, capacite: 40, est_liste_attente: false },
+  est_complet: false,
+  est_mesurable: true,
   seances_ponctuelles: [],
   dates: [],
   ...extra,
@@ -141,6 +143,8 @@ describe("places publiées par cours", () => {
         groupe({
           statut: "liste_attente",
           places: { restantes: 5, capacite: 5, est_liste_attente: true },
+          est_complet: true,
+          est_mesurable: false,
         }),
       ],
       "H2027",

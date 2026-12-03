@@ -37,6 +37,7 @@ export const PERIODE_PAR_DEFAUT = "30";
 export const LIBELLE_SOURCE_NATURE: Record<string, string> = {
   correction: "corrigée",
   titre: "lue dans le titre",
+  compte: "nombre de cours annoncé dans le titre",
   calcul: "déduite des crédits, à relire",
   defaut: "supposée à option, à relire",
 };

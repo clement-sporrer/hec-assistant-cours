@@ -22,6 +22,10 @@ export function sessionDansLaPhrase(id: string): string {
   return saison ? `${SAISON_DANS_LA_PHRASE[saison]} ${id.slice(1)}` : id;
 }
 
+// En début de phrase : « À l'automne 2027 ».
+export const sessionEnTete = (id: string) =>
+  sessionDansLaPhrase(id).replace(/^./, (c) => c.toUpperCase());
+
 // L'activité de fin de programme nommée d'après le parcours quand on la connaît.
 const ACTIVITES = [
   { indice: "mémoire", nom: "Mémoire", dansLaPhrase: "le mémoire" },

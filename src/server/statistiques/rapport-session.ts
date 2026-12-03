@@ -20,8 +20,6 @@ export interface PlacesCours {
   groupes_complets: number;
 }
 
-const STATUT_LISTE_ATTENTE = "liste_attente";
-
 // Places publiées par cours pour une session. Un cours et sa version anglaise partagent leurs places :
 // la direction planifie le cours, pas la variante. Un groupe en liste d'attente publie les places de sa liste,
 // pas celles de la classe : il compte comme groupe complet, sans ajouter de places.
@@ -36,12 +34,12 @@ export function placesParCours(
     if (groupe.session_id !== sessionId || code === undefined) continue;
     const base = codeDeBase(code);
     const actuel = resultat.get(base) ?? { places: null, groupes: 0, groupes_complets: 0 };
-    const estComplet = groupe.statut === STATUT_LISTE_ATTENTE;
-    const capacite = estComplet ? undefined : groupe.places?.capacite;
+    const estPlein = groupe.est_complet;
+    const capacite = estPlein ? undefined : groupe.places?.capacite;
     resultat.set(base, {
       places: capacite === undefined ? actuel.places : (actuel.places ?? 0) + capacite,
       groupes: actuel.groupes + 1,
-      groupes_complets: actuel.groupes_complets + (estComplet ? 1 : 0),
+      groupes_complets: actuel.groupes_complets + (estPlein ? 1 : 0),
     });
   }
   return resultat;

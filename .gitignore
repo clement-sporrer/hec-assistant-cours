@@ -30,4 +30,4 @@ __pycache__/
 .vercel
 
 # Journal produit par scripts/collecte/extraire_hec_ca.py
-data/raw/hec-ca/erreurs.txt
+data/raw/hec-ca*/erreurs.txt

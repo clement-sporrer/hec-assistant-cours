@@ -59,7 +59,12 @@ function estImpossibleDOffice(options: Option[], preferences: Preferences): bool
 }
 
 // Cherche la taille demandée ; si elle n'est pas obligatoire, descend jusqu'à trouver au moins un scénario.
-export function calculer(contexte: ContexteMoteur, preferences: Preferences): Calcul {
+// `limite` borne le nombre de combinaisons gardées par taille (toutes par défaut, jusqu'au garde-fou de la recherche).
+export function calculer(
+  contexte: ContexteMoteur,
+  preferences: Preferences,
+  limite?: number,
+): Calcul {
   const construites = construireOptions(contexte, preferences);
   if (estImpossibleDOffice(construites.options, preferences))
     return { construites, combinaisons: [], taille: 0 };
@@ -77,11 +82,13 @@ export function calculer(contexte: ContexteMoteur, preferences: Preferences): Ca
       },
       estAcceptable,
       requises,
+      limite,
     );
     if (combinaisons.length > 0) return { construites, combinaisons, taille };
   }
   return { construites, combinaisons: [], taille: 0 };
 }
 
+// La première combinaison trouvée suffit : le diagnostic n'a besoin que de savoir si elle existe.
 export const aUneSolution = (contexte: ContexteMoteur, preferences: Preferences) =>
-  calculer(contexte, preferences).combinaisons.length > 0;
+  calculer(contexte, preferences, 1).combinaisons.length > 0;

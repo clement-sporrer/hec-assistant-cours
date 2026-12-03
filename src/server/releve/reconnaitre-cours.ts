@@ -1,4 +1,5 @@
 import type { Catalogue } from "@/domain/catalogue";
+import { codeDeBase } from "@/data/codes-cours";
 
 // Un code HEC isolé : 5 chiffres, un A facultatif (version anglaise), sans chiffre ni lettre collés autour.
 const CODE_COURS = /(?<![\dA-Za-z])(\d{5}A?)(?![\dA-Za-z])/g;
@@ -18,9 +19,7 @@ export function reconnaitreCours(texte: string, catalogue: Catalogue): string[] 
     if (NOTE_ECHEC.test(ligne)) continue;
     for (const [, code] of ligne.matchAll(CODE_COURS)) {
       // Une version anglaise retirée du catalogue (ex. 60602A d'une ancienne cohorte) compte pour la française.
-      const id =
-        idParCode.get(code!) ??
-        (code!.endsWith("A") ? idParCode.get(code!.slice(0, -1)) : undefined);
+      const id = idParCode.get(code!) ?? idParCode.get(codeDeBase(code!));
       if (id) ids.add(id);
     }
   }

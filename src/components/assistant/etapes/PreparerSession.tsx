@@ -7,7 +7,8 @@ import { EtapeEnvies } from "@/components/assistant/etapes/EtapeEnvies";
 import { EtapeSemaine } from "@/components/assistant/etapes/EtapeSemaine";
 import { libelleSession } from "@/data/sessions";
 import { PrecisionsNombre } from "@/components/assistant/etapes/PrecisionsNombre";
-import { coursDuProgramme, uneLigneParCours, varianteAnglaise } from "@/lib/cours-du-programme";
+import { coursDuProgramme, varianteAnglaise } from "@/lib/cours-du-programme";
+import { uneLigneParCours } from "@/data/codes-cours";
 
 const CATEGORIE_PREPARATION = "preparation";
 

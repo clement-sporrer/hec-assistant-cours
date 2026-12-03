@@ -1,5 +1,6 @@
 import type { SaisonEntree } from "@/domain/etudiant/profil";
 import { sansAccents } from "@/lib/texte/sans-accents";
+import { codeDeBase } from "@/data/codes-cours";
 
 // Lit dans le texte d'un relevé ce qui évite des questions à l'étudiant : son programme et son année d'admission.
 // Rien n'est deviné : un programme à égalité avec un autre n'est pas choisi, il est proposé.
@@ -131,8 +132,7 @@ export function programmeDuReleve(
   const classes = programmes
     .map((p) => ({
       id: p.id,
-      cours: new Set(p.codes.map((c) => c.replace(/A$/, "")).filter((c) => codesDuReleve.has(c)))
-        .size,
+      cours: new Set(p.codes.map(codeDeBase).filter((c) => codesDuReleve.has(c))).size,
       mots: [...motsDe(p.titre)].filter((mot) => motsDuReleve.has(mot)).length,
     }))
     .filter((p) => p.cours > 0)

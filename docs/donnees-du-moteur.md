@@ -10,20 +10,24 @@ BD_projet_intelligence_affaires.xlsx -> BD_cours_MSc_IA.xlsx -> catalogue.json  
 hec-enligne/complet/ (JSON par cours) -> hec-enligne-complet.json --+
 hec-ca/ (fiches et pages de programmes) -> programmes-hec.json -----+-> referentiel-hec.json
                                                                     +-> officiel-ia.json      moteur (programmes IA, admission 2026 et après)
-                                                                    +-> programmes/*.json     moteur (150 autres programmes, un fichier chacun)
+                                                                    +-> programmes/*.json     moteur (version 2026-2027, un fichier par programme)
+hec-ca-2025-2026/ (archive.org) ------> programmes-hec-2025-2026.json -> programmes-2025-2026/*.json  moteur (admis en 2025)
+hec-ca-2024-2025/ (archive.org) ------> programmes-hec-2024-2025.json -> programmes-2024-2025/*.json  moteur (admis en 2024)
 hec-ca/cours.jsonl -------------------> descriptions-cours.json                fiche d'un cours, recherche par intérêt
 ```
 
-| Fichier de `data/clean/`   | Produit par                         | Contenu                                                                                | Taille |
-| -------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------- | ------ |
-| `BD_cours_MSc_IA.xlsx`     | `bun run nettoyer-bd`               | Classeur de travail, 6 onglets, version 2025-2026 des programmes IA                    | 19 Ko  |
-| `catalogue.json`           | `bun run catalogue`                 | Le classeur, validé par zod, lu par le moteur                                          | 67 Ko  |
-| `hec-enligne-complet.json` | `structurer_hec_enligne_complet.py` | Chaque cours offert, ses groupes, ses séances hebdomadaires et ponctuelles, ses places | 8,7 Mo |
-| `programmes-hec.json`      | `structurer_hec_ca.py`              | Chaque programme publié : parcours, blocs, crédits, cours                              | 1,5 Mo |
-| `referentiel-hec.json`     | `relier_hec.py`                     | Programmes, cours et groupes reliés dans les deux sens                                 | 9,8 Mo |
-| `officiel-ia.json`         | `construire_officiel_ia.py`         | Part des programmes IA : horaires, crédits, préalables proposés                        | 75 Ko  |
-| `programmes/`              | `construire_programmes.py`          | 153 catalogues, un par programme, et `index.json`                                      | 4,7 Mo |
-| `descriptions-cours.json`  | `bun run descriptions`              | Titre, description et thèmes publics de chaque cours                                   | 1,1 Mo |
+| Fichier de `data/clean/`   | Produit par                            | Contenu                                                                                    | Taille |
+| -------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------ | ------ |
+| `BD_cours_MSc_IA.xlsx`     | `bun run nettoyer-bd`                  | Classeur de travail, 6 onglets, version 2025-2026 des programmes IA                        | 19 Ko  |
+| `catalogue.json`           | `bun run catalogue`                    | Le classeur, validé par zod, lu par le moteur                                              | 67 Ko  |
+| `hec-enligne-complet.json` | `structurer_hec_enligne_complet.py`    | Chaque cours offert, ses groupes, ses séances hebdomadaires et ponctuelles, ses places     | 8,7 Mo |
+| `programmes-hec.json`      | `structurer_hec_ca.py`                 | Chaque programme publié : parcours, blocs, crédits, cours                                  | 1,5 Mo |
+| `referentiel-hec.json`     | `relier_hec.py`                        | Programmes, cours et groupes reliés dans les deux sens                                     | 9,8 Mo |
+| `officiel-ia.json`         | `construire_officiel_ia.py`            | Part des programmes IA : horaires, crédits, préalables proposés                            | 75 Ko  |
+| `programmes/`              | `construire_programmes.py`             | 153 catalogues, un par programme, et `index.json` (version 2026-2027)                      | 4,7 Mo |
+| `programmes-2025-2026/`    | `construire_programmes.py … 2025-2026` | 124 catalogues de la version 2025-2026, mêmes identifiants, horaires des sessions publiées | 4 Mo   |
+| `programmes-2024-2025/`    | `construire_programmes.py … 2024-2025` | 83 catalogues de la version 2024-2025                                                      | 2,8 Mo |
+| `descriptions-cours.json`  | `bun run descriptions`                 | Titre, description et thèmes publics de chaque cours                                       | 1,1 Mo |
 
 `bun run hec-complet` refait tout ce qui suit l'extraction. Rien de `data/` ne contient de donnée d'étudiant.
 
@@ -31,28 +35,28 @@ hec-ca/cours.jsonl -------------------> descriptions-cours.json                f
 
 Sept tables, toutes sous RLS, accessibles au seul rôle serveur (`service_role`) : le navigateur n'y touche jamais. Schéma : `supabase/migrations/`. En local sans Supabase, chaque dépôt écrit en mémoire ou dans `data/regles/`.
 
-| Table                        | Une ligne =                      | Colonnes utiles                                                                                                      | Écrite par            | Conservation                   |
-| ---------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------- | ------------------------------ |
-| `regles_programme`           | un préalable ou concomitant      | type, cours, requis, alternatives, condition, portée (programme), active                                             | Direction             | Jusqu'à suppression            |
-| `regles_version`             | la version des règles            | version (avance à chaque enregistrement ; une écriture sur une version périmée est refusée)                         | Direction             | Une seule ligne                |
-| `conseils_direction`         | la recommandation d'un programme | programme, titre, texte (6 000 caractères)                                                                           | Direction             | Remplacée à chaque publication |
-| `recherches_anonymes`        | une recherche                    | programme, session, statut, cours demandés et obtenus, cours proposés, cours retenus par une règle, causes décisives | Serveur               | 12 mois                        |
-| `scenarios_gardes`           | un clic « C'est mon choix »      | programme, session, rang                                                                                             | Serveur               | 12 mois                        |
-| `profils_crees`              | une bienvenue terminée           | programme, date                                                                                                      | Serveur               | 12 mois                        |
-| `echecs_connexion_direction` | un essai de connexion raté       | date                                                                                                                 | Serveur               | 15 min (limite de 5 essais)    |
+| Table                        | Une ligne =                      | Colonnes utiles                                                                                                      | Écrite par | Conservation                   |
+| ---------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------ |
+| `regles_programme`           | un préalable ou concomitant      | type, cours, requis, alternatives, condition, portée (programme), active                                             | Direction  | Jusqu'à suppression            |
+| `regles_version`             | la version des règles            | version (avance à chaque enregistrement ; une écriture sur une version périmée est refusée)                          | Direction  | Une seule ligne                |
+| `conseils_direction`         | la recommandation d'un programme | programme, titre, texte (6 000 caractères)                                                                           | Direction  | Remplacée à chaque publication |
+| `recherches_anonymes`        | une recherche                    | programme, session, statut, cours demandés et obtenus, cours proposés, cours retenus par une règle, causes décisives | Serveur    | 12 mois                        |
+| `scenarios_gardes`           | un clic « C'est mon choix »      | programme, session, rang                                                                                             | Serveur    | 12 mois                        |
+| `profils_crees`              | une bienvenue terminée           | programme, date                                                                                                      | Serveur    | 12 mois                        |
+| `echecs_connexion_direction` | un essai de connexion raté       | date                                                                                                                 | Serveur    | 15 min (limite de 5 essais)    |
 
 Aucune table ne contient de nom, de matricule, de relevé, de cours réussi ni d'adresse IP. Le dossier de l'étudiant ne quitte pas son appareil.
 
 ## Qui tient quelle donnée
 
-| Couche                | Qui la modifie                               | Où                                                                                        | Contenu                                                                                      |
-| --------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Catalogue académique  | Registraire, via le classeur                 | `data/clean/BD_cours_MSc_IA.xlsx`                                                         | Cours, horaires, blocs de crédits, parcours types                                            |
-| Règles du programme   | Direction, via `/direction`                  | Supabase en production, `data/regles/regles-programme.json` en local                      | Préalables, concomitants, actifs ou non                                                      |
-| Traces anonymes       | Écrites par le serveur à chaque recherche    | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois                           | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
-| Dossier de l'étudiant | Étudiant, via `/`                            | Son appareil seulement (`localStorage`), exportable dans un fichier ; rien sur le serveur | Programme, année d'admission, parcours, cours faits, semaine type, préférences               |
-| Scénarios gardés      | Clic anonyme de l'étudiant                   | Table Supabase `scenarios_gardes`, mémoire en local, 12 mois                              | Programme, session visée, rang du scénario                                                   |
-| Profils créés         | Fin de la bienvenue, une fois par appareil   | Table Supabase `profils_crees`, mémoire en local, 12 mois                                 | Programme et date seulement : ni dossier, ni cours, ni identifiant                           |
+| Couche                | Qui la modifie                             | Où                                                                                        | Contenu                                                                                      |
+| --------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Catalogue académique  | Registraire, via le classeur               | `data/clean/BD_cours_MSc_IA.xlsx`                                                         | Cours, horaires, blocs de crédits, parcours types                                            |
+| Règles du programme   | Direction, via `/direction`                | Supabase en production, `data/regles/regles-programme.json` en local                      | Préalables, concomitants, actifs ou non                                                      |
+| Traces anonymes       | Écrites par le serveur à chaque recherche  | Table Supabase `recherches_anonymes`, mémoire en local, 12 mois                           | Programme, session visée, cours proposés, cours retenus par une règle, contraintes décisives |
+| Dossier de l'étudiant | Étudiant, via `/`                          | Son appareil seulement (`localStorage`), exportable dans un fichier ; rien sur le serveur | Programme, année d'admission, parcours, cours faits, semaine type, préférences               |
+| Scénarios gardés      | Clic anonyme de l'étudiant                 | Table Supabase `scenarios_gardes`, mémoire en local, 12 mois                              | Programme, session visée, rang du scénario                                                   |
+| Profils créés         | Fin de la bienvenue, une fois par appareil | Table Supabase `profils_crees`, mémoire en local, 12 mois                                 | Programme et date seulement : ni dossier, ni cours, ni identifiant                           |
 
 Le catalogue décrit ce qui existe. Les règles disent ce que le programme impose en plus, et changent sans toucher au catalogue. L'étudiant ne voit les règles qu'à travers leur effet : un cours « pas encore accessible », avec la raison.
 
@@ -87,11 +91,12 @@ Le classeur de travail vient d'un export de la BD du cours. Pour 2026-2027, l'ou
 
 ### Sources
 
-| Source                           | Accès                                                          | Ce qu'on en tire                                                                                                 | Volume                                                                        |
-| -------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| HEC en ligne, recherche de cours | Session étudiante d'un membre de l'équipe, dans son navigateur | Cours offerts, groupes, dates de session, chaque séance datée (jour, heures, salle, enseignant), places, crédits | Automne 2026, Hiver 2027, Été 2027 : 990 cours, 2 679 groupes, 26 348 séances |
-| hec.ca, fiches de cours          | Pages publiques, listées par le plan du site                   | Titre, description, thèmes, mode d'enseignement, préalables, concomitants, équivalences, exclusions              | 1 018 fiches                                                                  |
-| hec.ca, pages de programmes      | Pages publiques                                                | Parcours (mémoire, projet, profil), blocs avec leurs crédits, sous-blocs, cours de chaque bloc                   | 163 pages, 153 avec une liste de cours                                        |
+| Source                           | Accès                                                            | Ce qu'on en tire                                                                                                 | Volume                                                                        |
+| -------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| HEC en ligne, recherche de cours | Session étudiante d'un membre de l'équipe, dans son navigateur   | Cours offerts, groupes, dates de session, chaque séance datée (jour, heures, salle, enseignant), places, crédits | Automne 2026, Hiver 2027, Été 2027 : 990 cours, 2 679 groupes, 26 348 séances |
+| hec.ca, fiches de cours          | Pages publiques, listées par le plan du site                     | Titre, description, thèmes, mode d'enseignement, préalables, concomitants, équivalences, exclusions              | 1 018 fiches                                                                  |
+| hec.ca, pages de programmes      | Pages publiques                                                  | Parcours (mémoire, projet, profil), blocs avec leurs crédits, sous-blocs, cours de chaque bloc                   | 163 pages, 153 avec une liste de cours                                        |
+| Archive de hec.ca (archive.org)  | Captures publiques de la Wayback Machine (`bun run hec-archive`) | Pages « Structure du programme » d'une année passée : la dernière capture de mai à décembre de cette année       | 2025-2026 : 139 pages ; 2024-2025 : 95 pages                                  |
 
 ### Méthode
 

@@ -5,47 +5,68 @@ import {
   type ProgrammeOfficiel,
   type ResumeProgramme,
 } from "@/domain/programmes";
+import { VERSION_COURANTE, versionDeLAnnee } from "@/data/programmes";
 
 // Un fichier par programme (scripts/collecte/construire_programmes.py), chargé à la demande : une recherche ne lit que
-// le programme de l'étudiant. L'index, petit, est lu d'office pour la liste de choix.
-const fichiers = import.meta.glob<unknown>("/data/clean/programmes/*.json", { import: "default" });
-const index = import.meta.glob<unknown>("/data/clean/programmes/index.json", {
+// le programme de l'étudiant. La version courante est dans data/clean/programmes, une version passée dans
+// data/clean/programmes-<année> (lue dans l'archive de hec.ca). Les index, petits, sont lus d'office.
+const fichiers = import.meta.glob<unknown>("/data/clean/programmes*/*.json", { import: "default" });
+const index = import.meta.glob<unknown>("/data/clean/programmes*/index.json", {
   eager: true,
   import: "default",
 });
-const CHEMIN_INDEX = "/data/clean/programmes/index.json";
-const cheminDe = (id: string) => `/data/clean/programmes/${id}.json`;
+const dossierDe = (version: string) =>
+  version === VERSION_COURANTE ? "/data/clean/programmes" : `/data/clean/programmes-${version}`;
+const cheminDe = (id: string, version: string) => `${dossierDe(version)}/${id}.json`;
 
 export class ErreurProgramme extends Error {}
 
-let resumes: ResumeProgramme[] | null = null;
+const resumes = new Map<string, ResumeProgramme[]>();
 const cache = new Map<string, ProgrammeOfficiel>();
 
-// Liste des programmes publiés ; vide si les données officielles n'ont pas été générées.
-export function listerProgrammesOfficiels(): ResumeProgramme[] {
-  if (resumes) return resumes;
-  const brut = index[CHEMIN_INDEX];
-  if (brut === undefined) return (resumes = []);
+// Programmes d'une version ; vide si cette version n'a pas été générée.
+export function listerProgrammesDeLaVersion(version: string): ResumeProgramme[] {
+  const enCache = resumes.get(version);
+  if (enCache) return enCache;
+  const brut = index[`${dossierDe(version)}/index.json`];
+  if (brut === undefined) return [];
   const valide = resumeProgrammeSchema.array().safeParse(brut);
   if (!valide.success)
     throw new ErreurProgramme(
-      `Liste des programmes invalide : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
+      `Liste des programmes ${version} invalide : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
     );
-  return (resumes = valide.data);
+  resumes.set(version, valide.data);
+  return valide.data;
 }
 
-export async function chargerProgrammeOfficiel(id: string): Promise<ProgrammeOfficiel> {
-  const enCache = cache.get(id);
+// Liste des programmes publiés aujourd'hui ; vide si les données officielles n'ont pas été générées.
+export const listerProgrammesOfficiels = (): ResumeProgramme[] =>
+  listerProgrammesDeLaVersion(VERSION_COURANTE);
+
+// La version de l'année d'admission quand elle est connue pour ce programme, sinon la version courante
+// (l'étudiant en est alors averti).
+export function versionPourAdmission(id: string, anneeAdmission: number | null): string {
+  if (anneeAdmission === null) return VERSION_COURANTE;
+  const version = versionDeLAnnee(anneeAdmission);
+  return listerProgrammesDeLaVersion(version).some((p) => p.id === id) ? version : VERSION_COURANTE;
+}
+
+export async function chargerProgrammeOfficiel(
+  id: string,
+  version: string = VERSION_COURANTE,
+): Promise<ProgrammeOfficiel> {
+  const cle = `${version}/${id}`;
+  const enCache = cache.get(cle);
   if (enCache) return enCache;
-  const lire = fichiers[cheminDe(id)];
-  if (!lire || !listerProgrammesOfficiels().some((p) => p.id === id))
-    throw new ErreurProgramme(`Programme inconnu : ${id}.`);
+  const lire = fichiers[cheminDe(id, version)];
+  if (!lire || !listerProgrammesDeLaVersion(version).some((p) => p.id === id))
+    throw new ErreurProgramme(`Programme inconnu : ${id} (version ${version}).`);
   const valide = programmeOfficielSchema.safeParse(await lire());
   if (!valide.success)
     throw new ErreurProgramme(
       `Programme ${id} illisible : ${valide.error.issues[0]?.message ?? "format inattendu"}`,
     );
-  cache.set(id, valide.data);
+  cache.set(cle, valide.data);
   return valide.data;
 }
 
@@ -67,7 +88,7 @@ let coursParProgramme: Promise<CoursDuProgramme[]> | null = null;
 export function listerCoursParProgramme(): Promise<CoursDuProgramme[]> {
   coursParProgramme ??= Promise.all(
     listerProgrammesOfficiels().map(async ({ id, type }) => {
-      const lire = fichiers[cheminDe(id)];
+      const lire = fichiers[cheminDe(id, VERSION_COURANTE)];
       const valide = coursDuProgrammeSchema.safeParse(lire ? await lire() : undefined);
       if (!valide.success) throw new ErreurProgramme(`Programme ${id} illisible.`);
       return { id, titre: valide.data.titre, type, codes: valide.data.cours.map((c) => c.code) };

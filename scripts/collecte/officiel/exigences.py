@@ -11,6 +11,11 @@ ETIQUETTE_ANGLAIS = "Cours en anglais"
 ALTERNATIVES_MAX = 4
 
 
+def numero(code_complet):
+    """« MATH 60600 » -> « 60600 »."""
+    return code_complet.split()[1]
+
+
 def segments_etiquetes(remarque):
     """« Cours en anglais : X Préalable(s) : Y » -> [(étiquette, texte qui suit jusqu'à l'étiquette suivante)]."""
     reperes = list(ETIQUETTE.finditer(remarque))

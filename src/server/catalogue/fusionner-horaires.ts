@@ -1,5 +1,5 @@
 import type { Catalogue, Groupe } from "@/domain/catalogue";
-import { libelleSession, SAISON_PAR_LETTRE } from "@/data/sessions";
+import { sessionDuCatalogue } from "@/data/sessions";
 
 export interface SessionHoraires {
   session_id: string;
@@ -14,12 +14,7 @@ export function fusionnerHoraires(catalogue: Catalogue, importees: SessionHorair
   const sessionsImportees = new Set(importees.map((s) => s.session_id));
   const nouvelles = importees
     .filter((s) => !catalogue.sessions.some((existante) => existante.id === s.session_id))
-    .map((s) => ({
-      id: s.session_id,
-      annee: Number(s.session_id.slice(1)),
-      saison: SAISON_PAR_LETTRE[s.session_id.charAt(0)]!,
-      libelle: libelleSession(s.session_id),
-    }));
+    .flatMap((s) => sessionDuCatalogue(s.session_id) ?? []);
   return {
     ...catalogue,
     sessions: [...catalogue.sessions, ...nouvelles],

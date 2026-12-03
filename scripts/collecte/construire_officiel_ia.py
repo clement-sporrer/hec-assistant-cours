@@ -14,12 +14,11 @@ Rien n'est deviné : une règle qu'on ne sait pas exprimer est gardée avec sa r
 """
 
 import json
-import re
 import sys
 from pathlib import Path
 
-from officiel.exigences import CODE, ETIQUETTE_ANGLAIS, TYPE_PAR_ETIQUETTE, lire_exigence, segments_etiquetes
-from officiel.groupes import bornes_des_sessions, groupe_officiel
+from officiel.exigences import CODE, ETIQUETTE_ANGLAIS, TYPE_PAR_ETIQUETTE, lire_exigence, numero, segments_etiquetes
+from officiel.groupes import bornes_des_sessions, groupes_uniques
 
 PAGES_IA = ("maitrise-intelligence-affaires", "dess-gestion-intelligence-affaires", "microprogramme-intelligence-affaires")
 # Les options du cheminement mémoire sont des cours avancés (maîtrise / doctorat) dans le classeur.
@@ -43,33 +42,23 @@ def cours_des_pages(programmes):
 
 
 def groupes_officiels(complet, codes):
-    groupes = {}
-    for cours in complet["cours"]:
-        if cours["code"] not in codes:
-            continue
-        for session, liste in cours["sessions"].items():
-            if session not in SESSIONS:
-                continue
-            for groupe in liste:
-                cle = (session, groupe["numero_classe"] or groupe["numero"])
-                if cle in groupes or not groupe["seances_hebdo"]:
-                    continue
-                groupes[cle] = groupe_officiel(cours, session, groupe)
-    return sorted(groupes.values(), key=lambda groupe: groupe["id"])
+    return groupes_uniques((cours, session, liste)
+                           for cours in complet["cours"] if cours["code"] in codes
+                           for session, liste in cours["sessions"].items() if session in SESSIONS)
 
 
 def cours_ajoutes(fiches, codes_catalogue, offerts):
     """Options du mémoire listées par le programme mais absentes du classeur, avec leur version anglaise offerte."""
     ajoutes = []
     for code_complet, fiche in sorted(fiches.items()):
-        numero = code_complet.split()[1]
-        if numero in codes_catalogue or "option" not in (fiche["bloc"] or "").lower():
+        code = numero(code_complet)
+        if code in codes_catalogue or "option" not in (fiche["bloc"] or "").lower():
             continue
         if fiche["parcours"] != PARCOURS_MEMOIRE:
             continue
-        variantes = [numero] if numero.endswith("A") else [numero, f"{numero}A"]
+        variantes = [code] if code.endswith("A") else [code, f"{code}A"]
         for variante in variantes:
-            if variante in codes_catalogue or (variante != numero and variante not in offerts):
+            if variante in codes_catalogue or (variante != code and variante not in offerts):
                 continue
             ajoutes.append({
                 "id": f"C_{variante}", "code": variante,
@@ -82,20 +71,27 @@ def cours_ajoutes(fiches, codes_catalogue, offerts):
     return ajoutes
 
 
+def variantes_anglaises(code, texte, connus):
+    """« Cours en anglais : MATH 60600A » -> paires (français, anglais) connues du catalogue."""
+    for trouve in CODE.finditer(texte):
+        anglais = trouve[2] + ("A" if trouve[3] == "A" else "")
+        if anglais in connus and anglais != code:
+            yield (f"C_{code}", f"C_{anglais}")
+
+
 def exigences_et_variantes(fiches, connus):
     equivalences, prealables = set(), []
     for code_complet, fiche in sorted(fiches.items()):
-        numero = code_complet.split()[1]
+        code = numero(code_complet)
+        if code not in connus:
+            continue
         for remarque in fiche["remarques"]:
             for etiquette, texte in segments_etiquetes(remarque):
                 if etiquette == ETIQUETTE_ANGLAIS:
-                    for trouve in CODE.finditer(texte):
-                        anglais = trouve[2] + ("A" if trouve[3] == "A" else "")
-                        if numero in connus and anglais in connus and anglais != numero:
-                            equivalences.add((f"C_{numero}", f"C_{anglais}"))
-                elif etiquette in TYPE_PAR_ETIQUETTE and numero in connus:
-                    regles, raison = lire_exigence(numero, texte, connus, TYPE_PAR_ETIQUETTE[etiquette])
-                    prealables.append({"cours": numero, "texte": texte, "regles": regles, "raison": raison,
+                    equivalences.update(variantes_anglaises(code, texte, connus))
+                elif etiquette in TYPE_PAR_ETIQUETTE:
+                    regles, raison = lire_exigence(code, texte, connus, TYPE_PAR_ETIQUETTE[etiquette])
+                    prealables.append({"cours": code, "texte": texte, "regles": regles, "raison": raison,
                                        "source": fiche["url_programme"]})
     return equivalences, prealables
 
@@ -105,10 +101,10 @@ def titres_publies(fiches, catalogue, offerts):
     titres_classeur = {cours["code"]: cours["titre"] for cours in catalogue["cours"]}
     titres = {}
     for code_complet, fiche in fiches.items():
-        numero = code_complet.split()[1]
-        officiel = (offerts.get(numero) or {}).get("titre") or fiche["titre"]
-        if numero in titres_classeur and officiel and officiel != titres_classeur[numero]:
-            titres[numero] = officiel
+        code = numero(code_complet)
+        officiel = (offerts.get(code) or {}).get("titre") or fiche["titre"]
+        if code in titres_classeur and officiel and officiel != titres_classeur[code]:
+            titres[code] = officiel
     return dict(sorted(titres.items()))
 
 

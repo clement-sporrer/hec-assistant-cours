@@ -12,8 +12,6 @@ interface Terme {
   mot: string;
 }
 
-export { sansAccents };
-
 export function termesDuTexte(texte: string): Terme[] {
   return sansAccents(texte)
     .split(NON_ALPHANUMERIQUE)

@@ -2,16 +2,16 @@
 
 Produit par `python3 scripts/mesures/mesurer_programmes.py data/clean/programmes`. Ne pas modifier à la main.
 
-Programmes lus : 153, dont 139 avec au moins un cours obligatoire reconnu (727 obligatoires, un cours et sa version dans l'autre langue comptés une fois).
+Programmes lus : 153, dont 144 avec au moins un cours obligatoire reconnu (739 obligatoires, un cours et sa version dans l'autre langue comptés une fois).
 
 | Mesure                                                 | Obligatoires, par programme | Cours distincts | Programmes touchés |
 | ------------------------------------------------------ | --------------------------- | --------------- | ------------------ |
-| Offerts une seule session sur les trois                | 163                         | 115             | 76 sur 139         |
-| Sans aucun groupe sur les trois sessions               | 54                          | 31              | 28 sur 139         |
-| Offerts plusieurs sessions, mais une seule le soir     | 91                          | 44              | 47 sur 139         |
-| Tous leurs groupes pleins ou en liste d'attente, A2026 | 63                          | 32              | 44 sur 139         |
+| Offerts une seule session sur les trois                | 165                         | 117             | 76 sur 144         |
+| Sans aucun groupe sur les trois sessions               | 66                          | 32              | 34 sur 144         |
+| Offerts plusieurs sessions, mais une seule le soir     | 90                          | 43              | 47 sur 144         |
+| Tous leurs groupes pleins ou en liste d'attente, A2026 | 63                          | 32              | 44 sur 144         |
 
-Un même cours obligatoire dans plusieurs programmes est compté dans chacun. 8 programmes ont un bloc obligatoire dont la nature est déduite, pas lue dans son titre : leurs chiffres sont à relire.
+Un même cours obligatoire dans plusieurs programmes est compté dans chacun. 5 programmes ont un bloc obligatoire dont la nature est déduite, pas lue dans son titre : leurs chiffres sont à relire.
 
 ## Offerts une seule session sur les trois : les 15 programmes les plus touchés
 
@@ -35,43 +35,43 @@ Un même cours obligatoire dans plusieurs programmes est compté dans chacun. 8 
 
 ## Sans aucun groupe sur les trois sessions : les 15 programmes les plus touchés
 
-| Programme                                                             | Obligatoires | Concernés | Cours                                                  |
-| --------------------------------------------------------------------- | ------------ | --------- | ------------------------------------------------------ |
-| D.E.S.S. en comptabilité professionnelle – CPA                        | 11           | 8         | 40943, 40944, 40945, 40946, 40947, 40948, 40950, 40951 |
-| D.E.S.S. en gestion – expérience utilisateur                          | 10           | 6         | 60120, 60620, 60730, 60750, 60751, 60753               |
-| Maîtrise en gestion (M. Sc.) – expérience utilisateur                 | 12           | 6         | 60120, 60620, 60730, 60750, 60751, 60753               |
-| Microprogramme en expérience utilisateur (2                           | 8            | 6         | 60120, 60620, 60730, 60750, 60751, 60753               |
-| MBA                                                                   | 27           | 3         | 50482, 50703, 56112                                    |
-| Doctorat en administration (Ph. D.) – marketing                       | 4            | 2         | 80108A, 80119A                                         |
-| Maîtrise en gestion (M. Sc.) – management                             | 10           | 2         | 60450, 60452                                           |
-| Certificat en développement organisationnel                           | 7            | 1         | 30400                                                  |
-| Certificat en gestion de la chaîne logistique                         | 8            | 1         | 30400                                                  |
-| Certificat en gestion de projets                                      | 8            | 1         | 30400                                                  |
-| Certificat en gestion des opérations dans les entreprises de services | 8            | 1         | 30400                                                  |
-| Certificat en gestion d’entreprises                                   | 9            | 1         | 30400                                                  |
-| Certificat en leadership organisationnel                              | 8            | 1         | 30400                                                  |
-| Certificat en supervision                                             | 8            | 1         | 30400                                                  |
-| D.E.S.S. en gestion – opérations et chaîne d'approvisionnement        | 4            | 1         | 40504                                                  |
+| Programme                                                                                 | Obligatoires | Concernés | Cours                                                  |
+| ----------------------------------------------------------------------------------------- | ------------ | --------- | ------------------------------------------------------ |
+| D.E.S.S. en comptabilité professionnelle – CPA                                            | 11           | 8         | 40943, 40944, 40945, 40946, 40947, 40948, 40950, 40951 |
+| D.E.S.S. en gestion – expérience utilisateur                                              | 10           | 6         | 60120, 60620, 60730, 60750, 60751, 60753               |
+| Maîtrise en gestion (M. Sc.) – expérience utilisateur                                     | 12           | 6         | 60120, 60620, 60730, 60750, 60751, 60753               |
+| Microprogramme en expérience utilisateur (2                                               | 8            | 6         | 60120, 60620, 60730, 60750, 60751, 60753               |
+| Doctorat en administration (Ph. D.) – marketing                                           | 6            | 3         | 80108A, 80119A, 80470                                  |
+| MBA                                                                                       | 27           | 3         | 50482, 50703, 56112                                    |
+| Doctorat en administration (Ph. D.) – comportement organisationnel et ressources humaines | 3            | 2         | 80463A, 80470                                          |
+| Doctorat en administration (Ph. D.) – finance                                             | 4            | 2         | 80222A, 80470                                          |
+| Doctorat en administration (Ph. D.) – gestion des opérations et de la logistique          | 3            | 2         | 80470, 80565A                                          |
+| Doctorat en administration (Ph. D.) – management, stratégie et entrepreneuriat            | 4            | 2         | 80410, 80470                                           |
+| Doctorat en administration (Ph. D.) – sciences comptables                                 | 4            | 2         | 80470, 80921A                                          |
+| Maîtrise en gestion (M. Sc.) – management                                                 | 10           | 2         | 60450, 60452                                           |
+| Certificat en développement organisationnel                                               | 7            | 1         | 30400                                                  |
+| Certificat en gestion de la chaîne logistique                                             | 8            | 1         | 30400                                                  |
+| Certificat en gestion de projets                                                          | 8            | 1         | 30400                                                  |
 
 ## Offerts plusieurs sessions, mais une seule le soir : les 15 programmes les plus touchés
 
-| Programme                                                                    | Obligatoires | Concernés | Cours                             |
-| ---------------------------------------------------------------------------- | ------------ | --------- | --------------------------------- |
-| Maîtrise en droit (LL. M.) – fiscalité                                       | 16           | 5         | 40905, 40909, 40910, 40913, 40925 |
-| Baccalauréat en administration des affaires (B.A.A.)                         | 18           | 4         | 10403, 10405, 10803, 10904        |
-| Baccalauréat en administration des affaires avec année préparatoire (B.A.A.) | 18           | 4         | 10403, 10405, 10803, 10904        |
-| D.E.S.S. en gestion – intelligence d’affaires                                | 5            | 4         | 60600, 60602, 60619, 60701        |
-| MBA                                                                          | 27           | 4         | 50486, 50802, 56132, 56133        |
-| Maîtrise en gestion (M. Sc.) – intelligence d’affaires                       | 6            | 4         | 60600, 60602, 60619, 60701        |
-| Maîtrise en management et développement durable                              | 6            | 4         | 40402, 40429, 40460, 40801        |
-| D.E.S.S. en fiscalité                                                        | 7            | 3         | 40909, 40910, 40913               |
-| D.E.S.S. en gestion – développement organisationnel                          | 6            | 3         | 40411, 40412, 40460               |
-| D.E.S.S. en gestion – organismes culturels                                   | 3            | 3         | 40140, 40405, 40940               |
-| Maîtrise en management des organismes culturels                              | 5            | 3         | 40140, 40405, 40940               |
-| Microprogramme en gestion des organismes culturels (2                        | 3            | 3         | 40140, 40405, 40940               |
-| D.E.S.S. en gestion – développement durable                                  | 3            | 2         | 40402, 40801                      |
-| D.E.S.S. en gestion – entrepreneuriat et innovation                          | 3            | 2         | 41023, 41032                      |
-| D.E.S.S. en gestion – gestion de projets                                     | 6            | 2         | 40605, 60412                      |
+| Programme                                                                    | Obligatoires | Concernés | Cours                      |
+| ---------------------------------------------------------------------------- | ------------ | --------- | -------------------------- |
+| Baccalauréat en administration des affaires (B.A.A.)                         | 18           | 4         | 10403, 10405, 10803, 10904 |
+| Baccalauréat en administration des affaires avec année préparatoire (B.A.A.) | 18           | 4         | 10403, 10405, 10803, 10904 |
+| D.E.S.S. en gestion – intelligence d’affaires                                | 5            | 4         | 60600, 60602, 60619, 60701 |
+| MBA                                                                          | 27           | 4         | 50486, 50802, 56132, 56133 |
+| Maîtrise en droit (LL. M.) – fiscalité                                       | 14           | 4         | 40909, 40910, 40913, 40925 |
+| Maîtrise en gestion (M. Sc.) – intelligence d’affaires                       | 6            | 4         | 60600, 60602, 60619, 60701 |
+| Maîtrise en management et développement durable                              | 6            | 4         | 40402, 40429, 40460, 40801 |
+| D.E.S.S. en fiscalité                                                        | 7            | 3         | 40909, 40910, 40913        |
+| D.E.S.S. en gestion – développement organisationnel                          | 6            | 3         | 40411, 40412, 40460        |
+| D.E.S.S. en gestion – organismes culturels                                   | 3            | 3         | 40140, 40405, 40940        |
+| Maîtrise en management des organismes culturels                              | 5            | 3         | 40140, 40405, 40940        |
+| Microprogramme en gestion des organismes culturels (2                        | 3            | 3         | 40140, 40405, 40940        |
+| D.E.S.S. en gestion – développement durable                                  | 3            | 2         | 40402, 40801               |
+| D.E.S.S. en gestion – entrepreneuriat et innovation                          | 3            | 2         | 41023, 41032               |
+| D.E.S.S. en gestion – gestion de projets                                     | 6            | 2         | 40605, 60412               |
 
 ## Tous leurs groupes pleins ou en liste d'attente, A2026 : les 15 programmes les plus touchés
 

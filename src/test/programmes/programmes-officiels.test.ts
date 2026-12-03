@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ProgrammeOfficiel } from "@/domain/programmes";
 import {
   chargerProgrammeOfficiel,
-  listerProgrammesOfficiels,
+  listerProgrammesDeLaVersion,
 } from "@/server/catalogue/programmes/charger-programme.server";
 import { catalogueDuParcours, trouverParcours } from "@/server/catalogue/programmes/vers-catalogue";
 import { groupesSeChevauchent } from "@/server/moteur/horaires";
@@ -20,6 +20,8 @@ const groupe = (cours: string, jour: number) => ({
   numero_classe: "1",
   statut: "ouvert" as const,
   places: null,
+  est_complet: false,
+  est_mesurable: false,
   seances_ponctuelles: [],
   dates: [],
 });
@@ -28,6 +30,7 @@ const programmeTest = (extra: Partial<ProgrammeOfficiel> = {}): ProgrammeOfficie
   id: "dess-test",
   titre: "D.E.S.S. de test",
   type: "dess",
+  version: "2026-2027",
   url: "https://www.hec.ca/programmes/dess/dess-test",
   credits_total: 15,
   source: "test",
@@ -279,38 +282,50 @@ describe("préalables officiels", () => {
   });
 });
 
-// S'exécute seulement si les programmes officiels ont été générés (bun run hec-complet).
-const programmes = listerProgrammesOfficiels();
+// S'exécute seulement si les programmes officiels ont été générés (bun run hec-complet) : la version courante,
+// puis les versions passées lues dans l'archive de hec.ca.
+describe.each(["2026-2027", "2025-2026", "2024-2025"])(
+  "moteur sur tous les programmes officiels %s",
+  (version) => {
+    const programmes = listerProgrammesDeLaVersion(version);
 
-describe.skipIf(programmes.length === 0)("moteur sur tous les programmes officiels", () => {
-  it("lit chaque fichier et lance une recherche sans conflit pour chaque parcours", async () => {
-    let recherches = 0;
-    for (const resume of programmes) {
-      const programme = await chargerProgrammeOfficiel(resume.id);
-      for (const parcours of programme.parcours) {
-        const catalogue = catalogueDuParcours(programme, parcours);
-        const reponse = recommander(catalogue, reglesOfficielles(programme), {
-          ...requeteProgramme(3),
-          profil: profilTest({ programme: resume.id, cheminement: null, parcours: parcours.nom }),
-        });
-        recherches += 1;
-        // Seule erreur admise : le programme ne publie aucun groupe à l'hiver.
-        if (reponse.statut === "erreur") {
-          const aDesGroupesHiver = catalogue.groupes.some((g) => g.session_id.startsWith("H"));
-          expect(aDesGroupesHiver, `${resume.id} / ${parcours.nom} : ${reponse.message}`).toBe(
-            false,
-          );
-          continue;
+    it.skipIf(programmes.length === 0)(
+      "lit chaque fichier et lance une recherche sans conflit pour chaque parcours",
+      async () => {
+        let recherches = 0;
+        for (const resume of programmes) {
+          const programme = await chargerProgrammeOfficiel(resume.id, version);
+          for (const parcours of programme.parcours) {
+            const catalogue = catalogueDuParcours(programme, parcours);
+            const reponse = recommander(catalogue, reglesOfficielles(programme), {
+              ...requeteProgramme(3),
+              profil: profilTest({
+                programme: resume.id,
+                cheminement: null,
+                parcours: parcours.nom,
+              }),
+            });
+            recherches += 1;
+            // Seule erreur admise : le programme ne publie aucun groupe à l'hiver.
+            if (reponse.statut === "erreur") {
+              const aDesGroupesHiver = catalogue.groupes.some((g) => g.session_id.startsWith("H"));
+              expect(aDesGroupesHiver, `${resume.id} / ${parcours.nom} : ${reponse.message}`).toBe(
+                false,
+              );
+              continue;
+            }
+            if (reponse.statut !== "scenarios_disponibles") continue;
+            for (const scenario of reponse.scenarios) {
+              const seances = scenario.cours.map((c) => c.seances);
+              seances.forEach((a, i) =>
+                seances.slice(i + 1).forEach((b) => expect(groupesSeChevauchent(a, b)).toBe(false)),
+              );
+            }
+          }
         }
-        if (reponse.statut !== "scenarios_disponibles") continue;
-        for (const scenario of reponse.scenarios) {
-          const seances = scenario.cours.map((c) => c.seances);
-          seances.forEach((a, i) =>
-            seances.slice(i + 1).forEach((b) => expect(groupesSeChevauchent(a, b)).toBe(false)),
-          );
-        }
-      }
-    }
-    expect(recherches).toBeGreaterThanOrEqual(programmes.length);
-  }, 60_000);
-});
+        expect(recherches).toBeGreaterThanOrEqual(programmes.length);
+      },
+      60_000,
+    );
+  },
+);

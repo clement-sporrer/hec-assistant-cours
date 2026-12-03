@@ -20,6 +20,9 @@ export const groupeHecSchema = groupeSchema.extend({
       est_liste_attente: z.boolean(),
     })
     .nullable(),
+  // Posés à la collecte (structurer_hec_enligne_complet.py) : liste d'attente = complet ; capacité entre 5 et 200.
+  est_complet: z.boolean(),
+  est_mesurable: z.boolean(),
   // Journées de reprise et séances isolées : datées, jamais placées dans la grille de la semaine.
   seances_ponctuelles: z.array(z.object({ date: DATE, debut: HEURE, fin: HEURE })),
   dates: z.array(DATE),

@@ -19,6 +19,10 @@ const groupe = (
   est_provisoire: false,
   statut,
   places: places && { ...places, est_liste_attente: statut === "liste_attente" },
+  // Comme à la collecte : liste d'attente = complet ; capacité mesurable entre 5 et 200.
+  est_complet: statut === "liste_attente",
+  est_mesurable:
+    statut !== "liste_attente" && places !== null && places.capacite >= 5 && places.capacite <= 200,
   lieu: null,
   seances: [],
   seances_ponctuelles: [],
@@ -29,6 +33,7 @@ const programme = (groupes: Groupe[]): ProgrammeOfficiel => ({
   id: "test",
   titre: "Programme test",
   type: "maitrise",
+  version: "2026-2027",
   url: "https://exemple.test",
   credits_total: 45,
   source: "test",

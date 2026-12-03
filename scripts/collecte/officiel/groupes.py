@@ -14,6 +14,8 @@ def groupe_officiel(cours, session, groupe):
         "est_provisoire": False,
         "statut": groupe["statut"] if groupe["statut"] in STATUTS_CONNUS else STATUT_PAR_DEFAUT,
         "places": groupe["places"],
+        "est_complet": groupe["est_complet"],
+        "est_mesurable": groupe["est_mesurable"],
         # Édifice et salle tels que publiés (« Côte-des-Neiges, À communiquer ») ; null si absent.
         "lieu": groupe.get("lieu") or None,
         "seances": groupe["seances_hebdo"],
@@ -21,6 +23,18 @@ def groupe_officiel(cours, session, groupe):
                                 for seance in groupe["seances_ponctuelles"]],
         "dates": sorted({seance["date"] for seance in groupe["seances"]}),
     }
+
+
+def groupes_uniques(offres):
+    """(cours, session, groupes publiés) -> un groupe par classe et session, seulement s'il a des séances hebdomadaires."""
+    groupes = {}
+    for cours, session, liste in offres:
+        for groupe in liste:
+            cle = (session, groupe["numero_classe"] or groupe["numero"])
+            if cle in groupes or not groupe["seances_hebdo"]:
+                continue
+            groupes[cle] = groupe_officiel(cours, session, groupe)
+    return sorted(groupes.values(), key=lambda groupe: groupe["id"])
 
 
 def bornes_des_sessions(groupes):

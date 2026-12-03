@@ -25,6 +25,10 @@ DATES = re.compile(r"(\d{4}-\d{2}-\d{2})\s*-\s*(\d{4}-\d{2}-\d{2})")
 GROUPE = re.compile(r"^(\S+) - (\d+)$")
 PLACES = re.compile(r"(\d+) de (\d+)")
 NON_COMMUNIQUE = "À communiquer"
+STATUT_LISTE_ATTENTE = "liste_attente"
+# Sous 5 places, un groupe individuel (lecture dirigée) ; au-delà de 200, une capacité sans plafond réel (999).
+CAPACITE_MIN = 5
+CAPACITE_MAX = 200
 
 
 def nombre(texte):
@@ -62,6 +66,10 @@ def lire_groupe(brut):
     trouve = GROUPE.match((brut.get("groupe") or "").strip())
     statut_texte = (brut.get("statut") or "").split(" / ")[0].strip()
     places = PLACES.search(brut.get("places") or "")
+    statut = STATUTS.get(statut_texte, statut_texte or None)
+    # Un groupe en liste d'attente publie les places de sa liste, pas celles de la classe : il est complet,
+    # son effectif n'est pas mesurable.
+    est_complet = statut == STATUT_LISTE_ATTENTE
     dates = DATES.search(brut.get("dates") or "")
     seances = [seance for seance in (lire_seance(ligne) for ligne in (brut.get("seances") or [])) if seance]
     creneaux = Counter(creneau(seance) for seance in seances)
@@ -76,7 +84,7 @@ def lire_groupe(brut):
     return {
         "numero": trouve[1] if trouve else brut.get("groupe"),
         "numero_classe": trouve[2] if trouve else None,
-        "statut": STATUTS.get(statut_texte, statut_texte or None),
+        "statut": statut,
         "type_session": brut.get("session"),
         "debut": dates[1] if dates else None,
         "fin": dates[2] if dates else None,
@@ -84,6 +92,8 @@ def lire_groupe(brut):
         "enseignants": enseignants,
         "places": {"restantes": int(places[1]), "capacite": int(places[2]),
                    "est_liste_attente": "attente" in (brut.get("places") or "")} if places else None,
+        "est_complet": est_complet,
+        "est_mesurable": bool(places) and not est_complet and CAPACITE_MIN <= int(places[2]) <= CAPACITE_MAX,
         "seances_hebdo": seances_hebdo,
         "seances_ponctuelles": [seance for seance in seances if creneau(seance) not in hebdo],
         "seances": seances,

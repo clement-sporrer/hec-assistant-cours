@@ -38,10 +38,12 @@ export function pisteNombreCours(etat: Etat): Piste | null {
   const { preferences, contexte } = etat;
   if (!preferences.nombre_cours.imperatif) return null;
   const demande = preferences.nombre_cours.valeur;
-  const possible = calculer(contexte, {
-    ...preferences,
-    nombre_cours: { ...preferences.nombre_cours, imperatif: false },
-  }).taille;
+  // Une combinaison suffit à connaître la plus grande taille qui tient.
+  const possible = calculer(
+    contexte,
+    { ...preferences, nombre_cours: { ...preferences.nombre_cours, imperatif: false } },
+    1,
+  ).taille;
   // Rien ne passe même avec moins de cours : le nombre n'est pas en cause, d'autres pistes l'expliquent.
   if (possible === 0) return null;
   const tous = candidats(etat);

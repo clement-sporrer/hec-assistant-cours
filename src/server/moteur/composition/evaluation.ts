@@ -1,7 +1,7 @@
 import { natureCategorie, type Cours, type Saison } from "@/domain/catalogue";
 import type { Plage, Preferences, Priorite } from "@/domain/etudiant/preferences";
 import type { SeanceProposee } from "@/domain/etudiant/recommandation";
-import { jourLabel } from "@/data/libelles";
+import { jourLabel, SAISON_DANS_LA_PHRASE } from "@/data/libelles";
 import { seChevauchent } from "@/server/moteur/horaires";
 import { lirePertinence, raisonsDePertinence } from "@/server/moteur/pertinence/lecture";
 import { aDesCriteres, type PertinenceInterets } from "@/server/moteur/pertinence/types";
@@ -28,12 +28,6 @@ const BONUS_INTERET: Record<Priorite, number> = { obligatoires: 25, interets: 10
 const BONUS_SEULE_SAISON = 40;
 // Un créneau « à éviter » coûte moins qu'un obligatoire ne rapporte : on l'évite si une autre option existe.
 const PENALITE_CRENEAU_A_EVITER = 30;
-
-const SAISON_DANS_LA_PHRASE: Record<Saison, string> = {
-  automne: "à l'automne",
-  hiver: "à l'hiver",
-  ete: "à l'été",
-};
 
 export interface Evaluation {
   score: number;

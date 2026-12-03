@@ -24,6 +24,7 @@
 | Pourquoi le client est l'université                                          | `produit/recherche-client-universite-2026-11-02.md`     |
 | La refonte de l'expérience, voix et glossaire                                | `produit/spec-experience-2026-11-03.md`                 |
 | Le plan d'extension à toute l'école                                          | `produit/plan-universite-2026-11-02.md`                 |
+| Questions aux directions de programme (dettes 4, 5, 6, 21)                   | `produit/rencontre-direction-2026-11-24.md`             |
 | Les notes datées des premières semaines                                      | `historique/`                                           |
 
 `historique/` garde les documents qui ont servi à décider et ne sont plus à jour : diagnostic, audit, priorisation, revue critique, notes de séance.

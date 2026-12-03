@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, MessageCircle } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ArrowUp } from "lucide-react";
 import { QUESTION_MAX, type CoursChat } from "@/domain/etudiant/chat";
 import type { CoursPropose } from "@/domain/etudiant/recommandation";
 import { FOURNISSEUR_CHAT, QUESTIONS_SUGGEREES } from "@/data/chat";
 import { useChatHoraire } from "@/hooks/recherche/use-chat-horaire";
 import { Feuille } from "@/components/mise-en-page/Feuille";
+import { TeteChat } from "@/components/assistant/chat/TeteChat";
 
 // Ce que le chat reçoit d'un cours : ce qui est à l'écran, rien du dossier.
 const versCoursChat = (c: CoursPropose): CoursChat => ({
@@ -37,10 +39,13 @@ function Echange({ session, cours }: { session: string; cours: CoursPropose[] })
       <div className="flex-1 space-y-3" aria-live="polite">
         {chat.messages.length === 0 && (
           <div className="space-y-3">
-            <p className="text-sm text-muted-foreground">
-              Posez une question sur cet horaire ou sur le sujet de ses cours. Le choix des cours
-              reste celui du moteur : le chat explique, il ne décide pas.
-            </p>
+            <div className="flex items-start gap-3">
+              <TeteChat className="h-10 w-10 shrink-0" />
+              <p className="text-sm text-muted-foreground">
+                Posez une question sur cet horaire ou sur le sujet de ses cours. Le choix des cours
+                reste celui du moteur : le chat explique, il ne décide pas.
+              </p>
+            </div>
             <ul className="flex flex-wrap gap-2">
               {QUESTIONS_SUGGEREES.map((suggestion) => (
                 <li key={suggestion}>
@@ -118,7 +123,8 @@ function Echange({ session, cours }: { session: string; cours: CoursPropose[] })
   );
 }
 
-// Interroger l'horaire affiché : un bouton parmi les actions de l'horaire, l'échange dans une feuille.
+// Interroger l'horaire affiché : une tête posée en bas à droite, l'échange dans une feuille.
+// La bulle passe par un portail : un ancêtre animé (transform) fixerait sinon sa position à lui.
 // L'échange repart de zéro à chaque ouverture et à chaque changement d'horaire.
 export function ChatHoraire({
   session,
@@ -130,15 +136,28 @@ export function ChatHoraire({
   cours: CoursPropose[];
 }) {
   const [estOuvert, setEstOuvert] = useState(false);
+  const [estMonte, setEstMonte] = useState(false);
+  useEffect(() => setEstMonte(true), []);
   return (
     <>
-      <button
-        type="button"
-        className="btn-secondary print:hidden"
-        onClick={() => setEstOuvert(true)}
-      >
-        <MessageCircle className="h-4 w-4" aria-hidden /> Poser une question
-      </button>
+      {estMonte &&
+        createPortal(
+          <button
+            type="button"
+            className="bulle-chat entree group flex items-center gap-2 rounded-full transition-transform duration-100 ease-(--sortie) active:scale-[0.97] print:hidden"
+            onClick={() => setEstOuvert(true)}
+            aria-label={`Poser une question sur l'horaire ${lettre}`}
+          >
+            <span
+              aria-hidden
+              className="hidden rounded-full border border-border bg-card px-3.5 py-2 text-sm font-semibold text-primary shadow-(--shadow-actif) transition-colors group-hover:border-accent sm:block"
+            >
+              Une question ?
+            </span>
+            <TeteChat className="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-[0_6px_10px_rgb(11_43_92/0.28)]" />
+          </button>,
+          document.body,
+        )}
       <Feuille
         estOuverte={estOuvert}
         onFermer={() => setEstOuvert(false)}

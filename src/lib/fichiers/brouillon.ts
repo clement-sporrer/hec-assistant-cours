@@ -17,6 +17,7 @@ import {
   aUnCheminement,
 } from "@/domain/etudiant/profil";
 import type { Requete } from "@/domain/etudiant/recommandation";
+import { SESSION_ID } from "@/domain/horaires";
 
 // État du formulaire : la session et le cheminement restent vides tant que l'étudiant ne les a pas choisis.
 export interface Brouillon {
@@ -37,10 +38,7 @@ export interface Brouillon {
 
 // Relit un brouillon gardé dans l'onglet : une forme inattendue (ancienne version) est ignorée.
 export const brouillonSchema: z.ZodType<Brouillon> = z.object({
-  session_cible: z
-    .string()
-    .regex(/^[AHE]\d{4}$/)
-    .nullable(),
+  session_cible: SESSION_ID.nullable(),
   programme: programmeSchema,
   cheminement: cheminementSchema.nullable(),
   parcours: z.string().max(200).nullable(),

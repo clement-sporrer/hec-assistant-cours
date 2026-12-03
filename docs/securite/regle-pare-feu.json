@@ -1,0 +1,17 @@
+{
+  "action": "rules.insert",
+  "id": null,
+  "value": {
+    "name": "Limite des fonctions serveur par adresse",
+    "description": "600 requêtes par minute et par adresse sur /_serverFn/, comptées par le pare-feu sur toutes les instances (dette 8).",
+    "active": true,
+    "conditionGroup": [{ "conditions": [{ "type": "path", "op": "pre", "value": "/_serverFn/" }] }],
+    "action": {
+      "mitigate": {
+        "action": "rate_limit",
+        "rateLimit": { "algo": "fixed_window", "window": 60, "limit": 600, "keys": ["ip"], "action": "deny" },
+        "actionDuration": "1m"
+      }
+    }
+  }
+}

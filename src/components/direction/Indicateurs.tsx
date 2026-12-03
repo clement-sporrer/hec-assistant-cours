@@ -1,5 +1,5 @@
 import type { Compte } from "@/domain/direction/statistiques";
-import { part } from "@/lib/affichage/proportions";
+import { largeurJauge, part } from "@/lib/affichage/proportions";
 
 // Chiffres clés et classements, partagés par le tableau de bord et le rapport de session.
 // À plat : un bandeau de chiffres et des listes séparées par des filets, sans cartes.
@@ -79,7 +79,7 @@ export function Classement({
               <div className="mt-1 h-1 rounded-full bg-muted">
                 <div
                   className={`h-1 rounded-full ${BARRE[ton]}`}
-                  style={{ width: `${(c.nombre / max) * 100}%` }}
+                  style={{ width: largeurJauge(c.nombre, max) }}
                 />
               </div>
             </li>

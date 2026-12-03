@@ -1,14 +1,15 @@
 import type { Catalogue } from "@/domain/catalogue";
 import type { Regle } from "@/domain/direction/regles";
-import { estProgrammeIa, type Profil, type ProgrammeIa } from "@/domain/etudiant/profil";
+import { estProgrammeIa, type Profil } from "@/domain/etudiant/profil";
 import { LIBELLE_CHEMINEMENT } from "@/data/libelles";
 import { estVersionOfficielle } from "@/data/programmes";
 import { chargerCatalogue } from "@/server/catalogue/charger-catalogue.server";
 import {
   chargerProgrammeOfficiel,
   ErreurProgramme,
+  versionPourAdmission,
 } from "@/server/catalogue/programmes/charger-programme.server";
-import { IA_PAR_ID_OFFICIEL } from "@/server/catalogue/programmes/choix-programmes";
+import { idOfficiel } from "@/server/catalogue/programmes/choix-programmes";
 import {
   catalogueDuParcours,
   catalogueDuProgrammeEntier,
@@ -28,24 +29,19 @@ export type ProfilVersion = Pick<
   "programme" | "parcours" | "cheminement" | "annee_admission"
 >;
 
-const ID_OFFICIEL_PAR_IA = Object.fromEntries(
-  Object.entries(IA_PAR_ID_OFFICIEL).map(([id, ia]) => [ia, id]),
-) as Record<ProgrammeIa, string>;
-
 // Les programmes IA suivent le classeur (version 2025-2026) jusqu'à la cohorte qui a la structure publiée sur hec.ca.
 const suitLeClasseur = (profil: Pick<Profil, "programme" | "annee_admission">) =>
   estProgrammeIa(profil.programme) && !estVersionOfficielle(profil.annee_admission);
 
-// La page officielle d'un programme IA, ou celle du programme lui-même.
-const idOfficiel = (programme: string) =>
-  estProgrammeIa(programme) ? ID_OFFICIEL_PAR_IA[programme] : programme;
-
+// La version de l'année d'admission quand l'archive la donne, sinon la version courante.
 async function avecProgrammeOfficiel<T>(
   programme: string,
+  anneeAdmission: number | null,
   lire: (officiel: Awaited<ReturnType<typeof chargerProgrammeOfficiel>>) => T,
 ): Promise<T | { estDisponible: false; raison: string }> {
+  const id = idOfficiel(programme);
   try {
-    return lire(await chargerProgrammeOfficiel(idOfficiel(programme)));
+    return lire(await chargerProgrammeOfficiel(id, versionPourAdmission(id, anneeAdmission)));
   } catch (erreur) {
     if (erreur instanceof ErreurProgramme) return { estDisponible: false, raison: erreur.message };
     throw erreur;
@@ -62,17 +58,21 @@ export async function chargerCatalogueEtudiant(profil: ProfilVersion): Promise<C
   const estIa = estProgrammeIa(profil.programme);
   const nomParcours =
     estIa && profil.cheminement ? LIBELLE_CHEMINEMENT[profil.cheminement] : profil.parcours;
-  return avecProgrammeOfficiel(profil.programme, (officiel): ChargementEtudiant => {
-    const parcours = trouverParcours(officiel, nomParcours);
-    if (!parcours) {
-      const noms = officiel.parcours.map((p) => p.nom).join(", ");
-      return { estDisponible: false, raison: `Choisissez votre parcours : ${noms}.` };
-    }
-    const catalogue = catalogueDuParcours(officiel, parcours);
-    return estIa
-      ? { estDisponible: true, catalogue, reglesOfficielles: [] }
-      : { estDisponible: true, catalogue, reglesOfficielles: reglesOfficielles(officiel) };
-  });
+  return avecProgrammeOfficiel(
+    profil.programme,
+    profil.annee_admission,
+    (officiel): ChargementEtudiant => {
+      const parcours = trouverParcours(officiel, nomParcours);
+      if (!parcours) {
+        const noms = officiel.parcours.map((p) => p.nom).join(", ");
+        return { estDisponible: false, raison: `Choisissez votre parcours : ${noms}.` };
+      }
+      const catalogue = catalogueDuParcours(officiel, parcours);
+      return estIa
+        ? { estDisponible: true, catalogue, reglesOfficielles: [] }
+        : { estDisponible: true, catalogue, reglesOfficielles: reglesOfficielles(officiel) };
+    },
+  );
 }
 
 // Tous les cours du programme, tous parcours réunis, dans la version de l'année d'admission :
@@ -82,7 +82,7 @@ export async function chargerCatalogueDuProgramme(
   annee_admission: number | null = null,
 ): Promise<ChargementProgramme> {
   if (suitLeClasseur({ programme, annee_admission })) return chargerCatalogue();
-  return avecProgrammeOfficiel(programme, (officiel): ChargementProgramme => {
+  return avecProgrammeOfficiel(programme, annee_admission, (officiel): ChargementProgramme => {
     const catalogue = catalogueDuProgrammeEntier(officiel);
     return {
       estDisponible: true,

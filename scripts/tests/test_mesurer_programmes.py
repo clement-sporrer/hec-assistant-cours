@@ -13,6 +13,7 @@ def groupe(code: str, session: str, statut: str = "ouvert", restantes: int = 10,
         "session_id": session,
         "statut": statut,
         "places": {"capacite": 40, "restantes": restantes, "est_liste_attente": statut == "liste_attente"},
+        "est_complet": statut == "liste_attente",
         "seances": [{"jour_iso": 1, "debut": debut, "fin": "21:45"}],
     }
 

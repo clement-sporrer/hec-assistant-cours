@@ -13,7 +13,7 @@ const NATURES_BLOC = [
 ] as const;
 
 // D'où vient la nature d'un bloc : une correction relue, le titre publié, ou une déduction à relire.
-const SOURCES_NATURE = ["correction", "titre", "calcul", "defaut"] as const;
+const SOURCES_NATURE = ["correction", "titre", "compte", "calcul", "defaut"] as const;
 export const SOURCES_A_RELIRE: readonly (typeof SOURCES_NATURE)[number][] = ["calcul", "defaut"];
 
 const blocOfficielSchema = z.object({
@@ -32,10 +32,14 @@ const parcoursOfficielSchema = z.object({
   blocs: z.array(blocOfficielSchema),
 });
 
+// Année universitaire dont le programme décrit la structure (« 2026-2027 »).
+const VERSION = z.string().regex(/^\d{4}-\d{4}$/);
+
 export const programmeOfficielSchema = z.object({
   id: z.string(),
   titre: z.string(),
   type: z.string().nullable(),
+  version: VERSION,
   url: z.string(),
   // Total publié dans les caractéristiques du programme ; null si la page ne l'annonce pas.
   credits_total: z.number().nullable(),
@@ -62,6 +66,7 @@ export const resumeProgrammeSchema = z.object({
   id: z.string(),
   titre: z.string(),
   type: z.string().nullable(),
+  version: VERSION,
   url: z.string(),
   credits_total: z.number().nullable(),
   parcours: z.array(z.string()),
@@ -82,3 +87,7 @@ export interface ChoixProgramme {
   type: string | null;
   parcours: string[];
 }
+
+// Parcours publiés du programme choisi ; aucun tant que le programme est inconnu.
+export const parcoursDuProgramme = (programmes: ChoixProgramme[], id: string) =>
+  programmes.find((p) => p.id === id)?.parcours ?? [];

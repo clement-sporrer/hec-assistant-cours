@@ -2,9 +2,10 @@ import { z } from "zod";
 import type { Cheminement, Langue, Saison } from "@/domain/catalogue";
 import { preferencesSchema, type Preferences } from "@/domain/etudiant/preferences";
 import { profilSchema, type Programme } from "@/domain/etudiant/profil";
+import { SESSION_ID } from "@/domain/horaires";
 
 export const requeteSchema = z.object({
-  session_cible: z.string().regex(/^[AHE]\d{4}$/),
+  session_cible: SESSION_ID,
   profil: profilSchema,
   preferences: preferencesSchema,
 });

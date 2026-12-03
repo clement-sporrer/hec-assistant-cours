@@ -68,8 +68,11 @@ export const lireDossierDuReleve = createServerFn({ method: "POST" })
   .validator((d: unknown) => entreeReleve.pick({ contenu_base64: true }).parse(d))
   .handler(async ({ data }): Promise<ResultatDossierReleve> => {
     try {
-      const texte = await extraireTexte(new Uint8Array(Buffer.from(data.contenu_base64, "base64")));
-      const reconnu = reconnaitreDossier(texte, await listerCoursParProgramme());
+      const [texte, coursParProgramme] = await Promise.all([
+        extraireTexte(new Uint8Array(Buffer.from(data.contenu_base64, "base64"))),
+        listerCoursParProgramme(),
+      ]);
+      const reconnu = reconnaitreDossier(texte, coursParProgramme);
       const dossier = {
         statut: "lu" as const,
         programme: reconnu.programme === null ? null : idDeChoix(reconnu.programme),

@@ -6,10 +6,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collecte"))
 
-from structurer_hec_ca import credits_du_programme  # noqa: E402
+from structurer_hec_ca import credits_du_programme, titre_de_la_page  # noqa: E402
 
 
 INFOBULLE = "Le crédit est une unité qui permet d'attribuer une valeur numérique à la charge de travail."
+
+
+class TitreDuProgramme(unittest.TestCase):
+    def test_l_exposant_du_cycle_est_recolle(self):
+        segments = [["h1", "Microprogramme en stratégie (2"], ["h1", "e"], ["h1", "cycle)"], [None, "Présentation"]]
+        self.assertEqual(titre_de_la_page(segments, "Microprogramme en stratégie (2"),
+                         "Microprogramme en stratégie (2e cycle)")
+
+    def test_un_titre_d_un_seul_morceau_reste_intact(self):
+        self.assertEqual(titre_de_la_page([["h1", "MBA"]], "MBA"), "MBA")
 
 
 class TotalDeCredits(unittest.TestCase):
