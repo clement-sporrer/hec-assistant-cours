@@ -1,4 +1,5 @@
 import type { MessageModele } from "@/server/chat/contexte";
+import { enTexteBrut } from "@/server/chat/texte-brut";
 
 // Appel à l'API de Mistral, par requête HTTP directe : un seul point d'entrée, aucune bibliothèque.
 // La clé vient de l'environnement (MISTRAL_API_KEY) ; sans elle, le chat est éteint et l'écran ne le propose pas.
@@ -21,7 +22,7 @@ const modele = (): string => process.env["MISTRAL_MODELE"] || MODELE_PAR_DEFAUT;
 const texteDe = (corps: unknown): string | null => {
   const contenu = (corps as { choices?: { message?: { content?: unknown } }[] })?.choices?.[0]
     ?.message?.content;
-  return typeof contenu === "string" && contenu.trim() !== "" ? contenu.trim() : null;
+  return typeof contenu === "string" && contenu.trim() !== "" ? enTexteBrut(contenu.trim()) : null;
 };
 
 export async function demanderAMistral(
